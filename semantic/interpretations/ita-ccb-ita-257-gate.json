@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ita-ccb-ita-257-gate-v1",
+  "provision": "I-3.3 257",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:257",
+      "language": "en",
+      "text": "Negative amounts257Except as specifically otherwise provided, where an amount or a number is required under this Act to be determined or calculated by or in accordance with an algebraic formula, if the amount or number when so determined or calculated would, but for this section, be a negative amount or number, it shall be deemed to be nil.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1970-71-72, c. 63, s. 1 “257”; 1977-78, c. 1, s. 100, c. 22, s. 26(F); 1980-81-82-83, c. 140, s. 132; 1986, c. 6, s. 128",
+      "sha256": "13b2423dc117a7f350218810e175f213e9a5fd0593fe8796d6ae5beff7c9ad8f"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:257",
+      "language": "fr",
+      "text": "Résultats négatifs257Sauf disposition contraire, tout montant ou nombre dont la présente loi prévoit le calcul selon une formule algébrique et qui, une fois calculé, est négatif doit être considéré comme égal à zéro.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1970-71-72, ch. 63, art. 1 « 257 »; 1977-78, ch. 1, art. 100, ch. 22, art. 26(F); 1980-81-82-83, ch. 140, art. 132; 1986, ch. 6, art. 128",
+      "sha256": "3f46a7579a64f81f08f284b072c58426fe96c17f85a8e1cd383c98bd6e7e8513"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = an amount or number is required under the Income Tax Act to be determined or calculated by or in accordance with an algebraic formula",
+    "p2 = no specific provision provides otherwise",
+    "p3 = the calculated result would, but for s. 257, be a negative amount or number",
+    "clear1 excludes defeat by any specific provision of this Act providing otherwise"
+  ],
+  "readings": {
+    "encoded_statement": "Act-wide negative-formula floor: except as specifically otherwise provided, where an amount or number required under the Income Tax Act to be determined or calculated by an algebraic formula would otherwise be negative, it is deemed to be nil ($0). Governs the algebraic formulas E − Q (A), N − O (M), and (A/B) − 1 in s. 122.61, ensuring each sub-formula is floored at zero before A and M are summed in (A + M) / 12.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & candidate",
+    "scope": "ita-ccb 257 (ITA-257). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,22 @@
+# Forum denotes court or Review Board. Written requests only for (9)(c). Reserve disputed recipient, balancing and material scope.
+CC-672.51-1	(c.assessmentReportOrPart && c.submittedToForum) || (c.written && c.beforeForum && c.aboutAccused && c.relevantToDisposition)
+CC-672.51-2	c.dispositionInformation && (c.party || c.accusedCounsel)
+CC-672.51-3	c.dispositionInformation && (c.responsiblePractitionerEvidence || c.responsiblePractitionerReport) && (c.forumFindsLikelyDangerToAnother || c.forumFindsSeriousTreatmentImpairment || c.forumFindsSeriousRecoveryImpairment)
+CC-672.51-4	c.disclosureToAccused && c.forumFindsEssentialToJustice
+CC-672.51-5	c.party && c.notAccused && c.notAttorneyGeneral && c.forumFindsUnnecessary && c.forumFindsPossiblePrejudice
+CC-672.51-6-a	(c.withheldUnderThree || c.withheldUnderFive) && c.oralPresentation
+CC-672.51-6-b	(c.withheldUnderThree || c.withheldUnderFive) && (c.forumQuestions || c.crossExamination)
+CC-672.51-7-a	c.nonparty && (c.withheldUnderThree || c.withheldUnderFive)
+CC-672.51-7-b	c.nonparty && c.forumFindsSeriousPrejudice && c.forumPrioritizesAccusedProtection
+CC-672.51-8	(c.exclusionII || c.exclusionIII) && (c.accused || c.nonparty)
+CC-672.51-9	c.request && ((c.validInterest && (((c.research || c.statistics) && c.publicInterest) || c.justiceAdministration)) || ((c.writtenRequestByAccused || c.writtenAuthorization) && ((c.assuredNoDisclosure && c.assuredNoCopy) || c.reasonsEnded)))
+CC-672.51-9-a	c.request && c.validInterest && (c.research || c.statistics) && c.publicInterest
+CC-672.51-9-b	c.request && c.validInterest && c.justiceAdministration
+CC-672.51-9-c	c.request && (c.writtenRequestByAccused || c.writtenAuthorization) && ((c.assuredNoDisclosure && c.assuredNoCopy) || c.reasonsEnded)
+CC-672.51-10	c.providedUnderNineA && (c.research || c.statistics) && c.notReasonablyIdentifiable
+CC-672.51-11-a	c.dispositionInformation && c.disclosureProhibitedUnderSeven
+CC-672.51-11-b	c.exclusionII || c.exclusionIII
+CC-672.52-1	(c.court || c.reviewBoard) && c.dispositionHearing
+CC-672.52-2	c.courtHearing67245One && c.courtPossessesMaterial && (c.transcript || c.document || c.information || c.exhibit)
+CC-672.52-3	(c.court || c.reviewBoard) && c.dispositionMade
+CC-672.53	c.proceduralIrregularity && c.connectedToDispositionHearing

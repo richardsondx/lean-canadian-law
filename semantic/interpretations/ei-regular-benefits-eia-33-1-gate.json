@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-33-1-gate-v1",
+  "provision": "E-5.6 33(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:33",
+      "language": "en",
+      "text": "Disentitlement — anticipated loss of employment33(1)A claimant is not entitled to receive benefits if the claimant loses an employment because of their misconduct or voluntarily leaves without just cause within three weeks before(a)the expiration of a term of employment, in the case of employment for a set term; or(b)the day on which the claimant is to be laid off according to a notice already given by the employer to the claimant.Duration of disentitlement(2)The disentitlement lasts until the expiration of the term of employment or the day on which the claimant was to be laid off.",
+      "sha256": "e0b727440ceb09bd3dc3eaf941f90fc9bb26a4209d9482e080b6b068449cf917"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:33",
+      "language": "fr",
+      "text": "Inadmissibilité : perte d’emploi anticipée33(1)Le prestataire qui perd son emploi en raison de son inconduite ou qui le quitte volontairement sans justification n’est pas admissible au bénéfice des prestations si cet événement se produit dans les trois semaines précédant :a)la fin de son contrat de travail, si celui-ci est à durée déterminée;b)la date de son licenciement, dans le cas où son employeur lui a déjà donné le préavis correspondant.Durée de l’inadmissibilité(2)Cette inadmissibilité dure, selon le cas, jusqu’à la fin de son contrat ou jusqu’au jour prévu pour son licenciement.",
+      "sha256": "981bd9ef516e608ded640eff448eba482a02e581838b0d468251d30cd196f8dd"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a claimant losing or leaving employment within 3 weeks of term end or layoff. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Claimant loses employment for misconduct or voluntarily leaves without just cause within 3 weeks of term expiry or noticed layoff",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Disentitlement for anticipated loss of employment: claimant is not entitled to benefits if they lose employment for misconduct or voluntarily leave without just cause within 3 weeks before (a) expiration of a set term or (b) a noticed layoff date. Duration rule in s. 33(2) is a named gap (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & performed & typed",
+    "scope": "ei-regular-benefits 33(1) (EIA-33-1). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

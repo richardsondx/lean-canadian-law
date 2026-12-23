@@ -1,0 +1,38 @@
+# Grounds A-F are applicable findings by the judge. Divergent evidence tests reserved.
+CC-573-1	c.codeFunction && (c.criminalCourt || c.summaryCourt || c.judge || c.provincialJudge || c.justice || c.justiceOfPeace)
+CC-573-2	c.performed573sub1
+CC-573-3	c.nunavutJudge && c.inquiry && c.charter24 && c.relies573sub2
+CC-573.1-1	c.nunavutDecision && (c.warrant || c.summons || c.inquiry || c.subpoena || c.publicationOrAccess || c.refusedQuash || c.seizedThing) && (c.ag || c.accused || c.directlyAffected)
+CC-573.1-2	c.elsewhereSuperiorOnly || c.elsewhereJudge552Only || c.otherStatutoryReview
+CC-573.1-3	c.nunavutDecision && (c.warrant || c.summons || c.inquiry || c.subpoena || c.publicationOrAccess || c.refusedQuash || c.seizedThing) && (c.groundA || c.groundB || c.groundC || c.groundD || c.groundE || c.groundF)
+CC-573.1-3-A-I	c.nunavutDecision && (c.warrant || c.summons || c.inquiry || c.subpoena || c.publicationOrAccess || c.refusedQuash || c.seizedThing)
+CC-573.1-3-A-II	c.nunavutDecision && (c.warrant || c.summons || c.inquiry || c.subpoena || c.publicationOrAccess || c.refusedQuash || c.seizedThing)
+CC-573.1-3-B-I	c.nunavutDecision && (c.warrant || c.summons) && c.statutoryBreach
+CC-573.1-3-B-II	c.nunavutDecision && (c.warrant || c.summons) && c.absentEvidenceSharedTest
+CC-573.1-3-B-III	c.nunavutDecision && (c.warrant || c.summons)
+CC-573.1-3-B-IV	c.nunavutDecision && c.warrant && (c.vague || c.lacksParticularity) && c.unreasonableSearch
+CC-573.1-3-B-V	c.nunavutDecision && c.warrant && c.missingMaterialTerm && c.requiredByLaw
+CC-573.1-3-C-I	c.nunavutDecision && c.inquiry
+CC-573.1-3-C-II	c.nunavutDecision && c.inquiry
+CC-573.1-3-C-III	c.nunavutDecision && c.inquiry
+CC-573.1-3-D	c.nunavutDecision && (c.subpoena || c.publicationOrAccess)
+CC-573.1-3-E-I	c.nunavutDecision && c.refusedQuash
+CC-573.1-3-E-II	c.nunavutDecision && c.refusedQuash
+CC-573.1-3-E-III	c.nunavutDecision && c.refusedQuash
+CC-573.1-3-F-I	c.nunavutDecision && c.seizedThing && c.statutoryBreach
+CC-573.1-3-F-II	c.nunavutDecision && c.seizedThing && c.absentEvidenceSharedTest
+CC-573.1-3-F-III	c.nunavutDecision && c.seizedThing
+CC-573.1-4-A	c.reviewHearing && (c.groundA || c.groundB || c.groundC || c.groundD || c.groundE || c.groundF)
+CC-573.1-4-B	c.reviewHearing && (c.groundA || c.groundB || c.groundC || c.groundD || c.groundE || c.groundF)
+CC-573.1-4-C	c.reviewHearing && (c.groundA || c.groundB || c.groundC || c.groundD || c.groundE || c.groundF)
+CC-573.1-4-D	c.reviewHearing && (c.groundA || c.groundB || c.groundC || c.groundD || c.groundE || c.groundF)
+CC-573.1-4-E	c.reviewHearing && (c.groundA || c.groundB || c.groundC || c.groundD || c.groundE || c.groundF)
+CC-573.1-4-F	c.reviewHearing && (c.preferTrial || c.preferAppeal || c.sharedWrongOrMiscarriageFinding)
+CC-573.1-4-G	c.reviewHearing
+CC-573.1-5	c.reviewApplied && c.pendingFinalDisposition
+CC-573.1-6	c.proposesReview573p1
+CC-573.1-6-EXT	c.courtRulesPeriod && c.reviewApplication573p1
+CC-573.1-7	c.appealedDecisionSub4
+CC-573.2-1	c.nunavutJudge && (c.orderMade || c.warrantIssued) && ((c.outsideExclusionA && c.outsideExclusionB) || (c.constitutionalChallenge && (c.resultingDetention || c.resultingConfinement)))
+CC-573.2-2	c.nunavutJudge && (c.orderMade || c.warrantIssued) && c.constitutionalChallenge && (c.resultingDetention || c.resultingConfinement)
+CC-573.2-3	c.proceeding573p2sub1 || c.proceeding573p2sub2

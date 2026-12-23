@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-27-1-gate-v1",
+  "provision": "E-5.6 27(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:27",
+      "language": "en",
+      "text": "Disqualification — general27(1)A claimant is disqualified from receiving benefits under this Part if, without good cause since the interruption of earnings giving rise to the claim, the claimant(a)has not applied for a suitable employment that is vacant after becoming aware that it is vacant or becoming vacant, or has failed to accept the employment after it has been offered to the claimant;(b)has not taken advantage of an opportunity for suitable employment;(c)has not carried out a written direction given to the claimant by the Commission with a view to assisting the claimant to find suitable employment, if the direction was reasonable having regard both to the claimant’s circumstances and to the usual means of obtaining that employment; or(d)has not attended an interview that the Commission has directed the claimant to attend to enable the Commission or another appropriate agency(i)to provide information and instruction to help the claimant find employment, or(ii)to identify whether the claimant might be assisted by job training or other employment assistance.Termination of referral(1.1)A claimant is disqualified from receiving benefits under this Part if(a)the Commission or an authority that the Commission designates has, with the agreement of the claimant, referred the claimant to a course or program of instruction or training or to any other employment activity for which assistance has been provided under an employment support measure other than one referred to in paragraph 59(c); and(b)the Commission has terminated the referral because(i)without good cause, the claimant has not attended or participated in the course, program or employment activity and, in the opinion of the Commission, it is unlikely that the claimant will successfully complete the course, program or employment activity,(ii)without good cause, the claimant has withdrawn from the course, program or employment activity, or(iii)the organization providing the course, program or employment activity has expelled the claimant.(2)[Repealed, 2016, c. 12, s. 102](3)[Repealed, 2012, c. 19, s. 605]1996, c. 23, s. 27; 2001, c. 34, s. 41(E); 2012, c. 19, s. 605; 2016, c. 12, s. 1022022, c. 10, s. 394",
+      "sha256": "14042c262613a402db13269098f6d552ff633a9726857d237a36be114c6475f7"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:27",
+      "language": "fr",
+      "text": "Exclusions27(1)Le prestataire est exclu du bénéfice des prestations prévues par la présente partie si, sans motif valable, depuis l’arrêt de rémunération qui est à l’origine de sa demande, selon le cas :a)il n’a pas postulé un emploi convenable qui était vacant, après avoir appris que cet emploi était vacant ou sur le point de le devenir, ou a refusé un tel emploi lorsqu’il lui a été offert;b)il n’a pas profité d’une occasion d’obtenir un emploi convenable;c)il n’a pas suivi toutes les instructions écrites que lui avait données la Commission en vue de l’aider à trouver un emploi convenable, si ces instructions étaient raisonnables eu égard à la fois à sa situation et aux moyens usuels d’obtenir cet emploi;d)il ne s’est pas présenté à une entrevue à laquelle la Commission lui avait ordonné de se présenter afin de permettre à celle-ci ou à tout autre organisme approprié, selon le cas :(i)de fournir des renseignements et instructions visant à l’aider à trouver un emploi,(ii)de décider si des cours de formation professionnelle ou toute autre forme d’aide à l’emploi pourraient lui être utiles.Cessation de l’affectation(1.1)Il y a également exclusion du bénéfice des prestations prévues par la présente partie si :a)la Commission ou l’autorité qu’elle désigne a dirigé le prestataire, avec son accord, vers un cours ou programme d’instruction ou de formation ou une autre activité d’emploi à l’égard de laquelle de l’aide lui était fournie dans le cadre d’une mesure de soutien à l’emploi autre que celle prévue à l’alinéa 59c);b)la Commission a mis fin à l’affectation du prestataire parce que, selon le cas :(i)le prestataire, sans motif valable, n’a pas suivi le cours ou programme ou n’a pas participé à l’activité et elle estime qu’il est peu probable qu’il les termine avec succès,(ii)le prestataire, sans motif valable, a abandonné le cours, le programme ou l’activité,(iii)le prestataire a fait l’objet d’une expulsion par l’organisme responsable du cours, du programme ou de l’activité en cause.(2)[Abrogé, 2016, ch. 12, art. 102](3)[Abrogé, 2012, ch. 19, art. 605]1996, ch. 23, art. 27; 2001, ch. 34, art. 41(A); 2012, ch. 19, art. 605; 2016, ch. 12, art. 1022022, ch. 10, art. 394",
+      "sha256": "d7ca844d8ecf9613e7a4ba81c8170e607bcc9e75f99b3d15d5569cc6d1dd7824"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a claimant. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "incident means the triggering event is alleged. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Claimant acted without good cause since the interruption of earnings",
+    "p2 = Conduct falls within paragraphs (a), (b), (c), or (d)",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "General disqualification: a claimant is disqualified from Part I benefits if, without good cause since the interruption of earnings, the claimant (a) failed to apply for or accept vacant suitable employment, (b) failed to take advantage of an opportunity for suitable employment, (c) failed to carry out a reasonable written Commission direction, or (d) failed to attend a directed interview. 'Good cause', 'suitable employment', and 'reasonable' are case-law standards (named gaps; prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & incident & typed",
+    "scope": "ei-regular-benefits 27(1) (EIA-27-1). Local penalty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & incident & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

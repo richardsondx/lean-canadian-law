@@ -1,0 +1,557 @@
+{
+  "runHeader": {
+    "block": "cc-trafficking-stolen-property",
+    "title": "Trafficking in stolen property",
+    "act": "Criminal Code (C-46)",
+    "role": "cross-family-judge",
+    "layer": "cross-family-judge",
+    "who": "Google Gemini (Gemini Helium Medium)",
+    "modelFamily": "Google Gemini",
+    "drafterFamilyOnMain": "Grok Bot (recorded in docs/rules-blocks.json notes and verifications[1].found)",
+    "sameFamilyAsDrafter": false,
+    "date": "2026-12-21",
+    "statementHash": "stmt-6f9f8b01",
+    "statementHashDiscrepancy": "https://law.nshipyard.com/b/cc-trafficking-stolen-property/agent.txt lists stmt-6ac286f6; docs/rules-blocks.json on main records stmt-6f9f8b01.",
+    "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR PIT 2026-07-18 (current-date 2026-07-21, consolidation 2026-07-22)",
+    "sources": {
+      "en": {
+        "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+        "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+        "pitDate": "2026-07-18",
+        "currentDate": "2026-07-21",
+        "inForce": "yes"
+      },
+      "fr": {
+        "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+        "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+        "pitDate": "2026-07-18",
+        "currentDate": "2026-07-21",
+        "inForce": "yes"
+      },
+      "rulesExport": {
+        "path": "results/cc-trafficking-stolen-property-rules.json",
+        "sha256": "7a69b102427b3f8a654095017324b9ad5b46b7820418c15eadd8c6e966cb9fde"
+      },
+      "goldenExport": {
+        "path": "results/cc-trafficking-stolen-property-golden.json",
+        "sha256": "0db5f7ac06cbbf2c0afcb1f8ee1b08d875a3f17c1d9b9b8516acffca1e36117f"
+      }
+    },
+    "packetPath": "src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml (ss. 355.1-355.5, 357, 358; closure ss. 2, 4(3), 342, 354, 356)",
+    "applicabilityPreflight": {
+      "ss_355_1_to_355_5": "[2011-04-29, open as of PIT 2026-07-18) — 2010, c. 14, s. 6",
+      "s_357": "[2019-09-19, open as of PIT 2026-07-18) — amended by 2019, c. 25, s. 132 (enacted 2019-06-21)",
+      "s_358": "[2003-01-01, open as of PIT 2026-07-18) — R.S., 1985, c. C-46, s. 358; R.S., 1985, c. 27 (1st Supp.), s. 50",
+      "relatedOrNotInForceHits": 0
+    },
+    "mechanicalChecks": {
+      "blockChecker": "C-46 cc-trafficking-stolen-property: 9 rules, 0 override edges (0 encoded, 0 unencoded), 14 definition links, rendered CcTraffickingStolenProperty.lean; all quote, override-words, section, and defLink checks pass",
+      "accounting": "accounting: 9 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+      "lakeEnvLean": "exit 0 on CaLaw/Rules/CcTraffickingStolenProperty.lean",
+      "lakeBuildCaLaw": "Build completed successfully (278 jobs)",
+      "sorryNativeDecideGrep": "CLEAN: no sorry or native_decide in CaLaw/ or Rules/"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-355.1",
+      "provision": "355.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Defines the term 'traffic' ('trafic') for ss. 355.2 and 355.4, matching rule-shape.md's definition kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Uses 'the Act', matching the repo convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully preserves scope ('For the purposes of sections 355.2 and 355.4'), all nine enumerated acts, the offer clause, and the French residual phrase 'tout autre mode de disposition'."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Section 355.1 opens with an express applicability limit ('For the purposes of sections 355.2 and 355.4' / 'Pour l’application des articles 355.2 et 355.4') that is recorded in statement and quote but omitted from conditions ([]), inconsistent with sibling definition rule CC-358 in the same block, which records its 'For the purposes of...' clause in conditions[0] (see error pattern 36). Under the looser convention for pure lexical definitions, keeping scope only in statement may be acceptable.",
+          "quote": "For the purposes of sections 355.2 and 355.4, traffic means to sell, give, transfer, transport, export from Canada, import into Canada, send, deliver or deal with in any other way, or to offer to do any of those acts."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amounts, percentages, or numeric terms appear in s. 355.1."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No statutory computation in s. 355.1; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, deeming, or notwithstanding words appear in s. 355.1."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Does not invoke CC-2-PERSON, CC-2-PROP, or CC-4-3; empty list is accurate."
+        }
+      },
+      "bilingual": "Versions broadly agree. Minor EN/FR lexical nuance: EN verb phrase 'deal with in any other way' vs. FR noun phrase 'tout autre mode de disposition', properly flagged in statement; FR 'cession' corresponds broadly to EN 'give'.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-355.1 record its 'For the purposes of sections 355.2 and 355.4' scope limit in conditions for parity with CC-358 and pattern 36?",
+          "readingA": "Record the scope clause in conditions[0], matching CC-358 in the same block and error pattern 36's mention of 'for the purposes of...' scope limits on definition rules. Basis: 'For the purposes of sections 355.2 and 355.4'.",
+          "readingB": "Keep conditions empty because CC-355.1 is a pure lexical definition with no conditional trigger ('if'/'where'/'when') and the scope clause is already stated in statement. Basis: rule-shape.md definition convention.",
+          "whatTurnsOnIt": "Internal consistency of structured conditions on scoped definition rules across this block."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-355.2",
+      "provision": "355.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the indictable/hybrid trafficking offence ('Everyone commits an offence who traffics...'), properly classed as prohibition with penalty in s. 355.5."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'Everyone' and FR 'quiconque'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves trafficking actus reus, knowledge mens rea, 'all or part', 'directly or indirectly', and both domestic (a) and extraterritorial (b) indictable-offence predicates."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both trafficking in property/thing/proceeds and knowledge of tainted origin under (a) or (b) are explicitly listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts appear in s. 355.2; threshold and penalties live in s. 355.5."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 355.2; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words appear in s. 355.2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON ('Everyone'), CC-2-PROP ('property'), and CC-355.1 ('traffics'), and excludes CC-4-3 (no possession element)."
+        }
+      },
+      "bilingual": "Versions agree. EN 'Everyone ... traffics in ... knowing that all or part ... directly or indirectly' matches FR 'quiconque fait le trafic ... sachant que tout ou partie ... directement ou indirectement'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-355.3",
+      "provision": "355.3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Enacts an in rem prohibition ('is prohibited' / 'Est prohibée') on importation or exportation of tainted property."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'any importation into Canada or exportation from Canada' accurately captures the in rem subject with no personal actor or mens rea."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the in rem no-knowledge character, both border directions, 'all or part', 'directly or indirectly', (a) and (b), and notes the French reversal of disjunct order."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both importation/exportation and tainted origin under (a) or (b) without inventing a knowledge requirement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 355.3."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 355.3; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words appear in s. 355.3."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROP and properly excludes CC-355.1 (which applies only to ss. 355.2 and 355.4), CC-2-PERSON, and CC-4-3."
+        }
+      },
+      "bilingual": "Versions agree. FR reverses disjunct order ('l’exportation du Canada ou l’importation au Canada' vs. EN 'importation into Canada or exportation from Canada') with identical legal effect.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-355.4",
+      "provision": "355.4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the offence of possession for the purpose of trafficking, properly classed as prohibition with penalty in s. 355.5."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'Everyone' and FR 'quiconque'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves possession, 'for the purpose of trafficking', knowledge, 'all or part', 'directly or indirectly', and predicates (a) and (b)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three conjunctive offence elements (possession, purpose of trafficking, knowledge of tainted origin under (a) or (b)) are recorded separately."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 355.4; penalties are in s. 355.5."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 355.4; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words appear in s. 355.4."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links all four applicable definitions: CC-2-PERSON, CC-2-PROP, CC-4-3 (possession), and CC-355.1 (traffic)."
+        }
+      },
+      "bilingual": "Versions agree. EN 'has in their possession, for the purpose of trafficking' matches FR 'a en sa possession dans le but d’en faire le trafic'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-355.5-A",
+      "provision": "355.5(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prescribes punishment for offences under s. 355.2 or 355.4 exceeding $5,000; penalty is exact."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the subsection chapeau 'Everyone who commits an offence under section 355.2 or 355.4'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states strict indictable liability, 'more than $5,000' threshold, and 'not more than 14 years' maximum imprisonment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both predicate offence (s. 355.2 or 355.4) and strict inequality threshold ('more than $5,000') are preserved; boundary at $5,000.00 cleanly routes to CC-355.5-B."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 14-year maximum term on indictment. The $5,000 threshold is carried in statement and conditions, matching rule-shape.md for prose rules and sibling block cc-theft-robbery (CC-334-A/B, CC-355-A/B)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule with no typed formula; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words appear in s. 355.5(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'Everyone'."
+        }
+      },
+      "bilingual": "Versions agree. EN 'more than $5,000' / 'not more than 14 years' matches FR 'dépasse 5 000 $' / 'emprisonnement maximal de quatorze ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-355.5-B",
+      "provision": "355.5(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prescribes hybrid punishment for offences under s. 355.2 or 355.4 where value is not more than $5,000; penalty is exact."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the subsection chapeau 'Everyone who commits an offence under section 355.2 or 355.4' (note: quote starts at '(b)' and relies on the shared chapeau carried in actor, statement, and conditions[0])."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states 'not more than $5,000' and both hybrid branches: (i) indictable up to five years or (ii) summary conviction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both predicate offence (s. 355.2 or 355.4) and 'not more than $5,000' threshold are preserved; partitions cleanly with CC-355.5-A at $5,000."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 5-year maximum term on indictment. The $5,000 threshold is carried in statement and conditions per prose-rule convention (matching cc-theft-robbery)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule with no typed formula; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words appear in s. 355.5(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'Everyone' in the shared chapeau."
+        }
+      },
+      "bilingual": "Versions agree. EN 'not more than $5,000' / 'not more than five years' matches FR 'ne dépasse pas 5 000 $' / 'emprisonnement maximal de cinq ans'.",
+      "gapCalls": [
+        {
+          "what": "General maximum summary conviction penalty (s. 787(1))",
+          "where": "Criminal Code s. 787(1) (outside this block's scope)",
+          "limits": "CC-355.5-B branch (ii) amounts/statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-357-OFF",
+      "provision": "357",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates the offence of bringing into or having in Canada property obtained abroad by theft or an offence under s. 342 or 354; properly split into prohibition (CC-357-OFF) and penalty (CC-357-PEN)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'Every person' and FR 'Quiconque'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully preserves bringing into or having in Canada 'anything' obtained 'outside Canada (French: à l’étranger)' by an act that in Canada would have been theft or an offence under s. 342 or 354."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both elements (brings into/has in Canada; obtained outside Canada by an act constituting theft, s. 342, or s. 354 if committed in Canada) are preserved without inventing a $5,000 threshold or unstated mens rea."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Penalty term is carried on paired sibling rule CC-357-PEN."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 357; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words appear in s. 357."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON. Properly omits CC-2-PROP ('anything'/'une chose', not 'property') and CC-4-3 ('has in Canada'/'a au Canada', not 'has in their possession')."
+        }
+      },
+      "bilingual": "Versions agree. EN 'outside Canada' matches FR 'à l’étranger' (noted in statement); EN 'theft or an offence under section 342 or 354' matches FR 'l’infraction de vol ou une infraction aux termes des articles 342 ou 354'.",
+      "gapCalls": [
+        {
+          "what": "Predicate offence definitions/provisions (theft, s. 342, s. 354) and any implied mens rea doctrine",
+          "where": "Other Criminal Code blocks (theft/ss. 342, 354) and case law",
+          "limits": "CC-357-OFF conditions/statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-357-PEN",
+      "provision": "357",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Encodes the hybrid penalty clause of s. 357(a)-(b), properly split from the offence rule CC-357-OFF."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'every person who commits an offence under section 357'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures both (a) indictable offence up to 10 years and (b) summary conviction offence, with no $5,000 tier."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately restates the s. 357 offence predicate for penalty liability."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Records the 10-year maximum term on indictment."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule with no typed formula; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words appear in s. 357."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'Every person'."
+        }
+      },
+      "bilingual": "Versions agree. EN 'not more than 10 years' matches FR 'emprisonnement maximal de dix ans'; summary conviction branches match.",
+      "gapCalls": [
+        {
+          "what": "General maximum summary conviction penalty (s. 787(1))",
+          "where": "Criminal Code s. 787(1) (outside this block's scope)",
+          "limits": "CC-357-PEN branch (b) amounts/statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-358",
+      "provision": "358",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when the offence of having in possession is complete for ss. 342, 354, and para. 356(1)(b); definition is appropriate under rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Uses 'the Act', matching the convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves scope (ss. 342, 354, and para. 356(1)(b) — excluding ss. 355.4 and 357), 'alone or jointly with another person', 'possession of or control over anything mentioned in those sections', and 'aids in concealing or disposing of it, as the case may be'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the statutory scope ('For the purposes of sections 342 and 354 and paragraph 356(1)(b).') and the disjunctive completion trigger are explicitly stated without any unstated pending-proceeding gate."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 358."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 358; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words appear in s. 358."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-4-3 (possession)."
+        }
+      },
+      "bilingual": "Versions agree. EN 'when he aids' uses masculine pronoun while FR 'lorsqu’elle aide' agrees with feminine 'une personne'; statement/conditions use gender-neutral 'the person aids', which matches the shared meaning.",
+      "gapCalls": [
+        {
+          "what": "Target offence provisions ss. 342, 354, and para. 356(1)(b)",
+          "where": "Other Criminal Code blocks (outside cc-trafficking-stolen-property)",
+          "limits": "CC-358 statement/conditions cross-references"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "aggregate": {
+    "rulesJudged": 9,
+    "fieldsJudged": 72,
+    "counts": {
+      "ok": 71,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 1
+    },
+    "defectsByFieldAndClass": {
+      "conditions": {
+        "contestable": 1
+      }
+    },
+    "disagreementsWithPriorRuns": [
+      {
+        "rule": "CC-355.1",
+        "field": "conditions",
+        "thisRun": "contestable",
+        "priorRuns": "ok (grok-bot-bilingual-reading.md second-reading and OpenAI Codex GPT-6 PR #1827 review)",
+        "note": "Section 355.1 opens with 'For the purposes of sections 355.2 and 355.4', carried in statement and quote but absent from conditions ([]), unlike sibling definition rule CC-358 in the same block."
+      }
+    ],
+    "earlierNotCheckedCovered": [
+      "Re-verified French version against src-data/laws-lois-xml/fra/lois/C-46.xml across all 9 rules (R. v. Daoust)."
+    ],
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ]
+  }
+}

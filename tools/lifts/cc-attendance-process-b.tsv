@@ -1,0 +1,11 @@
+APB-704-1	c.recognizanceToGiveEvidence && c.writtenInformation && c.underOath && (c.justiceSatisfiedWillAbscond || c.justiceSatisfiedAbsconded)
+APB-704-3	c.arrest704 && c.requestsInformationCopy
+APB-705-1	c.evidenceSubpoena && (c.failedAttendance || c.failedToRemain) && c.partXXIIServiceEstablished && c.likelyMaterialEvidenceEstablished
+APB-705-2	c.recognizanceToGiveEvidence && (c.failedAttendance || c.failedToRemain)
+APB-705.1-1	c.peaceOfficerArrest && (c.warrant705sub1 || c.warrant705sub2) && c.endorsed705sub4 && c.form10p1Undertaking
+APB-705.1-6	c.failedToSign || c.refusedToSign
+APB-706	(c.beforeCourt || c.beforeJudge || c.beforeProvincialJudge || c.beforeJustice) && (c.warrant698sub2 || c.warrant704 || c.warrant705)
+APB-707-1	c.codeDetention && c.soleWitnessPurpose
+APB-707-2	c.detainedWitness && c.appliesToSuperiorCriminalJudge && c.durationKnown && decide (c.elapsedDays < 30)
+APB-708-1	c.legalDutyToAttendOrRemainAsWitness && (c.failedAttendance || c.failedToRemain)
+APB-708-2	c.contemptFinding708

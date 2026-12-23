@@ -1,0 +1,34 @@
+# English prior-trial and foreign conviction wording.
+CC-606-1	c.calledToPlead
+CC-606-1-OTHER-PLEAS	c.calledToPlead && c.outsideAuthorizedPleas
+CC-606-1.1	c.voluntary && c.understandsElements && c.understandsNature && c.understandsConsequences && c.understandsNonbindingAgreement && c.factsSupportCharge
+CC-606-1.2	c.incompleteInquirySub1p1
+CC-606-2	c.refusesPlea || c.indirectAnswer
+CC-606-3-ADJOURN	c.moreTimePlead || c.moreTimeQuash || c.moreTimeDefend || c.otherTimeReason
+CC-606-4	c.pleadsNotGuilty && c.otherGuilty && c.sameTransaction && c.prosecutorConsents
+CC-606-4-NOT-GUILTY	c.acceptedOtherSub4
+CC-606-4-GUILTY	c.acceptedOtherSub4
+CC-606-4-ENTER	c.acceptedOtherSub4
+CC-606-4.1	(c.murder || c.seriousInjury752) && c.agreement && (c.pleadsGuilty || (c.pleadsNotGuilty && c.otherGuilty && c.sameTransaction)) && c.accepted
+CC-606-4.2	c.victimsActOffence && c.indictable && c.maxKnown && decide (c.maximumYears ≥ 5) && c.outsideSub4p1 && c.agreement && (c.pleadsGuilty || (c.pleadsNotGuilty && c.otherGuilty && c.sameTransaction)) && c.accepted
+CC-606-4.2-FOLLOW-UP	c.victimsActOffence && c.indictable && c.maxKnown && decide (c.maximumYears ≥ 5) && c.outsideSub4p1 && c.agreement && (c.pleadsGuilty || (c.pleadsNotGuilty && c.otherGuilty && c.sameTransaction)) && c.accepted && c.victimRequestedNotice
+CC-606-4.3	(c.murder || c.seriousInjury752 || (c.victimsActOffence && c.indictable && c.maxKnown && decide (c.maximumYears ≥ 5))) && c.agreement && (c.pleadsGuilty || (c.pleadsNotGuilty && c.otherGuilty && c.sameTransaction)) && c.accepted && c.notPreviouslyInformed
+CC-606-4.4-INQUIRY	c.omittedVictimInquiry
+CC-606-4.4-NOTICE	c.noReasonableNoticeSteps
+CC-607-2	c.defamatoryLibel
+CC-607-3	(c.autrefoisAcquit || c.autrefoisConvict || c.pardon || c.expungement)
+CC-607-4	(c.autrefoisAcquit || c.autrefoisConvict || c.pardon || c.expungement) && c.adverseDisposition
+CC-607-5	(c.autrefoisAcquit || c.autrefoisConvict) && (c.statesAcquittal || c.statesConviction || c.statesDischarge730) && c.timeGiven && c.placeGiven
+CC-607-6	c.abroad && (c.section7sub2Through3p1 || c.section7sub3p7 || c.warCrimesAct) && c.foreignTrial && c.foreignConviction && c.absent && c.noInstructedCounsel && c.notPunishedAsSentenced
+CC-608	c.tryingIssue && (c.autrefoisAcquit || c.autrefoisConvict) && (c.proveIdentity || c.disproveIdentity)
+CC-608-RECORD	c.tryingIssue && (c.autrefoisAcquit || c.autrefoisConvict) && (c.proveIdentity || c.disproveIdentity)
+CC-609-1	c.tryingIssue && (c.autrefoisAcquit || c.autrefoisConvict) && (c.whollySame || c.partlySame) && c.allOffencesAvailableWithAmendments
+CC-609-2-a	c.tryingIssue && (c.autrefoisAcquit || c.autrefoisConvict) && c.somePriorOverlap
+CC-609-2-b	c.tryingIssue && (c.autrefoisAcquit || c.autrefoisConvict) && c.newOffenceUnavailablePreviously
+CC-610-1	(c.previousAcquittal || c.previousConviction) && c.substantiallySame && (c.addedIntention || c.addedAggravation) && c.increasesPunishment
+CC-610-2-FROM-MURDER	(c.previousAcquittal || c.previousConviction) && c.sameHomicide && c.priorMurder && (c.nowManslaughter || c.nowInfanticide)
+CC-610-2-TO-MURDER	(c.previousAcquittal || c.previousConviction) && c.sameHomicide && (c.priorManslaughter || c.priorInfanticide) && c.nowMurder
+CC-610-3-FROM-FIRST	(c.previousAcquittal || c.previousConviction) && c.sameHomicide && c.priorFirst && c.nowSecond
+CC-610-3-FROM-SECOND	(c.previousAcquittal || c.previousConviction) && c.sameHomicide && c.priorSecond && c.nowFirst
+CC-610-4-FROM-INFANTICIDE	(c.previousAcquittal || c.previousConviction) && c.sameHomicide && c.priorInfanticide && c.nowManslaughter
+CC-610-4-FROM-MANSLAUGHTER	(c.previousAcquittal || c.previousConviction) && c.sameHomicide && c.priorManslaughter && c.nowInfanticide

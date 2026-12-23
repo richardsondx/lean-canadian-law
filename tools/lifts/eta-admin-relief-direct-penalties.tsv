@@ -1,0 +1,22 @@
+# Supply the calendar anniversary as a day ordinal. Penalty date uses YYYYMMDD.
+ETA-RP-281-1	c.partIX && (c.filing || c.providingInformation)
+ETA-RP-281-2-A	c.ministerExtendedTime
+ETA-RP-281-2-B	c.ministerExtendedTime && c.reportableTaxOrNetTax
+ETA-RP-281-2-C	c.ministerExtendedTime && c.interest280OnReportableTax
+ETA-RP-281-2-D	c.ministerExtendedTime && c.returnPenalty280One
+ETA-RP-281.1-1	c.anniversaryKnown && ((c.ministerActed && decide (c.actionDays ≤ c.tenthAnniversaryDays)) || (c.personApplied && decide (c.applicationDays ≤ c.tenthAnniversaryDays))) && c.interest280OnPeriodLiability
+ETA-RP-281.1-2-A	c.anniversaryKnown && ((c.ministerActed && decide (c.actionDays ≤ c.tenthAnniversaryDays)) || (c.personApplied && decide (c.applicationDays ≤ c.tenthAnniversaryDays))) && c.periodPenalty280 && c.dateKnown && decide (c.penaltyDateCount < 20070401)
+ETA-RP-281.1-2-B	c.anniversaryKnown && ((c.ministerActed && decide (c.actionDays ≤ c.tenthAnniversaryDays)) || (c.personApplied && decide (c.applicationDays ≤ c.tenthAnniversaryDays))) && c.periodReturn && (c.penalty280One || c.penalty280Eleven || c.penalty284ZeroOne)
+ETA-RP-282	c.ministerSentDemand && (c.periodDesignated || c.transactionDesignated) && c.reasonableDeadline
+ETA-RP-282-DUTY	c.ministerSentDemand && (c.periodDesignated || c.transactionDesignated) && c.reasonableDeadline
+ETA-RP-283	c.demand282 && c.filingDeadlineMissed
+ETA-RP-284	c.requiredInformationOrDocumentFailure && c.noWaiver && (c.notAboutAnother || c.noReasonableEffort)
+ETA-RP-284-WAIVER	c.requiredInformationOrDocumentFailure && (c.notAboutAnother || c.noReasonableEffort)
+ETA-RP-284-EFFORT	c.aboutAnother && c.reasonableEffort
+ETA-RP-284.01	c.prescribedReturn && c.prescribedItem && (c.failureToReport || c.failureToProvide || c.misstatement)
+ETA-RP-284.1-1	c.reportingInstitution && c.informationReturn && c.actualAmount && (c.failureToReport || c.misstatement) && c.estimateNotAllowed && c.noDueDiligence
+ETA-RP-284.1-1-ESTIMATE	c.reportingInstitution && c.actualAmount && c.estimateAllowed
+ETA-RP-284.1-2	c.reportingInstitution && c.informationReturn && c.failedReasonableEstimate && (c.notActualAmount || c.estimateAllowed) && c.noDueDiligence
+ETA-RP-284.1-3	c.penalty284One
+ETA-RP-285	(c.made || c.participated || c.assented || c.acquiesced) && (c.falseStatement || c.omission) && (c.knowledge || c.grossNegligence) && c.listedDocument && (c.forPeriod || c.forTransaction)
+#test	ETA-RP-281.1-1	true	anniversaryKnown=true,personApplied=true,applicationDays=3653,tenthAnniversaryDays=3653,interest280OnPeriodLiability=true

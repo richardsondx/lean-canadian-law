@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-pcmltfr-msb-vasp-reporting-b-pcmltfr-126-gate-v1",
+  "provision": "SOR/2002-184 126",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:126",
+      "language": "en",
+      "text": "126If a person or entity that is required under these Regulations to report the receipt from a person or entity of an amount in cash or to keep a large cash transaction record receives amounts in cash that total $10,000 or more in two or more transactions that are made within 24 consecutive hours, those transactions are deemed to be a single transaction of $10,000 or more if that person or entity knows that(a)the transactions are conducted by the same person or entity;(b)the transactions are conducted on behalf of the same person or entity; or(c)the amounts are for the same beneficiary.SOR/2019-240, s. 44",
+      "sha256": "60e29918194614bd35fe08ae0dbf28692887cc88d8e253d2148336882988ee67"
+    },
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:126",
+      "language": "fr",
+      "text": "126Sont considérées comme une seule opération de 10 000 $ ou plus les réceptions de sommes en espèces totalisant 10 000 $ ou plus au cours d’une période de vingt-quatre heures consécutives, si la personne ou entité devant déclarer la réception, d’une personne ou entité, d’une somme en espèces ou tenir un relevé d’opération importante en espèces en application du présent règlement sait :a)soit que les opérations sont effectuées par la même personne ou entité;b)soit que les opérations sont effectuées pour le compte de la même personne ou entité;c)soit que les sommes sont pour le même bénéficiaire.DORS/2019-240, art. 44",
+      "sha256": "c45c68392fd9d483752f192ae6fd1fb77df4f890a54f56d8ccdba2c19614c254"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the recipient person or entity is required under SOR/2002-184 to report the receipt from a person or entity of an amount in cash or to keep a large cash transaction record",
+    "p2 = amounts in cash received total $10,000 or more",
+    "p3 = the amounts are received in two or more transactions made within 24 consecutive hours",
+    "p4 = the recipient knows that (a) the transactions are conducted by the same person or entity, (b) the transactions are conducted on behalf of the same person or entity, or (c) the amounts are for the same beneficiary"
+  ],
+  "readings": {
+    "encoded_statement": "If a person or entity required under SOR/2002-184 to report the receipt of cash or keep a large cash transaction record receives cash amounts totalling $10,000 or more in two or more transactions made within 24 consecutive hours, those transactions are deemed to be a single transaction of $10,000 or more if that person or entity knows they are conducted by the same person or entity, conducted on behalf of the same person or entity, or for the same beneficiary. English states 'in two or more transactions' while French uses the plural 'les réceptions de sommes en espèces'; under R. v. Daoust, the clearer English two-or-more threshold gives the shared meaning. Window-aggregation machinery over a rolling 24-hour period is future machinery (prose debt); beneficiary is an external named gap. Prose conditions are marked debt under Design Plan v2.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & candidate",
+    "scope": "pcmltfr-msb-vasp-reporting-b 126 (PCMLTFR-126). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

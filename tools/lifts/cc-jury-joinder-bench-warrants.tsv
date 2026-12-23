@@ -1,0 +1,38 @@
+CC-588	(c.lawfulManagement || c.lawfulControl || c.lawfulCustody) && c.proceedingAgainstAnother && c.offenceRespectingProperty
+CC-589	c.proposedMurderAndOtherIndictableJoinder && c.differentTransactions && c.noConsent
+CC-589-a	c.proposedMurderAndOtherIndictableJoinder && c.sameTransaction
+CC-589-b	c.proposedMurderAndOtherIndictableJoinder && c.accusedConsents
+CC-590-1	(c.soleObjectionStatutoryAlternatives || c.soleObjectionDoubleOrMultifarious)
+CC-590-1-a	c.soleObjectionMultipleAlternatives && c.statutoryIndictableAlternatives
+CC-590-1-b	c.soleObjectionDoubleOrMultifarious
+CC-590-2-a	c.applicationDuringTrial && c.allegesDefenceEmbarrassmentFromFraming && c.statutoryAlternativesCharged
+CC-590-2-b	c.applicationDuringTrial && c.allegesDefenceEmbarrassmentFromFraming && (c.double || c.multifarious)
+CC-590-3	(c.justiceRequiresAmendment || c.justiceRequiresDivision)
+CC-590-3-FORMAL-COMMENCEMENT	c.divisionOrdered590 && decide (c.resultingCount ≥ 2)
+CC-591-1-FORM-4	c.joinedCounts591sub1
+CC-591-2	c.indictment && decide (c.chargeCount > 1)
+CC-591-3-a	c.courtSatisfiedJusticeRequiresSeverance
+CC-591-3-b	c.courtSatisfiedJusticeRequiresSeverance && decide (c.accusedCount > 1)
+CC-591-4	c.timingOfSeverance591
+CC-591-4-a	c.severanceDuringTrial && c.countsNotProceeding
+CC-591-4-b	c.severanceDuringTrial && c.countsForSeparatedAccused
+CC-591-4.1	c.makingSeveranceOrder && c.consistencyConsidered && c.delayedEffectInInterestsOfJustice
+CC-591-4.2	(c.disclosure || c.admissibility || c.charter) && c.beforeSeveranceEffective && (c.madeBeforeMerits || c.possibleBeforeMerits) && c.continuedEffectNotFoundContraryToJustice
+CC-591-5	c.juryDischarged591sub4a
+CC-591-6	c.separateTrialOrder591sub3bForCounts
+CC-592	c.chargedAccessoryAfterFact
+CC-593-1	(c.sameIndictment354 || c.sameIndictment3554 || c.sameIndictment356b)
+CC-593-1-a	(c.sameIndictment354 || c.sameIndictment3554 || c.sameIndictment356b) && c.jointlyCharged && c.possessedAtDifferentTimes
+CC-593-1-b-i	(c.sameIndictment354 || c.sameIndictment3554 || c.sameIndictment356b) && c.obtainerNotJointlyIndicted
+CC-593-1-b-ii	(c.sameIndictment354 || c.sameIndictment3554 || c.sameIndictment356b) && (c.obtainerNotInCustody || c.obtainerNotAmenable)
+CC-593-2	(c.sameIndictment354 || c.sameIndictment3554 || c.sameIndictment356b) && decide (c.accusedCount ≥ 2) && c.eachSeparatelyCommittedForAllOrPart
+CC-597-1	c.indictmentPreferred && c.atLarge && (c.failedToAppear || c.failedToRemain)
+CC-597-2	c.warrantIssued597sub1
+CC-597-3	c.warrantIssued597sub1 && c.arrestedUnderWarrant
+CC-597-4	c.issuingWarrant && c.voluntaryAppearancePurpose
+CC-597-5	c.voluntaryAppearanceForCharge && c.withinWarrantScope
+CC-598-1	c.indictmentPreferred && c.atLarge && (c.failedToAppear || c.failedToRemain) && (c.juryElected || c.juryDeemedElected) && c.noJudgeAloneReelectionAtFailure && c.noExcuseEstablished && c.noAGJuryRequirement
+CC-598-1-a	c.indictmentPreferred && c.atLarge && (c.failedToAppear || c.failedToRemain) && (c.juryElected || c.juryDeemedElected) && c.noJudgeAloneReelectionAtFailure && c.legitimateExcuseEstablished
+CC-598-1-b	c.indictmentPreferred && c.atLarge && (c.failedToAppear || c.failedToRemain) && (c.juryElected || c.juryDeemedElected) && c.noJudgeAloneReelectionAtFailure && (c.agRequiresJury568 || c.agRequiresJury569)
+CC-598-2	c.indictmentPreferred && c.atLarge && (c.failedToAppear || c.failedToRemain) && (c.juryElected || c.juryDeemedElected) && c.noJudgeAloneReelectionAtFailure && c.noExcuseEstablished && c.noAGJuryRequirement
+CC-598-2-REELECTION	c.indictmentPreferred && c.atLarge && (c.failedToAppear || c.failedToRemain) && (c.juryElected || c.juryDeemedElected) && c.noJudgeAloneReelectionAtFailure && c.noExcuseEstablished && c.noAGJuryRequirement

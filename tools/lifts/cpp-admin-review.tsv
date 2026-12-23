@@ -1,0 +1,31 @@
+# Rates count millionths of one unit. Compare doubled differences to avoid truncation. Years run from October 1.
+CPP-113.1-2	c.actuaryReport115OneEleven && c.specifiesAdjustmentFactors
+CPP-113.1-6	c.financeRecommendationFive
+CPP-113.1-8	c.triennialReview && c.regulationSix && c.datesKnown && decide (c.regulationDays < c.thirdOctoberDays)
+CPP-113.1-11.05	c.octoberBeforeReview && c.ratesKnown && decide (c.selfEmployedRateCount < c.rateTwoCount + c.rateOneCount)
+CPP-113.1-11.07	c.ratesKnown && decide (c.rateACount ≤ 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount > c.rateDCount)
+CPP-113.1-11.08	c.ratesKnown && decide (c.rateACount > 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount ≤ c.rateDCount + 2000)
+CPP-113.1-11.09-A	c.ratesKnown && decide (c.rateACount > 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount > c.rateDCount + 2000) && decide (c.afterOctoberYears = 1)
+CPP-113.1-11.09-B	c.ratesKnown && decide (c.rateACount > 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount > c.rateDCount + 2000) && decide (c.afterOctoberYears = 2)
+CPP-113.1-11.09-C	c.ratesKnown && decide (c.rateACount > 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount > c.rateDCount + 2000) && decide (c.afterOctoberYears ≥ 3)
+CPP-113.1-11.1	c.ratesKnown && !(c.ratesKnown && decide (c.rateACount ≤ 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount > c.rateDCount)) && !(c.ratesKnown && decide (c.rateACount > 49500) && decide (c.rateDCount ≤ 49500)) && decide (c.rateACount ≤ c.rateDCount + 2000)
+CPP-113.1-11.11-A	c.ratesKnown && !(c.ratesKnown && decide (c.rateACount ≤ 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount > c.rateDCount)) && !(c.ratesKnown && decide (c.rateACount > 49500) && decide (c.rateDCount ≤ 49500)) && decide (c.rateACount > c.rateDCount + 2000) && decide (c.afterOctoberYears = 1)
+CPP-113.1-11.11-B	c.ratesKnown && !(c.ratesKnown && decide (c.rateACount ≤ 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount > c.rateDCount)) && !(c.ratesKnown && decide (c.rateACount > 49500) && decide (c.rateDCount ≤ 49500)) && decide (c.rateACount > c.rateDCount + 2000) && decide (c.afterOctoberYears = 2)
+CPP-113.1-11.11-C	c.ratesKnown && !(c.ratesKnown && decide (c.rateACount ≤ 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount > c.rateDCount)) && !(c.ratesKnown && decide (c.rateACount > 49500) && decide (c.rateDCount ≤ 49500)) && decide (c.rateACount > c.rateDCount + 2000) && decide (c.afterOctoberYears ≥ 3)
+CPP-113.1-11.12	c.ratesKnown && decide (c.rateACount ≤ 49500) && decide (c.rateDCount ≤ 49500) && decide (c.rateACount > c.rateDCount)
+CPP-113.1-11.141	c.octoberBeforeReview && (c.rangeA || c.rangeB || c.rangeC || c.rangeD)
+CPP-113.1-11.142	c.octoberBeforeReview && (c.rangeA || c.rangeB || c.rangeC || c.rangeD)
+CPP-113.1-11.144	c.financeRecommendation
+CPP-113.1-14	c.financeRecommendationThirteen
+CPP-115-2	c.ministerRequestedReport && c.commonsAmendingBill && c.actuaryFindsMaterialEffectOnLastEstimates
+#test	CPP-113.1-11.07	true	ratesKnown=true,rateACount=49500,rateDCount=49499
+#test	CPP-113.1-11.07	false	ratesKnown=true,rateACount=49501,rateDCount=49500
+#test	CPP-113.1-11.08	false	ratesKnown=true,rateACount=49500,rateDCount=49499
+#test	CPP-113.1-11.08	true	ratesKnown=true,rateACount=49501,rateDCount=49500
+#test	CPP-113.1-11.08	true	ratesKnown=true,rateACount=51500,rateDCount=49500
+#test	CPP-113.1-11.08	false	ratesKnown=true,rateACount=51501,rateDCount=49500
+#test	CPP-113.1-11.08	false	ratesKnown=true,rateACount=51500,rateDCount=49501
+#test	CPP-113.1-11.09-A	false	ratesKnown=true,rateACount=51500,rateDCount=49500,afterOctoberYears=1
+#test	CPP-113.1-11.09-A	true	ratesKnown=true,rateACount=51501,rateDCount=49500,afterOctoberYears=1
+#test	CPP-113.1-11.09-B	true	ratesKnown=true,rateACount=51501,rateDCount=49500,afterOctoberYears=2
+#test	CPP-113.1-11.09-C	true	ratesKnown=true,rateACount=51501,rateDCount=49500,afterOctoberYears=3

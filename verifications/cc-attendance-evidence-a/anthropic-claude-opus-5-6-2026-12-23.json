@@ -1,0 +1,647 @@
+{
+  "runHeader": {
+    "block": "cc-attendance-evidence-a",
+    "title": "Taking evidence on commission",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (one blind reader, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 16 December second-reading verification ('blind bilingual second reading (same family): Google Gemini (google/gemini-4-neon) subagent reading Google Gemini (google/gemini-4-neon) draft; operated by @djennings016'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-bb984339",
+    "rulesExportSha256": "3c88b8a7d9d7c859b5caf853a94c5bf35117d1205a643f0641f5d7f7539632ce",
+    "packet": "results/cc-attendance-evidence-a-rules.json; ss. 709 to 713.1 EN/FR and the s. 2 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and other definition records; the rendered slice and the CommissionEvidenceCond type in CaLaw/Rules.lean; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the lift files, the mechanical output and any other reader.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-attendance-evidence-a: 11 rules (0 local definitions), 3 override edges (0 resolved inside the block), 4 defLinks, 0 typed formulas, 17 prose conditions, 3 combination theorems all quote, override-words, section, and defLink checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcAttendanceEvidenceA succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 11 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 75,
+    "contestable": 5,
+    "missing": 8
+  },
+  "blockNotes": [
+    "AEA-709-1 carries a typed condition (commissionEvidenceCond); it was judged under conditions."
+  ],
+  "verdicts": [
+    {
+      "rule": "AEA-709-1",
+      "provision": "709(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may apply for an order\" / «peut demander une ordonnance» lets a party do something: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"A party to proceedings by way of indictment or summary conviction\" / «Une partie à des procédures»."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both alternatives, both causes under (a), the likelihood test (\"not likely to be able to attend at the time the trial is held\") and \"is out of Canada\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The disjunction is kept inside one string, so the conjunctive reading does not merge (a) and (b). The typed condition mayApply requires a proceeding, party status, and either unlikely attendance with one of the two causes or a witness outside Canada, which is the text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link is missing. \"indictment\" has a record (CC-2-IND), but here it is the procedural phrase \"by way of indictment\", and the French says «par voie de mise en accusation», not the defined French term «acte d’accusation»."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"not likely to be able to attend at the time the trial is held\" and «se trouvera vraisemblablement dans l’impossibilité d’être présent au moment du procès» set the same test; \"is out of Canada\" matches «est à l’étranger»; «selon le cas» matches \"or\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-709-2",
+      "provision": "709(2)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The operative words are \"is deemed to have been made at the trial held in relation to the proceedings\" / «est réputée avoir été prise au procès». Reading A (definition): the subsection only treats a decision as made at the trial, and docs/rule-shape.md says deeming rules are \"usually kind definition\"; it names no rule whose application it fixes. Reading B (applicationGate): the point of the deeming is to bring the decision under whatever rules govern decisions made at trial, so it fixes when those rules apply. Reading A is the better fit with the contract; \"usually\" leaves room for B."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The deeming places no norm on a person; naming the thing deemed, \"A decision under subsection (1)\", is accurate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Follows the enacted sentence closely and keeps the tie to the proceedings mentioned in subsection (1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The deeming is unconditional: there is no \"if\" or \"where\" in the sentence, and its subject (a decision under subsection (1)) is carried by the actor and statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming, one deeming edge, words verbatim. The target is a subject matter, so targetEncoded false follows docs/rule-shape.md. The text does not expressly apply another provision, so no edge to a gated rule is required (patterns 40, 101)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded s. 2 record is used in its defined sense."
+        }
+      },
+      "patterns": [
+        14,
+        103
+      ],
+      "bilingualPass": "agree: \"is deemed to have been made at the trial held in relation to the proceedings mentioned in that subsection\" and «est réputée avoir été prise au procès auquel se rapportent les procédures qui y sont visées» deem the same thing.",
+      "gapCalls": [
+        {
+          "what": "Which rules on decisions made at trial (notably appeal rights) attach to the deemed decision",
+          "where": "Part XXI, Part XXVII and case law",
+          "limits": "statement; kind"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-710-1",
+      "provision": "710(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall be made\" / «est faite» is mandatory about the forum: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The sentence is passive; the one who must make the application to the right judge is the applying party."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three forums and both provincial court judge branches are carried, including \"at the time the application is made\" and \"accused or defendant\"."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the chapeau trigger is recorded. The provincial court judge forum in (c) is open only \"where (i) at the time the application is made, the accused is before a provincial court judge presiding over a preliminary inquiry under Part XVIII, or (ii) the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII\"; neither trigger is in conditions, and the typed condition domesticApplication tests only the ground of the application. The statement carries the limits, but the conditions field is where attached triggers belong (docs/rule-shape.md; pattern 35 applies even when the statement describes them). They should be recorded as limits on that forum only, not as rule-wide conditions. "
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-2-PROVINCIAL-COURT-JUDGE is used and linked. \"territorial division\" is a s. 2 term with no encoded record, so it is a gap, not a missing link."
+        }
+      },
+      "patterns": [
+        35,
+        87
+      ],
+      "bilingualPass": "diverge-shared-meaning: in (a) English says \"a superior court of the province in which the proceedings are taken\" while French says only «une cour supérieure de la province». The definite «la province» can only be the province of the proceedings, which (b) confirms with «où les procédures sont engagées». The shared meaning is the English one, which the rule records.",
+      "gapCalls": [
+        {
+          "what": "Definition of \"territorial division\"",
+          "where": "Criminal Code s. 2, not encoded",
+          "limits": "statement, defLinks"
+        },
+        {
+          "what": "Which courts are a \"superior court\" and a \"county or district court\" of a province",
+          "where": "Interpretation Act (I-21) definitions of superior court, county court and province; outside the packet",
+          "limits": "statement, forum in (a) and (b)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-710-2",
+      "provision": "710(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be granted\" / «peut être accordée» authorises the judge to make the order: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The passive sentence leaves the actor unstated; the judges who receive the application under s. 710(1) are the ones who can grant it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Limited to subparagraph 709(1)(a)(i), as enacted, and does not extend to \"any other good and sufficient cause\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both elements are present, and grantOnMedicalEvidence tests the illness ground and the practitioner evidence only."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The provision reads \"An application under subparagraph 709(1)(a)(i) may be granted on the evidence of a registered medical practitioner\" and never uses \"provincial court judge\". Reading A: the CC-2-PROVINCIAL-COURT-JUDGE link is surplus, because links follow terms the provision uses (pattern 20). Reading B: the power needs a holder, the holder comes from s. 710(1), which does use the term, and the rule's own actor field names it, so the link is useful."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "diverge-shared-meaning: English \"on the evidence of a registered medical practitioner\", French «sur le témoignage d’un médecin inscrit». «témoignage» is the narrower word (testimony), but s. 711(a) says «témoignage oral ou par affidavit» for \"oral evidence or by affidavit\", so it is not confined to oral testimony on its own terms. Shared meaning: evidence given by the practitioner. The rule fits both.",
+      "gapCalls": [
+        {
+          "what": "Who is a \"registered medical practitioner\"",
+          "where": "provincial law; no definition in Criminal Code s. 2",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "conditions: the text says such evidence is enough to grant the application; it does not say that an illness application can be granted on no other evidence. The second condition should be read as the trigger of this power only."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-711",
+      "provision": "711",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be admitted in evidence\" / «peut être admise en preuve» allows admission: permission, consistent with s. 712(2) in this block."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court in the proceedings admits evidence, and (c) refers to \"the satisfaction of the court\"."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Limb (c) requires that \"the accused or his counsel, or the prosecutor or his counsel, as the case may be, had or might have had full opportunity to cross-examine the witness\". The statement drops \"as the case may be\" / «selon le cas» and says only that \"the accused/counsel or prosecutor/counsel had or might have had full opportunity\". Those words tie the opportunity to the side entitled to cross-examine. Without them, the applying side's own opportunity would satisfy the limb. The rest of the statement is accurate."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Condition (c) has the same omission: \"the accused/counsel or prosecutor/counsel had or might have had full opportunity to cross-examine\", without \"as the case may be\" / «selon le cas». The other three conditions match the text, and the three lettered limbs are cumulative in both languages. The typed condition domesticAdmission requires all of them, and its field comment does say \"the relevant accused or prosecutor\", so the gap is in the prose condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "defLinks is empty although (c) uses two defined s. 2 terms with encoded records: \"the accused or his counsel, or the prosecutor or his counsel\" / «l’accusé ou son avocat, ou le poursuivant ou son avocat». Link CC-2-COUNSEL and CC-2-PROSECUTOR."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        119
+      ],
+      "bilingualPass": "diverge-shared-meaning: \"full opportunity to cross-examine\" against «l’occasion voulue de contre-interroger», and \"purports to have been taken\" against «semble avoir été recueillie». The wording differs, but both ask for an adequate chance to cross-examine and for a transcript signed by the commissioner named on its face. «lorsque sont réunies les conditions suivantes» confirms that (a), (b) and (c) are cumulative.",
+      "gapCalls": [
+        {
+          "what": "What counts as reasonable notice and as a \"full opportunity\" that a party \"might have had\"",
+          "where": "case law",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-712-1",
+      "provision": "712(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall be made\" / «est adressée» is mandatory about the forum: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The party applying under paragraph 709(1)(b) is the one who must go to the right judge."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both forums are carried in the words of the text, including \"before which the accused is to be tried\" and \"accused or defendant\"."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the chapeau trigger is recorded. The provincial court judge forum is open only \"where the accused or defendant is to be tried by a provincial court judge acting under Part XIX or XXVII\", and the forum in (a) carries \"before which the accused is to be tried\"; neither is in conditions, and the typed condition foreignApplication tests only the ground of the application. The statement carries the limits, but the conditions field is where attached triggers belong (docs/rule-shape.md; pattern 35 applies even when the statement describes them). They should be recorded as limits on that forum only, not as rule-wide conditions. "
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PROVINCIAL-COURT-JUDGE is right, but \"a judge of a superior court of criminal jurisdiction\" / «une cour supérieure de juridiction criminelle» uses a defined s. 2 term with an encoded record: link CC-2-SUPERIOR-CRIMINAL-COURT. \"court of criminal jurisdiction\" is also defined in s. 2 but has no encoded record, so it is a gap."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        87
+      ],
+      "bilingualPass": "agree: both languages name the same two forums. The attachment of \"before which the accused is to be tried\" / «devant laquelle l’accusé doit subir son procès» is equally open in both.",
+      "gapCalls": [
+        {
+          "what": "Definition of \"court of criminal jurisdiction\"",
+          "where": "Criminal Code s. 2, not encoded",
+          "limits": "statement, defLinks"
+        },
+        {
+          "what": "Whether \"before which the accused is to be tried\" limits only the court of criminal jurisdiction or the superior court as well",
+          "where": "case law; the two versions share the ambiguity and the rule keeps the enacted wording",
+          "limits": "statement, forum in (a)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-712-2",
+      "provision": "712(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be admitted in evidence\" / «peut être admise en preuve»: permission, as for s. 711."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court in the proceedings is the one that admits evidence."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Follows the enacted sentence, with \"this section\" resolved to s. 712."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is that the evidence was taken by a commissioner appointed under s. 712, and foreignAdmission tests exactly that. The s. 711 requirements are rightly not imported."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded record is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"a commissioner appointed under this section\" and «un commissaire nommé sous le régime du présent article» match, as do \"may be admitted\" and «peut être admise».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-713-1",
+      "provision": "713(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may make provision in the order\" / «peut, dans l’ordonnance, établir les dispositions nécessaires» authorises a judge: power. The saving in the second half is rightly a separate rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"A judge or provincial court judge who appoints a commissioner\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the power, its place (the order), its purpose and both alternatives, \"present or represented by counsel\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger is that the judge appoints a commissioner; the typed condition tests the same fact."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PROVINCIAL-COURT-JUDGE is right, but \"represented by counsel\" / «représenté par un avocat» uses the s. 2 term counsel, which has an encoded record. Link CC-2-COUNSEL (encoded in cc-jury-qualifications-empanelling)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"may make provision in the order to enable an accused to be present or represented by counsel\" and «établir les dispositions nécessaires pour permettre à un accusé d’être présent ou d’être représenté par un avocat» give the same power.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-713-1-SAVING",
+      "provision": "713(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"does not prevent the admission of the evidence\" / «ne porte pas atteinte à l’admissibilité de la déposition» preserves a status against an effect it might otherwise suffer: saving."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Admission is for the court in the proceedings."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the absence, the tie to the order, and the proviso with both the order and Part XXII."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers are present, and absenceSaving requires the failure and conformity with both the order and Part XXII."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The words are \"does not prevent the admission of the evidence in the proceedings\". Reading A: docs/rule-shape.md says a saving \"carries an `exception` edge naming the preserved power as its target\". What is preserved here is admission, which this block encodes at 711 and 712(2), so the edge should name those, with targetEncoded true. Reading B: the edge names what the saving displaces, the would-be exclusion for absence; no provision enacts that exclusion, so a subject-matter target with targetEncoded false is right, and the note records what is preserved. The words are verbatim and the edge sits on the right provision either way."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "defLinks is empty although the text says \"to be represented by counsel\" / «représenté par avocat», a s. 2 term with an encoded record. Link CC-2-COUNSEL (encoded in cc-jury-qualifications-empanelling)."
+        }
+      },
+      "patterns": [
+        18,
+        75
+      ],
+      "bilingualPass": "agree: \"does not prevent the admission of the evidence\" and «ne porte pas atteinte à l’admissibilité de la déposition» have the same effect, and \"if the evidence has otherwise been taken in accordance with the order and with this Part\" matches «pourvu que cette déposition ait autrement été recueillie en conformité avec l’ordonnance et la présente partie».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-713-2",
+      "provision": "713(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall indicate\" / «indique» is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text is \"An order for the taking of evidence by commission shall indicate the officer of the court\". Reading A: the actor field is for who bears the norm (docs/rule-shape.md), and an order cannot bear a duty; the duty falls on the judge or provincial court judge who makes the order, just as AEA-710-1 names the applying party where the text says \"An application\". Reading B: the order is the grammatical subject in both languages («Une ordonnance ... indique») and the text names no person, so the record stays with the text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the whole requirement: the officer of the court to whom the evidence taken under the order is to be returned."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies to every such order without a trigger; an empty list is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"officer of the court\" is not a defined term, and the text does not use the s. 2 term clerk of the court."
+        }
+      },
+      "patterns": [
+        48
+      ],
+      "bilingualPass": "agree: \"the officer of the court to whom the evidence that is taken under the order shall be returned\" matches «le fonctionnaire du tribunal à qui la déposition recueillie en vertu de l’ordonnance doit être rapportée».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AEA-713.1",
+      "provision": "713.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall not be excluded by reason only that\" / «ne peut être écartée pour le motif que» protects the evidence from one ground of exclusion: saving."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Exclusion and admission are for the court in the proceedings."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps \"by reason only\" and both parts of the proviso."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The s. 712 appointment and both safeguards are present, and foreignProcedureSaving requires all three. The limit \"by reason only that it would have been taken differently in Canada\" is the content of the protection and is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity, period or deadline in either language; section and Part numbers are not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The words are \"shall not be excluded by reason only\". Reading A: docs/rule-shape.md says a saving \"carries an `exception` edge naming the preserved power as its target\". What is preserved is admission under s. 712(2), encoded in this block, so the edge should target 712(2) with targetEncoded true. Reading B: the edge names the ground of exclusion that is displaced; no provision enacts that ground, so a subject-matter target with targetEncoded false is right, and the note records what is preserved. The words are verbatim and the edge sits on the right provision either way."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded record is used."
+        }
+      },
+      "patterns": [
+        75
+      ],
+      "bilingualPass": "diverge-shared-meaning: English bars exclusion \"by reason only that it would have been taken differently in Canada\", while French says «pour le motif que la procédure suivie était différente», without \"only\". English asks that the process be \"not contrary to the principles of fundamental justice\", while French asks that it be «conforme» to them. Under either version the Canadian difference alone cannot exclude, any independent ground still can, and the process must respect both safeguards. The rule records that shared meaning.",
+      "gapCalls": [
+        {
+          "what": "Content of \"the principles of fundamental justice\" and of the foreign law of evidence-taking",
+          "where": "case law and the law of the country where the evidence was taken",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

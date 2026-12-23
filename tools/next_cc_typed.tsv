@@ -1,0 +1,249 @@
+ForcedMarriageBond.layInformation .removalFromCanada	x.reasonablyFearedOffences.contains .removalFromCanada = true
+ForcedMarriageBond.layInformation .forcedMarriage	x.reasonablyFearedOffences.contains .forcedMarriage = true
+ForcedMarriageBond.layInformation .marriageUnderSixteen	x.reasonablyFearedOffences.contains .marriageUnderSixteen = true
+ForcedMarriageBond.causeAppearance	x.informationUnder81002Received = true
+ForcedMarriageBond.recognizance	x.partiesAppearedForHearing = true ∧ x.hearingJudgeSatisfiedOfReasonableGrounds = true
+ForcedMarriageBond.extendedRecognizance	x.priorConvictionFound.isSome = true ∧ x.partiesAppearedForHearing = true ∧ x.hearingJudgeSatisfiedOfReasonableGrounds = true
+ForcedMarriageBond.committal	x.recognizanceOrdered = true ∧ x.youngPersonSanctionsRouteDoesNotGovern = true ∧ ((x.recognizanceEntry == some .failedToEnter) = true ∨ (x.recognizanceEntry == some .refusedToEnter) = true)
+ForcedMarriageBond.optionalCondition	x.settingRecognizanceConditions = true ∧ x.proposedConditionReasonable = true ∧ x.desirableForGoodConduct = true
+ForcedMarriageBond.travelDocumentDeposit	x.travelDocumentInPossessionOrControl = true ∧ x.settingRecognizanceConditions = true ∧ x.proposedConditionReasonable = true ∧ x.desirableForGoodConduct = true
+ForcedMarriageBond.considerPossessionProhibition	x.settingRecognizanceConditions = true
+ForcedMarriageBond.addPossessionProhibition	x.settingRecognizanceConditions = true ∧ x.prohibitionDesirableForSafety = true
+ForcedMarriageBond.specifySurrender	x.possessionProhibitionAddedUnder81002 = true
+ForcedMarriageBond.varyCondition	x.applicationToVaryFixedCondition = true ∧ ((x.variationApplicant == some .informant) = true ∨ (x.variationApplicant == some .defendant) = true)
+SummaryAppealLawFees.appealFrom822	(x.decision == some .respectingSection822) = true ∧ x.groundIsLawAlone = true ∧ (x.leave == some .receivingCourtOrJudge) = true
+SummaryAppealLawFees.appealFrom834	(x.decision == some .appealCourtUnder834) = true ∧ x.issuingCourtDistinctFromCourtOfAppeal = true ∧ x.groundIsLawAlone = true ∧ (x.leave == some .receivingCourtOrJudge) = true
+SummaryAppealLawFees.appealFromNunavutJudge	((x.decision == some .nunavutJudgeUnder812) = true ∨ (x.decision == some .nunavutJudgeUnder829) = true) ∧ x.groundIsLawAlone = true ∧ (x.leave == some .nunavutCourtOrJudge) = true
+SummaryAppealLawFees.adaptedAppealProcedure	x.appealUnder839 = true
+SummaryAppealLawFees.costs	x.appealUnder839 = true ∧ x.costsOrderConsideredProper = true
+SummaryAppealLawFees.enforcement	x.courtOfAppealDecided839Appeal = true
+SummaryAppealLawFees.federalAppealRights	x.conductedForFederalGovernment = true ∧ x.institutedAtFederalInstance = true
+SummaryAppealLawFees.scheduledFee	x.summaryFeeProceeding = true ∧ x.noApplicableProvincialDisallowance = true ∧ x.scheduleListsFee = true ∧ x.scheduleConditionsMet = true
+SummaryAppealLawFees.provincialExclusion	x.summaryFeeProceeding = true ∧ x.proceedingInOrderingProvince = true
+SummaryAppealLawFees.provincialSubstitute	x.provincialExclusionOrdered = true ∧ x.summaryFeeProceeding = true ∧ x.proceedingInOrderingProvince = true
+SummaryConvictionInformation.omission	x.underPartXXVII = true ∧ x.concernsOmissionOfPrescribedMatter = true
+Identity.infoScope	(x.definitionUse != .other) = true
+Identity.theft	x.theft = true
+Identity.trafficking	x.trafficking = true
+Identity.offenceScope	(x.definitionUse == .trafficking) = true ∨ (x.definitionUse == .theft) = true
+Identity.venue	((x.chargedUnder == .theft) = true ∨ (x.chargedUnder == .trafficking) = true) ∧ x.courtCompetent = true ∧ (x.foundHere = true ∨ x.allegedOffencePlace = true ∨ x.arrestedHere = true ∨ x.inCustodyHere = true) ∧ (x.provincialAGConsent = true ∨ (x.allegedOutsideCommencingProvince == some false) = true)
+Identity.theftOrTrafficking	x.trafficking = true ∨ x.theft = true
+Identity.advantage	x.personates = true ∧ (x.intents.contains .advantageSelf = true ∨ x.intents.contains .advantageOther = true)
+Identity.property	x.personates = true ∧ (x.intents.contains .property = true ∨ x.intents.contains .propertyInterest = true)
+Identity.disadvantage	x.personates = true ∧ (x.intents.contains .disadvantageTarget = true ∨ x.intents.contains .disadvantageOther = true)
+Identity.justice	x.personates = true ∧ (x.intents.any fun i => [IdentityPurpose.avoidArrest, .avoidProsecution, .obstructJustice, .pervertJustice, .defeatJustice].contains i) = true
+Identity.personationScope	(x.definitionUse == .personation) = true
+Identity.personationOffence	x.personates = true ∧ x.intents.isEmpty = false
+Identity.falseAcknowledgment	x.falseAcknowledgment = true
+SummaryAppealTranscript.ordinaryCourt	x.provinceInScope = true ∧ x.definitionUsedInSectionRange = true
+SummaryAppealTranscript.nunavutCourt	x.nunavutJudgeConstitutedCourt = true ∧ x.dispositionWithinBothNunavutTexts = true
+SummaryAppealTranscript.appeal	x.eligibleAppellant = true ∧ x.appealableDisposition = true ∧ x.partXXVIIProceeding = true ∧ (x.excessOfJurisdiction = true ∨ x.failedToExerciseJurisdiction = true ∨ x.errorOfLaw = true)
+SummaryAppealTranscript.transcript	x.appealUnder830 = true
+SummaryAppealTranscript.agreedFacts	x.appealUnder830 = true ∧ x.daysAfterNotice.any (· ≤ 15) = true ∧ x.respondentAgreedInWriting = true ∧ x.jointStatementFiledWithAppealCourt = true
+SummaryAppealTranscript.courtRules	x.appealUnder830 = true ∧ x.courtRulesDirectPeriodAndManner = true
+SummaryAppealTranscript.statutoryFallback	x.appealUnder830 = true ∧ x.noApplicableCourtRules = true
+SummaryAppealTranscript.federalAttorneyGeneral	x.institutedAtFederalInstance = true ∧ x.conductedForCanada = true
+SummaryAppealTranscript.incorporatedProcedure	x.appealUnder830 = true
+SummaryAppealTranscript.expedite	x.appealUnder830 = true ∧ x.section819CustodianApplied = true ∧ x.hearingDateRequested = true ∧ x.prosecutorOpportunityGiven = true
+SummaryAppealTranscript.defendantRelease	x.noticeFiledUnder830 = true ∧ x.defendantAppellant = true
+SummaryAppealTranscript.otherRecognizance	x.noticeFiledUnder830 = true ∧ x.nonDefendantAppellant = true
+SummaryAppealTranscript.attorneyGeneralExclusion	x.attorneyGeneralOrCounselAppellant = true
+SummaryAppealTranscript.noWritRequired	x.writSeeksAppealCourtOpinionOnSummaryDisposition = true
+SummaryAppealTranscript.appealDisposition	x.noticeFiledUnder830 = true
+SummaryAppealTranscript.judgeInChambers	x.singleJudgeHasAppealAuthority = true ∧ x.applicableRulesAllowChambersExercise = true
+SummaryAppealTranscript.originatingEnforcement	x.appealDecisionRendered = true ∧ x.dispositionAffirmedModifiedOrMade = true
+SummaryAppealTranscript.abandonSuperiorAppeal	x.appealUnder830 = true ∧ x.sameDispositionAppealableUnder813 = true
+SummaryAppealTranscript.externalAppealBar	x.externalLawBarsAppeal = true
+SummaryAppealTranscript.extendTime	x.periodReferredToIn830831Or832 = true
+SummaryConvictionInformation.incorporation .xvi	x.underPartXXVII = true ∧ (x.incorporatedPart == some .xvi) = true ∧ x.concernsCompellingAccusedAppearanceBeforeJustice = true
+SummaryConvictionInformation.incorporation .xviii	x.underPartXXVII = true ∧ (x.incorporatedPart == some .xviii) = true ∧ x.concernsCompellingAccusedAppearanceBeforeJustice = true
+SummaryConvictionInformation.incorporation .xviiiOne	x.underPartXXVII = true ∧ (x.incorporatedPart == some .xviiiOne) = true ∧ x.notInconsistentWithPartXXVII = true
+SummaryConvictionInformation.incorporation .xx	x.underPartXXVII = true ∧ (x.incorporatedPart == some .xx) = true ∧ x.notInconsistentWithPartXXVII = true
+SummaryConvictionInformation.incorporation .xxOne	x.underPartXXVII = true ∧ (x.incorporatedPart == some .xxOne) = true ∧ x.notInconsistentWithPartXXVII = true
+SummaryConvictionInformation.incorporation .xxiiPoint01	x.underPartXXVII = true ∧ (x.incorporatedPart == some .xxiiPoint01) = true
+SummaryAppealProcedure.noticeComplies	x.noticeComplies = true
+SummaryAppealProcedure.transmit	x.summaryCourtReceivedClerkNotification = true
+SummaryAppealProcedure.keepRecord	x.materialsTransmitted = true
+SummaryAppealProcedure.transcript	x.noContraryCourtOrder = true ∧ x.noContrarySection815Rule = true ∧ (x.swornStenographer = true ∨ x.soundRecording = true)
+SummaryAppealProcedure.incorporatedAppealPowers	x.section813Appeal = true ∧ x.listedDisposition = true
+SummaryAppealProcedure.newTrialVenue	x.newTrialOrdered = true
+SummaryAppealProcedure.newTrialReleaseOrDetention	x.newTrialOrdered = true
+SummaryAppealProcedure.orderTrialDeNovo	x.authorizedApplicant = true ∧ x.section813Appeal = true ∧ x.interestsBetterServed = true
+SummaryAppealProcedure.readPriorEvidence	x.trialDeNovo = true ∧ x.evidenceFromSummaryCourt = true ∧ x.authenticated540 = true ∧ (x.noPrejudiceFinding = true ∨ x.attendanceNotReasonablyObtainable = true ∨ (x.appellantConsents = true ∧ x.respondentConsents = true))
+SummaryAppealProcedure.sentenceFitness	x.sentenceAppeal = true ∧ x.trialDeNovo = true ∧ x.sentenceNotFixedByLaw = true
+SummaryAppealProcedure.sentenceDisposition	x.sentenceAppeal = true ∧ x.trialDeNovo = true
+SummaryAppealProcedure.informationOrProcessObjection	x.trialDeNovo = true ∧ x.informationOrProcessChallenged = true ∧ (x.varianceAlleged = true ∨ x.defectAlleged = true)
+SummaryAppealProcedure.cureConvictionOrOrder	x.convictionOrOrderDefective = true ∧ x.trialDeNovo = true
+SummaryAppealProcedure.adjournmentConsiderations	(20260718 ≤ x.adjournmentDecisionYyyymmdd) ∧ x.adjournmentBeingDecided = true
+SummaryAppealProcedure.dismissForReleaseNoncompliance	x.noticeProved = true ∧ (x.recognizanceBreachProved = true ∨ x.releaseOrderBreachProved = true)
+SummaryAppealProcedure.dismissForAbandonment	x.noticeProved = true ∧ (x.abandonmentProved = true ∨ x.nonProsecutionProved = true)
+SummaryAppealProcedure.generalCosts	x.dismissedForWantOfProsecution = true ∨ x.appealAbandoned = true ∨ x.appealDecided = true
+SummaryAppealProcedure.costsOrderDirections	x.costsOrderedAgainstParty = true
+SummaryAppealProcedure.unpaidCostsCertificate	x.authorizedCostsApplicant = true ∧ x.clerkFeeSatisfied = true ∧ x.costsNotPaidInFullByDeadline = true ∧ x.payerNotBoundByRecognizanceToPay = true
+SummaryAppealProcedure.costsCommittal	x.certificateProduced = true ∧ x.territorialJurisdiction = true ∧ (x.costsRemainUnpaid = true ∨ (x.committalAndConveyanceCostsOrdered = true ∧ x.orderedAncillaryCostsRemainUnpaid = true))
+SummaryAppealProcedure.summaryCourtEnforcement	x.appealCourtMadeConvictionOrOrder = true
+SummaryAppealProcedure.appealCourtEnforcement	x.appealCourtMadeConvictionOrOrder = true
+SummaryAppealProcedure.warrantAfterDismissal	x.appealDismissed = true ∧ (x.appealedMoneyOrder = true ∨ x.appealedConviction = true)
+SummaryAppealProcedure.transmitEnforcementRecord	x.justiceToEnforce = true ∧ x.appealCourtMadeConvictionOrOrder = true
+SummaryAppealProcedure.recognizanceDefinition	x.releaseOrEnforcementContext = true
+SummaryAppealProcedure.releaseOrderDefinition	x.releaseOrEnforcementContext = true
+SummaryAppealInitiation.forumDefinition	x.forumDefinition = true
+SummaryAppealInitiation.nunavutForumEnglish	x.nunavutForumFrench = true ∨ (x.forumDefinition = true ∧ x.nunavutSummaryCourtJudge = true ∧ (x.appealedOutcome.any (fun v => SummaryAppealInitiationCase.listedVerdict v || v == .otherVerdict) = true))
+SummaryAppealInitiation.defendantConvictionOrOrder	x.defendantAppeal = true ∧ ((x.appealedOutcome == some .orderAgainstDefendant) = true ∨ (x.appealedOutcome == some .conviction) = true)
+SummaryAppealInitiation.defendantSentence	x.defendantAppeal = true ∧ (x.appealedOutcome == some .sentence) = true
+SummaryAppealInitiation.defendantVerdict	x.defendantAppeal = true ∧ (x.appealedOutcome.any SummaryAppealInitiationCase.listedVerdict = true)
+SummaryAppealInitiation.prosecutionStayOrDismissal	x.prosecutionAppeal = true ∧ (x.appealedOutcome == some .stayOrDismissalOfInformation) = true
+SummaryAppealInitiation.prosecutionSentence	x.prosecutionAppeal = true ∧ (x.appealedOutcome == some .sentence) = true
+SummaryAppealInitiation.prosecutionVerdict	x.prosecutionAppeal = true ∧ (x.appealedOutcome.any SummaryAppealInitiationCase.listedVerdict = true)
+SummaryAppealInitiation.federalAppealRights	x.federalAppealRights = true
+SummaryAppealInitiation.manitobaAlbertaVenue	x.manitobaAlbertaVenue = true
+SummaryAppealInitiation.manitobaAlbertaOtherPlace	x.partyRequestsAnotherPlace = true ∧ x.manitobaAlbertaVenue = true
+SummaryAppealInitiation.saskatchewanVenue	x.saskatchewanVenue = true
+SummaryAppealInitiation.saskatchewanOtherPlace	x.partyRequestsAnotherPlace = true ∧ x.saskatchewanVenue = true
+SummaryAppealInitiation.britishColumbiaVenue	x.britishColumbiaVenue = true
+SummaryAppealInitiation.britishColumbiaOtherPlace	x.partyRequestsAnotherPlace = true ∧ x.britishColumbiaVenue = true
+SummaryAppealInitiation.territorialVenue	x.appealsUnder813 = true ∧ ((x.jurisdiction == some .nunavut) = true ∨ (x.jurisdiction == some .yukon) = true ∨ (x.jurisdiction == some .northwestTerritories) = true)
+SummaryAppealInitiation.notice	x.proposesAppealToAppealCourt = true
+SummaryAppealInitiation.custody	x.custody = true
+SummaryAppealInitiation.surrenderTerm	(x.releaseOrderUnder816 == some true) = true
+SummaryAppealInitiation.immediateRelease	(x.releaseOrderUnder816 == some true) = true ∧ x.compliesWithReleaseOrder = true
+SummaryAppealInitiation.incorporatedReleaseProcedure	x.proceedingUnder816 = true
+SummaryAppealInitiation.appearBeforeJustice	x.recognizanceScope = true ∧ x.prosecutorBeforeSummaryCourt = true ∧ x.appealsUnder813 = true ∧ x.noticeFiledUnder815 = true ∧ x.proofOfServiceFiledUnder815 = true
+SummaryAppealInitiation.orderRecognizance	x.recognizanceScope = true ∧ x.appearsUnder817 = true ∧ x.prosecutorAndRespondentGivenReasonableOpportunity = true
+SummaryAppealInitiation.recognizanceAppearanceTerm	x.recognizanceScope = true ∧ x.recognizanceUnder817 = true
+SummaryAppealInitiation.canSeekReview	x.justiceOrderUnder817 = true
+SummaryAppealInitiation.dismissReview	x.reviewHearing = true ∧ (x.reviewCauseShown == some false) = true
+SummaryAppealInitiation.allowReview	x.reviewHearing = true ∧ (x.reviewCauseShown == some true) = true
+SummaryAppealInitiation.requestHearingDate	(x.daysSinceNoticeUnder815.any (fun d => decide (30 ≤ d)) = true) ∧ x.convictedBySummaryCourt = true ∧ x.custodyPendingAppealHearing = true ∧ (x.hearingStartedWithinThirtyDays == some false) = true
+SummaryAppealInitiation.fixHearingDate	x.receives819Application = true ∧ x.prosecutorGivenReasonableOpportunity = true
+SummaryAppealInitiation.paymentSaving	x.entitledToAppealUnder813 = true ∧ x.paidFineImposedOnConviction = true ∧ x.noIndicationOfAppeal = true ∧ x.noReservationOfAppealRight = true
+SummaryAdjudication.adjudicate	x.heardProsecutorDefendantAndWitnesses = true ∧ x.consideredMatter = true
+SummaryAdjudication.minute	((x.outcome == some .conviction) = true ∨ (x.outcome == some .orderAgainstDefendant) = true) ∨ (x.outcome == some .orderInRelationToDefendant) = true
+SummaryAdjudication.certifiedConvictionOrOrder	x.convictionOrOrderRequested = true ∧ (((x.outcome == some .conviction) = true ∨ (x.outcome == some .orderAgainstDefendant) = true) ∨ (x.outcome == some .orderInRelationToDefendant) = true)
+SummaryAdjudication.committalWarrant	((x.outcome == some .conviction) = true ∨ (x.outcome == some .orderAgainstDefendant) = true)
+SummaryAdjudication.admitCertifiedForm21	x.courtClerkSignedForm21 = true ∧ x.sameClerkCertifiedCopy = true
+SummaryAdjudication.disbursementCap	(x.joinedInCommittingSameOffence = true ∧ x.eachAdjudgedOnConvictionToPayAggrievedPerson = true)
+SummaryAdjudication.disbursementResidue	(x.joinedInCommittingSameOffence = true ∧ x.eachAdjudgedOnConvictionToPayAggrievedPerson = true) ∧ x.residueRemains = true
+SummaryAdjudication.dismissalOrder	(x.outcome == some .dismissal) = true ∧ x.defendantRequestedDismissalOrder = true
+SummaryAdjudication.deliverDismissalCopy	x.courtDrewUpDismissalOrderUnder808One = true
+SummaryAdjudication.dismissalBar	x.dismissalOrderCopyCertifiedUnder808One = true ∧ x.laterProceedingAgainstSameDefendantForSameCause = true
+SummaryAdjudication.defendantCosts	((x.outcome == some .conviction) = true ∨ (x.outcome == some .orderAgainstDefendant) = true) ∧ x.courtConsidersCostsReasonableAndConsistentWith840 = true
+SummaryAdjudication.informantCosts	(x.outcome == some .dismissal) = true ∧ x.courtConsidersCostsReasonableAndConsistentWith840 = true
+SummaryAdjudication.recordCosts	x.courtMadeCostsOrderUnder809One = true
+SummaryAdjudication.defaultTerm	((x.fineOrSumAdjudgedPayableByDefendant == some true) = true ∧ x.imprisonmentTermInDefaultImposed = true) ∧ x.defendantDefaultedOnAdjudgedPaymentIncludingApplicableCosts = true
+SummaryAdjudication.costsDeeming	((x.fineOrSumAdjudgedPayableByDefendant == some true) = true ∧ x.imprisonmentTermInDefaultImposed = true) ∧ (x.costsAwardedAgainst == some .defendant) = true
+SummaryAdjudication.costsOnlyDefault	(x.fineOrSumAdjudgedPayableByDefendant == some false) = true ∧ x.costsAwardedAgainst.isSome = true ∧ x.costsPayerDefaulted = true
+RecognizanceAdministration.appearance	x.originInOrderList = true ∧ x.defendantRequiredToAppear = true ∧ x.prosecutorApplies = true
+RecognizanceAdministration.appearanceProceeding	x.proceedingUnder81021 = true
+RecognizanceAdministration.transfer	x.originInOrderList = true ∧ x.boundByOrder = true ∧ x.eventInOtherDivision.isSome = true ∧ x.peaceOfficerOrAttorneyGeneralApplies = true
+RecognizanceAdministration.enforcement	x.transferredUnder81022 = true
+RecognizanceAdministration.transferConsent	x.transferConsideredUnder81022 = true
+RecognizanceAdministration.provincialConsent	x.divisionsInDifferentProvinces = true ∧ x.transferConsideredUnder81022 = true
+RecognizanceAdministration.federalConsent	x.informationLaidWithFederalConsent = true ∧ x.transferConsideredUnder81022 = true
+RecognizanceAdministration.substituteJudge	x.issuingOrReceivingJudgeUnableToAct = true
+RecognizanceAdministration.localSampling	x.purposeInSamplingList = true ∧ x.withinAuthorityProvinceOrTerritory = true
+RecognizanceAdministration.localDesignation	x.withinAuthorityProvinceOrTerritory = true
+RecognizanceAdministration.demands	x.demandDesignationInResolvedList = true ∧ x.withinAuthorityProvinceOrTerritory = true ∧ x.consistentWithApplicableRegulations = true
+RecognizanceAdministration.intervals	x.intervalDesignationInResolvedList = true ∧ x.withinAuthorityProvinceOrTerritory = true ∧ x.consistentWithApplicableRegulations = true
+RecognizanceAdministration.referredSample	x.sampleReferredToInSamplingList = true
+RecognizanceAdministration.listedSubstance	x.substanceProvidedUnderListedRecognizance = true
+RecognizanceAdministration.samplingPurpose	x.purposeInSamplingList = true
+RecognizanceAdministration.periodicNotice	x.periodicConditionInResolvedNoticeList = true
+RecognizanceAdministration.firstSampleTooEarly	(x.hoursSinceService.any (· < 24) = true) ∧ (x.periodicConditionInResolvedNoticeList = true ∧ x.defendantServedWithPeriodicNotice = true)
+RecognizanceAdministration.laterSample	(x.periodicConditionInResolvedNoticeList = true ∧ x.defendantServedWithPeriodicNotice = true) ∧ x.laterCollectionUnderNotice = true
+RecognizanceAdministration.analysisResults	x.resultsFromListedRecognizanceSample = true
+RecognizanceAdministration.disclosureToDefendant	x.resultsFromListedRecognizanceSample = true ∧ x.disclosureToDefendantConcerned = true
+RecognizanceAdministration.breachInvestigation	x.resultsFromListedRecognizanceSample = true ∧ x.investigationOrProceedingUnder811 = true
+RecognizanceAdministration.research	x.resultsFromListedRecognizanceSample = true ∧ x.statisticalOrOtherResearch = true ∧ x.anonymizedResults = true
+RecognizanceAdministration.orderOrigin	x.originInOrderList = true
+RecognizanceAdministration.publicationBreach	x.originInOrderList = true ∧ x.publicationOrderUnderListedSubsection = true ∧ x.publicationOrderBreached = true
+RecognizanceAdministration.breach	(x.originInOrderList = true ∧ x.boundByRecognizance = true ∧ x.recognizanceBreached = true)
+RecognizanceAdministration.indictableBreach	(x.originInOrderList = true ∧ x.boundByRecognizance = true ∧ x.recognizanceBreached = true) ∧ x.prosecutedOnIndictment = true
+RecognizanceAdministration.summaryBreach	(x.originInOrderList = true ∧ x.boundByRecognizance = true ∧ x.recognizanceBreached = true) ∧ x.prosecutedSummarily = true
+RecognizanceAdministration.admissibleCertificate	(x.listedAbstinenceBreachProsecuted = true ∧ x.qualifyingAnalystCertificate = true) ∧ x.reasonablePretrialNoticeToOpponent = true ∧ x.copyGivenToOpponentBeforeTrial = true
+RecognizanceAdministration.certificateProof	(x.listedAbstinenceBreachProsecuted = true ∧ x.qualifyingAnalystCertificate = true) ∧ x.certificateAdmitted = true ∧ (x.evidenceToContrary == some false) = true
+RecognizanceAdministration.analystDefinition	x.termUsedIn8111 = true
+RecognizanceAdministration.productionNotice	x.intendingToProduceCertificate = true
+RecognizanceAdministration.crossExamination	x.certificateProducedAgainstParty = true ∧ x.courtGivesLeave = true
+SummaryTrial.part	x.partApplies = true
+SummaryTrial.territorialJurisdiction	x.partApplies = true ∧ x.territorialJurisdiction = true
+SummaryTrial.prosecutorDefault	x.partApplies = true ∧ (x.defendantAppears == some true) = true ∧ (x.prosecutorAppears == some false) = true ∧ x.prosecutorHadDueNotice = true
+SummaryTrial.bothAppear	x.partApplies = true ∧ (x.defendantAppears == some true) = true ∧ (x.prosecutorAppears == some true) = true
+SummaryTrial.personalAppearanceWarrant	x.partApplies = true ∧ x.personalAppearanceWarrantAndAdjournmentAppropriate = true
+SummaryTrial.organizationRepresentation	x.partApplies = true ∧ (x.defendantIsOrganization == some true) = true
+SummaryTrial.organizationAbsent	x.partApplies = true ∧ (x.defendantIsOrganization == some true) = true ∧ (x.defendantAppears == some false) = true ∧ x.summonsServiceProved = true
+SummaryTrial.inquiry	x.partApplies = true ∧ (x.defendantAppears == some true) = true
+SummaryTrial.offenceInquiry	x.partApplies = true ∧ x.summaryOffenceProceeding = true ∧ (x.defendantAppears == some true) = true
+SummaryTrial.orderInquiry	x.partApplies = true ∧ x.justiceAuthorizedToOrder = true ∧ (x.defendantAppears == some true) = true
+SummaryTrial.guiltyPlea	x.partApplies = true ∧ x.summaryOffenceProceeding = true ∧ (x.guiltyPlea == some true) = true
+SummaryTrial.insufficientCause	x.partApplies = true ∧ x.justiceAuthorizedToOrder = true ∧ (x.sufficientCauseShown == some false) = true
+SummaryTrial.disputedTrial	x.partApplies = true ∧ ((x.summaryOffenceProceeding = true ∧ (x.guiltyPlea == some false) = true) ∨ (x.justiceAuthorizedToOrder = true ∧ x.defendantStatesCause = true))
+SummaryTrial.witnessOath	x.partApplies = true ∧ x.trialWitness = true
+SummaryTrial.restrictedAgent	x.partApplies = true ∧ ((x.eventDate.any (fun d => 20190919 ≤ d) = true) ∧ (x.summaryMaximumComparedToSixMonths == some .gt) = true) ∧ x.agentUse.isSome = true ∧ (x.defendantIsOrganization == some false) = true ∧ ((x.agentUse == some .appearanceToRequestAdjournment) = false) ∧ (x.provincialAuthorizationForProposedAct == some false) = true
+SummaryTrial.organizationException	x.partApplies = true ∧ ((x.eventDate.any (fun d => 20190919 ≤ d) = true) ∧ (x.summaryMaximumComparedToSixMonths == some .gt) = true) ∧ (x.defendantIsOrganization == some true) = true
+SummaryTrial.adjournmentAppearanceException	x.partApplies = true ∧ ((x.eventDate.any (fun d => 20190919 ≤ d) = true) ∧ (x.summaryMaximumComparedToSixMonths == some .gt) = true) ∧ (x.agentUse == some .appearanceToRequestAdjournment) = true
+SummaryTrial.provincialAuthorizationException	x.partApplies = true ∧ ((x.eventDate.any (fun d => 20190919 ≤ d) = true) ∧ (x.summaryMaximumComparedToSixMonths == some .gt) = true) ∧ (x.provincialAuthorizationForProposedAct == some true) = true
+SummaryTrial.adjournTrial	x.partApplies = true ∧ x.beforeOrDuringTrial = true
+SummaryTrial.justiceInterests	x.partApplies = true ∧ (x.eventDate.any (fun d => 20260718 ≤ d) = true) ∧ x.decidingAdjournmentUnder8031 = true
+SummaryTrial.victimInterests	x.partApplies = true ∧ (x.eventDate.any (fun d => 20260718 ≤ d) = true) ∧ x.decidingAdjournmentUnder8031 = true ∧ x.victimInterestInformationReadilyAvailable = true
+SummaryTrial.defendantDefault	x.partApplies = true ∧ (x.failedToAppearAtResumptionAfter803Adjournment = true ∨ (x.notifiedOfTrialTimeAndPlace = true ∧ x.failedToAppearAtAppointedTrial = true))
+SummaryTrial.defaultWarrant	x.partApplies = true ∧ (x.failedToAppearAtResumptionAfter803Adjournment = true ∨ (x.notifiedOfTrialTimeAndPlace = true ∧ x.failedToAppearAtAppointedTrial = true)) ∧ x.defaultWarrantAndAdjournmentFit = true
+SummaryTrial.section145Bar	x.partApplies = true ∧ x.trialProceededUnder8032a = true ∧ x.section145ProceedingForSameFailure = true ∧ (x.attorneyGeneralConsented == some false) = true
+SummaryTrial.resumptionProsecutorDefault	x.partApplies = true ∧ x.prosecutorAbsentAtAppointedResumption = true
+RemoteProceeding.plea	(x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ (x.purpose == some .accusedMakingPlea) = true ∧ ((x.method == some .video) = true ∨ ((x.method == some .audio) = true ∧ x.courtSatisfiedVideoNotReadilyAvailableForPlea = true ∧ x.courtSatisfiedAudioPermitsGuiltyPleaInquiry = true))
+RemoteProceeding.pleaAudio	(x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ (x.purpose == some .accusedMakingPlea) = true ∧ ((x.method == some .audio) = true ∧ x.courtSatisfiedVideoNotReadilyAvailableForPlea = true ∧ x.courtSatisfiedAudioPermitsGuiltyPleaInquiry = true)
+RemoteProceeding.sentencing	(x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ (x.purpose == some .offenderAppearingForSentencing) = true ∧ ((x.method == some .video) = true ∨ ((x.method == some .audio) = true ∧ x.videoEstablishedNotReadilyAvailable = true))
+RemoteProceeding.sentencingAudio	(x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ (x.purpose == some .offenderAppearingForSentencing) = true ∧ (x.method == some .audio) = true ∧ x.videoEstablishedNotReadilyAvailable = true
+RemoteProceeding.residualAppearance	x.method.isSome = true ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ x.codeExpresslyAuthorizesRemoteAppearance = false ∧ x.codeLimitsOrProhibitsRemoteAppearance = false
+RemoteProceeding.custodyVideo	(x.method == some .video) = true ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ x.accusedInCustody = true ∧ (x.hasAccessToAdvice == some true) = true ∧ x.accusedOrOffenderAssessment.stage.isSome = true ∧ x.noWitnessEvidenceBeingTakenOrPresented = true
+RemoteProceeding.adviceSafeguard	x.method.isSome = true ∧ x.courtConsideringAllowingAccusedOrOffender = true ∧ (x.hasAccessToAdvice == some false) = true
+RemoteProceeding.privateCounsel	x.method.isSome = true ∧ x.accusedOrOffenderAppearsRemotely = true ∧ x.representedByCounsel = true
+RemoteProceeding.participantDefinition	(x.mayParticipate = true ∧ x.participantRoleChecked = true ∧ x.excludedParticipantRoles.isEmpty = true)
+RemoteProceeding.participantPermission	x.method.isSome = true ∧ (x.mayParticipate = true ∧ x.participantRoleChecked = true ∧ x.excludedParticipantRoles.isEmpty = true) ∧ x.courtFindsParticipantMethodAppropriate = true ∧ x.contraryCodeProvision = false
+RemoteProceeding.participantCosts	x.method.isSome = true ∧ (x.mayParticipate = true ∧ x.participantRoleChecked = true ∧ x.excludedParticipantRoles.isEmpty = true) ∧ x.partyHasParticipantParticipateRemotely = true ∧ x.contraryCostOrder = false
+RemoteProceeding.presidePermission	x.method.isSome = true ∧ x.judgeOrJusticeConsideringRemotePresiding = true ∧ x.judgeOrJusticeFindsRemotePresidingNecessary = true ∧ x.contraryCodeProvision = false
+RemoteProceeding.presideReasons	x.method.isSome = true ∧ x.judgeOrJusticeDecidedToPresideRemotely = true
+RemoteProceeding.presideDiscontinue	x.method.isSome = true ∧ x.judgeOrJusticePresidingUnder715TwentySixOne = true
+RemoteProceeding.juryVideo	(x.prospectiveJurorSelection = true ∧ (x.method == some .video) = true ∧ (x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ x.courtFindsJuryVideoAppropriate = true) ∧ ((x.juryParticipationOrder == some .allow) = true ∨ ((x.juryParticipationOrder == some .require) = true ∧ (x.approvedJuryLocationWillBeProvided = true ∧ x.videoTechnologyAvailableAtApprovedLocation = true)))
+RemoteProceeding.requireJuryVideo	(x.prospectiveJurorSelection = true ∧ (x.method == some .video) = true ∧ (x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ x.courtFindsJuryVideoAppropriate = true) ∧ (x.juryParticipationOrder == some .require) = true ∧ (x.approvedJuryLocationWillBeProvided = true ∧ x.videoTechnologyAvailableAtApprovedLocation = true)
+RemoteProceeding.juryInPersonOption	(x.method == some .video) = true ∧ x.prospectiveJurorSelection = true ∧ (x.juryParticipationOrder == some .allow) = true ∧ x.approvedJuryLocationWillBeProvided = false
+SummaryAppealProcedure.dismissalSaving	x.otherPersonNoncompliance = true
+Commission.protectedThreat	(x.contains .threat235 = true ∨ x.contains .threat236 = true ∨ x.contains .threat266 = true ∨ x.contains .threat267 = true ∨ x.contains .threat268 = true ∨ x.contains .threat269 = true ∨ x.contains .threat269p1 = true ∨ x.contains .threat271 = true ∨ x.contains .threat272 = true ∨ x.contains .threat273 = true ∨ x.contains .threat279 = true ∨ x.contains .threat279p1 = true) ∧ x.contains .internationallyProtectedPerson = true
+Commission.threat431	x.contains .threat431 = true
+Commission.offence424	x.contains .committed424 = true
+Commission.unThreat	(x.contains .threat235 = true ∨ x.contains .threat236 = true ∨ x.contains .threat266 = true ∨ x.contains .threat267 = true ∨ x.contains .threat268 = true ∨ x.contains .threat269 = true ∨ x.contains .threat269p1 = true ∨ x.contains .threat271 = true ∨ x.contains .threat272 = true ∨ x.contains .threat273 = true ∨ x.contains .threat279 = true ∨ x.contains .threat279p1 = true) ∧ (x.contains .unPersonnel = true ∨ x.contains .associatedPersonnel = true) ∧ (x.contains .intendCompelListedPartyToAct = true ∨ x.contains .intendCompelListedPartyToRefrain = true)
+Commission.threat4311	x.contains .threat431p1 = true ∧ (x.contains .intendCompelListedPartyToAct = true ∨ x.contains .intendCompelListedPartyToRefrain = true)
+Commission.offence4241	x.contains .committed424p1 = true
+Commission.unionMembership	((x.contains .employer = true ∨ x.contains .employerAgent = true) ∧ x.contains .wrongfully = true ∧ x.contains .withoutLawfulAuthority = true) ∧ (x.contains .refuseEmployment = true ∨ x.contains .dismiss = true) ∧ x.contains .solelyForMembership = true ∧ (x.contains .lawfulUnion = true ∨ x.contains .qualifyingLawfulAssociation = true ∨ x.contains .qualifyingLawfulCombination = true)
+Commission.unionCoercion	((x.contains .employer = true ∨ x.contains .employerAgent = true) ∧ x.contains .wrongfully = true ∧ x.contains .withoutLawfulAuthority = true) ∧ x.contains .seekCompelWorkerNonmembership = true ∧ x.contains .lawfulRightToBelong = true ∧ (x.contains .intimidation = true ∨ x.contains .threatenedPositionOrJobLoss = true ∨ x.contains .actualPositionOrJobLoss = true ∨ x.contains .threatenedPecuniaryPenalty = true ∨ x.contains .imposedPecuniaryPenalty = true)
+Commission.unionAgreement	((x.contains .employer = true ∨ x.contains .employerAgent = true) ∧ x.contains .wrongfully = true ∧ x.contains .withoutLawfulAuthority = true) ∧ (x.contains .conspire = true ∨ x.contains .combine = true ∨ x.contains .agree = true ∨ x.contains .arrange = true) ∧ (x.contains .withOtherEmployer = true ∨ x.contains .withOtherEmployerAgent = true) ∧ (x.contains .object425a = true ∨ x.contains .object425b = true)
+Commission.offence425	x.contains .committed425 = true
+Commission.withholding	((x.contains .employer = true ∨ x.contains .actingForEmployer = true ∨ x.contains .authorityOverEmployee = true) ∧ (x.contains .discipline = true ∨ x.contains .demote = true ∨ x.contains .terminate = true ∨ x.contains .otherAdverseEmployment = true ∨ x.contains .threatenAdverseEmployment = true) ∧ (x.contains .employeeBelievesPastOffence = true ∨ x.contains .employeeBelievesOngoingOffence = true) ∧ (x.contains .federalAct = true ∨ x.contains .federalRegulation = true ∨ x.contains .provincialAct = true ∨ x.contains .provincialRegulation = true) ∧ (x.contains .byEmployer = true ∨ x.contains .byOfficer = true ∨ x.contains .byEmployee = true ∨ x.contains .byCorporateEmployerDirector = true) ∧ (x.contains .recipientEnforcesFederalLaw = true ∨ x.contains .recipientEnforcesProvincialLaw = true)) ∧ x.contains .intendCompelNondisclosure = true
+Commission.retaliation	((x.contains .employer = true ∨ x.contains .actingForEmployer = true ∨ x.contains .authorityOverEmployee = true) ∧ (x.contains .discipline = true ∨ x.contains .demote = true ∨ x.contains .terminate = true ∨ x.contains .otherAdverseEmployment = true ∨ x.contains .threatenAdverseEmployment = true) ∧ (x.contains .employeeBelievesPastOffence = true ∨ x.contains .employeeBelievesOngoingOffence = true) ∧ (x.contains .federalAct = true ∨ x.contains .federalRegulation = true ∨ x.contains .provincialAct = true ∨ x.contains .provincialRegulation = true) ∧ (x.contains .byEmployer = true ∨ x.contains .byOfficer = true ∨ x.contains .byEmployee = true ∨ x.contains .byCorporateEmployerDirector = true) ∧ (x.contains .recipientEnforcesFederalLaw = true ∨ x.contains .recipientEnforcesProvincialLaw = true)) ∧ x.contains .employeeProvidedInformation = true ∧ x.contains .intendRetaliateForReport = true
+Commission.offence4251	x.contains .committed425p1sub1 = true
+Commission.giveBenefit	(x.contains .corruptly = true ∧ (x.contains .direct = true ∨ x.contains .indirect = true) ∧ (x.contains .reward = true ∨ x.contains .advantage = true ∨ x.contains .benefit = true) ∧ x.contains .principalBusinessOrAffairs = true ∧ x.contains .asConsiderationForConduct = true ∧ (x.contains .futureAct = true ∨ x.contains .pastAct = true ∨ x.contains .futureOmission = true ∨ x.contains .pastOmission = true ∨ x.contains .showFavour = true ∨ x.contains .withholdFavour = true ∨ x.contains .showDisfavour = true ∨ x.contains .withholdDisfavour = true)) ∧ (x.contains .give = true ∨ x.contains .offer = true ∨ x.contains .agreeGive = true ∨ x.contains .agreeOffer = true) ∧ (x.contains .toAgent = true ∨ x.contains .forAgentBenefit = true)
+Commission.receiveBenefit	(x.contains .corruptly = true ∧ (x.contains .direct = true ∨ x.contains .indirect = true) ∧ (x.contains .reward = true ∨ x.contains .advantage = true ∨ x.contains .benefit = true) ∧ x.contains .principalBusinessOrAffairs = true ∧ x.contains .asConsiderationForConduct = true ∧ (x.contains .futureAct = true ∨ x.contains .pastAct = true ∨ x.contains .futureOmission = true ∨ x.contains .pastOmission = true ∨ x.contains .showFavour = true ∨ x.contains .withholdFavour = true ∨ x.contains .showDisfavour = true ∨ x.contains .withholdDisfavour = true)) ∧ x.contains .actorAgent = true ∧ (x.contains .demand = true ∨ x.contains .accept = true ∨ x.contains .offerToAccept = true ∨ x.contains .agreeAccept = true) ∧ (x.contains .forSelf = true ∨ x.contains .forAnother = true)
+Commission.giveWriting	(x.contains .intentDeceivePrincipal = true ∧ (x.contains .receipt = true ∨ x.contains .account = true ∨ x.contains .otherWriting = true) ∧ x.contains .principalInterested = true ∧ (x.contains .falseStatement = true ∨ x.contains .erroneousStatement = true ∨ x.contains .defectiveStatement = true) ∧ x.contains .materialParticular = true ∧ x.contains .intendedMisleadPrincipal = true) ∧ x.contains .giveToPrincipalAgent = true
+Commission.useWriting	(x.contains .intentDeceivePrincipal = true ∧ (x.contains .receipt = true ∨ x.contains .account = true ∨ x.contains .otherWriting = true) ∧ x.contains .principalInterested = true ∧ (x.contains .falseStatement = true ∨ x.contains .erroneousStatement = true ∨ x.contains .defectiveStatement = true) ∧ x.contains .materialParticular = true ∧ x.contains .intendedMisleadPrincipal = true) ∧ x.contains .actorAgent = true ∧ x.contains .useWriting = true
+Commission.privy	x.contains .committed426sub1 = true ∧ x.contains .knowinglyPrivy = true
+Commission.offence426	x.contains .committed426 = true
+Commission.section426	x.contains .within426 = true
+TrademarkWreck.reproduceMark	x.contains .withoutProprietorConsent = true ∧ (x.contains .makeMark = true ∨ x.contains .reproduceMark = true) ∧ (x.contains .sameMark = true ∨ x.contains .deceptivelySimilar = true)
+TrademarkWreck.falsifyMark	x.contains .falsifyGenuineMark = true
+TrademarkWreck.forgeMark	x.contains .forgedUnder406 = true ∧ (x.contains .intendDeceivePublicOrPerson = true ∨ x.contains .intendDefraudPublicOrPerson = true)
+TrademarkWreck.passOff	(x.contains .passOffOtherWaresAsRequested = true ∨ x.contains .passOffOtherServicesAsRequested = true) ∧ (x.contains .intendDeceivePublicOrPerson = true ∨ x.contains .intendDefraudPublicOrPerson = true)
+TrademarkWreck.falseDescription	(x.contains .descriptionWithWares = true ∨ x.contains .descriptionWithServices = true) ∧ x.contains .materiallyFalse = true ∧ (x.contains .kind = true ∨ x.contains .quality = true ∨ x.contains .quantity = true ∨ x.contains .composition = true ∨ x.contains .geographicalOrigin = true ∨ x.contains .manufactureMode = true ∨ x.contains .productionMode = true ∨ x.contains .performanceMode = true) ∧ (x.contains .intendDeceivePublicOrPerson = true ∨ x.contains .intendDefraudPublicOrPerson = true)
+TrademarkWreck.instrument	(x.contains .makeInstrument = true ∨ x.contains .possessInstrument = true ∨ x.contains .disposeInstrument = true) ∧ (x.contains .designedForForgery = true ∨ x.contains .intendedForForgery = true)
+TrademarkWreck.goodFaith	x.contains .provedGoodFaith = true ∧ (x.contains .provedOrdinaryBusiness = true ∨ x.contains .provedOrdinaryEmployment = true)
+TrademarkWreck.removeMark	((x.contains .anotherTrademark = true ∨ x.contains .anotherName = true) ∧ x.contains .withoutOtherConsent = true ∧ (x.contains .intendDeceive = true ∨ x.contains .intendDefraud = true)) ∧ (x.contains .deface = true ∨ x.contains .conceal = true ∨ x.contains .removeMark = true)
+TrademarkWreck.fillBottle	((x.contains .anotherTrademark = true ∨ x.contains .anotherName = true) ∧ x.contains .withoutOtherConsent = true ∧ (x.contains .intendDeceive = true ∨ x.contains .intendDefraud = true)) ∧ (x.contains .manufacturer = true ∨ x.contains .dealer = true ∨ x.contains .trader = true ∨ x.contains .bottler = true) ∧ (x.contains .fillBottle = true ∨ x.contains .fillSiphon = true) ∧ (x.contains .beverage = true ∨ x.contains .milk = true ∨ x.contains .milkByProduct = true ∨ x.contains .otherLiquidCommodity = true) ∧ (x.contains .forSale = true ∨ x.contains .forTraffic = true)
+TrademarkWreck.usedGoods	(x.contains .used = true ∨ x.contains .reconditioned = true ∨ x.contains .remade = true) ∧ (x.contains .anotherTrademark = true ∨ x.contains .anotherTradeName = true) ∧ (x.contains .sell = true ∨ x.contains .exposeForSale = true ∨ x.contains .possessForSale = true ∨ x.contains .advertiseForSale = true) ∧ (x.contains .incompleteDisclosureOfWork = true ∨ x.contains .incompleteDisclosureOfChange = true)
+TrademarkWreck.trademarkOffence	x.contains .committed407 = true ∨ x.contains .committed408 = true ∨ x.contains .committed409 = true ∨ x.contains .committed410 = true ∨ x.contains .committed411 = true
+TrademarkWreck.forfeiture	(x.contains .convicted407 = true ∨ x.contains .convicted408 = true ∨ x.contains .convicted409 = true ∨ x.contains .convicted410 = true ∨ x.contains .convicted411 = true) ∧ (x.contains .usedForOffence = true ∨ x.contains .relatedToOffence = true)
+TrademarkWreck.importedGoods	x.contains .partXProceeding = true ∧ x.contains .allegationRelatesToImportedGoods = true ∧ x.contains .evidenceShippedToCanadaFromAbroad = true ∧ x.contains .noContraryEvidence = true
+TrademarkWreck.conceal	(x.contains .secretWreck = true ∨ x.contains .defaceMarks = true ∨ x.contains .obliterateMarks = true ∨ x.contains .disguiseCharacter = true ∨ x.contains .concealCharacter = true ∨ x.contains .otherConcealment = true) ∧ x.contains .concealedFromEntitledInquirer = true
+TrademarkWreck.receive	x.contains .receivedWreck = true ∧ x.contains .knowsWreck = true ∧ x.contains .sourceNotOwner = true ∧ x.contains .sourceNotReceiver = true ∧ (CaLaw.Rules.CcTrademarksWreck.missedDeadline x = true)
+TrademarkWreck.deal	(x.contains .offerWreckForSale = true ∨ x.contains .otherwiseDeal = true) ∧ x.contains .knowsWreck = true ∧ x.contains .withoutAuthorityToDeal = true
+TrademarkWreck.retain	x.contains .possessWreck = true ∧ x.contains .knowsWreck = true ∧ x.contains .withoutAuthorityToKeep = true ∧ x.contains .beyondReasonableDeliveryTime = true
+TrademarkWreck.board	(x.contains .wrecked = true ∨ x.contains .stranded = true ∨ x.contains .inDistress = true) ∧ x.contains .boardAgainstMastersWill = true ∧ x.contains .notReceiver = true ∧ x.contains .notUnderReceiverOrders = true
+TrademarkWreck.wreckOffence	x.contains .committed415a = true ∨ x.contains .committed415b = true ∨ x.contains .committed415c = true ∨ x.contains .committed415d = true ∨ x.contains .committed415e = true

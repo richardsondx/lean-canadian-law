@@ -1,0 +1,23 @@
+# External Part requirements and applicable earnings threshold supplied per claimant and period.
+EIA-152.03-1	c.partRequirements && c.stoppedSelfEmployment && (c.prescribedIllness || c.prescribedInjury || c.quarantine) && c.otherwiseWorking && c.unableForSameReason
+EIA-152.03-1-1	c.payable152p05 || c.payable152p06 || c.payable152p061 || c.payable152p062
+EIA-152.03-2	(c.illnessPayable || c.injuryPayable || c.quarantinePayable) && c.sameProvincialReason
+EIA-152.03-3	c.subjectTo152p18sub3 && c.weekUnemployedPayable && c.sameWeekPlanPayable && c.premiumReduced69
+EIA-152.03-4	c.outsideSub1p1 && c.otherwiseDeemedNotWorking
+EIA-152.04-1	c.partRequirements && c.pregnancyProved
+EIA-152.04-3	c.pregnancyPayable && c.provincialPregnancyPayable
+EIA-152.04-4	c.subjectTo152p18sub3 && c.weekUnemployedPayable && c.sameWeekPlanPayable && c.premiumReduced69
+EIA-152.05-1	c.partRequirements && (c.ownNewborn || (c.adoptionPlacement && c.provinceResidenceLaw))
+EIA-152.05-11	c.sectionPayable && c.sameProvincialReason
+EIA-152.05-14	c.priorServedSameChild || c.otherClaimantServing || (c.concurrentClaimant && c.electsToServe) || c.prescribedRequirements
+EIA-152.06-1	c.partRequirements && (c.doctorCertificate || c.nursePractitionerCertificate) && c.certifiesSeriousCondition && c.significantDeathRisk && c.horizonKnown && decide (c.riskWeeksCount ≤ 26) && c.certifiesOtherFamilyCareOrSupport
+EIA-152.06-6	(c.otherClaimantServed || c.otherClaimantServing || (c.concurrentClaimant && c.electsToServe) || c.prescribedRequirements)
+EIA-152.06-9	c.sectionPayable && (c.sameProvincialReason || c.substantiallySameProvincialReason)
+EIA-152.061-1	c.partRequirements && c.familyMember && c.criticallyIllChild && (c.careClaim || c.supportClaim) && (c.doctorCertificate || c.nursePractitionerCertificate) && c.certifiesCritical && c.certifiesFamilyNeed && c.specifiesPeriod
+EIA-152.061-6	(c.sameChild && c.claimInPeriod && (c.otherClaimantServed || c.otherClaimantServing)) || (c.concurrentClaimant && c.electsToServe) || c.prescribedRequirements
+EIA-152.061-11	c.sectionPayable && (c.sameProvincialReason || c.substantiallySameProvincialReason)
+EIA-152.062-1	c.partRequirements && c.familyMember && c.criticallyIllAdult && (c.careClaim || c.supportClaim) && (c.doctorCertificate || c.nursePractitionerCertificate) && c.certifiesCritical && c.certifiesFamilyNeed && c.specifiesPeriod
+EIA-152.062-5	(c.sameAdult && c.claimInPeriod && (c.otherClaimantServed || c.otherClaimantServing)) || (c.concurrentClaimant && c.electsToServe) || c.prescribedRequirements
+EIA-152.062-9	c.sectionPayable && (c.sameProvincialReason || c.substantiallySameProvincialReason)
+EIA-152.07-1	c.agreementPeriodKnown && decide (c.elapsedMonths ≥ 12) && decide (c.elapsedMonths ≥ c.prescribedMonths) && c.notTerminated && c.notDeemedTerminated && c.selfEmploymentInterruption && c.earningsKnown && decide (c.qualifyingCents ≥ c.thresholdCents)
+EIA-152.17-1	decide (c.dependentChildCount > 0) && c.lowIncomeCriteria && c.establishedAsDirected

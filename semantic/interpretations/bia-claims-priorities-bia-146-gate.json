@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-bia-claims-priorities-bia-146-gate-v1",
+  "provision": "B-3 146",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:146",
+      "language": "en",
+      "text": "Application of provincial law to lessors’ rights146Subject to priority of ranking as provided by section 136 and subject to subsection 73(4) and section 84.1, the rights of lessors are to be determined according to the law of the province in which the leased premises are situated.R.S., 1985, c. B-3, s. 146; 2004, c. 25, s. 72(E); 2007, c. 36, s. 50",
+      "sha256": "eae69a4c92dbede1152c022c856a3c5ef1bf33935dc7451c19d1aa5cd1da0a2d"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:146",
+      "language": "fr",
+      "text": "Application de la loi provinciale aux droits des propriétaires d’immeubles146Sauf quant à la priorité de rang que prévoit l’article 136 et sous réserve du paragraphe 73(4) et de l’article 84.1, les droits des propriétaires sont déterminés conformément au droit de la province où sont situés les lieux loués.L.R. (1985), ch. B-3, art. 146; 2004, ch. 25, art. 72(A); 2007, ch. 36, art. 50",
+      "sha256": "f83dced75ef2900ce8763602f07a84178170407ced4fbd14adb9c43b073cde5c"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "clear1 excludes defeat by 136(1)(f)",
+    "clear2 excludes defeat by 73(4)",
+    "clear3 excludes defeat by 84.1(1)"
+  ],
+  "readings": {
+    "encoded_statement": "Subject to the s. 136 ranking, s. 73(4) and s. 84.1, lessors' rights are determined by the law of the province where the leased premises are. Provincial law is outside the encoding.",
+    "formal_gate": "actor & clear1 & clear2 & clear3 & candidate",
+    "scope": "bia-claims-priorities 146 (BIA-146). Local definition disposition on supplied findings subject to named defeaters, testing actor & clear1 & clear2 & clear3 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

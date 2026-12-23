@@ -1,0 +1,42 @@
+# Shared scope for disputed custody references. Negative custody tests require complete findings.
+CC-672.11	c.courtJurisdiction && c.courtReasonableGroundsNeedMentalEvidence && (c.fitnessPurpose || c.exemption16 || c.newbornDeathPurpose || c.dispositionPurpose || c.revocation67284 || c.stayPurpose)
+CC-672.11-a	c.courtReasonableGroundsNeedMentalEvidence && c.fitnessPurpose
+CC-672.11-b	c.courtReasonableGroundsNeedMentalEvidence && c.exemption16AtOffence
+CC-672.11-c	c.courtReasonableGroundsNeedMentalEvidence && c.femaleAccused && c.ownNewbornDeathCharge
+CC-672.11-d	c.courtReasonableGroundsNeedMentalEvidence && (c.ncr || c.unfit)
+CC-672.11-d.1	c.courtReasonableGroundsNeedMentalEvidence && c.revocation67284
+CC-672.11-e	c.courtReasonableGroundsNeedMentalEvidence && c.unfit
+CC-672.12-1	c.proceedings && (c.courtInitiative || c.accusedApplies || c.prosecutorApplies)
+CC-672.12-2	c.prosecutorApplies && c.fitnessPurpose && c.summary && (c.accusedRaisesFitness || c.prosecutorShowsFitnessDoubt)
+CC-672.12-3	c.prosecutorApplies && c.exemption16AtOffence && (c.accusedRaisesCapacity || c.prosecutorShowsResponsibilityDoubt)
+CC-672.121	c.boardJurisdiction && (c.ncr || c.unfit) && (c.boardInitiative || c.prosecutorApplies || c.accusedApplies) && c.boardReasonableGroundsNeedMentalEvidence && (c.recommendation672851 || c.disposition67254 || c.referral67284)
+CC-672.121-a	c.boardReasonableGroundsNeedMentalEvidence && c.recommendation672851
+CC-672.121-b	c.boardReasonableGroundsNeedMentalEvidence && c.disposition67254 && (c.noReport || (c.neverAssessed || (c.assessmentDatesKnown && decide (c.lastAssessmentDays < c.twelveMonthWindowStartDays))) || c.transfer67286)
+CC-672.121-b-i	c.boardReasonableGroundsNeedMentalEvidence && c.disposition67254 && c.noReport
+CC-672.121-b-ii	c.boardReasonableGroundsNeedMentalEvidence && c.disposition67254 && (c.neverAssessed || (c.assessmentDatesKnown && decide (c.lastAssessmentDays < c.twelveMonthWindowStartDays)))
+CC-672.121-b-iii	c.boardReasonableGroundsNeedMentalEvidence && c.disposition67254 && c.transfer67286
+CC-672.121-c	c.boardReasonableGroundsNeedMentalEvidence && c.referral67284
+CC-672.13-1-a	c.courtOrder || c.boardOrder
+CC-672.13-1-b	c.courtOrder || c.boardOrder
+CC-672.13-1-c	c.courtOrder || c.boardOrder
+CC-672.13-2	c.courtOrder || c.boardOrder
+CC-672.14-1	c.courtOrder || c.boardOrder
+CC-672.14-2	c.orderFitnessPurpose
+CC-672.14-3	c.issuerFindsCompellingForSixty
+CC-672.15-1	c.additionalTimeNecessary && (c.ownMotion || ((c.accusedApplies || c.prosecutorApplies) && (c.duringOrder || c.atExpiry)))
+CC-672.15-2	c.extensionSub1
+CC-672.16-1	c.courtOrder && c.completeFindings && !(c.custodyNecessaryOnEvidence || (c.medicalEvidenceCustodyDesirable && c.custodyConsent)) && !(c.otherMatterRequiresCustody || c.otherCodeCustody) && !(c.prosecutorOpportunity && c.justified515sub10)
+CC-672.16-1-a	c.courtOrder && (c.custodyNecessaryOnEvidence || (c.medicalEvidenceCustodyDesirable && c.custodyConsent))
+CC-672.16-1-b	c.courtOrder && (c.otherMatterRequiresCustody || c.otherCodeCustody)
+CC-672.16-1-c	c.courtOrder && (c.prosecutorOpportunity && c.justified515sub10)
+CC-672.16-1.1	c.boardOrder672121 && c.completeFindings && !c.disposition67254c && !(c.custodyNecessaryOnEvidence || (c.medicalEvidenceCustodyDesirable && c.custodyConsent)) && !(c.otherMatterRequiresCustody || c.otherCodeCustody)
+CC-672.16-1.1-a	c.boardOrder672121 && c.disposition67254c
+CC-672.16-1.1-b	c.boardOrder672121 && (c.custodyNecessaryOnEvidence || (c.medicalEvidenceCustodyDesirable && c.custodyConsent))
+CC-672.16-1.1-c	c.boardOrder672121 && (c.otherMatterRequiresCustody || c.otherCodeCustody)
+CC-672.16-1.2	c.boardOrder672121 && c.disposition67254b && c.specifiedResidence
+CC-672.16-2	(c.evidence1a || c.evidence1p1b) && c.prosecutorAgreesWriting && c.accusedAgreesWriting
+CC-672.16-3	(c.detained515sub6 || c.detained522sub2) && c.noShowingUnjustified
+CC-672.17	c.courtOrderActive && c.charged && (c.sameOffence || c.includedOffence)
+CC-672.18	c.courtOrderActive && (c.accusedShowsCause || c.prosecutorShowsCause)
+CC-672.19	c.assessmentOrder && (c.directTreatment || c.directSubmission) && c.withoutConsent
+CC-672.191	(c.courtOrder || c.boardOrder) && c.assessmentComplete

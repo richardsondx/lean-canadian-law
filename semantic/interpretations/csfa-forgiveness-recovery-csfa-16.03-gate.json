@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-csfa-forgiveness-recovery-csfa-16.03-gate-v1",
+  "provision": "S-22.7 16.03",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:16.03",
+      "language": "en",
+      "text": "Financial assistance denied due to error16.03If the Minister is satisfied that a person was denied financial assistance to which the person would have been entitled as a result of an error made in the administration of this Act or the regulations, the Minister may take remedial action to place the person in the position that he or she would have been in under this Act had the error not been made.2008, c. 28, s. 109",
+      "sha256": "9b294e9053b0d0bd1f7359702681548d828d9746548f30d4ee9ecf9bb36ed8bb"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:16.03",
+      "language": "fr",
+      "text": "Refus d’aide financière en raison d’une erreur16.03S’il est convaincu qu’en raison d’une erreur commise dans le cadre de l’application de la présente loi ou des règlements une personne s’est vu refuser l’aide financière à laquelle elle aurait eu droit, le ministre peut prendre des mesures correctives pour la placer dans la situation où elle se retrouverait sous l’autorité de la présente loi s’il n’y avait pas eu erreur.2008, ch. 28, art. 109",
+      "sha256": "468da48883bd507faf9d7c7665464bed28c6feb680b14c2e574635a5e1b57552"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the Minister is satisfied that the person was denied financial assistance to which the person would have been entitled, as a result of an error made in the administration of this Act or the regulations",
+    "p2 = the remedial action is to place the person in the position the person would have been in under this Act had the error not been made",
+    "The additional typed condition uses the existing StudentLoanCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "If the Minister is satisfied that a person was denied financial assistance they would have been entitled to, because of an error in administering this Act or the regulations, the Minister may take remedial action to put the person in the position they would have been in under this Act had the error not been made.",
+    "formal_gate": "actor & p1 & p2 & invoked & typed",
+    "scope": "csfa-forgiveness-recovery 16.03 (CSFA-16.03). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

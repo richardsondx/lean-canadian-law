@@ -1,0 +1,32 @@
+# English thresholds only. French differences reserved.
+CC-672.5-1	(c.court || c.board) && (c.makeDisposition || c.reviewDisposition) && c.hearingHeld
+CC-672.5-2	c.informalityAppropriate
+CC-672.5-3	c.application && (c.dispositionProvinceAG || (c.interprovincialTransfer && c.sendingProvinceAG))
+CC-672.5-4	c.substantialInterest && c.forumJusticeFinding
+CC-672.5-5	(c.court || c.board) && (c.makeDisposition || c.reviewDisposition) && c.hearingScheduled && ((c.prescribedTime && c.prescribedManner) || (c.rulesTime && c.rulesManner))
+CC-672.5-5.1	c.victimRequestsNotice
+CC-672.5-5.2	(c.discharge67254a || c.discharge67254b) && c.victimRequestsNotice
+CC-672.5-6	c.exclusionBestInterests && c.notContraryPublicInterest
+CC-672.5-8-a	c.unrepresented && c.unfit
+CC-672.5-8-b	c.unrepresented && c.justiceRequiresAssignment
+CC-672.5-8.1	c.assignedSub8 && c.noProvincialAid && c.unableToPayRelevantPortion
+CC-672.5-8.2	c.feesDispute || c.disbursementsDispute
+CC-672.5-8.2-TAX	(c.feesDispute || c.disbursementsDispute) && (c.agApplies || c.counselApplies)
+CC-672.5-10-b-i	c.accusedInterrupts && c.continuationInfeasible
+CC-672.5-10-b-ii	c.likelyDangerOtherLife || c.likelyDangerOtherSafety || c.seriousTreatmentImpairment || c.seriousRecoveryImpairment
+CC-672.5-10-b-iii	c.subiiGrounds && (c.hearEvidence || c.oralSubmissions || c.writtenSubmissions || c.crossExamine)
+CC-672.5-11-REPORT	c.partyApplies && c.writtenAssessment && (c.submittedCourt || c.submittedBoard)
+CC-672.5-13	c.accusedConsentsVideo
+CC-672.5-13.01	c.forumFindsCompellingCircumstances
+CC-672.5-13.02	c.videoNotReadilyAvailable && c.audioEffectiveWithoutSight
+CC-672.5-13.03	c.consideringOrderSub13p01
+CC-672.5-13.04	c.decidesOrderSub13p01
+CC-672.5-13.1	(c.adjournmentNeededForRelevantInfo && (c.makeDisposition || c.reviewDisposition)) || c.otherSufficientReason
+CC-672.5-13.2	(c.court || c.board) && c.assessmentReceived
+CC-672.5-13.2-NOTICE	c.changeSinceDispositionOrReview && (c.possibleAbsoluteDischarge || c.possibleConditionalDischarge)
+CC-672.5-13.3	c.boardRefersHighRisk && c.review67284sub1
+CC-672.5-14-FORM	c.statementPreparedSub14
+CC-672.5-15	c.statementFiledSub14 && c.ncr
+CC-672.5-15.1	c.victimRequestsPresentation && c.statementPreparedSub14 && c.statementFiledSub14
+CC-672.5-15.2	c.ncr && c.noDisposition67245 && c.noDisposition67247 && c.noDisposition67264
+CC-672.5-15.3	(c.prosecutorApplies || c.victimApplies || c.ownMotion) && c.satisfiedNoJusticeInterference

@@ -1,0 +1,19 @@
+# The one-year anniversary, limitation expiry, observation and notice times share a chronology. The caller supplies the calendar anniversary.
+CC-715.38-1	c.prosecutorAppliesToCourt && c.courtSatisfiedContinuingCompliance71537sub6
+CC-715.39-1	c.prosecutorAppliesForTermination && c.courtSatisfiedOrganizationBreachedTerm
+CC-715.39-2	c.terminationOrder71539
+CC-715.39-3	c.terminationOrder71539 && c.deadlinesKnown && (c.noNotice || (c.noticeGiven && decide (c.noticeMinutes > min c.oneYearAnniversaryMinutes c.limitationExpiryMinutes))) && decide (c.nowMinutes > min c.oneYearAnniversaryMinutes c.limitationExpiryMinutes)
+CC-715.4-1	c.prosecutorAppliesForDeclaration && c.courtSatisfiedOrganizationComplied
+CC-715.4-2A	c.complianceDeclaration7154
+CC-715.4-2B	c.complianceDeclaration7154
+CC-715.4-2C	c.complianceDeclaration7154 && c.proceedingAgainstOrganization && c.coveredOffence
+CC-715.41-1A	c.appliedAfterDeadline71534p && c.asSoonAsPracticable
+CC-715.41-1B	c.prosecutorApplied71541
+CC-715.42-2	c.courtSatisfiedNonPublicationNecessaryForJustice
+CC-715.42-3	c.consideringNonPublicationForJustice
+CC-715.42-4	(c.courtWithholdsAgreementInWholeOrPart || c.courtWithholdsOrderInWholeOrPart || c.courtWithholdsReasonsInWholeOrPart)
+CC-715.42-5A	c.personAppliesForReview71542sub2
+CC-715.42-5B	c.personAppliesForReview71542sub2 && c.courtReviews && c.courtSatisfiedNoLongerNecessaryForJustice
+CC-715.43-1	c.justiceMinisterRecommendsRegulations
+CC-715.43-2	c.justiceMinisterRecommendsOrder
+CC-715.43-3	c.offenceDeletedByOrder && c.notice71533ToOrganizationForOffence && c.noticeBeforeEffectiveDate

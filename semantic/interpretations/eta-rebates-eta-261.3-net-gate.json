@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-eta-rebates-eta-261.3-net-gate-v1",
+  "provision": "E-15 261.3(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:261.3",
+      "language": "en",
+      "text": "Rebate in respect of intangible personal property or services supplied in a participating province261.3(1)If a person that is resident in Canada is the recipient of a supply made in a participating province of intangible personal property or a service that is acquired by the person for consumption, use or supply in whole or in part outside the participating province and if prescribed conditions are satisfied, the Minister shall, subject to section 261.4, pay a rebate to the person equal to the amount determined in prescribed manner.(2)[Repealed, 2012, c. 31, s. 89][NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1997, c. 10, s. 229; 2009, c. 32, s. 33; 2012, c. 31, s. 89",
+      "sha256": "ca1e8be40f6830e2bffb83f10f2e2d42ac8e0c09c7e2230345b8e511c506e36e"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:261.3",
+      "language": "fr",
+      "text": "Remboursement pour bien meuble incorporel ou service fourni dans une province participante261.3(1)Si une personne résidant au Canada est l’acquéreur de la fourniture, effectuée dans une province participante, d’un bien meuble incorporel ou d’un service qu’elle acquiert pour consommation, utilisation ou fourniture en tout ou en partie à l’extérieur de cette province et que les conditions prévues par règlement sont réunies, le ministre lui rembourse, sous réserve de l’article 261.4, un montant égal au montant déterminé selon les modalités réglementaires.(2)[Abrogé, 2012, ch. 31, art. 89][NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1997, ch. 10, art. 229; 2009, ch. 32, art. 33; 2012, ch. 31, art. 89",
+      "sha256": "9be9d743a60bf8c280d993f552dd69f45c22790198ba5e86cafa3d48460ff3d5"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = A Canadian resident receives a supply in a participating province of intangible personal property or a service acquired for consumption, use or supply wholly or partly outside that province.",
+    "p2 = SOR/2010-151 s.20 requires tax under 165(2) to become payable on consideration and at least 10% use, consumption or supply elsewhere than in participating provinces with an equal or higher rate at that time. Under s.21 subtract from that tax the sum of the provincial components: zero for a specified item in that province, otherwise hypothetical tax at the lower of that province's rate and the supply province's rate, times the share of use, consumption or supply there."
+  ],
+  "readings": {
+    "encoded_statement": "Under SOR/2010-151 s.21 subtract the total of the province-specific comparison taxes times their use percentages from the tax under s.20(a).",
+    "formal_gate": "actor & p1 & p2 & candidate",
+    "scope": "eta-rebates 261.3(1) (ETA-261.3-NET). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

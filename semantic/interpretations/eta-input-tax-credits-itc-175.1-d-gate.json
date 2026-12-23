@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-eta-input-tax-credits-itc-175.1-d-gate-v1",
+  "provision": "E-15 175.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:175.1",
+      "language": "en",
+      "text": "Warrantee reimbursement175.1Where(a)the beneficiary of a warranty (other than an insurance policy) in respect of the quality, fitness or performance of tangible property acquires or imports property or a service or brings it into a participating province and tax is payable by the beneficiary in respect of the acquisition, importation or bringing in, and(b)a registrant pays to the beneficiary, under the terms of the warranty, an amount as a reimbursement in respect of the property or service and therewith provides written indication that a portion of the amount is on account of tax,the following rules apply:(c)the registrant may claim an input tax credit, for the reporting period of the registrant in which the reimbursement is paid, equal to the amount (referred to in this section as the “tax reimbursed”) determined by the formulaA × B/CwhereAis the tax payable by the beneficiary,Bis the amount of the reimbursement, andCis the cost to the beneficiary of the property or service, and(d)where the beneficiary is a registrant who was entitled to claim an input tax credit, or a rebate under Division VI, in respect of the property or service, the beneficiary is deemed, for the purposes of this Part, to have made a taxable supply and to have collected, at the time the reimbursement is paid, tax in respect of the supply equal to the amount determined by the formulaA × B/CwhereAis the tax reimbursed,Bis the total of the input tax credits and rebates under Division VI that the beneficiary was entitled to claim in respect of the property or service, andCis the tax payable by the beneficiary in respect of the supply to, or importation by, the beneficiary of the property or service.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1997, c. 10, ss. 24, 168",
+      "sha256": "ffbdfccf15c219bdd748bf0a8c5070fc85ae32e75117437402ceae6e8198971d"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:175.1",
+      "language": "fr",
+      "text": "Remboursement du bénéficiaire d’une garantie175.1Dans le cas où le bénéficiaire d’une garantie, sauf une police d’assurance, portant sur la qualité, le bon état ou le bon fonctionnement d’un bien corporel acquiert ou importe un bien ou un service, ou le transfère dans une province participante, est tenu de payer la taxe relative à l’acquisition, à l’importation ou au transfert et obtient d’un inscrit, selon les termes de la garantie, un remboursement relatif au bien ou au service accompagné d’un écrit portant qu’une partie du montant remboursé représente un montant de taxe, les règles suivantes s’appliquent :a)l’inscrit peut demander, pour sa période de déclaration qui comprend le moment du remboursement, un crédit de taxe sur les intrants égal au résultat du calcul suivant :A × B/Coù :Areprésente la taxe payable par le bénéficiaire,Ble montant du remboursement,Cle coût du bien ou du service pour le bénéficiaire;b)pour l’application de la présente partie, le bénéficiaire est réputé, s’il est un inscrit qui peut demander un crédit de taxe sur les intrants, ou un remboursement en vertu de la section VI, relativement au bien ou au service, avoir effectué une fourniture taxable et avoir perçu, au moment du remboursement, la taxe relative à la fourniture, calculée selon la formule suivante :A × B/Coù :Areprésente le résultat du calcul prévu à l’alinéa a),Ble total des crédits de taxe sur les intrants et des remboursements visés à la section VI qu’il pouvait demander relativement au bien ou au service,Cla taxe payable par lui relativement à la fourniture ou à l’importation.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1997, ch. 10, art. 24 et 168",
+      "sha256": "a414392d33eabb85ccef5f06c45511354dc97ba9db29dee769ab2a0e69b02523"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = beneficiary is a registrant entitled to claim an ITC or Division VI rebate on the property/service",
+    "p2 = prose-only formula: A × B / C has variable divisor C",
+    "The additional typed condition uses the existing EtaItcEnv evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Under paragraph 175.1(d) (FR: para. (b)), where the warranty beneficiary reimbursed under s. 175.1 is a registrant who was entitled to claim an ITC or Division VI rebate on the property or service, the beneficiary is deemed for Part IX to have made a taxable supply and collected tax at the reimbursement time equal to A × B / C, where A is the tax reimbursed under (c), B is the total ITCs and Division VI rebates the beneficiary was entitled to claim, and C is the tax payable by the beneficiary. Note: prose-only formula because Expr does not divide by variable C.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "eta-input-tax-credits 175.1 (ITC-175.1-D). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

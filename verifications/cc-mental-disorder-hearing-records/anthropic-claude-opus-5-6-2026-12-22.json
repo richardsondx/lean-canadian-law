@@ -1,0 +1,1240 @@
+{
+  "runHeader": {
+    "block": "cc-mental-disorder-hearing-records",
+    "title": "Disposition information and hearing records",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 16 December second-reading verification ('Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-1ef89170",
+    "rulesExportSha256": "2fa71d27b251111cdfc1e715a0f62461dff7b7a2c2cd21c437352c79098717cc",
+    "packet": "results/cc-mental-disorder-hearing-records-rules.json; ss. 672.51 to 672.53 EN/FR and the s. 672.1 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and Part XX.1 definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the mechanical output and each other.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-mental-disorder-hearing-records: 22 rules {'definition': 1, 'duty': 8, 'permission': 6, 'prohibition': 5, 'saving': 2}; 7 edges with 4 internal; 78 definition links; 37 prose conditions; 8 combination theorems, 8 Lean golden checks all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcMentalDisorderHearingRecords succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 22 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 150,
+    "contestable": 13,
+    "missing": 13
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-672.51-1",
+      "provision": "672.51(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'disposition information means' / « s’entend de » is a definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is the convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both limbs: 'all or part of an assessment report submitted to the court or Review Board' and 'any other written information', with the tests 'about the accused' and 'relevant to making or reviewing a disposition', and the scope 'In this section'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "One condition stated as a disjunction of the two limbs, so a conjunctive reading does no harm; the relevance and about-the-accused tests stay attached to the second limb as in English."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (1) states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The definition displaces nothing."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Assessment, court, Review Board, accused and disposition are all used in the text and all linked; none is surplus."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: EN 'any other written information'; FR « tout autre document écrit ». Written information before the forum will ordinarily be in a document; the rule records the wording and reserves disputes turning on it.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-2",
+      "provision": "672.51(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be made available' and 'shall provide a copy' are mandatory; French « leur en fait parvenir une copie » is the present indicative of obligation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The copy duty is placed on 'the court or Review Board'. The inspection clause is passive, but the same body holds the information."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both duties are kept (inspection and copy) and both recipients: 'each party and any counsel representing the accused'. The French recipient wording is recorded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Existence of disposition information and recipient status are the only triggers; 'Subject to this section' is carried by the edge and repeated in the second condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (2) states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The words 'Subject to this section' are quoted correctly and sit on the right provision. Reading A: a whole-section reference may carry one umbrella edge to 672.51, marked not encoded. Reading B: the withholding duties that actually limit subsection (2), in subsections (3) and (5) ('shall withhold some or all of the disposition information from an accused'; 'shall withhold disposition information from a party other than the accused'), are encoded in this block, so each needs its own subjectTo edge; as drawn, the graph does not connect the duty to its exceptions."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision gives the information to 'any counsel representing the accused', and counsel is a section 2 defined term with an encoded record. Add CC-2-COUNSEL (cc-jury-qualifications-empanelling). The statement's remark that the definition 'remains external' does not replace the link. The five links present are right."
+        }
+      },
+      "patterns": [
+        18,
+        53
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'each party'; FR « des autres parties et de l’avocat qui, le cas échéant, représente l’accusé ». Read alone, « autres parties » could leave someone out, but subsection (3) (« ne pas les communiquer à l’accusé ») presupposes that the accused is otherwise a recipient, so the shared meaning is every party. The rule records and reserves the difference.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "statement: subsection (3) in both languages is internal context that points to 'each party' including the accused; the reservation in the statement is cautious rather than wrong."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-3",
+      "provision": "672.51(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall withhold' / « est tenu de retenir » is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court or Review Board' is the named actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "All operative phrases are present, but the French risk threshold is not recorded. EN 'would be likely to endanger the life or safety of another person'; FR « risquerait de mettre en danger la vie ou la sécurité d’un tiers ». Reading A: « risquerait de » is the ordinary French counterpart of 'would be likely to', so nothing is missing. Reading B: it can be met by a risk short of likelihood, and the difference should be noted as the block does for other wording differences."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Keeps the satisfaction test, its double basis ('that information and the evidence or report of the medical practitioner') and the two alternative harms joined by 'or'. The threshold wording point is recorded once, under statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (3) states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (3) contains no override words. The 'Subject to this section' words sit in (2) and the 'Notwithstanding' words in (4), where those edges belong."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition information, court, Review Board, accused, medical practitioner and assessment are all used and linked."
+        }
+      },
+      "patterns": [
+        65
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'would be likely to endanger'; FR « risquerait de mettre en danger ». The common meaning is the narrower, likelihood; the second limb agrees ('would seriously impair' / « nuirait sérieusement »). EN 'some or all' is not repeated in French, but the definition already covers « la totalité ou d’une partie » of the report.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-4",
+      "provision": "672.51(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may release' / « peut communiquer » is permissive."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court or Review Board' is the named actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries 'some or all', the recipient (the accused), the opinion standard and 'essential' in 'the interests of justice'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The single condition keeps 'essential' and ties it to the forum's own opinion ('in its opinion')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (4) states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Notwithstanding subsection (3)' is a notwithstanding edge to 672.51(3), which is a rule in this block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition information, court, Review Board and accused are the defined terms used, and all are linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'where the interests of justice make disclosure essential in its opinion' / « s’il est d’avis que cette communication est essentielle dans l’intérêt de la justice ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-5",
+      "provision": "672.51(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall withhold' / « est tenu de retenir » is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court or Review Board' is the named actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the class 'a party other than the accused or an Attorney General' and both parts of the test, joined by 'and'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Recipient class and the two-part opinion are both recorded; 'not necessary to the proceeding and may be prejudicial to the accused' stays cumulative."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subsection (5) states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (5)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Party, accused, court, Review Board, disposition information and Attorney General (CC-2-AG) are used and linked. The s. 672.1(2) reference rule does not list s. 672.51, so its absence is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'may be prejudicial' / « pourrait causer un préjudice »; 'an Attorney General' / « le procureur général » cover the same office for this purpose.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-6-a",
+      "provision": "672.51(6)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall exclude' / « exclut » is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'A court or Review Board that withholds disposition information' is the actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the withholding trigger under (3) or (5), the person excluded and the time limit of paragraph a: 'the oral presentation of that disposition information'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau trigger ('pursuant to subsection (3) or (5)') is inherited and the branch's own period is recorded; nothing from the other paragraph leaks in."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override words; 'pursuant to' subsections (3) and (5) is a cross-reference."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition information, court, Review Board, accused and party are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « la présentation orale de ces renseignements ». The chapeau trigger matches (« n’ont pas été communiqués ... en conformité avec les paragraphes (3) ou (5) »).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-6-b",
+      "provision": "672.51(6)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall exclude' / « exclut » is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'A court or Review Board that withholds disposition information' is the actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the withholding trigger under (3) or (5), the person excluded and the time limit of paragraph b: 'the questioning by the court or Review Board or the cross-examination of any person concerning that disposition information'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau trigger ('pursuant to subsection (3) or (5)') is inherited and the branch's own period is recorded; nothing from the other paragraph leaks in."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override words; 'pursuant to' subsections (3) and (5) is a cross-reference."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition information, court, Review Board, accused and party are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « l’interrogatoire fait par le tribunal ou la commission ou le contre-interrogatoire d’une personne à l’égard de leur contenu ». The chapeau trigger matches (« n’ont pas été communiqués ... en conformité avec les paragraphes (3) ou (5) »).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-7-a",
+      "provision": "672.51(7)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'No disposition information shall be made available' / « ne peuvent être communiqués » is a prohibition."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text is passive and names no actor: 'No disposition information shall be made available for inspection or disclosed'; « Les renseignements décisionnels ne peuvent être communiqués ». Reading A: the gloss simply means whoever would make the material available or disclose it, so it covers everyone. Reading B: 'the person responsible for' suggests an official custodian and leaves out, for example, a party who received a copy under subsection (2) and passes it on. An actor such as 'any person' would avoid the narrowing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers inspection and disclosure, the nonparty recipient, and the withholding trigger; the cross-reference to subsection (9) is correct."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Nonparty status and prior withholding 'from the accused or any other party pursuant to subsection (3) or (5)' are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty is right: the displacing words are in subsection (9), and that rule carries the edge."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Adjudicated: the text says “disclosed to any person who is not a party to the proceedings”, and s. 2 'person' (CC-2-PERSON, encoded) includes an organization, which can receive or be refused this material. Classed the same way as the sibling rules of s. 672.51. The other links are right."
+        }
+      },
+      "patterns": [
+        18,
+        114
+      ],
+      "bilingualPass": "agree: paragraph (a) and the chapeau match (« une autre personne qui n’est pas partie aux procédures »).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-7-b",
+      "provision": "672.51(7)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Same prohibitory chapeau as paragraph (a)."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text is passive and names no actor: 'No disposition information shall be made available for inspection or disclosed'; « Les renseignements décisionnels ne peuvent être communiqués ». Reading A: the gloss simply means whoever would make the material available or disclose it, so it covers everyone. Reading B: 'the person responsible for' suggests an official custodian and leaves out, for example, a party who received a copy under subsection (2) and passes it on. An actor such as 'any person' would avoid the narrowing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the opinion standard, 'seriously prejudicial', the precedence test and 'in the circumstances', and records how the French frames the balance."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Nonparty status and both cumulative parts of the opinion are recorded; the pointer to the bilingual wording is explained in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty is right: the displacing words are in subsection (9), and that rule carries the edge."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Adjudicated: the text says “disclosed to any person who is not a party to the proceedings”, and s. 2 'person' (CC-2-PERSON, encoded) includes an organization, which can receive or be refused this material. Classed the same way as the sibling rules of s. 672.51. The other links are right."
+        }
+      },
+      "patterns": [
+        18,
+        114
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'protection of the accused takes precedence over the public interest in disclosure'; FR « ce préjudice l’emporte sur l’intérêt public à la communication de tout le dossier ». Both weigh harm to the accused against openness; the French names the whole record. The rule records the difference.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-8",
+      "provision": "672.51(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'No part of the record ... shall be made available' / « ne peut être remise » is a prohibition."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text is passive and names no actor: 'No part of the record of the proceedings'; « ne peut être remise ni à l’accusé ni à toute autre personne ». Reading A: the gloss simply means whoever would make the material available or disclose it, so it covers everyone. Reading B: 'the person responsible for' suggests an official custodian and leaves out, for example, a party who received a copy under subsection (2) and passes it on. An actor such as 'any person' would avoid the narrowing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Identifies the record segment, both barred recipients and the two subparagraphs, and records that the French also bars handing over the segment and communicating its contents."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Exclusion under 672.5(10)(b)(ii) or (iii) and the recipient class are both recorded; subparagraph (i) is rightly left out."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than cross-references, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Empty is right: subsection (9) holds the displacing words and carries the edge."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Adjudicated: the text says “to any person who is not a party to the proceedings”, and s. 2 'person' (CC-2-PERSON, encoded) includes an organization, which can receive or be refused this material. Classed the same way as the sibling rules of s. 672.51. The other links are right."
+        }
+      },
+      "patterns": [
+        18,
+        114
+      ],
+      "bilingualPass": "diverge-escalate: EN bars only that the segment be 'made available for inspection'; FR bars that it be « remise » and adds « son contenu ne peut leur être communiqué ». Telling the accused what was said is caught by the French words but not clearly by the English. The rule records and reserves this.",
+      "gapCalls": [
+        {
+          "what": "The grounds of exclusion in s. 672.5(10)(b)(ii) and (iii)",
+          "where": "cc-mental-disorder-hearing-procedure (CC-672.5-10-b-ii, CC-672.5-10-b-iii)",
+          "limits": "statement and conditions: the trigger is carried by cross-reference only"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does subsection (8) bar oral or summary communication of what happened during the exclusion, or only access to the record itself?",
+          "readingA": "Access to the record only: 'shall be made available for inspection'.",
+          "readingB": "The contents too: « son contenu ne peut leur être communiqué ».",
+          "turnsOn": "Whether describing the excluded evidence to the accused or a nonparty, without showing the record, breaches the prohibition."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-9",
+      "provision": "672.51(9)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may make ... available' / « peut ... mettre » is permissive."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court or Review Board' is the named actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The operative chapeau is right, but the last two sentences are interpretation, not text: 'Exclusion alone does not bring the whole record segment within that subject.' Reading A: the power's object is only 'any disposition information, or a copy of it', which supports the caution. Reading B: the opening 'Notwithstanding subsections (7) and (8)' and the paragraph (c) reference to 'any part of the record of proceedings referred to in subsection (8)' suggest that record segments can be released under this power. The statement takes reading A without marking the question as open."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Request ('on request' / « sur demande ») and qualification under one of the alternatives (a), (b) or (c) are recorded, with the class-of-persons wording."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The chapeau states no number, so the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null is right: the provision computes nothing."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Notwithstanding subsections (7) and (8)' yields edges to 672.51(7)(a), 672.51(7)(b) and 672.51(8), all rules in this block, so targetEncoded true is right on each. Direction is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Adjudicated: the text says “available on request to any person or member of a class of persons”, and s. 2 'person' (CC-2-PERSON, encoded) includes an organization, which can receive or be refused this material. Classed the same way as the sibling rules of s. 672.51. The other links are right."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree on the chapeau: 'any disposition information, or a copy of it' / « des renseignements décisionnels ou une copie de ceux-ci ». Both languages also open by displacing subsection (8) (« Par dérogation aux paragraphes (7) et (8) »).",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the subsection (9) power reach a record segment protected by subsection (8), or only disposition information?",
+          "readingA": "Only disposition information: 'may make any disposition information, or a copy of it, available on request'.",
+          "readingB": "Record segments too: 'Notwithstanding subsections (7) and (8)', with paragraph (c) guarding against passing on 'any part of the record of proceedings referred to in subsection (8)'.",
+          "turnsOn": "Whether a researcher or a person authorized by the accused can obtain the transcript of the part of the hearing from which the accused was excluded."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-9-a",
+      "provision": "672.51(9)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary release: \"may make any disposition information, or a copy of it, available\" / \"peut, sur demande, mettre\". Permission fits \"something may be ... done, or allowed\" and matches the treatment of s. 672.51(4); power would also be defensible."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the court or Review Board may make\" / \"le tribunal ou la commission d’examen peut\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries request, person or member of a class, valid research or statistical interest, and the public-interest finding: \"where the court or Review Board is satisfied that disclosure is in the public interest\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three requirements are listed and are cumulative: \"available on request\", \"valid interest in the information for research or statistical purposes\", and the \"satisfied\" test. \"Requester\" stands in for the recipient, the ordinary reading of \"available on request to any person\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The chapeau governing paragraph (a) opens \"Notwithstanding subsections (7) and (8)\" / \"Par dérogation aux paragraphes (7) et (8)\", but this branch has no edge and its statement does not mention the override. Reading A: enough, because CC-672.51-9 carries the chapeau and its three edges. Reading B: the operative permission is this branch, so it needs the notwithstanding edges to 672.51(7)(a), 672.51(7)(b) and 672.51(8) itself (pattern 49)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Disposition information, court and Review Board are linked. The recipient is \"any person or member of a class of persons\" / \"des personnes ou catégories de personnes\"; person is an encoded s. 2 term that includes an organization, which matters for research bodies. Link CC-2-PERSON."
+        }
+      },
+      "patterns": [
+        18,
+        49
+      ],
+      "bilingualPass": "agree: \"possèdent un intérêt valable du point de vue de la recherche ou des statistiques, à la condition que le tribunal ou la commission soit convaincu que cette communication est d’intérêt public\" states the same two tests. English \"member of a class of persons\" and French \"catégories de personnes\" differ only in form.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-9-b",
+      "provision": "672.51(9)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary release: \"may make any disposition information, or a copy of it, available\". Permission is a fair class; power would also be defensible."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the court or Review Board may make\" / \"le tribunal ou la commission d’examen peut\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks \"that has a valid interest in the information for the purposes of the proper administration of justice\" and rightly adds no public-interest finding, which belongs to paragraph (a)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Request and valid interest are both listed; paragraph (b) has no other test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The chapeau governing paragraph (b) opens \"Notwithstanding subsections (7) and (8)\" / \"Par dérogation aux paragraphes (7) et (8)\", but this branch has no edge. Reading A: CC-672.51-9 carries the edges for all branches. Reading B: this operative branch needs its own notwithstanding edges to 672.51(7)(a), 672.51(7)(b) and 672.51(8) (pattern 49)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Disposition information, court and Review Board are linked. The recipient is \"any person or member of a class of persons\" / \"des personnes ou catégories de personnes\"; the encoded s. 2 definition of person (includes Her Majesty and an organization) decides whether a public body qualifies. Link CC-2-PERSON."
+        }
+      },
+      "patterns": [
+        18,
+        49
+      ],
+      "bilingualPass": "diverge-shared-meaning: English says \"the proper administration of justice\", French \"l’administration de la justice\" without an equivalent of proper. A valid interest (\"intérêt valable\") in the administration of justice carries the same sense, so the result does not change.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-9-c",
+      "provision": "672.51(9)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary release: \"may make any disposition information, or a copy of it, available\". Permission is a fair class; power would also be defensible."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the court or Review Board may make\". The accused’s request or authorization is a condition, not the norm-bearer’s act."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries inspection, request or written authorization, both alternatives of the satisfaction test, and the subsection (3) and (8) material. The French placement of writing (\"autorisées par écrit\") is stated and reserved. \"A person\" shortens \"any person or member of a class of persons\" without excluding anyone."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Request, the accused’s request or authorization, and the disjunctive satisfaction test (\"or that the reasons for withholding that information from the accused no longer exist\") are kept in the right and/or structure."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The chapeau governing paragraph (c) opens \"Notwithstanding subsections (7) and (8)\" / \"Par dérogation aux paragraphes (7) et (8)\", but this branch has no edge. Reading A: CC-672.51-9 carries the edges for all branches. Reading B: this operative branch needs its own notwithstanding edges to 672.51(7)(a), 672.51(7)(b) and 672.51(8) (pattern 49)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Disposition information, court, Review Board and accused are linked. The recipient is \"any person or member of a class of persons\", later \"the person will not disclose\"; person is an encoded s. 2 term that includes an organization. Link CC-2-PERSON."
+        }
+      },
+      "patterns": [
+        18,
+        49
+      ],
+      "bilingualPass": "diverge-escalate: English \"that the accused requests or authorizes in writing to inspect it\" can attach writing to both verbs; French \"y sont autorisées par écrit par l’accusé ou à l’intention de qui celui-ci fait une demande en ce sens\" attaches it to authorization only. The rule marks and reserves this. Also, English tests whether \"the person will not disclose or give to the accused a copy\"; French uses the passive \"ne seront pas communiqués à celui-ci\", without naming who communicates. That second difference is minor.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Must a request by the accused under s. 672.51(9)(c) be in writing?",
+          "readingA": "Yes: \"requests or authorizes in writing\" lets \"in writing\" govern both verbs.",
+          "readingB": "No: \"autorisées par écrit par l’accusé ou à l’intention de qui celui-ci fait une demande en ce sens\" ties writing to authorization only.",
+          "turnsOn": "Whether an oral request by the accused opens paragraph (c). Already marked as reserved in the rule."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-10",
+      "provision": "672.51(10)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may disclose it for research or statistical purposes\" / \"peuvent les communiquer\": permission with a limit built in."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"A person to whom the court or Review Board makes disposition information available under paragraph (9)(a)\" is the recipient named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "\"only in a form and manner that could not\" is the correct equivalent of \"but not in any form or manner that could reasonably be expected to identify any person to whom it relates\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Source of access under (9)(a), purpose and non-identification are all listed; the negation is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection has no override words. The \"but not\" limit is carried in the statement and conditions."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Disposition information, court and Review Board are linked. The permission belongs to \"A person to whom the court or Review Board makes disposition information available\" / \"Les personnes qui\"; person is an encoded s. 2 term that includes an organization, so a research body is covered. Link CC-2-PERSON."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"aux fins mentionnées à cet alinéa, mais non sous une forme normalement susceptible de permettre l’identification des personnes concernées\" gives the same purpose and identification limit. \"Normalement susceptible\" and \"could reasonably be expected\" share one meaning.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-11-a",
+      "provision": "672.51(11)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"No person shall publish\" / \"Il est interdit de publier\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"No person\" is universal; \"any person\" is right."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English is accurately paraphrased, but the bilingual difference is not marked, although this block marks others. Reading A: \"transmit in any way\" covers private transmission. Reading B: French \"publier ou de diffuser de quelque façon que ce soit\" is limited to publication or dissemination. The statement silently follows the English (patterns 65 and 76)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is that the material is \"prohibited from being disclosed pursuant to subsection (7)\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection has no override words; the reference to subsection (7) identifies the material and displaces nothing."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The regulated class is \"No person\"; person is an encoded s. 2 term that includes an organization, so it fixes that media and other organizations are bound. Link CC-2-PERSON. (French \"Il est interdit\" is impersonal and equally general.) Disposition information is correctly linked."
+        }
+      },
+      "patterns": [
+        18,
+        65,
+        76
+      ],
+      "bilingualPass": "diverge-escalate: English forbids to \"publish in any document or broadcast or transmit in any way\"; French says \"Il est interdit de publier ou de diffuser de quelque façon que ce soit\". \"Transmit\" can cover a private sending that \"diffuser\" may not. The rule does not record it. Paragraph (a) itself agrees: \"qui ne peuvent être communiqués en application du paragraphe (7)\".",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 672.51(11) reach a private, non-public transmission of the protected material?",
+          "readingA": "Yes: \"broadcast or transmit in any way\" covers any sending, including to one recipient.",
+          "readingB": "Not clearly: \"publier ou de diffuser de quelque façon que ce soit\" describes publication or dissemination and has no separate word for transmission.",
+          "turnsOn": "Whether sending the material privately to one person breaches the prohibition. The rule does not mark the difference."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-11-b",
+      "provision": "672.51(11)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"No person shall publish\" / \"Il est interdit de publier\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"No person\" is universal; \"any person\" is right."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English is accurately paraphrased, but the bilingual difference is not marked, although this block marks others. Reading A: \"transmit in any way\" covers private transmission. Reading B: French \"publier ou de diffuser de quelque façon que ce soit\" is limited to publication or dissemination. The statement silently follows the English (patterns 65 and 76)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is that the record part is one \"in respect of which the accused was excluded pursuant to subparagraph 672.5(10)(b)(ii) or (iii)\". Both subparagraphs are named and (i) is rightly left out."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection has no override words; the reference to s. 672.5(10)(b) identifies the material."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The regulated class is \"No person\"; person is an encoded s. 2 term that includes an organization, so it fixes that media and other organizations are bound. Link CC-2-PERSON. (French \"Il est interdit\" is impersonal and equally general.) Accused is correctly linked. Paragraph (b) does not use disposition information, so that link is rightly absent."
+        }
+      },
+      "patterns": [
+        18,
+        65,
+        76
+      ],
+      "bilingualPass": "diverge-escalate: English forbids to \"publish in any document or broadcast or transmit in any way\"; French says \"Il est interdit de publier ou de diffuser de quelque façon que ce soit\". \"Transmit\" can cover a private sending that \"diffuser\" may not. The rule does not record it. Paragraph (b) itself agrees: \"la partie du procès-verbal qui concerne la partie de l’audience durant laquelle l’accusé avait été exclu\".",
+      "gapCalls": [
+        {
+          "what": "Grounds for exclusion under s. 672.5(10)(b)(ii) and (iii)",
+          "where": "s. 672.5(10), outside this block",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 672.51(11) reach a private, non-public transmission of the protected material?",
+          "readingA": "Yes: \"broadcast or transmit in any way\" covers any sending, including to one recipient.",
+          "readingB": "Not clearly: \"publier ou de diffuser de quelque façon que ce soit\" describes publication or dissemination and has no separate word for transmission.",
+          "turnsOn": "Whether sending the material privately to one person breaches the prohibition. The rule does not mark the difference."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.51-12",
+      "provision": "672.51(12)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"nothing in this section limits the powers that a court may exercise apart from this section\" preserves powers, which is a saving."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The powers preserved are those of \"a court\" / \"un tribunal\"; the Review Board is rightly left out."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both the preservation and its limit, \"Except as otherwise provided in this section\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The saving has no factual trigger. Its one limit, \"Except as otherwise provided in this section\", gives way to other provisions, so it is judged under overrides; the statement also carries it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: the exception edge names the preserved powers but quotes “Except as otherwise provided in this section”. Reading A: docs/rule-shape.md has a saving carry an exception edge naming the preserved power, and other savings quote their own limiting clause this way. Reading B: the words that preserve the powers are “nothing in this section limits the powers that a court may exercise apart from this section”; the opening words make the saving yield and belong in a separate subjectTo edge to 672.51. Classed the same way as CC-672.53."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court is linked and is the only defined term used."
+        }
+      },
+      "patterns": [
+        64,
+        75
+      ],
+      "bilingualPass": "agree: \"Sous réserve des autres dispositions du présent article, celui-ci ne porte pas atteinte aux pouvoirs qu’un tribunal peut exercer indépendamment de lui\" preserves the same powers with the same limit.",
+      "gapCalls": [
+        {
+          "what": "Which powers a court holds apart from s. 672.51",
+          "where": "other provisions and case law",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The quote covers only the opening exception words, not the preserving clause."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.52-1",
+      "provision": "672.52(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall cause a record ... to be kept, and include in the record\" / \"tient un procès-verbal\": duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"The court or Review Board\" / \"Le tribunal ou la commission d’examen\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both parts are carried: having the record kept and including \"any assessment report submitted\". \"Every\" is a fair equivalent of \"any\" here."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is the holding of its \"disposition hearings\"; that a report was submitted is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, disposition and assessment are the defined terms used, and all are linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"shall cause a record of the proceedings of its disposition hearings to be kept\", French \"tient un procès-verbal des audiences tenues à l’égard d’une décision\". The forum answers for the record either way. \"Est notamment versé\" only signals that other things may also go in.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.52-2",
+      "provision": "672.52(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"it shall send without delay\" / \"est tenu de faire parvenir sans délai\": duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"If a court holds a disposition hearing under subsection 672.45(1) ... it shall send\": the court that held the hearing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the timing (\"without delay\"), recipient (\"the Review Board that has jurisdiction in respect of the matter\"), originals or copies, the listed material, possession, and \"whether or not it makes a disposition\". The French difference on the record is stated and reserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Hearing under s. 672.45(1) and possession (\"if the transcript, document, information or exhibits are in its possession\") are both listed; possession is applied item by item, which is the sensible reading."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "\"without delay\" is not a number; no amount, period or count in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; \"whether or not it makes a disposition\" widens the duty and is in the statement."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board and disposition are the defined terms used, and all are linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-escalate: English lists \"a transcript of the hearing, any other document or information related to the hearing, and all exhibits filed with it\"; French lists \"le procès-verbal de l’audience et tout autre renseignement ou pièce s’y rapportant\". \"Procès-verbal\" is also the French for the \"record\" in subsection (1), so it need not mean a verbatim transcript. The rule marks and reserves this.",
+      "gapCalls": [
+        {
+          "what": "When a hearing is held under s. 672.45(1)",
+          "where": "s. 672.45, outside this block",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Must the court send a verbatim transcript it holds, or the record of the hearing?",
+          "readingA": "A transcript: \"a transcript of the hearing\".",
+          "readingB": "The record: \"le procès-verbal de l’audience\", the term used in s. 672.52(1) for the \"record of the proceedings\".",
+          "turnsOn": "Which document satisfies the first item of the duty. The remaining words (\"any other document or information\", \"tout autre renseignement ou pièce\") probably catch both. Already marked as reserved in the rule."
+        }
+      ],
+      "guidanceNotes": [
+        "The quote covers only the trigger, not the operative \"shall send\" clause."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.52-3",
+      "provision": "672.52(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall state its reasons\" and \"shall provide every party with a copy\": duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"The court or Review Board\" / \"Le tribunal ou la commission d’examen\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both parts: reasons stated \"in the record of the proceedings\", and a copy of \"the disposition and those reasons\" to \"every party\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The duty arises on \"making a disposition\"; no other condition is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, disposition and party are the defined terms used, and all are linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"inscrit ses motifs au procès-verbal et fait parvenir à toutes les parties un exemplaire de sa décision accompagnée des motifs\" states the same two duties.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.53",
+      "provision": "672.53",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"does not affect the validity of the hearing\" preserves validity against the effect of an irregularity: saving."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "No person bears the norm; \"the Act\" is acceptable."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement speaks of \"An irregularity connected with a disposition hearing\" and drops the qualifier in \"Any procedural irregularity\" / \"une irrégularité procédurale\". On its own it would save a hearing from substantive or jurisdictional defects as well. The condition keeps the word, so the fields disagree (patterns 42 and 122). The French reach (\"la validité des procédures\") is properly reserved."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the irregularity is listed. The carve-out \"unless it causes the accused substantial prejudice\" / \"Sauf en cas de préjudice sérieux porté à l’accusé\" is absent, so the conditions alone preserve validity in every case. The statement and edge do carry it, but docs/rule-shape.md puts carve-outs in the provision’s own text in conditions (pattern 35)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, period or count in the text; \"substantial\" is not a number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The target, validity of the hearing, is the right preserved status and targetEncoded false is right. Reading A: the quoted \"unless it causes the accused substantial prejudice\" is acceptable as the exception to that validity. Reading B: a saving edge should quote the preserving words, \"does not affect the validity of the hearing\", since the \"unless\" clause ends the protection rather than giving it (pattern 75)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition and accused are the defined terms used, and both are linked."
+        }
+      },
+      "patterns": [
+        35,
+        42,
+        75,
+        122
+      ],
+      "bilingualPass": "diverge-escalate: English covers an irregularity \"in relation to a disposition hearing\" and the \"validity of the hearing\"; French has no such limit, \"une irrégularité procédurale ne porte pas atteinte à la validité des procédures\". The rule marks and reserves this. \"Substantial prejudice\" and \"préjudice sérieux\" share one meaning.",
+      "gapCalls": [
+        {
+          "what": "What counts as substantial prejudice",
+          "where": "case law",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 672.53 protect only the disposition hearing, or the proceedings more broadly?",
+          "readingA": "Only the hearing: \"in relation to a disposition hearing does not affect the validity of the hearing\".",
+          "readingB": "The proceedings: \"ne porte pas atteinte à la validité des procédures\".",
+          "turnsOn": "Whether an irregularity outside the hearing itself is covered. Already marked as reserved in the rule."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

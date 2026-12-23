@@ -36,10 +36,10 @@ theorem rateCase1_mono_c {a c1 c2 : Amount} (h : ale c1 c2) :
   rw [rateCase1_unfold, rateCase1_unfold]
   exact add_mono_right h
 
-/-! ## 2. Case 2 (`CPP-113.1-11.08`): 4.75% + 1/2(A - 4.75%) + C -/
+/-! ## 2. Case 2 (`CPP-113.1-11.08`): 4.95% + 1/2(A - 4.95%) + C -/
 
 private theorem rateCase2_unfold (a c : Amount) :
-    rateCase2 a c = amountAdd (amountAdd ⟨475, 10000⟩ (amountMul ⟨1, 2⟩ (amountSub a ⟨475, 10000⟩))) c := rfl
+    rateCase2 a c = amountAdd (amountAdd ⟨495, 10000⟩ (amountMul ⟨1, 2⟩ (amountSub a ⟨495, 10000⟩))) c := rfl
 
 theorem rateCase2_mono_a {a1 a2 c : Amount} (h : ale a1 a2) :
     ale (rateCase2 a1 c) (rateCase2 a2 c) := by
@@ -51,16 +51,16 @@ theorem rateCase2_mono_c {a c1 c2 : Amount} (h : ale c1 c2) :
   rw [rateCase2_unfold, rateCase2_unfold]
   exact add_mono_right h
 
-/-! ## 3. Case 3 (`CPP-113.1-11.09(a)-(c)`): 1/6, 1/3, 1/2 phase-in above 4.75% -/
+/-! ## 3. Case 3 (`CPP-113.1-11.09(a)-(c)`): 1/6, 1/3, 1/2 phase-in above 4.95% -/
 
 private theorem rateCase3Y1_unfold (a c : Amount) :
-    rateCase3Y1 a c = amountAdd (amountAdd ⟨475, 10000⟩ (amountMul ⟨1, 6⟩ (amountSub a ⟨475, 10000⟩))) c := rfl
+    rateCase3Y1 a c = amountAdd (amountAdd ⟨495, 10000⟩ (amountMul ⟨1, 6⟩ (amountSub a ⟨495, 10000⟩))) c := rfl
 
 private theorem rateCase3Y2_unfold (a c : Amount) :
-    rateCase3Y2 a c = amountAdd (amountAdd ⟨475, 10000⟩ (amountMul ⟨1, 3⟩ (amountSub a ⟨475, 10000⟩))) c := rfl
+    rateCase3Y2 a c = amountAdd (amountAdd ⟨495, 10000⟩ (amountMul ⟨1, 3⟩ (amountSub a ⟨495, 10000⟩))) c := rfl
 
 private theorem rateCase3Y3_unfold (a c : Amount) :
-    rateCase3Y3 a c = amountAdd (amountAdd ⟨475, 10000⟩ (amountMul ⟨1, 2⟩ (amountSub a ⟨475, 10000⟩))) c := rfl
+    rateCase3Y3 a c = amountAdd (amountAdd ⟨495, 10000⟩ (amountMul ⟨1, 2⟩ (amountSub a ⟨495, 10000⟩))) c := rfl
 
 theorem rateCase3Y1_mono_a {a1 a2 c : Amount} (h : ale a1 a2) :
     ale (rateCase3Y1 a1 c) (rateCase3Y1 a2 c) := by

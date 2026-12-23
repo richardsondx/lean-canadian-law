@@ -1,0 +1,26 @@
+# Both conviction and prior inquiry for the shared organization branch. Use reasonably timely copy under 729(3).
+CC-727-1	c.convicted && c.priorEnhancementEligible && c.outsideThree && c.outsideFour && c.courtNotSatisfiedPrePleaNotice
+CC-727-2-ASK	c.convicted && c.priorEnhancementEligible && c.prosecutorApplies && c.courtSatisfiedPrePleaNotice
+CC-727-2-EVIDENCE	c.convicted && c.priorEnhancementEligible && c.prosecutorApplies && c.courtSatisfiedPrePleaNotice && c.noPriorAdmission
+CC-727-3-INQUIRE	c.summaryCourt && c.trial803Two && c.convicted
+CC-727-3-INCREASE	c.summaryCourt && c.trial803Two && c.convicted && c.previousConvictionProved
+CC-727-4-INQUIRE	c.trial623 && c.organization && c.noAppearance && c.noPlea && c.convicted
+CC-727-4-INCREASE	c.trial623 && c.organization && c.noAppearance && c.noPlea && c.convicted && c.previousConvictionProved && c.priorInquiry
+CC-727-5	c.person && c.under745B
+CC-728-VALID	c.singleSentence && c.indictment && decide (c.guiltyCount ≥ 2) && c.supportingCountExists
+CC-729-1-ADMIT	(c.probationBreachProsecution || c.conditionalSentenceBreachHearing) && (c.drugPossessionBan || c.drugUseBan) && c.apparentAnalystSignature && (c.analysed || c.examined) && c.resultGiven && c.reasonablePriorNoticeOfIntent && c.copyBeforeHearing && c.copyReasonablyTimely
+CC-729-1-PROOF	(c.probationBreachProsecution || c.conditionalSentenceBreachHearing) && (c.drugPossessionBan || c.drugUseBan) && c.apparentAnalystSignature && (c.analysed || c.examined) && c.resultGiven && c.reasonablePriorNoticeOfIntent && c.copyBeforeHearing && c.copyReasonablyTimely && c.noContraryEvidence
+CC-729-3	c.reasonablePriorNoticeOfIntent && c.copyBeforeHearing && c.copyReasonablyTimely
+CC-729-6	c.certificateAgainstParty && c.courtLeave
+CC-729.1-1-ADMIT	(c.probationBreachProsecution || c.conditionalSentenceBreachHearing) && c.abstinenceCondition && (c.drugs || c.alcohol || c.otherIntoxicant) && c.apparentAnalystSignature && c.bodilySampleAnalysed && c.resultGiven && c.reasonablePriorNoticeOfIntent && c.copyBeforeHearing
+CC-729.1-1-PROOF	(c.probationBreachProsecution || c.conditionalSentenceBreachHearing) && c.abstinenceCondition && (c.drugs || c.alcohol || c.otherIntoxicant) && c.apparentAnalystSignature && c.bodilySampleAnalysed && c.resultGiven && c.reasonablePriorNoticeOfIntent && c.copyBeforeHearing && c.noContraryEvidence
+CC-729.1-3	c.reasonablePriorNoticeOfIntent && c.copyBeforeHearing
+CC-729.1-4	c.certificateAgainstParty && c.courtLeave
+CC-729.2-1	c.offenceOnOrAfterJuly182026 && (c.convicted || (c.discharge730 && c.probationConditions)) && (c.sexualNature || c.sexualPurpose || c.harassmentRelated || c.traffickingRelated || c.intimatePartnerVictim) && c.protectedPersonsIdentified && (!c.contactException || c.necessaryConditionsSpecified)
+CC-729.2-2	c.courtOrder && c.under729TwoOne
+CC-729.2-3-APPEAR	(c.identifiedPersonApplies || c.prosecutorApplies) && c.jurisdictionUnderFour
+CC-729.2-3-VARY	(c.identifiedPersonApplies || c.prosecutorApplies) && c.jurisdictionUnderFour && c.partiesHeard && c.circumstancesChangedAfterConditions && c.courtFindsVariationDesirable
+CC-729.2-4A	c.orderUnderOne && (c.issuingCourt || (c.alternativeCourt && c.issuingCourtCannotAct))
+CC-729.2-4B	c.militaryOrder20373One && c.chiefMilitaryJudgeLacksJurisdiction
+CC-729.2-5A	c.orderUnder729TwoOne && c.breach && c.noLawfulExcuse && c.indictment
+CC-729.2-5B	c.orderUnder729TwoOne && c.breach && c.noLawfulExcuse && c.summary

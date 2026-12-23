@@ -1,0 +1,19 @@
+CC-715.55-1	(c.requested || c.ownInitiative) && c.prosecutorAttends && (c.allegedPersonAttends || c.offenderAttends) && c.assistingParticipantsIncluded
+CC-715.55-3	c.notConvenedByJudgeOrJustice && c.notCausedByJudgeOrJustice
+CC-715.55-4	c.localRulesSub3 && c.conferenceWithinScope
+CC-715.56-1	c.warning71547 || c.referral71547 || c.warning71548 || c.referral71548
+CC-715.57-1	c.policeOfficer && (c.warning71547 || c.referral71547)
+CC-715.58-1	c.forceResponsible || c.forceParticipates
+CC-715.58-2	c.record71558 && c.necessaryForOffenceInvestigation
+CC-715.58-3	c.insuranceCompany && c.investigatingClaim && (c.claimFromRecordedPersonOffence || c.claimFromRecordedPersonAllegedOffence)
+CC-715.59-1	c.departmentOrAgencyObtained && (c.allegedOffenceInvestigation || c.codeProceedings || c.fromAlternativeMeasures)
+CC-715.59-2	c.fromAlternativeMeasures && c.allegedOffender
+CC-715.6-1-A	(c.record71557 || c.record71558 || c.record71559) && c.proceedingsPurpose && (c.recordedPersonOffence || c.recordedPersonAllegedOffence)
+CC-715.6-1-B	(c.record71557 || c.record71558 || c.record71559) && ((c.investigating && (c.reasonableSuspicion || c.arrested || c.charged)) || c.relatedCaseAdministration)
+CC-715.6-1-C	c.administeringMeasuresForPerson || c.preparingRequiredReportForPerson
+CC-715.6-1-D	c.judgeFindsValidInterest && c.withinJudicialDirection && ((c.judgePublicInterest && (c.research || c.statistics)) || c.judgeAdministrationOfJustice)
+CC-715.6-2	c.noIdentity && c.assessingUse && c.monitoringUse && c.assessingEffectiveness
+CC-715.6-3-P	c.inspectionGrantedSub1di
+CC-715.6-3-X	c.disclosureReasonablyIdentifying
+CC-715.6-5	c.provePriorOffending && c.courtProceedingsConcerningIndividual
+CC-715.6-6	c.measureEndKnown && c.observationKnown && decide (c.observationDateCount > c.secondAnniversaryDateCount)

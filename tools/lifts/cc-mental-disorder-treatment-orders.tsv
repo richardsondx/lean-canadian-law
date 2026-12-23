@@ -1,0 +1,16 @@
+# Section 672.6(2) receipt gate reserves bilingual timing. Testimony triggers separate content requirements.
+CC-672.58-TREATMENT	c.unfitVerdict && c.noDisposition67254 && c.prosecutorApplies
+CC-672.58-NONCUSTODIAL	c.order67258 && c.outsideCustody
+CC-672.59-1	c.considering67258 && c.medicalPractitionerTestimony && c.courtSatisfiedSpecificTreatmentForFitness
+CC-672.59-2	c.medicalPractitionerTestimony && c.offeredUnder67259One
+CC-672.59-2-a	c.medicalPractitionerTestimony && c.offeredUnder67259One
+CC-672.59-2-b	c.medicalPractitionerTestimony && c.offeredUnder67259One
+CC-672.59-2-c	c.medicalPractitionerTestimony && c.offeredUnder67259One
+CC-672.59-2-d	c.medicalPractitionerTestimony && c.offeredUnder67259One
+CC-672.6-1	c.considering67258 && c.prosecutorNotifiedAccused && c.writtenNotice && c.asSoonAsPracticable
+CC-672.6-2	c.noticeUnder6726One && c.accusedReceived
+CC-672.61-1	c.psychosurgery || c.electroConvulsiveTherapy || c.prohibitedByPrescription67295
+CC-672.62-1	c.considering67258 && (c.hospitalHeadConsents || c.courtAssignedTreatmentProviderConsents)
+CC-672.62-2	c.treatmentAdministered && c.pursuantTo67258
+CC-672.63-START	c.courtDisposition || c.reviewBoardDisposition
+CC-672.63-DURATION	c.dispositionInForce

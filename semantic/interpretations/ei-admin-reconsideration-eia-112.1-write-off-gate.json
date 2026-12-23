@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-ei-admin-reconsideration-eia-112.1-write-off-gate-v1",
+  "provision": "E-5.6 112.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:112.1",
+      "language": "en",
+      "text": "Decision not reviewable112.1A decision of the Commission made under the Employment Insurance Regulations respecting the writing off of any penalty owing, amount payable or interest accrued on any penalty owing or amount payable is not subject to review under section 112.2014, c. 39, s. 226",
+      "sha256": "267f2f6d2ae33a546dd5ccbcfbb53b4db4cf87be7da06628a7e6b36c50693e3f"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:112.1",
+      "language": "fr",
+      "text": "Décisions ne pouvant être révisées112.1Les décisions de la Commission rendues en vertu du Règlement sur l’assurance-emploi qui concernent la défalcation de pénalités à payer, de sommes dues ou d’intérêts courus sur ces pénalités ou sommes ne peuvent faire l’objet de la révision prévue à l’article 112.2014, ch. 39, art. 226",
+      "sha256": "7611ecc9fd6bbe31a323d5fb841ce0cbdb89f439d5089dc2d548e530186acde5"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = A Commission decision under those Regulations respects a write-off within s. 112.1",
+    "clear1 excludes defeat by 112(1)",
+    "clear2 excludes defeat by 112(2)"
+  ],
+  "readings": {
+    "encoded_statement": "There is no reconsideration under s. 112 of a Commission decision under the Employment Insurance Regulations respecting write-off of a penalty owing, an amount payable, or interest on either. (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & clear1 & clear2 & candidate",
+    "scope": "ei-admin-reconsideration 112.1 (EIA-112.1-WRITE-OFF). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & clear2 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

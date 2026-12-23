@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-ita-partnerships-trusts-ita-107.2-rca-gate-v1",
+  "provision": "I-3.3 107.2",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:107.2",
+      "language": "en",
+      "text": "Distribution by a retirement compensation arrangement107.2Where, at any time, any property of a trust governed by a retirement compensation arrangement has been distributed by the trust to a taxpayer who was a beneficiary under the trust in satisfaction of all or any part of the taxpayer’s interest in the trust, for the purposes of this Part and Part XI.3, the following rules apply:(a)the trust shall be deemed to have disposed of the property for proceeds of disposition equal to its fair market value at that time;(b)the trust shall be deemed to have paid to the taxpayer as a distribution an amount equal to that fair market value;(c)the taxpayer shall be deemed to have acquired the property at a cost equal to that fair market value;(d)the taxpayer shall be deemed to have disposed of the taxpayer’s interest or part thereof, as the case may be, for proceeds of disposition equal to the adjusted cost base to the taxpayer of that interest or part thereof immediately before that time; and(e)where the property was depreciable property of a prescribed class of the trust and the amount that was the capital cost to the trust of that property exceeds the cost at which the taxpayer is deemed by this section to have acquired the property, for the purposes of sections 13 and 20 and any regulations made under paragraph 20(1)(a),(i)the capital cost to the taxpayer of the property shall be deemed to be the amount that was the capital cost of the property to the trust, and(ii)the excess shall be deemed to have been allowed to the taxpayer in respect of the property under regulations made under paragraph 20(1)(a) in computing the taxpayer’s income for taxation years before the acquisition by the taxpayer of the property.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] R.S., 1985, c. 1 (5th Supp.), s. 107.2; 2013, c. 34, s. 234(F)",
+      "sha256": "556f71cb8cfd487a3185a44404b93cd4ceb2f6bd0bc823b3d2640a1b2d02974c"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:107.2",
+      "language": "fr",
+      "text": "Montant provenant d’une fiducie de convention de retraite107.2Pour l’application de la présente partie et de la partie XI.3, dans le cas où, à un moment donné, une fiducie régie par une convention de retraite distribue un de ses biens à un contribuable bénéficiaire de la fiducie, en règlement de la totalité ou d’une partie de la participation de celui-ci dans la fiducie, les règles ci-après s’appliquent :a)la fiducie est réputée disposer du bien pour un produit de disposition égal à la juste valeur marchande du bien à ce moment;b)la fiducie est réputée verser au contribuable, au titre d’une distribution, une somme égale à cette juste valeur marchande;c)le contribuable est réputé acquérir le bien à un coût égal à cette juste valeur marchande;d)le contribuable est réputé disposer de la totalité ou de la partie de sa participation, selon le cas, pour un produit de disposition égal au prix de base rajusté, pour lui, de la totalité ou de la partie immédiatement avant ce moment;e)si le bien est un bien amortissable d’une catégorie prescrite et si son coût en capital pour la fiducie excède le coût auquel le contribuable est réputé par le présent article acquérir le bien, pour l’application des articles 13 et 20 et des dispositions réglementaires prises en vertu de l’alinéa 20(1)a):(i)le coût en capital du bien pour le contribuable est réputé être le coût en capital du bien pour la fiducie,(ii)cet excédent est réputé être une déduction autorisée pour ce bien par les dispositions réglementaires prises en application de l’alinéa 20(1)a), dans le calcul du revenu du contribuable pour les années d’imposition antérieures à l’acquisition du bien par celui-ci.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] L.R. (1985), ch. 1 (5e suppl.), art. 107.2; 2013, ch. 34, art. 234(F)",
+      "sha256": "5f16c5f3ad748600529458dc709ea01bd2e97902fae4431376e72d7dd83fd951"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Property of a trust governed by a retirement compensation arrangement distributed to a beneficiary in satisfaction of all or part of the beneficiary's interest",
+    "p2 = Applies for Part I and Part XI.3",
+    "The additional typed condition uses the existing ItaPtCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Where property of a trust governed by a retirement compensation arrangement (RCA) is distributed to a beneficiary in satisfaction of a trust interest, for Part I and Part XI.3: (a) trust disposes at FMV; (b) trust deemed to pay a distribution equal to FMV; (c) beneficiary acquires at FMV; (d) beneficiary disposes of trust interest at ACB; and (e) depreciable property historical capital cost and deemed prior CCA carry over if trust capital cost > beneficiary deemed cost.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "ita-partnerships-trusts 107.2 (ITA-107.2-RCA). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

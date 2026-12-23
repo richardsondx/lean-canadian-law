@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-csfa-repayment-csfa-9.1-gate-v1",
+  "provision": "S-22.7 9.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:9.1",
+      "language": "en",
+      "text": "Personal information9.1Personal information, as defined in section 3 of the Privacy Act, that is under the control of a government institution, as defined in that section, shall, on request, be made available to the Minister for the purposes of a regulation that is made under paragraph 15(1)(k.1), (k.2) or (k.3).2008, c. 15, s. 22022, c. 19, s. 158",
+      "sha256": "7768bd41e3ed8f542504c68a07ff9d0a5635eb7bfe230224c5026da283f21407"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:9.1",
+      "language": "fr",
+      "text": "Accès du ministre aux renseignements9.1Pour l’application de tout règlement pris en vertu des alinéas 15(1)k.1), k.2) ou k.3), le ministre a droit, sur demande, d’avoir accès aux renseignements personnels, au sens de l’article 3 de la Loi sur la protection des renseignements personnels, relevant d’une institution fédérale, au sens de l’article 3 de cette loi.2008, ch. 15, art. 22022, ch. 19, art. 158",
+      "sha256": "f23c25aa05f6de872ebfe492163e2f59175837f8d18be3c82334c6f8997bcf31"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a government institution that has control of personal information, as those terms are defined in section 3 of the Privacy Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the information is personal information as defined in section 3 of the Privacy Act",
+    "p2 = the information is under the control of a government institution as defined in section 3 of the Privacy Act",
+    "p3 = The information is requested; the text says on request and does not name who makes the request",
+    "p4 = the making available is for the purposes of a regulation that is made under paragraph 15(1)(k.1), (k.2) or (k.3)",
+    "The additional typed condition uses the existing CsfaRepayCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Personal information, as defined in section 3 of the Privacy Act, that is under the control of a government institution, as defined in that section, shall, on request, be made available to the Minister for the purposes of a regulation that is made under paragraph 15(1)(k.1), (k.2) or (k.3). The Privacy Act section 3 definitions, and the regulations under paragraphs 15(1)(k.1), (k.2) and (k.3), are not encoded in this block.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & omitted & typed",
+    "scope": "csfa-repayment 9.1 (CSFA-9.1). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

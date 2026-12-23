@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-cpp-survivor-death-payment-cpp-73-2-gate-v1",
+  "provision": "C-8 73(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:73",
+      "language": "en",
+      "text": "Duration of payment73(1)Subject to this Act, a survivor’s pension shall continue to be paid during the lifetime of the beneficiary, and shall cease with the payment for the month in which the beneficiary dies.Special case*(2)If(a)a contributor died on or after January 1, 1998 but before the coming into force of this subsection, and(b)a survivor’s pension was, immediately before that coming into force, payable to a survivor who had been married to the contributor at the time of the contributor’s death,the approval of payment of a survivor’s pension, in respect of that contributor’s death, to a survivor who was the contributor’s common-law partner at the time of the contributor’s death and was not a person described in subparagraph (a)(ii) of the definition spouse in subsection 2(1) as that definition read at that time, does not affect the right of the survivor referred to in paragraph (b) to continue to receive the survivor’s pension in accordance with subsection (1).*[Note: Subsection 73(2) in force July 31, 2000, see SI/2000-76.]Cessation of payment(3)Despite subsection (1), a survivor’s pension shall cease with the payment for the month of the effective date of the approval of a division of unadjusted pensionable earnings between the survivor and the contributor under paragraph 55.1(1)(b) unless, at the time of the contributor’s death, the survivor had been cohabiting with the contributor in a new conjugal relationship for a continuous period of at least one year.R.S., 1985, c. C-8, s. 73; 2000, c. 12, s. 552024, c. 17, s. 192",
+      "sha256": "4366fd63a1055dc643d9f81f365a79db3cf9f94ba945acb10fde1fbcb7e2ccae"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:73",
+      "language": "fr",
+      "text": "Durée du paiement73(1)Sous réserve des autres dispositions de la présente loi, le bénéficiaire d’une pension de survivant la reçoit durant toute sa vie; le dernier paiement est celui du mois de son décès.Cas spécial*(2)L’approbation du paiement d’une pension de survivant, à l’égard d’un survivant qui était le conjoint de fait du cotisant au moment du décès et qui n’était pas une personne visée au sous-alinéa a)(ii) de la définition de conjoint au paragraphe 2(1), dans sa version à ce moment, n’a pas pour effet de priver le survivant visé à l’alinéa b) de son droit de continuer à recevoir la pension de survivant en vertu du paragraphe (1), si les conditions suivantes sont réunies :a)le cotisant est décédé le 1er janvier 1998 ou après cette date, mais avant l’entrée en vigueur du présent paragraphe;b)à l’entrée en vigueur du présent paragraphe, une pension de survivant était payable à un survivant qui était l’époux du cotisant au moment du décès.*[Note : Paragraphe 73(2) en vigueur le 31 juillet 2000, voir TR/2000-76.]Cessation de la pension de survivant(3)Malgré le paragraphe (1), le dernier paiement d’une pension de survivant est celui du mois de la date de prise d’effet de l’approbation du partage des gains non ajustés ouvrant droit à pension en application de l’alinéa 55.1(1)b) entre le survivant et le cotisant décédé sauf si, au moment du décès du cotisant, ce survivant vivait avec le cotisant dans une nouvelle relation conjugale depuis au moins un an.L.R. (1985), ch. C-8, art. 73; 2000, ch. 12, art. 552024, ch. 17, art. 192",
+      "sha256": "9099ea6a7638d6055fd3f247ef2a243beb1d69932c801a1bdeebc59ecd5857b3"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the matter is submitted for preservation. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the contributor died on or after January 1, 1998 but before subsection 73(2) came into force",
+    "p2 = a survivor's pension was, immediately before that coming into force, payable to a survivor who had been married to the contributor at the time of the contributor's death",
+    "p3 = payment of a survivor's pension for the same death is approved to a survivor who was the contributor's common-law partner at the time of the death and was not a person described in subparagraph (a)(ii) of the definition spouse in subsection 2(1) as that definition read at that time",
+    "clear1 excludes defeat by 73(1)",
+    "The additional typed condition uses the existing CppSdpCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Where a contributor died on or after 1 January 1998 but before s. 73(2) came into force (31 July 2000), and a survivor's pension was payable immediately before then to a survivor who had been married to the contributor at the death, approving a survivor's pension for the same death to a survivor who was the contributor's common-law partner at the death (and was not a person described in subparagraph (a)(ii) of the s. 2(1) definition of spouse as it then read, a named gap) does not affect the married survivor's right to keep receiving the pension under s. 73(1). Prose conditions marked debt (Design Plan v2).",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & candidate & typed",
+    "scope": "cpp-survivor-death-payment 73(2) (CPP-73-2). Local saving disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

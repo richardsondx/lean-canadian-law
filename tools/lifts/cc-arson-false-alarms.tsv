@@ -1,0 +1,21 @@
+CC-433-a	(c.intendedDamage || c.recklessDamage) && (c.fireCausedDamage || c.explosionCausedDamage) && (c.knowsInhabited || c.knowsOccupied || c.recklessAboutOccupancyOrHabitation)
+CC-433-b	(c.intendedDamage || c.recklessDamage) && (c.fireCausedDamage || c.explosionCausedDamage) && c.eventHarmedAnother
+CC-433	c.convicted433
+CC-434-OFFENCE	(c.intendedDamage || c.recklessDamage) && (c.fireCausedDamage || c.explosionCausedDamage) && c.notWhollyOwned
+CC-434-PENALTY	c.convicted434
+CC-434.1-OFFENCE	(c.intendedDamage || c.recklessDamage) && (c.fireCausedDamage || c.explosionCausedDamage) && c.ownsAllOrPart && (c.seriousThreatToOthersHealth || c.seriousThreatToOthersSafety || c.seriousThreatToOthersProperty)
+CC-434.1-PENALTY	c.convicted434p1
+CC-435-1	(c.fireCausedDamage || c.explosionCausedDamage) && c.intendsDefraudAnother
+CC-435-1-a	c.convicted435sub1 && c.indictment
+CC-435-1-b	c.convicted435sub1 && c.summary
+CC-435-2	c.charged435sub1 && (c.relevantFirePolicyHolder || c.relevantFirePolicyNamedBeneficiary)
+CC-436-1	(c.ownsAllOrPart || c.controlsProperty) && c.markedDepartureFromPrudentPreventionOrControl && (c.departureCausedFireOnProperty || c.departureCausedExplosionOnProperty) && (c.eventHarmedAnother || c.eventDamagedProperty)
+CC-436-1-a	c.convicted436sub1 && c.indictment
+CC-436-1-b	c.convicted436sub1 && c.summary
+CC-436-2	c.charged436sub1 && c.breachedApplicableFireOrExplosionLaw
+CC-436.1	(c.possessesIncendiaryMaterial || c.possessesIncendiaryDevice || c.possessesExplosive) && c.intendsOffence433To436
+CC-436.1-a	c.convicted436p1 && c.indictment
+CC-436.1-b	c.convicted436p1 && c.summary
+CC-437	c.wilfully && (c.makesAlarm || c.circulatesAlarm || c.causesAlarmMade || c.causesAlarmCirculated) && c.withoutReasonableCause
+CC-437-a	c.convicted437 && c.indictment
+CC-437-b	c.convicted437 && c.summary

@@ -1,0 +1,33 @@
+{
+  "interpretation_bundle_id": "interp-eta-admin-return-interest-eta-280p1-gate-v1",
+  "provision": "E-15 280.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:280.1",
+      "language": "en",
+      "text": "Failure to file a return280.1Every person who fails to file a return for a reporting period as and when required under this Part is liable to pay a penalty equal to the sum of(a)an amount equal to 1% of the total of all amounts each of which is an amount that is required to be remitted or paid for the reporting period and was not remitted or paid, as the case may be, on or before the day on or before which the return was required to be filed, and(b)the amount obtained when one quarter of the amount determined under paragraph (a) is multiplied by the number of complete months, not exceeding 12, from the day on or before which the return was required to be filed to the day on which the return is filed.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 2006, c. 4, s. 147",
+      "sha256": "8cc0ae611d5adab78e65cf3e5c324ec751afdf6d2e10be9735d2ab147003cad6"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:280.1",
+      "language": "fr",
+      "text": "Non-production d’une déclaration280.1Quiconque omet de produire une déclaration pour une période de déclaration selon les modalités et dans le délai prévus par la présente partie est passible d’une pénalité égale à la somme des montants suivants :a)le montant correspondant à 1 % du total des montants représentant chacun un montant qui est à verser ou à payer pour la période de déclaration, mais qui ne l’a pas été au plus tard à la date limite où la déclaration devait être produite;b)le produit du quart du montant déterminé selon l’alinéa a) par le nombre de mois entiers, jusqu’à concurrence de douze, compris dans la période commençant à la date limite où la déclaration devait être produite et se terminant le jour où elle est effectivement produite.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 2006, ch. 4, art. 147",
+      "sha256": "fde5f8384d85f962ba481e4a6a014364d04ed7b86a902352bca5f51dd2f0bf00"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = every person who fails to file a return for a reporting period when required. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "incident means the triggering event is alleged. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The person failed to file a return for a reporting period as and when this Part required"
+  ],
+  "readings": {
+    "encoded_statement": "The penalty is (a) 1% of the amounts that were required to be remitted or paid for the reporting period and were not, by the day the return was due, plus (b) one quarter of that amount (a) multiplied by the number of complete months, not more than 12, from the due day to the day the return is filed. The typed formula is that sum. The month count is an input, capped at 12. Prose conditions marked debt.",
+    "formal_gate": "actor & p1 & incident",
+    "scope": "eta-admin-return-interest 280.1 (ETA-280p1). Local penalty disposition on supplied findings subject to named defeaters, testing actor & p1 & incident."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

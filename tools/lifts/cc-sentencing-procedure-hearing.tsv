@@ -1,0 +1,37 @@
+# dateCount is the relevant procedural date as YYYYMMDD. Proceedings already underway at commencement are included unless a separate rule excludes them.
+CC-723-1	c.beforeSentenceDetermination
+CC-723-2	c.sentencing && c.relevantEvidence && (c.prosecutorPresents || c.offenderPresents)
+CC-723-3	c.ownMotion && c.prosecutorHeard && c.offenderHeard && c.assistsSentencing
+CC-723-4	c.partiesConsulted && c.compulsionNecessaryForJustice && c.compellable && c.assistsSentencing
+CC-723-5-HEARSAY	c.sentencing
+CC-723-5-COMPEL	c.sentencing && c.compulsionInInterestsOfJustice && c.personalKnowledge && c.reasonablyAndNormallyAvailable && c.compellable
+CC-724-1	c.determiningSentence && (c.disclosedAtTrial || c.disclosedAtSentencing || (c.prosecutorAgrees && c.offenderAgrees))
+CC-724-2A	c.juryTrial && c.essentialToGuiltyVerdict
+CC-724-2B	c.juryTrial && c.otherRelevantFact && c.disclosedByTrialEvidence
+CC-724-3A	c.relevantFactDisputed && c.trialEvidenceNotFoundSufficient
+CC-724-3B	c.relevantFactDisputed && c.partyIntendsReliance
+CC-724-3C	c.relevantFactDisputed && c.witnessCalledByOtherParty
+CC-724-3D	c.relevantFactDisputed && c.courtProposesReliance && c.outsideParagraphE
+CC-724-3E	c.relevantFactDisputed && (c.aggravatingFact || c.previousConviction)
+CC-725-1A	c.determiningSentence && c.sameCourtFoundGuiltyOtherOffences && c.possible && c.appropriate
+CC-725-1A-SENTENCE	c.determiningSentence && c.sameCourtFoundGuiltyOtherOffences && c.possible && c.appropriate
+CC-725-1B	c.determiningSentence && c.agConsents && c.offenderConsents && c.consentsToPlead && c.guiltyPlea && c.jurisdiction && c.separateProsecutionNotDeemedNecessary
+CC-725-1B-SENTENCE	c.determiningSentence && c.agConsents && c.offenderConsents && c.consentsToPlead && c.guiltyPlea && c.jurisdiction && c.separateProsecutionNotDeemedNecessary
+CC-725-1B.1	c.determiningSentence && c.agConsents && c.offenderConsents && c.jurisdictionEveryCharge && c.separateProsecutionNotDeemedNecessary && c.eachDescribedInOpenCourt && c.factsAcknowledgedTrue && c.admitsEachOffence
+CC-725-1C	c.determiningSentence && c.offenceCircumstances && c.couldSupportSeparateCharge
+CC-725-1.1	(c.consideringConsent725b || c.consideringConsent725b1)
+CC-725-2A	c.outstandingChargeConsidered725b1
+CC-725-2B	c.factsConsidered725c
+CC-725-2-BAR	(c.offenceInNotableCharge || c.offenceDisclosedByNotableFacts) && c.convictionNotSetAsideOrQuashed
+CC-726-ALLOCUTION	c.beforeSentenceDetermination && c.offenderPresent
+CC-726.1-CONSIDER	c.determiningSentence && c.relevantInformationBeforeCourt
+CC-726.11-ENDORSE	c.guilty2631sub1 && c.dateKnown && decide (c.dateCount ≥ 20260717) && (decide (c.dateCount < 20260718) || c.referenceReadWith301)
+CC-726.11-PROOF	c.guilty2631sub1 && c.dateKnown && decide (c.dateCount ≥ 20260717) && (decide (c.dateCount < 20260718) || c.referenceReadWith301) && c.endorsement72611 && c.noContraryEvidence
+CC-726.2-STATE	c.imposingSentence
+CC-726.2-RECORD	c.imposingSentence
+CC-726.21-ENDORSE	c.guilty && c.againstIntimatePartner && (c.violence || c.threatenedViolence || c.attemptedViolence || c.sexualNature || c.sexualPurpose || c.criminalHarassment || c.offence27901 || c.offence279011) && c.dateKnown && decide (c.dateCount ≥ 20260718)
+CC-726.21-PROOF	c.guilty && c.againstIntimatePartner && (c.violence || c.threatenedViolence || c.attemptedViolence || c.sexualNature || c.sexualPurpose || c.criminalHarassment || c.offence27901 || c.offence279011) && c.dateKnown && decide (c.dateCount ≥ 20260718) && c.endorsement72621 && c.noContraryEvidence
+CC-726.22-ENDORSE	c.guilty3201001 && c.dateKnown && decide (c.dateCount ≥ 20260718)
+CC-726.22-PROOF	c.guilty3201001 && c.dateKnown && decide (c.dateCount ≥ 20260718) && c.endorsement72622 && c.noContraryEvidence
+CC-726.3-INQUIRE	c.imposingSentence && c.dateKnown && decide (c.dateCount ≥ 20231026)
+CC-726.3-RECORD	c.imposingSentence && c.dateKnown && decide (c.dateCount ≥ 20231026) && c.victimWishesKnown

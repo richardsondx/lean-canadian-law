@@ -1,0 +1,925 @@
+{
+  "runHeader": {
+    "block": "cc-appeals-miscarriages",
+    "title": "Miscarriages of justice review",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (one blind reader, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 16 December second-reading verification ('Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-e0f39e28",
+    "rulesExportSha256": "171fde2910f570ee4d97aea6345697766c91cbc4e6c965b98db2a20f751f96bd",
+    "packet": "results/cc-appeals-miscarriages-rules.json; ss. 696.1 to 696.6 EN/FR and the s. 2 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and other definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. The reader was blind to earlier verification files, the registry, the generator, the lift files and the mechanical output.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-appeals-miscarriages: 17 rules {'definition': 1, 'duty': 5, 'permission': 1, 'power': 9, 'prohibition': 1}; 2 edges (0 resolved, 2 marked unencoded); 3 definition links; 21 prose conditions; 2 combinations; 9 golden theorems all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.MiscarriagesOfJustice succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-696.3-4 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...er of justice made under subsection (3) is final and is not subject to appeal.... accounting: 17 rules, 1 unaccounted items Adjudicated by the run agent, not a defect: “is not subject to appeal” in s. 696.3(4) is the operative bar itself, not a displaced provision.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 129,
+    "missing": 4,
+    "contestable": 3
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-696.1-1",
+      "provision": "696.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may be made to the Minister of Justice” / “peut être présentée au ministre de la Justice” allows an application; permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“by or on behalf of a person” / “par ou pour une personne” is carried by both halves of the actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the ground (“on the grounds of miscarriage of justice”), the addressee and the two possible applicants; who qualifies is left to the conditions, which state it."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limbs of the status test (conviction, or “found to be a dangerous offender or a long-term offender under Part XXIV”) and the exhaustion requirement are carried, with the disjunction kept inside the first condition. 'All available rights' matches “toutes les voies de recours”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on “a person who has been convicted of an offence” / “une personne qui a été condamnée pour une infraction”. Section 2 extends person: “every one, person and owner, and similar expressions, include Her Majesty and an organization”. A convicted organization can be the applicant, so the extended sense matters. Link CC-2-PERSON (cc-appeals-supreme-court or cc-jury-qualifications-empanelling)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “whose rights of judicial review or appeal with respect to the conviction or finding have been exhausted” and “si toutes les voies de recours relativement à la condamnation ou à la déclaration ont été épuisées” set the same test.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.1-2",
+      "provision": "696.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“must be in the form” is mandatory; the French present indicative “est présentée en la forme réglementaire” is too."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision is written about the application; the person making it is the one who must comply."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three requirements are carried: “be in the form, contain the information and be accompanied by any documents prescribed by the regulations”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Limits the rule to Part XXI.1 applications and names the regulations as the outside source of the prescribed content, a marked gap."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used in subsection (2)."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “accompagnée des documents prévus par règlement” matches “accompanied by any documents prescribed by the regulations”.",
+      "gapCalls": [
+        {
+          "what": "The content of the Regulations Respecting Applications for Ministerial Review (SOR/2002-416)",
+          "where": "SOR/2002-416, outside the packet and the block",
+          "limits": "conditions: what the regulations require is named but not stated"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.2-1",
+      "provision": "696.2(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall review it” / “l’examine” is mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Minister of Justice” / “le ministre de la Justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Trigger, duty and standard are carried: “On receipt of an application under this Part” and “in accordance with the regulations”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Receipt of a Part XXI.1 application is the only trigger, and it is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “Sur réception d’une demande” and “conformément aux règlements” match the English.",
+      "gapCalls": [
+        {
+          "what": "The content of the Regulations Respecting Applications for Ministerial Review (SOR/2002-416)",
+          "where": "SOR/2002-416, outside the packet and the block",
+          "limits": "conditions: what the regulations require is named but not stated"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.2-2",
+      "provision": "696.2(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“has and may exercise the powers of a commissioner” / “possède tous les pouvoirs accordés à un commissaire” confers power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Minister of Justice” / “le ministre de la Justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both sources of power are carried: Part I of the Inquiries Act, and “the powers that may be conferred on a commissioner under section 11 of that Act”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The purpose limit “any investigation in relation to an application under this Part” is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “Dans le cadre d’une enquête relative à une demande” matches “For the purpose of any investigation in relation to an application”.",
+      "gapCalls": [
+        {
+          "what": "The content of the powers in Part I and section 11 of the Inquiries Act",
+          "where": "Inquiries Act (I-11), outside the block",
+          "limits": "statement: the powers are named by reference only"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.2-3",
+      "provision": "696.2(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may delegate in writing” / “peut déléguer par écrit” is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Minister of Justice” / “le ministre de la Justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Every delegable power is listed: “to take evidence, issue subpoenas, enforce the attendance of witnesses, compel them to give evidence and otherwise conduct an investigation under subsection (2)”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Writing, the subsection (2) limit and all three classes of delegate are carried, and the Minister's opinion attaches only to the third class, as in “any other individual who, in the opinion of the Minister, has similar background or experience”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“Despite subsection 11(3) of the Inquiries Act” / “Malgré le paragraphe 11(3) de la Loi sur les enquêtes” is a notwithstanding edge to the right provision, which is outside the block, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used in its section 2 sense; the delegates are natural persons."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English says “similar background or experience”; French says “une formation ou une expérience similaires”. Formation (training) is the narrower word, and background readily includes training. The person's fitness is left to the Minister's opinion in both versions, so the difference has no practical effect on the rule.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.3-1",
+      "provision": "696.3(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the court of appeal means” / “cour d’appel s’entend de” is a definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Act, the convention for definitions."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The record follows only the English link, “for the province in which the person to whom an application under this Part relates was tried”, and does not record that the French fixes the province by the case: “de la province où a été instruite l’affaire pour laquelle une demande est présentée”. Reading A: the English, read in context, means the trial of the matter under application, so the record is adequate. Reading B: the French tie to the case is an operative limit the record should state, because a person tried in more than one province, or found a dangerous offender in a proceeding in another province, has more than one candidate court on the English words alone."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only limit is the scope “In this section” / “Dans le présent article”, which the statement carries; a pure definition of a term has no other trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision builds expressly on section 2: “the court of appeal, as defined by the definition court of appeal in section 2” / “au sens de l’article 2”. That definition (“court of appeal means, in all provinces, the Court of Appeal”) is encoded as CC-2-COURT-OF-APPEAL in cc-appeals-supreme-court and is not linked. The provision also uses “the person to whom an application under this Part relates”, so CC-2-PERSON applies as well, for a convicted organization."
+        }
+      },
+      "patterns": [
+        18,
+        65
+      ],
+      "bilingualPass": "diverge-escalate: “for the province in which the person to whom an application under this Part relates was tried” ties the province to the person's trial; “de la province où a été instruite l’affaire pour laquelle une demande est présentée” ties it to where the case under application was heard. They normally give the same court, but can differ for a person tried in two provinces or where the Part XXIV finding was made in a different province from the conviction.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Which province's court of appeal is meant when the applicant was tried in more than one province, or when the Part XXIV finding under review was made in a different province from the conviction?",
+          "readingA": "The province where the person was tried: “for the province in which the person to whom an application under this Part relates was tried”.",
+          "readingB": "The province where the case that the application concerns was heard: “de la province où a été instruite l’affaire pour laquelle une demande est présentée”.",
+          "turnsOn": "Which court of appeal receives a reference under subsection 696.3(2) or subparagraph 696.3(3)(a)(ii). The French wording may supply the shared meaning, since it resolves a choice the English leaves open."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.3-2-REFER",
+      "provision": "696.3(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may, at any time, refer” / “peut, à tout moment, renvoyer” is a power, rightly split from the court's duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The Minister of Justice” / “Le ministre de la Justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the timing, the subject and the purpose: “at any time”, “any question in relation to an application under this Part” and “for its opinion”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The first condition says the Minister 'is dealing with' an application. The text asks only that the question be one “in relation to an application under this Part” / “à l’égard d’une demande présentée sous le régime de la présente partie”, and allows the reference “at any time” / “à tout moment”. Reading A: 'is dealing with' is shorthand for that link, and a reference serves a live application in practice. Reading B: read as a prerequisite, it adds a present-status test that the text does not state and that sits badly with “at any time”. 'The question relates to an application under Part XXI.1' would avoid the point. The second condition correctly carries “on which the Minister desires the assistance of that court”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The court of appeal is linked to CC-696.3-1, the definition for this section."
+        }
+      },
+      "patterns": [
+        24
+      ],
+      "bilingualPass": "agree: “sur laquelle il désire son assistance” matches “on which the Minister desires the assistance of that court”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.3-2-OPINION",
+      "provision": "696.3(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the court shall furnish its opinion accordingly” / “la cour d’appel donne son opinion en conséquence” is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court of appeal, described through the subsection (1) definition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The duty to answer the question referred is carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger, a reference under subsection (2) for an opinion, is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The court of appeal is linked to CC-696.3-1, the definition for this section."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “donne son opinion en conséquence” matches “shall furnish its opinion accordingly”. The actor's 'province where the person was tried' inherits the point raised on CC-696.3-1.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.3-3-a-i",
+      "provision": "696.3(3)(a)(i)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the Minister of Justice may” / “Le ministre de la Justice peut” confers a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Minister of Justice” / “Le ministre de la Justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the written order, the Minister's choice of court (“before any court that the Minister thinks proper”) and the alternative of “a new hearing under that Part”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau (“On an application under this Part”) and the full threshold (“satisfied that there is a reasonable basis to conclude that a miscarriage of justice likely occurred”) are carried, and the Part XXIV finding is confined to the new-hearing branch."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The person named in the subparagraph is one “found to be a dangerous offender or a long-term offender under Part XXIV”, a natural person, so the section 2 extension of person adds nothing. The court here is any court, not the defined court of appeal."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “qu’il y a des motifs raisonnables de conclure qu’une erreur judiciaire s’est probablement produite” matches the English threshold, and “devant tout tribunal qu’il juge approprié” matches the choice of court.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.3-3-a-ii",
+      "provision": "696.3(3)(a)(ii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the Minister of Justice may” / “Le ministre de la Justice peut” confers a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Minister of Justice” / “Le ministre de la Justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries “at any time”, the hearing and determination by the court of appeal, and both classes of deemed appellant."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau (“On an application under this Part”) and the paragraph (a) threshold (“satisfied that there is a reasonable basis to conclude that a miscarriage of justice likely occurred”) are both carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“as if it were an appeal” / “comme s’il s’agissait d’un appel” is a deeming; the target is a subject matter, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-696.3-1 is linked, but the provision treats the reference as “an appeal by the convicted person” / “un appel interjeté par la personne déclarée coupable”. Section 2 extends person: “every one, person and owner, and similar expressions, include Her Majesty and an organization”, and a convicted organization can be that person. Link CC-2-PERSON."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “comme s’il s’agissait d’un appel interjeté par la personne déclarée coupable” matches “as if it were an appeal by the convicted person”.",
+      "gapCalls": [
+        {
+          "what": "The appeal powers the court exercises on a reference heard as an appeal",
+          "where": "Criminal Code Part XXI, in other blocks",
+          "limits": "overrides: the note says the as-if treatment applies but not what follows from it"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.3-3-b",
+      "provision": "696.3(3)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may” with “dismiss the application” / “rejeter la demande” is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Minister of Justice” / “Le ministre de la Justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the whole of paragraph (b)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau “On an application under this Part” is carried, and the paragraph (a) threshold is rightly left out, since it belongs to paragraph (a) only."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used in paragraph (b)."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “rejeter la demande” matches “dismiss the application”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.3-4",
+      "provision": "696.3(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“is not subject to appeal” / “est sans appel” bars an appeal; prohibition fits a thing that may not happen."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names no actor; the person who would appeal is the one the bar binds."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Finality and the bar on appeal are carried. The closing sentence on judicial review names a limit of coverage, which docs/rule-shape.md allows in a statement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Limited to “A decision of the Minister of Justice made under subsection (3)” / “La décision du ministre de la Justice prise en vertu du paragraphe (3)”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English says “is final and is not subject to appeal”; French says only “est sans appel”. The shared meaning is that no appeal lies. The English word final adds no separate consequence that the record relies on.",
+      "gapCalls": [
+        {
+          "what": "Whether and on what standard the decision can be judicially reviewed",
+          "where": "Federal Courts Act and case law, outside the packet",
+          "limits": "statement: judicial review is expressly left out"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "statement: the last sentence speaks about the record, not the law. It is acceptable as a marked gap, but it is close to error pattern 95 (commentary in the operative statement)."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.4",
+      "provision": "696.4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall take into account” / “prend en compte” is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Minister of Justice” / “le ministre de la Justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the duty and its measure (“all matters that the Minister considers relevant”) and signals the three listed factors, whose full terms are in the conditions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three paragraphs are carried in full, including both limbs of “not considered by the courts or previously considered by the Minister in an application in relation to the same conviction or finding under Part XXIV”. The items state what must be considered rather than when the duty arises, but the subsection 696.3(3) trigger is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used in its section 2 sense."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English says “all matters that the Minister considers relevant”; French says “tous les éléments qu’il estime se rapporter à la demande”. Both leave relevance to the Minister's judgment about the application. “not intended to serve as a further appeal” and “ne doit pas tenir lieu d’appel ultérieur” carry the same idea.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "conditions: the three entries are the content of the duty (mandatory factors), not prerequisites. Read as prerequisites they would make the duty circular; a later typed version should model them as content."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.5",
+      "provision": "696.5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall within six months after the end of each financial year submit” / “présente au Parlement un rapport” is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The Minister of Justice” / “le ministre de la Justice”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the recipient, the frequency, the deadline and the subject (“in relation to applications under this Part”)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The deadline “within six months after the end of each financial year” is stated."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Adjudicated: “within six months after the end of each financial year” / « Dans les six mois suivant la fin de chaque exercice » is right in the statement and condition, but amounts is empty. Classed the same way as the like omissions in our earlier cross-family runs (ages and deadlines left out of amounts)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used; financial year is an Interpretation Act term with no encoded record in the packet."
+        }
+      },
+      "patterns": [
+        38,
+        123
+      ],
+      "bilingualPass": "agree: “Dans les six mois suivant la fin de chaque exercice” sets the same deadline.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "amounts: pattern 123 concerns fines left out of amounts; it is the closest catalogue entry for a number stated in the text and missing from the field. The statement and condition both carry the six months, so the rule itself is not misstated."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.6-a",
+      "provision": "696.6(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may make regulations” / “peut prendre des règlements” is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The Governor in Council” / “Le gouverneur en conseil”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The form, the required information and the accompanying documents are all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The power has no trigger; its subject matter is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English says “prescribing the form of, the information required to be contained in and any documents that must accompany an application”; French says “concernant la forme et le contenu de la demande”. The French verb is looser, but the subjects are the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.6-b",
+      "provision": "696.6(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may make regulations” / “peut prendre des règlements” is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The Governor in Council” / “Le gouverneur en conseil”."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The power and the four stages are right, and the wording difference is recorded, but the statement ends by saying that whether a named stage may be omitted 'is reserved'. Reading A: the reservation is proper, because “notamment les étapes suivantes” can be read as saying that the process includes those stages. Reading B: the point is settled, because “which may include the following stages” is plainly permissive and “notamment” can bear the same illustrative sense, so the shared meaning is that no stage is compulsory and the record asserts a doubt that the two versions together remove."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The power has no trigger; its subject matter is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used."
+        }
+      },
+      "patterns": [
+        112
+      ],
+      "bilingualPass": "diverge-shared-meaning: “which may include the following stages, namely, preliminary assessment, investigation, reporting on investigation and decision” is permissive; “notamment les étapes suivantes” introduces an illustrative list. The French is open to either sense and the English to one, so the shared meaning is that the regulations may, but need not, provide for each stage. “reporting on investigation” and “le sommaire d’enquête” name the same stage.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "patterns: the catalogue numbers two entries 112; the one meant is 'False indeterminacy asserted when the other official language resolves syntactic scope'."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-696.6-c",
+      "provision": "696.6(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may make regulations” / “peut prendre des règlements” is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“The Governor in Council” / “Le gouverneur en conseil”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches “respecting the form and content of the annual report under section 696.5”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The power has no trigger; its subject matter is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, period or dollar amount in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words in the provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “concernant la forme et le contenu du rapport annuel visé à l’article 696.5” matches the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

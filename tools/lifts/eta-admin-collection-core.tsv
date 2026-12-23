@@ -1,0 +1,45 @@
+# The prohibition gates in ss. 313(2), 315(1) and 316(8) evaluate the prohibited case. Written consent includes retroactive consent.
+# The s. 313(2.2) predicate identifies an applicable start branch. It does not compute the ten-year end date or extensions.
+ETA-313-2	c.courtCollection && c.partIXAssessableAmount && c.neitherAssessedNorAssessableAtCommencement
+ETA-313-2.1	c.collectionLimitationEnded
+ETA-313-2.2	c.noticeSentOrServedAfter20040303 || (c.noSuchNotice && (c.earliestCollectionAfter20040303 || (c.earliestCollectionNotAfter20040303 && (c.payable20040304 || c.payableButForPriorLimit))))
+ETA-313-2.3	c.beforeOtherwiseApplicableEnd && (c.acknowledgesDebt || c.deemedRemittance228 || c.reductionOrOffset228 || c.collectionCommenced || c.specifiedOtherPersonAssessment)
+ETA-313-2.4	(c.writtenPromise || c.writtenAcknowledgment || c.paymentOnAccount || c.dishonouredInstrumentTendered)
+ETA-313-2.6	c.collectionPostponed315 || c.acceptedSecurityHeld || (c.residentAtStart && c.nonResidentOnDay) || c.insolvencyStatuteRestrictsCollection
+ETA-313-2.7	c.collectedAfterLimitation && c.collectedBefore20040304 && c.claimFromCollection
+ETA-313-2.8	c.orderOrJudgmentAfter20040303 && (c.declaresNotPayable || c.ordersReimbursement) && c.dueToLimitationBeforeAssent
+ETA-313-3	(c.judgment || c.registeredCertificate316) && c.partIXAmount && c.unpaidJudgment
+ETA-313-4	c.payableToFederalCrown && (c.order || c.judgment || c.award) && c.partIXLitigationCosts
+ETA-314-1	c.ministerFindsAdvisable && c.satisfactoryAmount && c.satisfactoryForm
+ETA-314-2	(c.objection || c.appeal) && c.securityForDisputedAmount && c.furnishedByOrForPerson && c.satisfactoryAmount && c.satisfactoryForm
+ETA-314-3	c.security314ByOrForRequester && c.writtenSurrenderRequest && c.valuesKnownAtReceipt && decide (c.securityCents > c.securedCents)
+ETA-315-1	c.collection316To321 && c.partIXAssessableAmount && c.notInterest && c.notAssessed
+ETA-315-2	c.noticeSent && c.unpaidAtNotice
+ETA-315-3	c.assessedAmountDisputed && c.stipulatedTermsRespected
+ETA-316-1	(c.partIXPayable || c.partIXRemittable) && c.notTimelyPaidOrRemitted
+ETA-316-2	c.certificate316sub1 && c.producedFederalCourt
+ETA-316-3	c.reasonableCosts && c.incurredOrPaid && (c.certificateRegistration || c.certifiedCollection)
+ETA-316-4	c.registered316sub2 && (c.provincialJudgmentProcedure || c.provincialCrownDebtProcedure)
+ETA-316-5	(c.memorialFiled316 || c.memorialRegistered316 || c.memorialRecorded316)
+ETA-316-6	(c.memorialFiled316 || c.memorialRegistered316 || c.memorialRecorded316) && c.provincialOrderConsentOrRulingRequired
+ETA-316-7	c.memorialOrRelatedDocument && (c.presentedForRecording || c.accessSoughtForRecording) && (c.generalRegistryRule || c.federalCourtIssued || c.federalCourtSignedOrCertified)
+ETA-316-8	(c.sale || c.disposal || c.publishingNotice || c.advertisement) && c.collectionProcessOrCharge316 && c.noWrittenConsentIncludingSubsequent
+ETA-316-9	c.requiredInformationCannotBeIncluded && c.dueToConsentRestriction316
+ETA-316-10	(c.unableToComplyDueTo316sub8 || c.unableToComplyDueTo316sub9) && c.ministerExParteApplication && c.federalJudgeOrder
+ETA-316-10.1	c.interestCreated316sub5 && c.memorial316sub4 && c.registeredBIA87
+ETA-317-1	c.ministerKnowsOrSuspects && (c.liableNowToTaxDebtor || (c.futureLiabilityToTaxDebtor && c.liabilityDatesKnown && decide (c.paymentDueDays ≤ c.oneYearDeadlineDays))) && c.writtenNotice
+ETA-317-2	c.ministerKnowsOrSuspects && c.eventTimeKnown && decide (c.paymentDays ≤ 90) && (c.securedInstitutionTransaction || (c.nonInstitutionTransaction && (c.knownOrSuspectedEmploymentOrEngagementPastOrPresent || (c.knownOrSuspectedFutureEngagement && decide (c.engagementDays ≤ 90)) || c.nonArmLengthCorporateRelationship))) && c.writtenNotice
+ETA-317-3	c.ministerKnowsOrSuspects && (c.liableNow || (c.futureLiability && c.liabilityDatesKnown && decide (c.paymentDueDays ≤ c.oneYearDeadlineDays))) && (c.toTaxDebtor || c.toSecuredCreditorThroughSecurity) && c.writtenNotice && (c.requirementStage || (c.noticeReceived && c.withinAssessedLiability && c.noBankruptcyOverride))
+ETA-317-5	c.paidAsRequired317 && c.ministerReceipt
+ETA-317-6	c.requiredPayment317 && c.periodicPaymentToDebtor && c.partIXLiabilityOutstanding
+ETA-317-7	(c.failed317sub1 || c.failed317sub3 || c.failed317sub6)
+ETA-317-8	c.failed317sub2 && (c.moneyToLoan || c.moneyToAdvance || c.moneyToPay)
+ETA-317-9	c.payableToReceiverGeneral317 && (c.assessmentStage || c.noticeSent)
+ETA-317-10	c.noticeReceived && c.noticeDatesKnown && decide (c.nowDays > c.fourthAnniversaryDays)
+ETA-317-11	c.paymentToReceiverGeneral && (c.notice317 || c.assessment317sub9)
+ETA-318	c.partIXDebtToFederalCrown && (c.crownPayableNow || c.crownMayBecomePayable)
+ETA-319	c.collectPartIXCrownDebt && (c.rightInProceedings || c.rightUnderOrder || c.offeredForSale || c.offeredForRedemption)
+ETA-320-1	c.ministerKnowsOrSuspectsHeld && c.policeSeizureUnderCanadianCriminalLaw && c.seizedFromDebtor && c.restorableToDebtor && c.writtenRequirement
+ETA-320-2	c.turnedOver320sub1 && c.ministerReceipt
+#test	ETA-317-10	false	noticeReceived=true,noticeDatesKnown=true,nowDays=1500,fourthAnniversaryDays=1500
+#test	ETA-317-10	true	noticeReceived=true,noticeDatesKnown=true,nowDays=1501,fourthAnniversaryDays=1500

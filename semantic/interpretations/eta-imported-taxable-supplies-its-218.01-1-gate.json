@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-eta-imported-taxable-supplies-its-218.01-1-gate-v1",
+  "provision": "E-15 218.01",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:218.01",
+      "language": "en",
+      "text": "Imposition of goods and services tax218.01Subject to this Part, every qualifying taxpayer shall, for each specified year of the qualifying taxpayer, pay to Her Majesty in right of Canada tax calculated at the rate of 5% on(a)if an election under subsection 217.2(1) is in effect for the specified year, the amount determined by the formulaA + BwhereAis the total of all amounts, each of which is an internal charge for the specified year that is greater than zero, andBis the total of all amounts, each of which is an external charge for the specified year that is greater than zero; and(b)in any other case, the total of all amounts, each of which is qualifying consideration for the specified year that is greater than zero.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 2010, c. 12, s. 63",
+      "sha256": "fc1afa010641426555c3fcacbda9f38444066e931712ddc68da8a3c44d1be42a"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:218.01",
+      "language": "fr",
+      "text": "Taxe sur les produits et services218.01Sous réserve de la présente partie, tout contribuable admissible est tenu de payer à Sa Majesté du chef du Canada, pour chacune de ses années déterminées, une taxe calculée au taux de 5 % sur celui des montants ci-après qui est applicable :a)si le choix prévu au paragraphe 217.2(1) est en vigueur pour l’année déterminée, le montant obtenu par la formule suivante :A + Boù :Areprésente le total des montants représentant chacun un montant de frais internes pour l’année déterminée qui est supérieur à zéro,Ble total des montants représentant chacun un montant de frais externes pour l’année déterminée qui est supérieur à zéro;b)dans les autres cas, le total des montants représentant chacun un montant de contrepartie admissible pour l’année déterminée qui est supérieur à zéro.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 2010, ch. 12, art. 63",
+      "sha256": "1783767ccbd5e8b3b271c3e201f2d39c62f219d43d2b21a5c694869f18d90d74"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a qualifying taxpayer. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Subject to Part IX",
+    "p2 = The para. (a) branch applies only if an election under subsec. 217.2(1) is in effect for the specified year",
+    "clear1 excludes defeat by this Part",
+    "The additional typed condition uses the existing List ImportedSupplyFact evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Tax for qualifying taxpayers: every qualifying taxpayer shall, for each specified year, pay tax calculated at the rate of 5% on (a) if a s. 217.2(1) election is in effect, the amount determined by the formula A + B, where A is the total of internal charges for the year greater than zero and B is the total of external charges for the year greater than zero (typed formula: internalChargesTotal + externalChargesTotal, the para. (a) base), and (b) in any other case, the total of qualifying consideration amounts for the year greater than zero (that total stays in prose; the statement records it).",
+    "formal_gate": "actor & p1 & p2 & clear1 & omitted & typed",
+    "scope": "eta-imported-taxable-supplies 218.01 (ITS-218.01-1). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

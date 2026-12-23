@@ -1,0 +1,33 @@
+{
+  "interpretation_bundle_id": "interp-cpp-admin-core-cpp-102-1-gate-v1",
+  "provision": "C-8 102(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:102",
+      "language": "en",
+      "text": "Offence and punishment102(1)Every person who, in his application for a Social Insurance Number, knowingly furnishes any false or misleading information is guilty of an offence punishable on summary conviction.Idem(2)Every person who has been assigned a Social Insurance Number and who knowingly makes application again to be assigned a Social Insurance Number, whether giving the same or different information in that application as in his previous application, and whether or not he is assigned a Social Insurance Number again, is guilty of an offence punishable on summary conviction.Idem(3)Every employer who fails to comply with subsection 98(5) or any regulation made under paragraph 101(1)(a) is guilty of an offence and liable on summary conviction to a fine not exceeding one hundred dollars.R.S., c. C-5, s. 105",
+      "sha256": "119694e9ddfd7c497cbdb55e7436f95b21c0174ff60b01d00962712353aaba91"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:102",
+      "language": "fr",
+      "text": "Infractions et peines102(1)Quiconque, dans sa demande de numéro d’assurance sociale, fournit sciemment un renseignement faux ou trompeur commet une infraction punissable sur déclaration de culpabilité par procédure sommaire.Idem(2)Toute personne à qui un numéro d’assurance sociale a été attribué et qui sciemment demande de nouveau qu’un numéro d’assurance sociale lui soit attribué, qu’elle donne, dans une telle demande, des renseignements identiques ou non à ceux de sa précédente demande, et qu’il lui soit ou non attribué de nouveau un numéro d’assurance sociale, commet une infraction punissable sur déclaration de culpabilité par procédure sommaire.Idem(3)Tout employeur qui omet de se conformer au paragraphe 98(5) ou à tout règlement pris en vertu de l’alinéa 101(1)a) commet une infraction et encourt, sur déclaration de culpabilité par procédure sommaire, une amende maximale de cent dollars.S.R., ch. C-5, art. 105",
+      "sha256": "0b8665084323d41fd47a9610a2f2f3d5bd6c0b29b8777545fc820b0f2c4dc2a6"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = every person who knowingly furnishes false or misleading information in a Social Insurance Number application. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "incident means the triggering event is alleged. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Person knowingly furnishes false or misleading information in the application"
+  ],
+  "readings": {
+    "encoded_statement": "Offence, false information: every person who, in their application for a Social Insurance Number, knowingly furnishes any false or misleading information is guilty of an offence punishable on summary conviction.",
+    "formal_gate": "actor & p1 & incident",
+    "scope": "cpp-admin-core 102(1) (CPP-102-1). Local penalty disposition on supplied findings subject to named defeaters, testing actor & p1 & incident."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

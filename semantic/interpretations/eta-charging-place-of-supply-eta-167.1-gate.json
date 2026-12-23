@@ -1,0 +1,38 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-167.1-gate-v1",
+  "provision": "E-15 167.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:167.1",
+      "language": "en",
+      "text": "Goodwill167.1For the purposes of this Part, where a supplier makes a supply of a business or part of a business that was established or carried on by the supplier or that was established or carried on by another person and acquired by the supplier, the recipient is acquiring ownership, possession or use of all or substantially all of the property that can reasonably be regarded as being necessary for the recipient to be capable of carrying on the business or part as a business, and part of the consideration for the supply can reasonably be attributed to goodwill of the business or part, that part of the consideration shall not be included in calculating the tax payable in respect of the supply.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1993, c. 27, s. 33",
+      "sha256": "f43df9dd184e024d1e088199cbbe1f4858a939ad0f2b834e44317ef9a28dd35b"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:167.1",
+      "language": "fr",
+      "text": "Achalandage167.1Pour l’application de la présente partie, lorsqu’une personne fournit tout ou partie d’une entreprise qu’elle a établie ou exploitée, ou qu’elle a acquise après qu’une autre personne l’a établie ou exploitée, que l’acquéreur acquiert la propriété, la possession ou l’utilisation de la totalité, ou presque, des biens qu’il est raisonnable de considérer comme nécessaires à l’exploitation par lui de l’entreprise ou de la partie d’entreprise et qu’une partie de la contrepartie est imputable à l’achalandage afférent, cette partie n’est pas incluse dans le calcul de la taxe payable relativement à la fourniture.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1993, ch. 27, art. 33",
+      "sha256": "a0ed7ad8abb4908665dcea3d4b3721c69ac97367dfc69a7dd6f2326a04fa2098"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the recipient of a business supply including goodwill. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = supply of a business or part of a business established or carried on by supplier (or acquired from another who established/carried it on)",
+    "p2 = recipient acquires ownership, possession, or use of all or substantially all property reasonably necessary to carry on the business or part as a business",
+    "p3 = part of consideration is reasonably attributable to goodwill of the business or part",
+    "clear1 excludes defeat by 165(1)",
+    "clear2 excludes defeat by 165(2)",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Goodwill exclusion: for Part IX, where a supplier supplies a business or part of a business, the recipient acquires ownership, possession, or use of all or substantially all property reasonably necessary to carry it on as a business, and part of the consideration can reasonably be attributed to goodwill (FR 'est imputable'), that goodwill consideration is excluded from calculating tax payable.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & clear2 & candidate & typed",
+    "scope": "eta-charging-place-of-supply 167.1 (ETA-167.1). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & clear2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

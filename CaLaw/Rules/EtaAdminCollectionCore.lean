@@ -588,7 +588,10 @@ def rule_ETA_317_6 : Rule :=
     actor := "the Act",
     statement := "Where the Minister has under section 317 required a person to pay to the Receiver General moneys otherwise payable to a tax debtor as interest, rent, remuneration, a dividend, an annuity, or other periodic payment, the requirement applies to all such payments until the Part IX liability is satisfied and requires payment out of each payment of the amount stipulated in the Minister's written notice. Prose conditions are marked debt under Design Plan v2.",
     conditions := ["the Minister required payment under section 317 out of interest, rent, remuneration, a dividend, an annuity, or other periodic payment payable to a tax debtor", "the tax debtor's Part IX liability has not yet been satisfied"],
-    overrides := [],
+    overrides := [
+      { kind := .subjectTo, target := "317(1)", targetEncoded := true, words := "the requirement applies to all such payments to be made by the person to the tax debtor until the liability under this Part is satisfied", note := "Extends continuing periodic-payment effect to s. 317(1) requirements." },
+      { kind := .subjectTo, target := "317(3)", targetEncoded := true, words := "the requirement applies to all such payments to be made by the person to the tax debtor until the liability under this Part is satisfied", note := "Extends continuing periodic-payment effect to s. 317(3)(a) requirements for payments to a tax debtor." },
+    ],
     quote := "If the Minister has, under this section, required a person to pay to the Receiver General on account of the liability under this Part of a tax debtor moneys otherwise payable by the person to the tax debtor as interest, rent, remuneration, a dividend, an annuity or other periodic payment, the requirement applies to all such payments to be made by the person to the tax debtor until the liability under this Part is satisfied and operates to require payments to the Receiver General out of each such payment of such amount as is stipulated by the Minister in a notice in writing.",
     formula := none,
     amounts := [],

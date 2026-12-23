@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-bia-proposals-bia-66.38-2-gate-v1",
+  "provision": "B-3 66.38(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:66.38",
+      "language": "en",
+      "text": "Certificate if consumer proposal performed66.38(1)If a consumer proposal is fully performed, the administrator shall issue a certificate to that effect, in the prescribed form, to the consumer debtor and to the official receiver.Effect if counselling refused(2)Subsection (1) does not apply in respect of a consumer debtor who has refused or neglected to receive counselling provided under paragraph 66.13(2)(b).1992, c. 27, s. 32; 2005, c. 47, s. 56",
+      "sha256": "a503eff10f86c3f85d73ffcbcd23f1c54c07179977894303ac98b4514727bc51"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:66.38",
+      "language": "fr",
+      "text": "Certificat d’exécution66.38(1)En cas d’exécution intégrale de la proposition de consommateur, l’administrateur remet, en la forme prescrite, un certificat à cet effet au débiteur consommateur et au séquestre officiel.Refus de se prévaloir des consultations(2)Le paragraphe (1) ne s’applique pas si le débiteur consommateur a refusé ou omis de se prévaloir des consultations offertes aux termes de l’alinéa 66.13(2)b).1992, ch. 27, art. 32; 2005, ch. 47, art. 56",
+      "sha256": "e4cb133114ce832502951beba223b5cf2188a7da179b4f53b27096f025178e0d"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the administrator. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The consumer debtor refused or neglected to receive the counselling",
+    "clear1 excludes defeat by 66.38(1)",
+    "The additional typed condition uses the existing InsolvencyMatter evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Subsection 66.38(1) does not apply to a consumer debtor who has refused or neglected to receive the counselling provided under s. 66.13(2)(b).",
+    "formal_gate": "actor & p1 & clear1 & candidate & typed",
+    "scope": "bia-proposals 66.38(2) (BIA-66.38-2). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,16 @@
+CC-691-1-A	c.indictableConviction && c.affirmed
+CC-691-1-B	c.indictableConviction && c.affirmed && c.lawQuestion && c.sccLeave
+CC-691-2-A	c.nonNcrAcquittal && c.setAside
+CC-691-2-B	c.nonNcrAcquittal && c.setAside && c.enteredGuilty
+CC-691-2-C	c.nonNcrAcquittal && c.setAside && c.lawQuestion && c.sccLeave
+CC-692-1	c.ncrMentalDisorder && (c.affirmedOnThatGround || c.guilty686sub4bii)
+CC-692-2	c.unfitVerdict && c.affirmed
+CC-692-3-A	c.appeal692sub1 || c.appeal692sub2
+CC-692-3-B	(c.appeal692sub1 || c.appeal692sub2) && c.lawQuestion && c.sccLeave
+CC-693-1-A	c.convictionSetAside675 || c.dismissed676sub1a || c.dismissed676sub1b || c.dismissed676sub1c || c.dismissed676sub3
+CC-693-1-B	(c.convictionSetAside675 || c.dismissed676sub1a || c.dismissed676sub1b || c.dismissed676sub1c || c.dismissed676sub3) && c.lawQuestion && c.sccLeave
+CC-693-2	c.leaveGranted693sub1b
+CC-694	c.appellantServesRespondent && c.writtenAppealNotice && c.supremeCourtActCompliant
+CC-695-2	c.sccNewTrial && c.judgeAndJury && c.outsideNunavutRule && c.prosecutorConsents
+CC-695-3	c.sccNewTrial && c.judgeAndJury && c.nunavut && c.prosecutorConsents
+CC-696	c.institutedByCanada && (c.conductedByCanada || c.conductedForCanada)

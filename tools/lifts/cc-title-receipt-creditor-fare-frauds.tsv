@@ -1,0 +1,36 @@
+CC-385-1-A	(c.vendor || c.mortgagor || c.hypothecaryDebtor || c.theirLawyer || c.theirNotary || c.theirAgent || c.theirMandatary) && (c.property || c.choseInAction || c.incorporealRight) && c.beforeCompletion && c.writtenAbstractDemandServed && (c.forPurchaser || c.forMortgagee || c.forHypothecaryCreditor)
+CC-385-1-B	(c.vendor || c.mortgagor || c.hypothecaryDebtor || c.theirLawyer || c.theirNotary || c.theirAgent || c.theirMandatary) && (c.property || c.choseInAction || c.incorporealRight) && c.beforeCompletion && c.writtenAbstractDemandServed && (c.forPurchaser || c.forMortgagee || c.forHypothecaryCreditor)
+CC-385-1-P-A	c.offence385a || c.offence385b
+CC-385-1-P-B	c.offence385a || c.offence385b
+CC-385-2	c.agConsents385
+CC-386-A	(c.principal || c.agent || c.mandatary) && (c.realProperty || c.immovable) && (c.titleRegistration || c.registeredTransaction || c.proposedRegistration) && c.knowingly && c.intentDeceive
+CC-386-B	(c.principal || c.agent || c.mandatary) && (c.realProperty || c.immovable) && (c.titleRegistration || c.registeredTransaction || c.proposedRegistration) && c.knowingly && c.intentDeceive
+CC-386-C	(c.principal || c.agent || c.mandatary) && (c.realProperty || c.immovable) && (c.titleRegistration || c.registeredTransaction || c.proposedRegistration) && c.knowingly && c.intentDeceive
+CC-386-P-A	c.offence386a || c.offence386b || c.offence386c
+CC-386-P-B	c.offence386a || c.offence386b || c.offence386c
+CC-387-P-A	c.offence387
+CC-387-P-B	c.offence387
+CC-388-B	c.receipt388a || c.acknowledgment388a
+CC-388-P-A	c.offence388a || c.offence388b
+CC-388-P-B	c.offence388a || c.offence388b
+CC-389-1-B	c.disposition389sub1a
+CC-389-1-P-A	c.offence389a || c.offence389b
+CC-389-1-P-B	c.offence389a || c.offence389b
+CC-389-2	(c.payment || c.tender) && c.beforeDisposition && c.fullAdvance
+CC-390-B	(c.receipt || c.certificate || c.acknowledgment) && c.bankActPurpose && (c.gaveAnother || c.knowsEmployeeGave || (c.obtained && (c.endorsed || c.assigned))) && c.knowingly && c.noWrittenConsent && c.noProductionAndDelivery
+CC-390-P-A	c.offence390a || c.offence390b
+CC-390-P-B	c.offence390a || c.offence390b
+CC-392-A-I	c.intentDefraudOwnCreditors
+CC-392-A-II	c.intentDefraudOwnCreditors
+CC-392-P-A	c.offence392a || c.offence392b
+CC-392-P-B	c.offence392a || c.offence392b
+CC-393-1-A	(c.collectFare || c.collectToll || c.collectTicket || c.collectAdmission) && c.intentional
+CC-393-1-B	(c.collectFare || c.collectToll || c.collectTicket || c.collectAdmission) && c.intentional
+CC-393-1-C	(c.collectFare || c.collectToll || c.collectTicket || c.collectAdmission) && c.intentional
+CC-393-1-P-A	c.offence393sub1
+CC-393-1-P-B	c.offence393sub1
+CC-393-2-A	c.recipientCollectFare || c.recipientCollectToll || c.recipientCollectTicket || c.recipientCollectAdmission
+CC-393-2-B	c.recipientCollectFare || c.recipientCollectToll || c.recipientCollectTicket || c.recipientCollectAdmission
+CC-393-2-P-A	c.offence393sub2
+CC-393-2-P-B	c.offence393sub2
+CC-393-3-P	c.offence393sub3

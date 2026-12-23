@@ -1,0 +1,508 @@
+{
+  "block": "cc-recognizances-default-enforcement",
+  "title": "Recognizance default and enforcement",
+  "act": "Criminal Code (C-46)",
+  "scope": "Part XXV, ss. 770-773; 23 rules x 8 fields (184 field verdicts)",
+  "layer": "cross-family-judge",
+  "who": "Independent cross-family lawyer agent, Google Gemini",
+  "modelFamily": "Google Gemini",
+  "sameFamilyAsDrafter": false,
+  "drafterModelFamilyOnMain": "OpenAI Codex GPT-6 family (recorded in docs/rules-blocks.json verifications[0].who: 'Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter')",
+  "date": "2026-12-21",
+  "sourceVersion": {
+    "lawsLoisXmlCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+    "englishPath": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "englishSha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "englishPitDate": "2026-07-18",
+    "frenchPath": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+    "frenchSha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "frenchPitDate": "2026-07-18"
+  },
+  "statementHash": "stmt-18be3d27",
+  "briefStatementHash": "stmt-2da59a0f",
+  "packetPath": "results/cc-recognizances-default-enforcement-rules.json",
+  "applicabilityPreflight": {
+    "section770InForceStart": "2019-12-18",
+    "section771InForceStart": "2019-12-18",
+    "section772InForceStart": "2003-01-01",
+    "section773InForceStart": "2003-01-01",
+    "repealedPlaceholders": "none"
+  },
+  "mechanicalLayers": {
+    "checkGolden": "PASS (committed-only)",
+    "checkCounts": "PASS",
+    "blockChecker": "PASS (23 rules, 1 resolved edge, 0 unencoded, 2 defLinks, 39 prose conditions, 1 combination, 10 golden theorems)",
+    "lakeEnvLeanSlice": "PASS (exit 0)",
+    "sorryOrNativeDecide": "NONE FOUND in CaLaw/ or Rules/",
+    "accounting": "23 rules, 1 raw T1 false positive on CC-770-1 ('subject to an undertaking, release order or recognizance' is ordinary English, not a statutory override; documented in docs/rules-blocks.json)",
+    "comparators": "not-applicable (0 typed formula rules, 0 unaccounted items)",
+    "boundary": "not-applicable (0 typed formula rules)",
+    "properties": "not-applicable (0 typed formula rules)"
+  },
+  "aggregate": {
+    "rulesJudged": 23,
+    "fieldsJudged": 184,
+    "verdictCounts": {
+      "ok": 182,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 2
+    },
+    "defectsByFieldAndClass": {
+      "statement/contestable": 1,
+      "conditions/contestable": 1
+    },
+    "gapCalls": 2,
+    "escalations": 1
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "frenchVersionChecked": true,
+  "rules": [
+    {
+      "rule": "CC-770-1",
+      "provision": "770(1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'shall endorse or cause to be endorsed' / 'inscrit ou fait inscrire'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'a court, provincial court judge or justice having knowledge of the facts' in both EN and FR."},
+        "statement": {"verdict": "ok", "reason": "Captures Form 33 certificate and all four paragraphs (a)-(d): nature of default, reason if known, whether ends of justice were defeated or delayed, and names/addresses of principal and sureties."},
+        "conditions": {"verdict": "ok", "reason": "Captures all three statutory triggers: proceedings under the Criminal Code, non-compliance with a condition of an undertaking/release order/recognizance, and knowledge of the facts."},
+        "amounts": {"verdict": "ok", "reason": "No dollar, percentage, or numeric amount appears in s. 770(1); Form 33 is a prescribed form identifier."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty; null is appropriate."},
+        "overrides": {"verdict": "ok", "reason": "No statutory override words; 'subject to an undertaking, release order or recognizance' is ordinary English denoting obligation under an order (documented T1 false positive)."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms are used; terms like 'justice' and 'undertaking' live outside ss. 770-773."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-770-2-SEND",
+      "provision": "770(2)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'must be sent' / 'est envoyé'."},
+        "actor": {"verdict": "ok", "reason": "Statute uses passive voice without naming the sender; 'the person responsible for sending the endorsed instrument' accurately represents this."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the obligation to send the endorsed undertaking, release order or recognizance to the clerk of the court."},
+        "conditions": {"verdict": "ok", "reason": "Captures 'Once endorsed' / 'sur lequel est inscrit le certificat'."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in s. 770(2)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in s. 770(2)."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-770-2-KEEP",
+      "provision": "770(2)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'shall be kept by them' / 'conservé par lui'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the clerk of the court'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures keeping the endorsed instrument with the records of the court."},
+        "conditions": {"verdict": "ok", "reason": "Captures both endorsement and receipt by the clerk of the court."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in s. 770(2)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in s. 770(2)."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-770-3",
+      "provision": "770(3)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Under project convention, evidentiary/status rules carry kind 'definition'."},
+        "actor": {"verdict": "ok", "reason": "Definition/status rules carry actor 'the Act'."},
+        "statement": {"verdict": "ok", "reason": "Matches 'is evidence of the default to which it relates' / 'constitue la preuve du manquement auquel il se rapporte' without overstating it as conclusive proof."},
+        "conditions": {"verdict": "ok", "reason": "Captures that the instrument has been endorsed with the default certificate."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in s. 770(3)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational rule."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in s. 770(3)."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "Minor nuance noted: EN 'is evidence' vs FR 'constitue la preuve' (not 'preuve concluante'). Statement properly uses 'has evidentiary effect'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-770-4",
+      "provision": "770(4)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'must be sent' / 'est envoyée'."},
+        "actor": {"verdict": "ok", "reason": "Passive voice in statute; neutral actor description is accurate."},
+        "statement": {"verdict": "ok", "reason": "Accurately states sending the security money with the defaulted instrument to the clerk of the court for handling under Part XXV."},
+        "conditions": {"verdict": "ok", "reason": "Captures proceedings governed by s. 770 and security money deposited by principal or surety."},
+        "amounts": {"verdict": "ok", "reason": "No fixed numeric amounts in s. 770(4)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in s. 770(4)."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-771-1-a",
+      "provision": "771(1)(a)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'shall ... fix' / 'fixe'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'a judge of the court' / 'un juge du tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the obligation and explicitly records and reserves the EN-only 'or counsel's behalf' wording against FR 'en son nom'."},
+        "conditions": {"verdict": "ok", "reason": "Captures endorsement, receipt by clerk, and qualifying request while reserving the extra EN counsel's-behalf wording."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 771(1)(a)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in s. 771(1)(a)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-773-5 ('Attorney General' definition applying to ss. 771 and 773)."}
+      },
+      "bilingualCheck": "Versions diverge: EN reads 'counsel acting on the Attorney General's or counsel's behalf, as the case may be', whereas FR reads 'de l'avocat agissant en son nom'. Rule properly records shared meaning and reserves the extra EN wording.",
+      "gapCalls": [
+        {
+          "what": "Resolution of EN-only 'or counsel's behalf' wording in s. 771(1)(a) vs FR 'en son nom'",
+          "where": "Criminal Code s. 771(1)(a) (case law / statutory interpretation)",
+          "limits": "CC-771-1-a statement and conditions[2]"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-771-1-b",
+      "provision": "771(1)(b)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'the clerk of the court shall ... send ... or have served' / 'envoie ... ou fait signifier'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the clerk of the court'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures the 10-day minimum notice period, registered mail or directed/prescribed service, certificate address, and show-cause purpose."},
+        "conditions": {"verdict": "ok", "reason": "Captures endorsement, receipt by clerk, and judge having fixed the hearing under s. 771(1)(a)."},
+        "amounts": {"verdict": "ok", "reason": "Prose rule carries 'not less than 10 days' in statement, consistent with repo prose-rule convention (same as CC-773-2)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in s. 771(1)(b)."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "Versions substantially agree (minor wording nuance: EN 'time fixed' vs FR 'date fixée').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-771-2",
+      "provision": "771(2)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Discretionary judicial authority matches 'may, after giving the parties an opportunity to be heard, in the judge's discretion grant or refuse'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the judge' hearing the forfeiture application."},
+        "statement": {"verdict": "ok", "reason": "Accurately states discretion to grant or refuse and make any proper order regarding forfeiture."},
+        "conditions": {"verdict": "ok", "reason": "Captures compliance with s. 771(1) and opportunity to be heard."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 771(2)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational power."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in s. 771(2)."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-771-3",
+      "provision": "771(3)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Legal-effect/status rule properly encoded as 'definition'."},
+        "actor": {"verdict": "ok", "reason": "Definition/status rules carry actor 'the Act'."},
+        "statement": {"verdict": "ok", "reason": "Matches 'the principal and their sureties become judgment debtors of the Crown, each in the amount that the judge orders them to pay'."},
+        "conditions": {"verdict": "ok", "reason": "Captures the precondition that the judge ordered forfeiture."},
+        "amounts": {"verdict": "ok", "reason": "No fixed numeric amounts in s. 771(3)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational status rule."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in s. 771(3)."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-771-3.1-FILE",
+      "provision": "771(3.1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Matches permissive 'may be filed' / 'peut être déposée'."},
+        "actor": {"verdict": "ok", "reason": "Passive voice in statute; neutral actor description is accurate."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the order under s. 771(2) may be filed with the clerk of the superior court."},
+        "conditions": {"verdict": "ok", "reason": "Captures existence of an order under s. 771(2)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 771(3.1)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational permission."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in this clause."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-771-3.1-ISSUE",
+      "provision": "771(3.1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'the clerk shall issue' / 'celui-ci délivre'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the clerk of the superior court'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures issuing a Form 34 writ of fieri facias on filing, noting the s. 771(4) deposit bar."},
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Mirrors CC-771-4-NO-WRIT: conditions[1] narrows s. 771(4) to 'not barred by subsection 771(4) for the person who deposited money', whereas s. 771(4) states unqualifiedly 'no writ of fieri facias may be issued' / 'il n’est pas délivré de bref de saisie-exécution' without expressly adding 'against that person'.",
+          "anchor": "no writ of fieri facias may be issued"
+        },
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts; Form 34 is a form identifier."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "Override edge properly sits on CC-771-4-NO-WRIT where the exception words appear, not here."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree on s. 771(3.1).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-771-3.1-DELIVER",
+      "provision": "771(3.1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'deliver it to the sheriff' / 'le remet au shérif'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the clerk of the superior court'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures delivery to the sheriff of each territorial division where the principal or any surety resides, carries on business or has property."},
+        "conditions": {"verdict": "ok", "reason": "Captures order filed, writ issued, and territorial-division nexus."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in this clause."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-771-4-NO-WRIT",
+      "provision": "771(4)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Prohibition matches 'no writ of fieri facias may be issued' / 'il n’est pas délivré de bref de saisie-exécution'."},
+        "actor": {"verdict": "ok", "reason": "Matches the clerk who would otherwise issue the writ under s. 771(3.1)."},
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The rule narrows the prohibition to 'against the forfeiture debtor who made the deposit', whereas both EN ('no writ of fieri facias may be issued') and FR ('il n’est pas délivré de bref de saisie-exécution') omit 'against that person'. In multi-party orders where one debtor deposits and another does not, the literal text vs individualized reading diverge.",
+          "anchor": "no writ of fieri facias may be issued"
+        },
+        "conditions": {"verdict": "ok", "reason": "Captures 'If a deposit has been made by a person against whom an order for forfeiture has been made'."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+        "formula": {"verdict": "ok", "reason": "Non-computational prohibition."},
+        "overrides": {"verdict": "ok", "reason": "Exception edge properly sits on CC-771-4-NO-WRIT and points to resolved target '771(3.1)' with verbatim words."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree: both omit 'against that person' / 'contre cette personne'.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In a multi-debtor forfeiture order under s. 771(3) where one person deposited security money and another did not, does s. 771(4) bar issuing a writ of fieri facias only against the depositor, or against any person under the forfeiture order?",
+          "readingA": "Individualized/purposive reading (as encoded in CC-771-4-NO-WRIT and CC-771-3.1-ISSUE): bars the writ only against the debtor whose deposit is transferred, preserving execution against non-depositing debtors.",
+          "readingB": "Literal/unqualified reading anchored to 'no writ of fieri facias may be issued' / 'il n’est pas délivré de bref de saisie-exécution': neither EN nor FR appends 'against that person'.",
+          "whatTurnsOnIt": "Whether a clerk may issue a Form 34 writ against a non-depositing principal or surety when another party to the same forfeiture order made a deposit."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-771-4-TRANSFER",
+      "provision": "771(4)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'must be transferred' / 'est transféré'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the person who has custody of it' / 'la personne qui en a la garde'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states transferring the deposit amount to the person legally entitled to receive it."},
+        "conditions": {"verdict": "ok", "reason": "Captures the deposit condition in s. 771(4)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases in this clause."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-772-1",
+      "provision": "772(1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'shall execute the writ and deal with the proceeds' / 'l’exécute et en traite le produit'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the sheriff to whom it is delivered'."},
+        "statement": {"verdict": "ok", "reason": "Accurately incorporates provincial superior-court civil execution procedure."},
+        "conditions": {"verdict": "ok", "reason": "Captures writ issued under s. 771 and delivered to the sheriff."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-772-2",
+      "provision": "772(2)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Crown entitlement ('is entitled to' / 'a droit aux') has no dedicated RuleKind; 'permission' is the closest standard fit under the 9-kind contract."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the Crown' / 'la Couronne'."},
+        "statement": {"verdict": "ok", "reason": "Accurately distinguishes Quebec Superior Court civil tariffs from other provinces' superior court civil tariffs, plus judicial direction."},
+        "conditions": {"verdict": "ok", "reason": "Captures s. 772 applicability and tariff/direction limits."},
+        "amounts": {"verdict": "ok", "reason": "Amounts live in external provincial civil tariffs (not in s. 772(2))."},
+        "formula": {"verdict": "ok", "reason": "Non-computational entitlement."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [
+        {
+          "what": "Specific civil execution tariff amounts",
+          "where": "Provincial Superior Court civil tariffs (outside Criminal Code XML)",
+          "limits": "CC-772-2 amounts"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-773-1",
+      "provision": "773(1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Discretionary judicial power matches 'may ... fix' / 'peut ... déterminer'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'a judge of the court' / 'un juge du tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states power to fix time and place for sureties to show cause why a warrant of committal should not issue."},
+        "conditions": {"verdict": "ok", "reason": "Captures writ issued under Part XXV, sheriff's certificate of insufficient assets or proceeds, and AG/counsel application."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+        "formula": {"verdict": "ok", "reason": "Non-computational power."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-773-5 ('Attorney General' definition applying to ss. 771 and 773)."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-773-2",
+      "provision": "773(2)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'shall be given' / 'est donné'."},
+        "actor": {"verdict": "ok", "reason": "Passive voice in statute; neutral actor description is accurate."},
+        "statement": {"verdict": "ok", "reason": "Captures seven clear days' notice to the sureties of the time and place fixed under s. 773(1)."},
+        "conditions": {"verdict": "ok", "reason": "Captures that the hearing was fixed under s. 773(1)."},
+        "amounts": {"verdict": "ok", "reason": "Prose rule carries 'seven clear days' in statement, consistent with repo prose-rule convention (same as CC-771-1-b)."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-773-3",
+      "provision": "773(3)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty matches 'The judge shall ... inquire' / 'le juge s’enquiert'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the judge' at the s. 773(1) hearing."},
+        "statement": {"verdict": "ok", "reason": "Matches 'inquire into the circumstances of the case'."},
+        "conditions": {"verdict": "ok", "reason": "Captures holding the hearing fixed under s. 773(1)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+        "formula": {"verdict": "ok", "reason": "Non-computational duty."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-773-3-a",
+      "provision": "773(3)(a)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Discretionary power matches 'may in his discretion' / 'à sa discrétion, il peut'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the judge' at the s. 773(1) hearing."},
+        "statement": {"verdict": "ok", "reason": "Matches 'order the discharge of the amount for which the surety is liable'."},
+        "conditions": {"verdict": "ok", "reason": "Captures holding the hearing fixed under s. 773(1)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+        "formula": {"verdict": "ok", "reason": "Non-computational power."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-773-3-b",
+      "provision": "773(3)(b)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Discretionary power matches 'may in his discretion' / 'à sa discrétion, il peut'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the judge' at the s. 773(1) hearing."},
+        "statement": {"verdict": "ok", "reason": "Matches making an order regarding the surety and imprisonment and issuing a Form 27 warrant of committal."},
+        "conditions": {"verdict": "ok", "reason": "Captures holding the s. 773(1) hearing and considering the order proper in the circumstances."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts; Form 27 is a form identifier."},
+        "formula": {"verdict": "ok", "reason": "Non-computational power."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-773-4",
+      "provision": "773(4)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Matches statutory authorization 'authorizes the sheriff' / 'autorise le shérif'."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the sheriff'."},
+        "statement": {"verdict": "ok", "reason": "Captures taking custody, both prison location options (territorial division where writ issued OR nearest prison to court), and earlier termination on satisfaction or expiry of fixed period."},
+        "conditions": {"verdict": "ok", "reason": "Captures warrant of committal issued under s. 773."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+        "formula": {"verdict": "ok", "reason": "Non-computational power."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-773-5",
+      "provision": "773(5)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Explicit statutory definition ('Attorney General means' / 'procureur général désigne')."},
+        "actor": {"verdict": "ok", "reason": "Definition rules carry actor 'the Act'."},
+        "statement": {"verdict": "ok", "reason": "Matches scoping to ss. 771 and 773 and meaning Attorney General of Canada where s. 734.4(2) applies."},
+        "conditions": {"verdict": "ok", "reason": "Captures s. 734.4(2) trigger and ss. 771/773 scope limit."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+        "formula": {"verdict": "ok", "reason": "Non-computational definition."},
+        "overrides": {"verdict": "ok", "reason": "No override phrases."},
+        "defLinks": {"verdict": "ok", "reason": "No block-local defined terms used."}
+      },
+      "bilingualCheck": "EN and FR versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ]
+}

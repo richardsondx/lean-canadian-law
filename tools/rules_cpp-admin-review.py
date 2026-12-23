@@ -26,7 +26,7 @@ Golden expectations, fixed from the statute before the draft:
    (113.1, 114, 115, 117, 118) and no rule for any repealed provision
    (113.1(11)-(11.04), 115(4)-(7), 116).
 2. The insufficient-rate fallback formulas (ss. 113.1(11.07)-(11.11))
-   carry 9 typed Expr formulas with exact rational constants (4.75%,
+   carry 9 typed Expr formulas with exact rational constants (4.95%,
    1/6, 1/3, 1/2).
 3. Section 113.1(8.1), 113.1(11.145), 113.1(15), and 114(4) each
    encode the 2/3 provinces and 2/3 population consent amounts.
@@ -117,7 +117,7 @@ def load_xml_sections():
     tree = ET.parse(XML_PATH)
     root = tree.getroot()
     out = {}
-    for sec in root.iter("Section"):
+    for sec in root.findall("Body/Section"):
         lbl = sec.findtext("Label")
         if lbl:
             out[lbl.strip()] = norm_text(" ".join(sec.itertext()))
@@ -280,21 +280,21 @@ DATA = [
     ),
     R(
         "CPP-113.1-11.07", "113.1(11.07)", "113.1", "definition", "the Act",
-        "Insufficient-rate 1st case: if neither A nor D exceeds 4.75% and A > D, the employee/employer contribution rate for each year after October 1 is A + C.",
-        "If neither A nor D is greater than 4.75% and A is greater than D, the contribution rate for employees and employers for each year after the October 1 date referred to in subsection (11.05) is A plus C.",
-        conds=["Neither A nor D is greater than 4.75%", "A is greater than D"],
+        "Insufficient-rate 1st case: if neither A nor D exceeds 4.95% and A > D, the employee/employer contribution rate for each year after October 1 is A + C.",
+        "If neither A nor D is greater than 4.95% and A is greater than D, the contribution rate for employees and employers for each year after the October 1 date referred to in subsection (11.05) is A plus C.",
+        conds=["Neither A nor D is greater than 4.95%", "A is greater than D"],
         formula=add(var("rateA"), var("rateC")),
-        amounts=[("base rate threshold, %", 475, 10000)],
+        amounts=[("base rate threshold, %", 495, 10000)],
         def_links=["CPP-113.1-11.06"],
     ),
     R(
         "CPP-113.1-11.08", "113.1(11.08)", "113.1", "definition", "the Act",
-        "Insufficient-rate 2nd case: if A > 4.75%, D <= 4.75%, and 1/2(A - D) <= 0.1%, the employee/employer rate for each year after October 1 is 4.75% + 1/2(A - 4.75%) + C.",
-        "If A is greater than 4.75%, D is less than or equal to 4.75% and the percentage determined by the formula 1 ÷ 2(A − D) is less than or equal to 0.1%, then the contribution rate for employees and employers for each year after the October 1 date referred to in subsection (11.05) is the rate determined by the formula 4.75% + 1 ÷ 2(A − 4.75%) + C",
-        conds=["A is greater than 4.75%", "D is less than or equal to 4.75%", "1/2(A - D) is less than or equal to 0.1%"],
-        formula=add(add(lit("475/10000"), rate("1/2", sub(var("rateA"), lit("475/10000")))), var("rateC")),
+        "Insufficient-rate 2nd case: if A > 4.95%, D <= 4.95%, and 1/2(A - D) <= 0.1%, the employee/employer rate for each year after October 1 is 4.95% + 1/2(A - 4.95%) + C.",
+        "If A is greater than 4.95%, D is less than or equal to 4.95% and the percentage determined by the formula 1/2(A - D) is less than or equal to 0.1%, then the contribution rate for employees and employers for each year after the October 1 date referred to in subsection (11.05) is the rate determined by the formula 4.95% + 1/2(A - 4.95%) + C",
+        conds=["A is greater than 4.95%", "D is less than or equal to 4.95%", "1/2(A - D) is less than or equal to 0.1%"],
+        formula=add(add(lit("495/10000"), rate("1/2", sub(var("rateA"), lit("495/10000")))), var("rateC")),
         amounts=[
-            ("base rate threshold, %", 475, 10000),
+            ("base rate threshold, %", 495, 10000),
             ("half-gap step limit, %", 1, 1000),
             ("phase-in fraction, fraction", 1, 2),
         ],
@@ -302,29 +302,29 @@ DATA = [
     ),
     R(
         "CPP-113.1-11.09-A", "113.1(11.09)(a)", "113.1", "definition", "the Act",
-        "Insufficient-rate 3rd case (year 1): if A > 4.75%, D <= 4.75%, and 1/2(A - D) > 0.1%, the employee/employer rate for the first year after October 1 is 4.75% + 1/6(A - 4.75%) + C.",
-        "If A is greater than 4.75%, D is less than or equal to 4.75% and the percentage determined by the formula 1 ÷ 2(A − D) is greater than 0.1%, then the contribution rate for employees and employers is (a) for the first year after the October 1 date referred to in subsection (11.05), the rate determined by the formula 4.75% + 1 ÷ 6(A − 4.75%) + C",
-        conds=["A is greater than 4.75%", "D is less than or equal to 4.75%", "1/2(A - D) is greater than 0.1%", "First year after the October 1 date"],
-        formula=add(add(lit("475/10000"), rate("1/6", sub(var("rateA"), lit("475/10000")))), var("rateC")),
-        amounts=[("base rate threshold, %", 475, 10000), ("half-gap step threshold, %", 1, 1000), ("year 1 phase-in fraction, fraction", 1, 6)],
+        "Insufficient-rate 3rd case (year 1): if A > 4.95%, D <= 4.95%, and 1/2(A - D) > 0.1%, the employee/employer rate for the first year after October 1 is 4.95% + 1/6(A - 4.95%) + C.",
+        "If A is greater than 4.95%, D is less than or equal to 4.95% and the percentage determined by the formula 1/2(A - D) is greater than 0.1%, then the contribution rate for employees and employers is (a) for the first year after the October 1 date referred to in subsection (11.05), the rate determined by the formula 4.95% + 1/6(A - 4.95%) + C",
+        conds=["A is greater than 4.95%", "D is less than or equal to 4.95%", "1/2(A - D) is greater than 0.1%", "First year after the October 1 date"],
+        formula=add(add(lit("495/10000"), rate("1/6", sub(var("rateA"), lit("495/10000")))), var("rateC")),
+        amounts=[("base rate threshold, %", 495, 10000), ("half-gap step threshold, %", 1, 1000), ("year 1 phase-in fraction, fraction", 1, 6)],
         def_links=["CPP-113.1-11.06"],
     ),
     R(
         "CPP-113.1-11.09-B", "113.1(11.09)(b)", "113.1", "definition", "the Act",
-        "Insufficient-rate 3rd case (year 2): if A > 4.75%, D <= 4.75%, and 1/2(A - D) > 0.1%, the employee/employer rate for the second year after October 1 is 4.75% + 1/3(A - 4.75%) + C.",
-        "(b) for the next year, the rate determined by the formula 4.75% + 1 ÷ 3(A − 4.75%) + C",
-        conds=["A is greater than 4.75%", "D is less than or equal to 4.75%", "1/2(A - D) is greater than 0.1%", "Second year after the October 1 date"],
-        formula=add(add(lit("475/10000"), rate("1/3", sub(var("rateA"), lit("475/10000")))), var("rateC")),
-        amounts=[("base rate threshold, %", 475, 10000), ("half-gap step threshold, %", 1, 1000), ("year 2 phase-in fraction, fraction", 1, 3)],
+        "Insufficient-rate 3rd case (year 2): if A > 4.95%, D <= 4.95%, and 1/2(A - D) > 0.1%, the employee/employer rate for the second year after October 1 is 4.95% + 1/3(A - 4.95%) + C.",
+        "(b) for the next year, the rate determined by the formula 4.95% + 1/3(A - 4.95%) + C",
+        conds=["A is greater than 4.95%", "D is less than or equal to 4.95%", "1/2(A - D) is greater than 0.1%", "Second year after the October 1 date"],
+        formula=add(add(lit("495/10000"), rate("1/3", sub(var("rateA"), lit("495/10000")))), var("rateC")),
+        amounts=[("base rate threshold, %", 495, 10000), ("half-gap step threshold, %", 1, 1000), ("year 2 phase-in fraction, fraction", 1, 3)],
         def_links=["CPP-113.1-11.06"],
     ),
     R(
         "CPP-113.1-11.09-C", "113.1(11.09)(c)", "113.1", "definition", "the Act",
-        "Insufficient-rate 3rd case (subsequent years): if A > 4.75%, D <= 4.75%, and 1/2(A - D) > 0.1%, the employee/employer rate for each subsequent year is 4.75% + 1/2(A - 4.75%) + C.",
-        "(c) for each subsequent year, the rate determined by the formula 4.75% + 1 ÷ 2(A − 4.75%) + C",
-        conds=["A is greater than 4.75%", "D is less than or equal to 4.75%", "1/2(A - D) is greater than 0.1%", "Third or subsequent year after the October 1 date"],
-        formula=add(add(lit("475/10000"), rate("1/2", sub(var("rateA"), lit("475/10000")))), var("rateC")),
-        amounts=[("base rate threshold, %", 475, 10000), ("half-gap step threshold, %", 1, 1000), ("subsequent year phase-in fraction, fraction", 1, 2)],
+        "Insufficient-rate 3rd case (subsequent years): if A > 4.95%, D <= 4.95%, and 1/2(A - D) > 0.1%, the employee/employer rate for each subsequent year is 4.95% + 1/2(A - 4.95%) + C.",
+        "(c) for each subsequent year, the rate determined by the formula 4.95% + 1/2(A - 4.95%) + C",
+        conds=["A is greater than 4.95%", "D is less than or equal to 4.95%", "1/2(A - D) is greater than 0.1%", "Third or subsequent year after the October 1 date"],
+        formula=add(add(lit("495/10000"), rate("1/2", sub(var("rateA"), lit("495/10000")))), var("rateC")),
+        amounts=[("base rate threshold, %", 495, 10000), ("half-gap step threshold, %", 1, 1000), ("subsequent year phase-in fraction, fraction", 1, 2)],
         def_links=["CPP-113.1-11.06"],
     ),
     R(
@@ -674,9 +674,9 @@ GOLDEN = [
     ("golden_case1_sample",
      "amountEq (rateCase1 ⟨490, 10000⟩ ⟨10, 10000⟩) ⟨500, 10000⟩ = true"),
     ("golden_case2_sample",
-     "amountEq (rateCase2 ⟨490, 10000⟩ ⟨0, 1⟩) ⟨193, 4000⟩ = true"),
+     "amountEq (rateCase2 ⟨515, 10000⟩ ⟨0, 1⟩) ⟨505, 10000⟩ = true"),
     ("golden_case3_y1_sample",
-     "amountEq (rateCase3Y1 ⟨555, 10000⟩ ⟨0, 1⟩) ⟨293, 6000⟩ = true"),
+     "amountEq (rateCase3Y1 ⟨555, 10000⟩ ⟨0, 1⟩) ⟨505, 10000⟩ = true"),
     ("golden_case4_sample",
      "amountEq (rateCase4 ⟨520, 10000⟩ ⟨0, 1⟩ ⟨500, 10000⟩) ⟨510, 10000⟩ = true"),
     ("golden_case5_y1_sample",

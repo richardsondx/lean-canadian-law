@@ -1,0 +1,807 @@
+{
+  "runHeader": {
+    "block": "cc-remediation-agreements-approval",
+    "title": "Remediation agreements approval",
+    "act": "Criminal Code (C-46)",
+    "scope": "Part XXII.1, ss. 715.34 to 715.37 (36 rules) plus 6 closure rules from s. 715.3",
+    "agentRole": "independent cross-family lawyer agent (verifier only; did not draft or edit rules)",
+    "layer": "cross-family-judge",
+    "modelFamily": "Google Gemini",
+    "modelVersion": "Google Gemini (Gemini Helium Medium runner with isolated independent second-reading review on CC-715-34-2 and CC-715-37-5)",
+    "sameFamilyAsDrafter": false,
+    "drafterRecordedOnMain": "OpenAI Codex, gpt-6-luna (recorded in docs/rules-blocks.json notes for cc-remediation-agreements-approval on main)",
+    "date": "2026-12-21",
+    "sourceVersion": "Justice Canada Criminal Code C-46, EN/FR laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18; current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "statementHash": {
+      "inDocsRulesBlocksJson": "stmt-bb984339 (claim issue #1357)",
+      "onBlockAgentTxt": "stmt-990d46ce",
+      "note": "Discrepancy noted between docs/rules-blocks.json on main (stmt-bb984339) and https://law.nshipyard.com/b/cc-remediation-agreements-approval/agent.txt (stmt-990d46ce)."
+    },
+    "applicableInterval": "[2018-09-19, open) per C-46 XML lims:inforce-start-date on ss. 715.3, 715.34-715.37 (2018, c. 12, s. 404); s. 715.34 last amended 2019-06-21 (2019, c. 29, s. 121(F)).",
+    "packetPath": "results/cc-remediation-agreements-approval-rules.json + official EN/FR XML (src-data/laws-lois-xml/eng/acts/C-46.xml, src-data/laws-lois-xml/fra/lois/C-46.xml) + results/cc-remediation-agreements-approval-definition-closure.json",
+    "mechanicalLayers": {
+      "blockChecker": "C-46 cc-remediation-agreements-approval: 42 rules (8 local definitions), 8 override edges (3 resolved in-slice), 1 rules with amounts, 0 typed formulas, 16 prose conditions, 5 golden cases; all quote, override-words, section, definition-link and golden-shape checks pass",
+      "golden": "GOLDEN CHECK PASSED (committed-only)",
+      "counts": "COUNTS CHECK PASSED",
+      "accounting": "accounting: 42 rules, 0 unaccounted items",
+      "comparators": "not-applicable (0 typed formulas)",
+      "boundary": "not-applicable (0 typed formulas)",
+      "properties": "not-applicable (0 typed formulas)",
+      "sorryNativeDecide": "clean (none found in CaLaw/ or Rules/)",
+      "lakeEnvLean": "exit 0 on CaLaw/Rules/CcRemediationAgreementsApproval.lean"
+    },
+    "frenchPass": "completed against C-46 FR XML (src-data/laws-lois-xml/fra/lois/C-46.xml, SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)"
+  },
+  "aggregate": {
+    "rulesJudged": 42,
+    "fieldsPerRule": 8,
+    "fieldsJudged": 336,
+    "verdictCounts": {
+      "ok": 331,
+      "wrong": 3,
+      "missing": 0,
+      "contestable": 2
+    },
+    "defectsByFieldAndClass": {
+      "statement": {
+        "wrong": 2,
+        "contestable": 2
+      },
+      "conditions": {
+        "wrong": 1
+      }
+    },
+    "escalationsCount": 2,
+    "gapCallsCount": 3,
+    "disagreementsWithPriorRun": [
+      {
+        "rule": "CC-715-34-2",
+        "fields": ["statement", "conditions"],
+        "geminiVerdict": "wrong",
+        "priorVerdict": "sustained (0 not sustained final)",
+        "reason": "Prior same-family blind second reading did not catch that court approval conditions only the exception in FR s. 715.34(2), not the main inadmissibility prohibition."
+      },
+      {
+        "rule": "CC-715-37-5",
+        "fields": ["statement"],
+        "geminiVerdict": "wrong",
+        "priorVerdict": "sustained (0 not sustained final)",
+        "reason": "Prior reading did not catch the truncated prose cross-reference 'paragraph (1)(f)' in a s. 715.37 rule, which should cite 'paragraph 715.34(1)(f)' (Error Pattern 26)."
+      },
+      {
+        "rule": "CC-715-34-1-E",
+        "fields": ["statement"],
+        "geminiVerdict": "contestable",
+        "priorVerdict": "sustained (0 not sustained final)",
+        "reason": "statement omits the pinpoint 'paragraph 4(1)(b.2)' of the Seized Property Management Act and generalizes 'Her Majesty in right of Canada/a province' to 'Canada/a province'."
+      },
+      {
+        "rule": "CC-715-34-3-C",
+        "fields": ["statement"],
+        "geminiVerdict": "contestable",
+        "priorVerdict": "sustained (0 not sustained final)",
+        "reason": "statement omits 'to the prosecutor' and the scope of obligations verified ('with the obligation referred to in paragraph (a), or any other obligation in the agreement identified by the prosecutor')."
+      }
+    ]
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedMenuEvaluated": {
+    "French version": "checked (all 42 rules compared against C-46 FR XML)",
+    "case law": "not checked",
+    "guidance divergence": "not checked",
+    "provisions outside the closure": "not checked",
+    "versions after the pinned date": "not checked"
+  },
+  "crossStatuteIntersections": {
+    "incomeTaxAct": "s. 715.34(1)(n) mandates an obligation not to deduct, for income tax purposes, reparation/other measure costs under para. (g) or other agreement fulfilment costs. Broader ITA (I-3.3) treatment is outside this Criminal Code block.",
+    "cbcaAndSecurities": "No express reference to the CBCA or provincial Securities Acts appears in ss. 715.3 or 715.34–715.37."
+  },
+  "rules": [
+    {
+      "rule": "CC-715-3-COURT",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Statutory term definition in s. 715.3(1): \"court means a superior court of criminal jurisdiction but does not include a court of appeal.\""},
+        "actor": {"verdict": "ok", "reason": "Definition rules carry \"the Act\" per docs/rule-shape.md."},
+        "statement": {"verdict": "ok", "reason": "Matches EN \"superior court of criminal jurisdiction but does not include a court of appeal\" and FR \"cour supérieure de juridiction criminelle, à l’exception de toute cour d’appel\"."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional Part XXII.1 definition; empty list is appropriate."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "Prose definition; no formula."},
+        "overrides": {"verdict": "ok", "reason": "Internal exclusion is definitional rather than an override edge."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-COURT-OF-APPEAL; superior court of criminal jurisdiction is documented as a closure gap."}
+      },
+      "gapCalls": [{"what": "definition of 'superior court of criminal jurisdiction'", "where": "Criminal Code s. 2", "limits": "defLinks"}],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-3-OFFENCE",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Statutory definition of \"offence\" for Part XXII.1 in s. 715.3(1)."},
+        "actor": {"verdict": "ok", "reason": "\"the Act\" per definition convention."},
+        "statement": {"verdict": "ok", "reason": "Faithfully reflects EN \"any offence listed in the schedule to this Part\" and FR \"Toute infraction mentionnée à l’annexe de la présente partie\"."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional definition; empty list is appropriate."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "No encoded defined terms referenced in this definition."}
+      },
+      "gapCalls": [{"what": "schedule to Part XXII.1 listing covered offences", "where": "Criminal Code Part XXII.1 Schedule", "limits": "statement"}],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-3-ORGANIZATION",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Cross-reference definition with exclusions in s. 715.3(1)."},
+        "actor": {"verdict": "ok", "reason": "\"the Act\" per definition convention."},
+        "statement": {"verdict": "ok", "reason": "Preserves s. 2 cross-reference and all three exclusions (\"public body, trade union or municipality\" / \"corps constitués, des syndicats professionnels et des municipalités\")."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional definition; empty list is appropriate."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "Cross-reference definition carries no override edge per docs/rule-shape.md."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-ORG; municipality/public body/trade union are named closure gaps."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-3-AGREEMENT",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Statutory definition of \"remediation agreement\" in s. 715.3(1)."},
+        "actor": {"verdict": "ok", "reason": "\"the Act\" per definition convention."},
+        "statement": {"verdict": "ok", "reason": "Captures both parties, the stay of related proceedings, and \"if the organization complies with the terms of the agreement\" / \"pourvu que l’organisation se conforme aux conditions de l’accord\"."},
+        "conditions": {"verdict": "ok", "reason": "Compliance proviso is integral to the definitional statement itself; empty conditions is acceptable."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-715-3-ORGANIZATION, CC-715-3-OFFENCE, and CC-2-PROSECUTOR."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-3-VICTIM",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Cross-reference definition with CFPOA extension in s. 715.3(1)."},
+        "actor": {"verdict": "ok", "reason": "\"the Act\" per definition convention."},
+        "statement": {"verdict": "ok", "reason": "Matches EN \"includes any person outside Canada\" for s. 3 or 4 CFPOA offences and FR \"vise notamment une personne qui se trouve à l’étranger\"."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional definition with internal CFPOA scope stated."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "Cross-reference definition; no override edge required."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-VICTIM and CC-2-PERSON."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-3-2-THIRD-PARTY",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"may also act\" / \"peut aussi agir\" encodes a permission."},
+        "actor": {"verdict": "ok", "reason": "Matches \"a third party not referred to in section 2.2\" / \"une tierce partie non visée à l’article 2.2\"."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures court authorization and the victim-request or prosecutor-appropriateness disjunctive trigger (minor note: omits \"For the purposes of this Part\" though preserved in quote and block scope)."},
+        "conditions": {"verdict": "ok", "reason": "Captures all three operative prerequisites cleanly."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-715-3-COURT, CC-715-3-VICTIM, and CC-2-PROSECUTOR."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-A",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau \"must include\" / \"comporte les éléments suivants\" imposes a mandatory content duty."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau subject."},
+        "statement": {"verdict": "ok", "reason": "Covers both statement of facts and undertaking not to make or condone contradicting public statements (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-715-3-AGREEMENT, CC-715-3-ORGANIZATION, and CC-715-3-OFFENCE."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-B",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1) chapeau."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Faithfully reflects EN \"admission of responsibility for the act or omission that forms the basis of the offence\" and FR \"déclaration de l’organisation portant qu’elle se reconnaît responsable de l’acte ou de l’omission à l’origine de l’infraction\"."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, and offence."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-C",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Preserves post-agreement awareness/reasonable-efforts obligation and identification of persons/related wrongdoing (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement and organization."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-D",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Accurately preserves \"in Canada — or elsewhere if the prosecutor considers it appropriate\" / \"au Canada ou à l’étranger lorsque le poursuivant l’estime indiqué\" and \"including by providing information or testimony\"."},
+        "conditions": {"verdict": "ok", "reason": "The \"if the prosecutor considers it appropriate\" qualifier is internal to the required clause and preserved in statement."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, and prosecutor."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-E",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Drops the specific disposal pinpoint \"paragraph 4(1)(b.2)\" from \"in accordance with paragraph 4(1)(b.2) of the Seized Property Management Act\" (FR \"conformément à l’alinéa 4(1)b.2) de la Loi sur l’administration des biens saisis\") and generalizes \"Her Majesty in right of Canada\" / \"Her Majesty in right of a province\" to \"Canada\" / \"a province\", losing the exact statutory authority for disposal."
+        },
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, and prosecutor; property/Her Majesty/Attorney General are named gaps."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-F",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Matches EN/FR for penalty payment for each covered offence, Receiver General or provincial treasurer, amount, and payment terms."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amount in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, and offence."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-G",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Preserves restitution cross-reference \"paragraph 738(1)(a) or (b)\", prosecutor reasons alternative, and measures in lieu (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, victim, and prosecutor."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-H",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Captures victim surcharge per covered offence, amount, payment terms, and CFPOA s. 3/4 exclusion (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "CFPOA exclusion is properly carried as an exception override edge."},
+        "amounts": {"verdict": "ok", "reason": "30% default lives in s. 715.37(5), not here."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "Exception edge quotes \"other than an offence under section 3 or 4 of the Corruption of Foreign Public Officials Act\" (targetEncoded false)."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, offence, and victim."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-I",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Matches EN/FR obligation to report on implementation, manner, and other reporting terms."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, and prosecutor."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-J",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Exact match to EN \"an indication of the legal effects of the agreement\" and FR \"une mention des effets juridiques de l’accord\"."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-715-3-AGREEMENT."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-K",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Covers good-faith acknowledgement, accuracy/completeness of negotiation info, and ongoing commitment while in force (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement and organization."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-L",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Reflects use of information obtained as a result of the agreement, subject to s. 715.34(2) (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "Subordination to s. 715.34(2) is encoded as a subjectTo override edge."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "Carries subjectTo edge targeting 715.34(2) (targetEncoded true) quoting \"subject to subsection (2)\"."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-715-3-AGREEMENT."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-M",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Matches EN/FR warning that breach may lead to prosecutor application for termination and recommencement of proceedings."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement and prosecutor."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-N",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Faithfully preserves non-deductibility for income tax purposes of para. 715.34(1)(g) reparations/other measures and other fulfilment costs (EN/FR agree; direct ITA intersection)."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement and organization."}
+      },
+      "gapCalls": [{"what": "corresponding Income Tax Act deductibility/non-deductibility rules", "where": "Income Tax Act (I-3.3)", "limits": "statement"}],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-O",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Reflects EN \"vary or terminate the agreement with the approval of the court\" (minor EN/FR drafting nuance: FR says \"modifier l’accord et d’y mettre fin\", both covering the two rights)."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, prosecutor, and court."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-1-P",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory content item under s. 715.34(1)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Exact match to EN \"deadline by which the organization must meet the terms of the agreement\" and FR \"délai dans lequel l’organisation doit remplir les conditions de l’accord\"."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional mandatory content item."},
+        "amounts": {"verdict": "ok", "reason": "No numeric deadline in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement and organization."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Evidentiary inadmissibility bar (\"No admission ... is admissible\" / \"ne sont pas ... admissibles en preuve\") is a prohibition."},
+        "actor": {"verdict": "ok", "reason": "Minor awkwardness naming the forum (\"civil or criminal proceedings\") as actor, acceptable for an admissibility prohibition."},
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Moves court approval onto the main inadmissibility prohibition (\"as a result of an agreement approved by the court is not admissible against it, except...\"), inverting the unambiguous FR text: \"sauf dans le cas où l’accord est approuvé par le tribunal et que ces aveux ou déclarations font partie d’une déclaration visée par les alinéas (1)a) ou b).\" Under R. v. Daoust shared meaning, court approval conditions ONLY the paras. (1)(a)/(b) exception, not the underlying inadmissibility bar (and statement also drops \"for a given act or omission\" and \"in any civil or criminal proceedings related to that act or omission\")."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[0] (\"The agreement is approved by the court\") makes court approval a prerequisite of the inadmissibility bar itself, contradicting FR s. 715.34(2) \"sauf dans le cas où l’accord est approuvé par le tribunal et que ces aveux ou déclarations font partie d’une déclaration visée par les alinéas (1)a) ou b).\" Unapproved/rejected agreements would lose inadmissibility protection under this condition."
+        },
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "Carries both exception edges targeting 715.34(1)(a) and 715.34(1)(b) (targetEncoded true)."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, and court."}
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In s. 715.34(2), does \"if the agreement is approved by the court\" condition the entire inadmissibility prohibition or only the exception for paras. (1)(a) and (b)?",
+          "readingA": "Modifies only the exception: admissions obtained under an agreement are inadmissible generally, and paras. (1)(a)/(b) statements are admissible only if the court approves the agreement. Basis: FR \"sauf dans le cas où l’accord est approuvé par le tribunal et que ces aveux ou déclarations font partie d’une déclaration visée par les alinéas (1)a) ou b).\" (R. v. Daoust shared meaning).",
+          "readingB": "Modifies the whole sentence (what the current encoding assumes). Basis: EN trailing clause placement \"..., except those contained in the statement of facts and admission of responsibility referred to in paragraphs (1)(a) and (b), if the agreement is approved by the court.\"",
+          "whatTurnsOnIt": "Whether admissions made during an unapproved/rejected remediation agreement are protected from being used in evidence against the organization."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-3-A",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"may include\" / \"peut comporter\" encodes a permission."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Captures compliance measures addressing deficiencies including internal controls and employee training (minor compression omitting \"policies, standards or procedures\", preserved in quote)."},
+        "conditions": {"verdict": "ok", "reason": "Optional content item without external trigger."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement and organization."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-3-B",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Optional content item under s. 715.34(3)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {"verdict": "ok", "reason": "Matches EN/FR reimbursement of identified prosecutor administration costs incurred or to be incurred."},
+        "conditions": {"verdict": "ok", "reason": "Optional content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, and prosecutor."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-34-3-C",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Optional content item under s. 715.34(3)."},
+        "actor": {"verdict": "ok", "reason": "\"a remediation agreement\" matches the chapeau."},
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Compresses the monitor's mandate by omitting who receives the report (\"report to the prosecutor\" / \"en faire rapport à ce dernier\") and which obligations are monitored (\"with the obligation referred to in paragraph (a), or any other obligation in the agreement identified by the prosecutor\"), reducing it to \"verifies and reports on the organization's compliance\"."
+        },
+        "conditions": {"verdict": "ok", "reason": "Optional content item."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, and prosecutor."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-35",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"must notify\" / \"est tenue d’aviser\" is a duty."},
+        "actor": {"verdict": "ok", "reason": "Matches \"a candidate for appointment as an independent monitor\"."},
+        "statement": {"verdict": "ok", "reason": "Faithfully reflects written notification of previous/ongoing relationships affecting real or perceived independence (EN/FR agree; \"representatives\" / \"agents\")."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional conflict-disclosure duty for candidates."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links organization and prosecutor; representative/writing are named closure gaps."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-36-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"must take reasonable steps\" / \"prend les mesures raisonnables\" is a duty."},
+        "actor": {"verdict": "ok", "reason": "Matches \"the prosecutor\" / \"le poursuivant\"."},
+        "statement": {"verdict": "ok", "reason": "Matches EN/FR obligation to take reasonable steps to inform victims or third parties acting on their behalf that a remediation agreement may be entered into."},
+        "conditions": {"verdict": "ok", "reason": "Captures the post-acceptance trigger referencing s. 715.33."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links organization, victim, agreement, and prosecutor."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-36-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Interpretation/principle rule uses kind definition per docs/rule-shape.md."},
+        "actor": {"verdict": "ok", "reason": "Matches \"The duty to inform any victim\" (FR \"Le paragraphe (1)\")."},
+        "statement": {"verdict": "ok", "reason": "Captures reasonableness and non-interference with proper administration of justice, prosecutorial discretion, and negotiation/conclusion (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional interpretive standard."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, prosecutor, and victim."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-36-3",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"must provide\" / \"est tenu d’en donner\" is a duty."},
+        "actor": {"verdict": "ok", "reason": "Matches \"the prosecutor\" / \"le poursuivant\"."},
+        "statement": {"verdict": "ok", "reason": "Accurately mirrors EN \"If the prosecutor elects not to inform ... provide the court, when applying for approval\" (minor EN/FR nuance: FR says \"ne remplit pas l’obligation\", slightly broader than \"elects not to inform\")."},
+        "conditions": {"verdict": "ok", "reason": "Captures both the non-information trigger and the approval-application timing."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links court, victim, and prosecutor."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"must apply\" / \"demande ... au tribunal\" is a duty."},
+        "actor": {"verdict": "ok", "reason": "Matches \"the prosecutor\" / \"le poursuivant\"."},
+        "statement": {"verdict": "ok", "reason": "Exact match to EN/FR written application to court for an approval order upon agreement on terms."},
+        "conditions": {"verdict": "ok", "reason": "Captures \"When the prosecutor and the organization have agreed to the terms\"."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement, organization, prosecutor, and court."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Fixes when the agreement comes into force; applicationGate is the exact kind per docs/rule-shape.md."},
+        "actor": {"verdict": "ok", "reason": "\"the remediation agreement\" matches \"coming into force of the agreement\"."},
+        "statement": {"verdict": "ok", "reason": "Matches EN \"subject to the approval of the court\" and FR \"subordonnée à l’approbation de celui-ci par le tribunal\"."},
+        "conditions": {"verdict": "ok", "reason": "The court-approval gate is encoded as the subjectTo override edge."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "Carries subjectTo edge quoting \"subject to the approval of the court\" (targetEncoded false)."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement and court."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-3",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"must consider\" / \"est tenu de prendre en considération\" is a duty."},
+        "actor": {"verdict": "ok", "reason": "Matches \"the court hearing an application\"."},
+        "statement": {"verdict": "ok", "reason": "Lists all four mandatory considerations (a)–(d) with exact cross-references (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "Purpose/context \"To determine whether to approve\" is in statement."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links court, agreement, and victim."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-4",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Incorporates ss. 722–722.2 rules with modifications; applicationGate is appropriate."},
+        "actor": {"verdict": "ok", "reason": "Matches \"the rules provided for in sections 722 to 722.2\"."},
+        "statement": {"verdict": "ok", "reason": "Accurately states chapeau incorporation, necessary modifications, and s. 722(6) exclusion while paras. (a)–(c) have separate rules."},
+        "conditions": {"verdict": "ok", "reason": "Purpose scope \"For a victim or community impact statement under subsection (3)(c)\" is in statement."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "Carries exception edge for s. 722(6) and deeming edge for the clerk's duty transfer (both targetEncoded false)."},
+        "defLinks": {"verdict": "ok", "reason": "Links agreement and victim."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-4-A",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"must be considered\" / \"sont pris en considération\" imposes a duty."},
+        "actor": {"verdict": "ok", "reason": "\"the court hearing the application\" is implied from s. 715.37(3)/(6)."},
+        "statement": {"verdict": "ok", "reason": "Preserves victim/community impact statement and other victim evidence plus reference to s. 715.37(6) (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "No extra conditions beyond inherited chapeau."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links court, agreement, and victim."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-4-B",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"must be made\" / \"doit être remplie\" imposes a duty."},
+        "actor": {"verdict": "ok", "reason": "\"the court hearing the application\" is the duty bearer."},
+        "statement": {"verdict": "ok", "reason": "Exact match to EN/FR requiring the s. 722(2) inquiry at the hearing of the application."},
+        "conditions": {"verdict": "ok", "reason": "No extra conditions."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-715-3-COURT."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-4-C",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Transfers a clerk's statutory duty to the prosecutor."},
+        "actor": {"verdict": "ok", "reason": "Matches \"the prosecutor\" / \"du poursuivant\"."},
+        "statement": {"verdict": "ok", "reason": "Captures s. 722.1 / s. 722.2(5) transfer, reasonable efforts, recipient (organization or counsel), and \"as soon as feasible after obtaining it\" (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional transferred duty for the application."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "Carries deeming edge quoting \"is deemed to be the duty of the prosecutor\" (targetEncoded false)."},
+        "defLinks": {"verdict": "ok", "reason": "Links prosecutor and organization."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-5",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Fixes the amount and payee of the victim surcharge; definition matches docs/rule-shape.md convention."},
+        "actor": {"verdict": "ok", "reason": "\"the victim surcharge payable for an agreement\" matches the subject of s. 715.37(5)."},
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Error Pattern 26 (wrong/truncated cross-reference in prose): statement says \"30% of a penalty under paragraph (1)(f)\", omitting section number 715.34. Inside section 715.37, unqualified \"paragraph (1)(f)\" points to nonexistent s. 715.37(1)(f). Both EN (\"any penalty referred to in paragraph 715.34(1)(f)\") and FR (\"la pénalité visée à l’alinéa 715.34(1)f)\") explicitly cite 715.34(1)(f)."
+        },
+        "conditions": {"verdict": "ok", "reason": "Preserves the prosecutorial discretion to select another percentage considered appropriate in the circumstances."},
+        "amounts": {"verdict": "ok", "reason": "Records exact default rational rate [\"victimSurchargeDefaultRate\", 30, 100] matching EN \"30%\" and FR \"trente pour cent\"."},
+        "formula": {"verdict": "ok", "reason": "Prose rule; prosecutorial override cannot be represented as a closed typed formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROSECUTOR; victim surcharge and treasurer are named closure gaps."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-6",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"must, by order, approve\" / \"approuve par ordonnance\" is a duty."},
+        "actor": {"verdict": "ok", "reason": "Matches \"the court\" / \"le tribunal\"."},
+        "statement": {"verdict": "ok", "reason": "Captures all three statutory criteria (a)–(c) accurately (minor EN singular \"an offence\" vs FR plural \"les infractions\" nuance, compatible)."},
+        "conditions": {"verdict": "ok", "reason": "All three conjunctive criteria are explicitly enumerated in conditions."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links court, agreement, organization, and offence."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-7",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"must direct\" / \"ordonne\" imposes a duty."},
+        "actor": {"verdict": "ok", "reason": "Matches \"the prosecutor\" (note: provision also imposes an immediate record-entry duty on the clerk/proper officer; mild Error Pattern 43 note, though statement preserves it)."},
+        "statement": {"verdict": "ok", "reason": "Captures timing (\"as soon as practicable\"), direction to clerk/officer, immediate entry, and resulting stay of proceedings (EN/FR agree)."},
+        "conditions": {"verdict": "ok", "reason": "Captures \"after the court approves the agreement\"."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links prosecutor, organization, offence, and court."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-8",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "\"No other proceedings may be initiated\" / \"Aucune autre poursuite ne peut être engagée\" is a prohibition."},
+        "actor": {"verdict": "ok", "reason": "Matches \"other proceedings against the organization\"."},
+        "statement": {"verdict": "ok", "reason": "Matches EN \"for the same offence while the agreement is in force\" (minor EN/FR nuance: FR says \"à l’égard de ces infractions\")."},
+        "conditions": {"verdict": "ok", "reason": "Captures \"while the agreement is in force\"."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links organization, offence, and agreement."}
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-715-37-9",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Describes the legal effect on limitation periods; definition matches docs/rule-shape.md convention."},
+        "actor": {"verdict": "ok", "reason": "Matches \"a limitation period in respect of any offence to which the agreement applies\"."},
+        "statement": {"verdict": "ok", "reason": "Exemplary bilingual handling: records EN \"is suspended\" alongside FR \"est interrompu\" without asserting equivalence."},
+        "conditions": {"verdict": "ok", "reason": "Captures \"while the agreement is in force\" / \"pendant la période de validité de celui-ci\"."},
+        "amounts": {"verdict": "ok", "reason": "No amounts in text."},
+        "formula": {"verdict": "ok", "reason": "No formula."},
+        "overrides": {"verdict": "ok", "reason": "No override words."},
+        "defLinks": {"verdict": "ok", "reason": "Links offence and agreement."}
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "What is the legal effect of s. 715.37(9) on a running limitation period once a remediation agreement ends or is terminated: paused/resumed (suspension) or reset (interruption)?",
+          "readingA": "EN \"is suspended while the agreement is in force\" — the limitation clock pauses and resumes where it left off.",
+          "readingB": "FR \"est interrompu pendant la période de validité de celui-ci\" (marginal note \"Interruption de la prescription\") — in civil-law terminology, interruption can restart the limitation clock rather than merely pause it.",
+          "whatTurnsOnIt": "How much time remains to prosecute an offence after a remediation agreement terminates."
+        }
+      ],
+      "guidanceNotes": []
+    }
+  ]
+}

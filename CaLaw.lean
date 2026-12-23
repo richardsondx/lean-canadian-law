@@ -15,6 +15,9 @@ import CaLaw.Rules.CsfaLoansCertificatesLimits
 import CaLaw.Rules.CsfaLoansCertificatesLimitsProperties
 import CaLaw.Rules.CsfaRepayment
 import CaLaw.Rules.GstHstCredit
+import CaLaw.Rules.GstHstCreditPayments
+import CaLaw.Rules.GstHstCreditStatus
+import CaLaw.Rules.GstHstCreditDefinitions
 import CaLaw.Rules.GstHstCreditProperties
 import CaLaw.Rules.CorpBasics
 import CaLaw.Rules.CorpBasicsProperties
@@ -275,3 +278,9 @@ import CaLaw.Rules.PropertySentencingGates
 import CaLaw.Rules.CcCriminalInterest
 import CaLaw.Rules.CcPropertyInstruments
 import CaLaw.Rules.CcTraffickingStolenProperty
+import CaLaw.Rules.CriminalSnapshot
+import CaLaw.Lifts
+import CaLaw.LiftTime
+import CaLaw.ItaSpecifiedShareholder
+import CaLaw.RebateCalculations
+import CaLaw.Meaning.DangerousOffenders

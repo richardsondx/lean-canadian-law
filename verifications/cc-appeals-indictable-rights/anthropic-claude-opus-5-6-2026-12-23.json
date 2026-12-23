@@ -1,0 +1,1788 @@
+{
+  "runHeader": {
+    "block": "cc-appeals-indictable-rights",
+    "title": "Rights of appeal in indictable matters",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 16 December second-reading verification ('independent blind second-reading agent, same-family OpenAI Codex GPT-6 Luna; no cross-family credit and no human sign-off'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-e0f39e28",
+    "rulesExportSha256": "cb571319aa811b44a1097465aecfde978971a178b84d53b5f27921870ad056d5",
+    "packet": "results/cc-appeals-indictable-rights-rules.json; ss. 673 to 678.1 EN/FR and the s. 2 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and other definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the lift files, the mechanical output and each other.",
+    "mechanicalLayers": {
+      "checker": "cc-appeals-indictable-rights: 32 rules (6 definitions), 5 override edges (3 resolved inside the block, 2 marked unencoded), 51 defLinks, 3 combination theorems, 3 golden cases all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcAppealsIndictableRights succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 32 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 188,
+    "contestable": 11,
+    "missing": 36,
+    "wrong": 21
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-673-1A",
+      "provision": "673",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the meaning of a term for Part XXI."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry \"the Act\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The substance is right: the statute says \"the court of appeal, as defined by the definition court of appeal in section 2, for the province or territory in which the trial of a person by indictment is held\". The record then adds \"The referenced section 2 definition is a named gap.\" Reading A: this is drafting commentary in an operative statement (pattern 95), and it is out of date because s. 2 court of appeal is now encoded as CC-2-COURT-OF-APPEAL. Reading B: docs/rule-shape.md allows a statement to name what its own slice does not encode."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional definition; the Part XXI scope and the province or territory of trial are in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "A definition by cross-reference (\"as defined by the definition court of appeal in section 2\") is recorded in the statement, not as an edge."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-673-1B is a proper link (\"trial of a person by indictment\"). Missing: CC-2-COURT-OF-APPEAL (cc-appeals-supreme-court), which the text uses expressly, \"as defined by the definition court of appeal in section 2\" / \"définie à l’article 2\", and CC-2-PERSON (s. 2: \"every one, person and owner, and similar expressions, include Her Majesty and an organization\"; encoded in cc-appeals-supreme-court and cc-jury-qualifications-empanelling), for \"the trial of a person by indictment\". An organization can be convicted on indictment and appeal, so the word is used in its defined sense."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"for the province or territory in which the trial of a person by indictment is held\" and \"pour la province ou le territoire où se tient le procès d’une personne sur acte d’accusation\" say the same thing.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-673-1B",
+      "provision": "673",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the meaning of a term for Part XXI."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry \"the Act\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the inclusive verb, the information or charge, and the limit \"in respect of which a person has been tried for an indictable offence under Part XIX\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Definition; its limiting words are part of the defined class and are in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Empty. The text uses \"a person has been tried\" / \"une personne a été jugée\"; missing link to CC-2-PERSON (s. 2: \"every one, person and owner, and similar expressions, include Her Majesty and an organization\"; encoded in cc-appeals-supreme-court and cc-jury-qualifications-empanelling). An organization can be convicted on indictment and appeal, so the word is used in its defined sense. The s. 785 definition of information is confined to Part XXVII and is not a proper link."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"includes an information or charge\" and \"Est assimilée à l’acte d’accusation toute dénonciation ou inculpation\" have the same reach; both are limited to an indictable offence tried under Part XIX.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-673-1C",
+      "provision": "673",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the meaning of a term for Part XXI."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry \"the Act\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"the registrar or clerk of the court of appeal\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Empty, although the definition turns on another term defined in the same section: \"the registrar or clerk of the court of appeal\" / \"Le registraire ou greffier de la cour d’appel\". Missing in-block link: CC-673-1A."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"registrar or clerk of the court of appeal\" and \"registraire ou greffier de la cour d’appel\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-673-1D",
+      "provision": "673",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the meaning of a term for Part XXI."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry \"the Act\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement says only \"the specified declaration, orders and dispositions\" and sends the reader to the quotation, so it does not say that, for example, \"a disposition made under section 731 or 732\" or an order under \"743.6, 745.4, 745.5 or 745.52\" is a sentence. Reading A: a listed definition must carry its list in the statement, and a pointer is not enough (pattern 41). Reading B: nothing is silently narrowed, because the statement says the list is incomplete there and the quote holds all of paragraphs (a) to (e)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional inclusive definition; the \"In this Part\" scope is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 or in-block defined term is used in its defined sense in the list."
+        }
+      },
+      "patterns": [
+        41
+      ],
+      "bilingualPass": "agree: the lists in paragraphs (a) to (e) name the same provisions in both versions. French defines three terms together, \"sentence, peine ou condamnation\", which explains why later provisions use \"peine\" where English uses \"sentence\".",
+      "gapCalls": [
+        {
+          "what": "The orders, declarations and dispositions named in the list",
+          "where": "The cited Criminal Code provisions, s. 16(1) of the Controlled Drugs and Substances Act and s. 94(1) of the Cannabis Act",
+          "limits": "statement: what each listed order is cannot be read from this rule"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-673-1E",
+      "provision": "673",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the meaning of a term for Part XXI."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry \"the Act\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps both limbs: \"the court by which an accused was tried\" and the inclusion of \"a judge or a provincial court judge acting under Part XIX\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional definition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Empty. The text uses the s. 2 term \"provincial court judge\" / \"un juge de la cour provinciale\"; missing link to CC-2-PROVINCIAL-COURT-JUDGE (cc-appeals-supreme-court). CC-552-JUDGE (cc-trial-jurisdiction) would also be a useful link for the other judge acting under Part XIX, but s. 552 defines the word only for Part XIX, so its absence is not counted."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"includes a judge or a provincial court judge acting under Part XIX\" and \"y compris un juge ou un juge de la cour provinciale agissant selon la partie XIX\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-674",
+      "provision": "674",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"No proceedings other than those authorized by this Part and Part XXVI shall be taken\" and its French equivalent are a bar."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is impersonal; naming the person who would take the appeal proceedings is a fair reading of who is barred."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the bar, the indictable-offence scope and the carve-out for Parts XXI and XXVI."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty, although the bar has a scope and a carve-out: \"other than those authorized by this Part and Part XXVI\" and \"in proceedings in respect of indictable offences\" / \"autre que celles qui sont autorisées par la présente partie et la partie XXVI\". docs/rule-shape.md puts carve-outs written in the provision's own text in conditions; here they are only in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The carve-out limits the rule's own bar and displaces no other provision; its absence is recorded once, under conditions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used in its defined sense."
+        }
+      },
+      "patterns": [
+        33,
+        35
+      ],
+      "bilingualPass": "agree: \"No proceedings other than those authorized by this Part and Part XXVI\" and \"Nulle procédure autre que celles qui sont autorisées par la présente partie et la partie XXVI\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-1A-I",
+      "provision": "675(1)(a)(i)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the chapeau: \"A person who is convicted by a trial court in proceedings by indictment\" / \"Une personne déclarée coupable par un tribunal de première instance dans des procédures sur acte d’accusation\"."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The ground is right, but the statement never says where the appeal goes: the chapeau reads \"may appeal to the court of appeal\" / \"peut interjeter appel, devant la cour d’appel\". For this rule the forum is in no other field either (the quote starts at the subparagraph and defLinks is empty)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty. The right without leave exists only \"on any ground of appeal that involves a question of law alone\" / \"pour tout motif d’appel comportant une simple question de droit\"; the sibling rules for (ii) and (iii) record their ground as a condition and this one does not."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Empty. The chapeau that this rule encodes uses three terms defined in s. 673: \"convicted by a trial court in proceedings by indictment may appeal to the court of appeal\". Missing: CC-673-1A, CC-673-1B and CC-673-1E, all in this block, and CC-2-PERSON (s. 2: \"every one, person and owner, and similar expressions, include Her Majesty and an organization\"; encoded in cc-appeals-supreme-court and cc-jury-qualifications-empanelling) for \"A person who is convicted\". An organization can be convicted on indictment and appeal, so the word is used in its defined sense."
+        }
+      },
+      "patterns": [
+        18,
+        31,
+        33
+      ],
+      "bilingualPass": "agree: \"a question of law alone\" and \"une simple question de droit\" set the same test; the forum \"devant la cour d’appel\" is in the French chapeau as in the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-1A-II",
+      "provision": "675(1)(a)(ii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the chapeau: \"A person who is convicted by a trial court in proceedings by indictment\" / \"Une personne déclarée coupable par un tribunal de première instance dans des procédures sur acte d’accusation\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). The rest matches \"a question of fact or a question of mixed law and fact, with leave of the court of appeal or a judge thereof or on the certificate of the trial judge\"; the forum is not stated outright but the reference to leave of the court of appeal points to it."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Ground and the two alternative gates (leave of the court or a judge, or the trial judge's certificate) are kept as alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-673-1A, CC-673-1B and CC-673-1E are right. Missing: CC-2-PERSON (s. 2: \"every one, person and owner, and similar expressions, include Her Majesty and an organization\"; encoded in cc-appeals-supreme-court and cc-jury-qualifications-empanelling) for \"A person who is convicted by a trial court\". An organization can be convicted on indictment and appeal, so the word is used in its defined sense."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"a proper case for appeal\" and \"la cause est susceptible d’appel\" describe the same certificate, and both versions let the court or one of its judges give leave.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-1A-III",
+      "provision": "675(1)(a)(iii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the chapeau: \"A person who is convicted by a trial court in proceedings by indictment\" / \"Une personne déclarée coupable par un tribunal de première instance dans des procédures sur acte d’accusation\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). The rest matches \"that appears to the court of appeal to be a sufficient ground of appeal, with leave of the court of appeal\", including that only the court, not a single judge, gives leave."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the residual-ground test, the sufficiency test and leave of the court."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Only CC-673-1A is linked. The inherited chapeau, repeated in this rule's actor field, reads \"convicted by a trial court in proceedings by indictment\". Missing in-block links: CC-673-1E and CC-673-1B; also missing CC-2-PERSON (s. 2: \"every one, person and owner, and similar expressions, include Her Majesty and an organization\"; encoded in cc-appeals-supreme-court and cc-jury-qualifications-empanelling). An organization can be convicted on indictment and appeal, so the word is used in its defined sense."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"with leave of the court of appeal\" and \"avec l’autorisation de celle-ci\" both reserve leave to the court itself.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-1B",
+      "provision": "675(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the chapeau: \"A person who is convicted by a trial court in proceedings by indictment\" / \"Une personne déclarée coupable par un tribunal de première instance dans des procédures sur acte d’accusation\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). The rest is a fair paraphrase of \"with leave of the court of appeal or a judge thereof unless that sentence is one fixed by law\"; the comma before \"unless\" makes the exclusion attach to the appeal."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition says \"Leave of the court of appeal or a judge is required unless the sentence is fixed by law.\" That attaches the exclusion to the leave requirement, so a sentence fixed by law would be appealable without leave. The statute excludes such sentences from the appeal: \"may appeal to the court of appeal\", \"with leave of the court of appeal or a judge thereof unless that sentence is one fixed by law\"; French sets the leave phrase off in commas, so the exclusion governs the right: \"peut interjeter appel, devant la cour d’appel\", \"avec l’autorisation de la cour d’appel ou de l’un de ses juges, à moins que cette sentence ne soit de celles que fixe la loi\". It should read: leave is required, and the sentence is not one fixed by law."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The \"unless\" clause limits this rule's own right and names no other provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-673-1A, CC-673-1D and CC-673-1E are right. Missing: CC-673-1B for the chapeau's \"in proceedings by indictment\" (repeated in the actor field), and CC-2-PERSON (s. 2: \"every one, person and owner, and similar expressions, include Her Majesty and an organization\"; encoded in cc-appeals-supreme-court and cc-jury-qualifications-empanelling). An organization can be convicted on indictment and appeal, so the word is used in its defined sense."
+        }
+      },
+      "patterns": [
+        18,
+        95,
+        121
+      ],
+      "bilingualPass": "diverge-shared-meaning: English has no comma before \"unless that sentence is one fixed by law\", so read alone it could attach to the leave requirement; French \"avec l’autorisation de la cour d’appel ou de l’un de ses juges, à moins que cette sentence ne soit de celles que fixe la loi\" sets leave apart and excludes the sentence from the appeal. The shared meaning is that a sentence fixed by law cannot be appealed under this paragraph; the parallel s. 676(1)(d) has the comma in English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-1.1",
+      "provision": "675(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"A person may appeal\"; the limits are in the conditions."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Leaves out \"pursuant to subsection (1)\" / \"conformément au paragraphe (1)\", which brings in the grounds and limits of s. 675(1) (for example the exclusion of a sentence \"fixed by law\"), and does not say that the appeal is \"to that court\", the court of appeal. The phrase is accounted for in no field except the quote. The statement also ends with the marked-debt note (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Leave and paragraphs (a) to (c) are recorded as cumulative, as the text has them. Missing: the appeal must be \"pursuant to subsection (1)\" / \"conformément au paragraphe (1)\", so the grounds and limits of s. 675(1) are not recorded as conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The fiction \"as if the summary conviction had been a conviction in proceedings by indictment\" is a deeming edge aimed at a legal status, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-673-1A, CC-673-1B and CC-673-1D are used and right. Missing: CC-2-PERSON (s. 2: \"every one, person and owner, and similar expressions, include Her Majesty and an organization\"; encoded in cc-appeals-supreme-court and cc-jury-qualifications-empanelling) for \"A person may appeal\". An organization can be convicted on summary conviction and appeal, so the word is used in its defined sense."
+        }
+      },
+      "patterns": [
+        18,
+        65,
+        90,
+        95
+      ],
+      "bilingualPass": "diverge-escalate: paragraph (a) is \"there has not been an appeal with respect to the summary conviction\" in English but \"l’infraction de procédure sommaire ne fait pas déjà l’objet d’un appel\" in French, and paragraph (c) is \"there is an appeal in respect of the indictable offence\" but \"l’acte criminel fait déjà l’objet d’un appel\". The record follows English and does not mention the difference.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under s. 675(1.1)(a) and (c), does an earlier, finished appeal of the summary conviction bar the joined appeal, and must the indictable appeal already be under way?",
+          "readingA": "English: any past appeal bars it, \"there has not been an appeal with respect to the summary conviction\"; it is enough that \"there is an appeal in respect of the indictable offence\".",
+          "readingB": "French: only an offence that is already under appeal is barred, \"ne fait pas déjà l’objet d’un appel\", and the indictable offence must already be under appeal, \"fait déjà l’objet d’un appel\".",
+          "turnsOn": "Whether a person whose earlier summary conviction appeal was dismissed or abandoned can still use s. 675(1.1), and whether the two appeals can be started together. The narrower common reading would be no earlier appeal at all, and an indictable appeal already started."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-2",
+      "provision": "675(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names the two classes of convicted person; the life sentence and parole terms are in the conditions."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note that pattern 95 names as a defect; it has no legal effect. The statement also does not say where the appeal goes: “may appeal to the court of appeal” / « peut interjeter appel, devant la cour d’appel ». The reader classed that missing. The CC-673-1A link carries it here, as in CC-676-1A, CC-676-3, CC-676-4, CC-676-5 and CC-676-6, so the forum is counted as missing only on the rules where no field gives it (CC-675-1A-I, CC-676-1B, CC-676-1C)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The s. 236(2) circumstances are given with no offence-date limit. The transitional provisions printed with the Code say \"Subsection 236(2) of the Criminal Code does not apply with respect to an offence that is committed before the 30th day after the day on which this Act receives royal assent.\" (2026, c. 12, s. 15) and \"Paragraphs 236(2)(b) to (d) of the Act do not apply with respect to an offence that is committed before the commencement day.\" (2026, c. 19, s. 98). Reading A: the manslaughter branch, \"in the circumstances set out in any of paragraphs 236(2)(a) to (d)\", cannot be met for earlier offences, and that belongs in the conditions (pattern 106). Reading B: those limits are on s. 236(2) itself and the record rightly states only what s. 675 says. Otherwise the conviction classes and the period over 10 years are right."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Adjudicated: the ten-year threshold is not in amounts: “a specified number of years in excess of 10” / « supérieur à dix ans ». It is in the statement and conditions, so nothing is lost to a reader. The reader classed this contestable; it is missing for consistency with CC-676-4 and with earlier runs by this judge."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Adjudicated: the provision turns on “second degree murder” / « meurtre au deuxième degré », a class fixed by s. 231(7) and encoded as CC-231-7 (cc-murder-manslaughter). Not linked. The reader passed this field; it is missing for consistency with the earlier runs by this judge on ss. 610(3) and 746.1(3). CC-673-1A is right, and CC-673-1D is defensible for “sentenced”."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        95,
+        106,
+        123
+      ],
+      "bilingualPass": "diverge-shared-meaning: English allows an appeal \"against the number of years in excess of 10\", French \"de tout délai préalable à sa libération conditionnelle supérieur à dix ans\" (the whole period, when it is over ten years). Shared meaning: what can be attacked is the part above ten years.",
+      "gapCalls": [
+        {
+          "what": "Transitional limits on s. 236(2) for offences before the 2026 amendments took effect, and whether they carry into s. 675",
+          "where": "2026, c. 12, s. 15 and 2026, c. 19, s. 98 (related provisions in the C-46 XML)",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-2.1",
+      "provision": "675(2.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"A person against whom an order under section 743.6 has been made\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). The rest matches \"may appeal to the court of appeal against the order\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger, \"an order under section 743.6 has been made\", is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-673-1A is right. A s. 743.6 order bears on parole from imprisonment, so person is a natural person here and no further link is needed."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English says \"may appeal to the court of appeal against the order\"; French says only \"peut interjeter appel de celle-ci\". In Part XXI and s. 675 the forum is the court of appeal, so the English supplies it and the result is the same.",
+      "gapCalls": [
+        {
+          "what": "What a s. 743.6 order is and when it can be made",
+          "where": "Criminal Code s. 743.6",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-2.2",
+      "provision": "675(2.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Identifies the young person; the conviction and sentence limits are in the conditions."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note that pattern 95 names as a defect; it has no legal effect. The statement also does not say where the appeal goes: “may appeal to the court of appeal” / « peut interjeter appel, devant la cour d’appel ». The reader classed that missing. The CC-673-1A link carries it here, as in CC-676-1A, CC-676-3, CC-676-4, CC-676-5 and CC-676-6, so the forum is counted as missing only on the rules where no field gives it (CC-675-1A-I, CC-676-1B, CC-676-1C)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The s. 236(2) circumstances are given with no offence-date limit. The transitional provisions printed with the Code say \"Subsection 236(2) of the Criminal Code does not apply with respect to an offence that is committed before the 30th day after the day on which this Act receives royal assent.\" (2026, c. 12, s. 15) and \"Paragraphs 236(2)(b) to (d) of the Act do not apply with respect to an offence that is committed before the commencement day.\" (2026, c. 19, s. 98). Reading A: the manslaughter branch, \"in the circumstances set out in any of paragraphs 236(2)(a) to (d)\", cannot be met for earlier offences, and that belongs in the conditions (pattern 106). Reading B: those limits are on s. 236(2) itself and the record rightly states only what s. 675 says. Otherwise the age, the conviction classes and the form of the life sentence are right."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Adjudicated: the age limit is not in amounts: “under the age of 18 at the time of the commission of the offence” / « âgée de moins de dix-huit ans ». It is in the statement and conditions, so nothing is lost to a reader. The reader classed this contestable; it is missing for consistency with CC-676-4 and with earlier runs by this judge."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: CC-673-1E (trial court) is a surplus link: the text never uses that term, it says \"the judge presiding at the trial\" / \"le juge qui préside le procès\", which is a person and not the court defined in s. 673. CC-673-1A is right, and CC-673-1D is defensible for \"sentenced\" (Interpretation Act s. 33(3)). Also missing: the encoded records for “first degree murder, second degree murder” (CC-231-2 and following, CC-231-7)."
+        }
+      },
+      "patterns": [
+        18,
+        20,
+        38,
+        95,
+        106,
+        123
+      ],
+      "bilingualPass": "diverge-shared-meaning: English allows an appeal \"against the number of years in excess of the minimum number of years of imprisonment without eligibility for parole\", French \"de tout délai préalable à sa libération conditionnelle\" that is \"supérieur au nombre d’années minimal applicable en pareil cas\" (the whole period, when it is over the minimum). Shared meaning: what can be attacked is the part above the minimum.",
+      "gapCalls": [
+        {
+          "what": "Transitional limits on s. 236(2) for offences before the 2026 amendments took effect, and whether they carry into s. 675",
+          "where": "2026, c. 12, s. 15 and 2026, c. 19, s. 98 (related provisions in the C-46 XML)",
+          "limits": "conditions"
+        },
+        {
+          "what": "The minimum period that applies in the young person's case",
+          "where": "Criminal Code provisions on parole ineligibility for persons under 18, starting at s. 745.1",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-2.3",
+      "provision": "675(2.3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"A person against whom an order under subsection 745.51(1) has been made\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). The rest matches \"may appeal to the court of appeal against the order\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger, \"an order under subsection 745.51(1) has been made\", is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, notwithstanding, exception-to-another-provision or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-673-1A is right; the person is an offender serving imprisonment, so no further link is needed."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English says \"may appeal to the court of appeal against the order\"; French says only \"peut interjeter appel de celle-ci\". In Part XXI and s. 675 the forum is the court of appeal, so the English supplies it and the result is the same.",
+      "gapCalls": [
+        {
+          "what": "What a s. 745.51(1) order is, and any case law on whether that subsection is still operative",
+          "where": "Criminal Code s. 745.51; case law is outside the packet",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-3",
+      "provision": "675(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may appeal to the court of appeal\" / \"peut interjeter appel\" confers a right the person may choose to use."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"a verdict of not criminally responsible on account of mental disorder or unfit to stand trial is rendered in respect of a person\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note that pattern 95 names as a defect; it has no legal effect. The statement also does not say where the appeal goes: “may appeal to the court of appeal against that verdict” / « peut interjeter appel de ce verdict devant la cour d’appel ». The reader classed that missing. The CC-673-1A link carries it here, as in CC-676-1A, CC-676-3, CC-676-4, CC-676-5 and CC-676-6, so the forum is counted as missing only on the rules where no field gives it (CC-675-1A-I, CC-676-1B, CC-676-1C)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both verdicts as alternatives and brings in the ground and conditions of subparagraph (1)(a)(i), (ii) or (iii)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no dollar amount, percentage, fraction, day count or other threshold; the only numbers are provision citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to the conditions described therein\" refers to all three subparagraphs. The three subjectTo edges point to 675(1)(a)(i), (ii) and (iii), all encoded in this block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Only CC-673-1A is linked. The text uses two s. 2 terms, \"not criminally responsible on account of mental disorder or unfit to stand trial\" / \"inaptitude à subir son procès\". Missing: CC-2-UNFIT-TO-STAND-TRIAL and CC-2-MENTAL-DISORDER (both in cc-appeals-supreme-court). The Part XX.1 definition of the verdict (s. 672.1) is limited to that Part and is not counted."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"any ground of appeal mentioned in subparagraph (1)(a)(i), (ii) or (iii) and subject to the conditions described therein\" and \"tout motif d’appel mentionné aux sous-alinéas (1)a)(i), (ii) ou (iii) et sous réserve des conditions qui y sont prescrites\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-675-4",
+      "provision": "675(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the appellant may, by filing notice in writing\" / \"l’appelant peut, en produisant un avis écrit\" gives the appellant an option."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"the appellant\" whose leave was refused."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). The rest matches \"within seven days after the refusal, have the application for leave to appeal determined by the court of appeal\", except that it says \"a judge\" for \"a judge of the court of appeal\" (see conditions)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Says \"A judge refused leave\" where the statute says \"Where a judge of the court of appeal refuses leave to appeal under this section\" / \"Lorsqu’un juge de la cour d’appel refuse d’autoriser l’appel\". Reading A: the qualifier is part of the trigger and must be kept, since s. 675(1)(a)(ii) also gives a trial judge a gatekeeping role by certificate (pattern 24, or 89 for a dropped limit). Reading B: only the court of appeal or one of its judges can grant or refuse leave under s. 675, so no other judge fits. The s. 675(1)(b) carve-out, the written notice and the seven days are right."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Adjudicated: the seven-day limit is not in amounts: “within seven days after the refusal” / « dans les sept jours qui suivent un tel refus ». It is in the statement and conditions, so nothing is lost to a reader. The reader classed this contestable; it is missing for consistency with CC-676-4 and with earlier runs by this judge."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; no typed formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"otherwise than under paragraph (1)(b)\" limits this rule's own trigger and is in the conditions; it does not displace s. 675(1)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-673-1A is right; no other encoded defined term needs a link."
+        }
+      },
+      "patterns": [
+        38,
+        89,
+        95,
+        123
+      ],
+      "bilingualPass": "agree: \"otherwise than under paragraph (1)(b)\" and \"autrement qu’aux termes de l’alinéa (1)b)\"; \"within seven days after the refusal\" and \"dans les sept jours qui suivent un tel refus\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-1A",
+      "provision": "676(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The record names both holders of the right: the Attorney General and “counsel instructed by”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: The acquittal and not criminally responsible limbs, the trial court, the proceedings by indictment and the question of law alone are all carried. The forum is not said in words but is carried by the CC-673-1A link. The text: “on any ground of appeal that involves a question of law alone”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the verdicts, “of a trial court in proceedings by indictment” and “a question of law alone”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The five links given are all used, including CC-676-2 for the extended meaning of acquittal. Missing: CC-2-COUNSEL (cc-jury-qualifications-empanelling), for “counsel instructed by”, a term defined in section 2 (French « un avocat », also defined); CC-2-MENTAL-DISORDER (cc-appeals-supreme-court), for “not criminally responsible on account of mental disorder”."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “any ground of appeal that involves a question of law alone” / « tout motif d’appel qui comporte une question de droit seulement »; the listed verdicts match.",
+      "gapCalls": [
+        {
+          "what": "What counts as a question of law alone",
+          "where": "case law, not in the packet",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-1B",
+      "provision": "676(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The record names both holders of the right: the Attorney General and “counsel instructed by”."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The record never says where the appeal goes. The opening words of subsection 676(1) are “may appeal to the court of appeal” / « peut introduire un recours devant la cour d’appel », and neither the statement, the conditions, the links nor the quote of this rule carries them. It also ends with the 'Prose conditions are marked debt' sentence (pattern 95, same point as the sibling rules)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries both limbs: “quashes an indictment” and “refuses or fails to exercise jurisdiction on an indictment”. Leaving out \"in any manner\" agrees with the French."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-AG and CC-673-1B are used. Missing: CC-2-COUNSEL (cc-jury-qualifications-empanelling), for “counsel instructed by”, a term defined in section 2 (French « un avocat », also defined); CC-673-1A, for “may appeal to the court of appeal” in the shared opening words of subsection 676(1), a term defined for this Part; CC-2-SUPERIOR-CRIMINAL-COURT (cc-dangerous-offenders), for “superior court of criminal jurisdiction”, defined in section 2."
+        }
+      },
+      "patterns": [
+        18,
+        31,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English has “in any manner refuses or fails to exercise jurisdiction”; French has « refuse ou omet d’exercer sa compétence » with no words for \"in any manner\". The record leaves the phrase out, which matches the wording common to both; the added English words are emphasis and do not change the result.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-1C",
+      "provision": "676(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The record names both holders of the right: the Attorney General and “counsel instructed by”."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Same gap as CC-676-1B: the forum in the shared opening words, “may appeal to the court of appeal” / « peut introduire un recours devant la cour d’appel », appears in no field of this rule or in its quote. The order limbs themselves are right. It also ends with the 'Prose conditions are marked debt' sentence (pattern 95, same point as the sibling rules)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries “an order of a trial court” and both alternatives, stay or quashing."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-AG, CC-673-1B and CC-673-1E are used. Missing: CC-2-COUNSEL (cc-jury-qualifications-empanelling), for “counsel instructed by”, a term defined in section 2 (French « un avocat », also defined); CC-673-1A, for “may appeal to the court of appeal” in the shared opening words of subsection 676(1), a term defined for this Part."
+        }
+      },
+      "patterns": [
+        18,
+        31,
+        95
+      ],
+      "bilingualPass": "agree: “stays proceedings on an indictment or quashes an indictment” / « arrête les procédures sur un acte d’accusation ou annule un acte d’accusation ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-1D",
+      "provision": "676(1)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The record names both holders of the right: the Attorney General and “counsel instructed by”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: Leave, the sentence, the indictable proceeding and the fixed-by-law exclusion are carried; whose leave is stated in the conditions. The text: “with leave of the court of appeal or a judge thereof”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Leave and the fixed-by-law exclusion are carried and rightly cumulative. Not carried: “the sentence passed by a trial court in proceedings by indictment”. Reading A (pattern 35): this limits which sentences may be appealed, and the sibling CC-676-1A puts the same words in its conditions, so it belongs here. Reading B: it describes the object of the appeal, which the statement ('the sentence in an indictable proceeding') and the CC-673-1E link already carry."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The five links given are all used, including CC-673-1D for sentence. Missing: CC-2-COUNSEL (cc-jury-qualifications-empanelling), for “counsel instructed by”, a term defined in section 2 (French « un avocat », also defined)."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        95
+      ],
+      "bilingualPass": "agree: “unless that sentence is one fixed by law” / « à moins que cette peine ne soit de celles que fixe la loi ». French uses « peine » here; section 673 defines « sentence, peine ou condamnation » together, so the defined sense is the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-1.1",
+      "provision": "676(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches “The Attorney General or counsel instructed by the Attorney General”."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Drops “pursuant to subsection (1)” / « conformément au paragraphe (1) », and no other field carries it. Those words bring in the limits of subsection (1): an acquittal appeal only on “any ground of appeal that involves a question of law alone”, and no appeal of a sentence that is “one fixed by law”. As written, the rule lets the Attorney General appeal a summary acquittal, with leave, on any ground. It also ends with the 'Prose conditions are marked debt' sentence (pattern 95, same point as the sibling rules)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Adjudicated: “pursuant to subsection (1)” / « conformément au paragraphe (1) » is not recorded, so the limits it brings in (a question of law alone for an acquittal; no sentence “fixed by law”) are not conditions. The conditions also follow the English of (a) without noting the French (see the escalation). The reader raised only the second point here and the first under statement; the first is counted under both fields, as on the parallel CC-675-1.1."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge quotes “as if the summary offence proceeding was a proceeding by indictment” correctly, and a subject-matter target is rightly not encoded. “pursuant to subsection (1)” is a cross-reference, not an override."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-AG, CC-673-1A, CC-673-1D and CC-673-1B are used. Missing: CC-2-COUNSEL (cc-jury-qualifications-empanelling), for “counsel instructed by”, a term defined in section 2 (French « un avocat », also defined); CC-676-2 (this block), because subsection 676(2) extends “a judgment or verdict of acquittal” “For the purposes of this section” and this rule turns on “a verdict of acquittal”; CC-676-1A already has that link."
+        }
+      },
+      "patterns": [
+        18,
+        65,
+        90,
+        95
+      ],
+      "bilingualPass": "diverge-escalate: paragraph (a) reads “there has not been an appeal with respect to the summary conviction” in English and « l’infraction de procédure sommaire ne fait pas déjà l’objet d’un appel » in French. English looks to any past appeal and to the conviction; French looks to whether the offence is already under appeal. Paragraph (c) also differs: “there is an appeal” / « fait déjà l’objet d’un appel ». Minor and same in effect: “counsel instructed by the Attorney General” / « son substitut sur ses instructions ».",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under paragraph 676(1.1)(a), does an earlier appeal that has ended, or an earlier appeal from a summary acquittal, bar the Attorney General's appeal?",
+          "readingA": "English: “there has not been an appeal with respect to the summary conviction”. Any past appeal bars it, but the words speak only of the conviction and do not fit an acquittal.",
+          "readingB": "French: « l’infraction de procédure sommaire ne fait pas déjà l’objet d’un appel ». Only an appeal already under way bars it, and it covers the offence whether the result was a conviction or an acquittal.",
+          "turnsOn": "Whether a concluded or abandoned appeal closes this route, and whether paragraph (a) has any effect where the verdict was an acquittal."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-2",
+      "provision": "676(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“a judgment or verdict of acquittal includes” fixes an extended meaning for the section: definition is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A definition rule carries the Act as actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The scope (“For the purposes of this section”) and both outcomes, convicted or discharged under section 730, are right, but “on the trial thereof” / « lors du procès » is dropped. Reading A (pattern 42): the other conviction must come at the trial of the charged offence, so an operative limit is lost. Reading B: because the provision only says “includes”, an acquittal with a conviction at some other trial is an acquittal anyway, so nothing turns on it."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty, although the provision has a trigger: “where the accused has, on the trial thereof, been convicted or discharged under section 730 of any other offence” / « lorsque l’accusé a, lors du procès, été déclaré coupable ou absous en vertu de l’article 730 de toute autre infraction ». Pattern 36 covers a conditional definition with empty conditions. This is also where the lost “on the trial thereof” should sit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“includes” / « est assimilé à » extends a term and displaces nothing; no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The English uses no term with an encoded definition. Reading A: the French text says « mentionnée dans l’acte d’accusation », a term defined for this Part in CC-673-1B, so a link is due because both versions are law. Reading B: the English “specifically charged” does not use the term, and the record follows the English, so an empty list is right."
+        }
+      },
+      "patterns": [
+        36,
+        42
+      ],
+      "bilingualPass": "diverge-shared-meaning: English “an offence specifically charged”; French « une infraction spécifiquement mentionnée dans l’acte d’accusation ». French names the indictment, which for this Part includes an information or charge tried under Part XIX (“includes an information or charge”). Shared meaning: an offence expressly charged in the charging document.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-3",
+      "provision": "676(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The record names both holders of the right: the Attorney General and “counsel instructed by”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: The verdict and the question of law alone are carried. The text: “against a verdict that an accused is unfit to stand trial”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the verdict and the limit to “a question of law alone”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-AG and CC-673-1A are used. Missing: CC-2-COUNSEL (cc-jury-qualifications-empanelling), for “counsel instructed by”, a term defined in section 2 (French « un avocat », also defined); CC-2-UNFIT-TO-STAND-TRIAL (cc-appeals-supreme-court), for “unfit to stand trial” / « inapte à subir son procès », defined in section 2."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “on any ground of appeal that involves a question of law alone” / « pour tout motif d’appel qui comporte une question de droit seulement »; “counsel instructed” / « le procureur constitué par lui à cette fin » is the same in effect.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-4",
+      "provision": "676(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The record names both holders of the right: the Attorney General and “counsel instructed by”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: The two convictions, the ineligibility period imposed and the under-25 limit are carried; the manslaughter circumstances are spelled out in the conditions. The text: “in respect of a conviction for second degree murder or manslaughter in the circumstances set out in any of paragraphs 236(2)(a) to (d)”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The provision's own conditions are all carried. Not carried or named as a gap: the transitional limit on the manslaughter limb, “Subsection 236(2) of the Criminal Code does not apply with respect to an offence that is committed before the 30th day after the day on which this Act receives royal assent.” (2026, c. 12, s. 15; also 2026, c. 19, s. 98 for paragraphs (b) to (d)). Reading A (pattern 106): that commencement limit controls when this limb can apply and should be recorded. Reading B: it limits subsection 236(2), not 676(4), which refers only to manslaughter “in the circumstances set out” there, so it belongs with the section 236 rule."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The list is empty although the provision states a numeric limit, “being less than 25” / « inférieur à vingt-cinq ans ». The number is in the statement and conditions, but other Criminal Code blocks record year thresholds in amounts (for example CC-752-SERIOUS). Closest pattern: 38."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Adjudicated: CC-2-AG and CC-673-1A are used. Missing: CC-2-COUNSEL (cc-jury-qualifications-empanelling), for “counsel instructed by”, a term defined in section 2 (French « un avocat », also defined). Also missing: CC-231-7 (cc-murder-manslaughter), for “second degree murder”."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        95,
+        106
+      ],
+      "bilingualPass": "agree: “being less than 25” / « inférieur à vingt-cinq ans »; the convictions and the paragraphs 236(2)(a) to (d) match.",
+      "gapCalls": [
+        {
+          "what": "Transitional rules for the manslaughter circumstances (2026, c. 12, s. 15; 2026, c. 19, s. 98)",
+          "where": "Related Provisions at the end of the Criminal Code XML",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Adjudicated: the reader's escalation is withdrawn. Whether the new manslaughter circumstances can reach an offence committed before commencement is a question about ss. 236(2) and 745(c.1). Subsection 676(4) turns on the period “that has been imposed as a result of that conviction”, so if a period was imposed the appeal lies, and if none was there is nothing to appeal. The point stays as a contestable condition, as on CC-675-2 and CC-675-2.2."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-5",
+      "provision": "676(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The record names both holders of the right: the Attorney General and “counsel instructed by”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: The decision appealed is stated exactly. The text: “the decision of the court not to make an order under section 743.6”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the only trigger, a “decision of the court not to make an order under section 743.6”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-AG and CC-673-1A are used. Missing: CC-2-COUNSEL (cc-jury-qualifications-empanelling), for “counsel instructed by”, a term defined in section 2 (French « un avocat », also defined)."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “against the decision of the court not to make an order under section 743.6” / « de la décision du tribunal de ne pas rendre l’ordonnance prévue à l’article 743.6 ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676-6",
+      "provision": "676(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The record names both holders of the right: the Attorney General and “counsel instructed by”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: The decision appealed is stated exactly. The text: “the decision of the court not to make an order under subsection 745.51(1)”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the only trigger, a “decision of the court not to make an order under subsection 745.51(1)”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-AG and CC-673-1A are used. Missing: CC-2-COUNSEL (cc-jury-qualifications-empanelling), for “counsel instructed by”, a term defined in section 2 (French « un avocat », also defined)."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: “against the decision of the court not to make an order under subsection 745.51(1)” / « de la décision du tribunal de ne pas rendre l’ordonnance prévue au paragraphe 745.51(1) ».",
+      "gapCalls": [
+        {
+          "what": "Whether subsection 745.51(1) can still be applied is a constitutional question decided by case law that is not in the packet",
+          "where": "case law",
+          "limits": "statement (practical reach only; the text of 676(6) is in the pinned consolidation)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-676.1",
+      "provision": "676.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may appeal” / « peut » gives a right of appeal, not a duty or a gate: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches “A party who is ordered to pay costs”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: Leave and both objects of appeal, “the order or the amount of costs ordered”, are carried. The text: “with leave of the court of appeal or a judge of a court of appeal”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the costs order and the leave requirement; 'of that court' matches the French « l’un de ses juges »."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-673-1A is the only defined term used; \"party\" has no definition that applies to this Part."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English “a judge of a court of appeal”; French « avec son autorisation ou celle de l’un de ses juges », a judge of that same court. The French is the narrower, common meaning, and the record ('a judge of that court') follows it. French also names the forum, « peut appeler à la cour d’appel », which English implies.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-677",
+      "provision": "677",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall specify” / « énonce » is mandatory: duty is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The duty falls on the court giving the judgment; the statement and conditions show this is the court of appeal (“the judgment of the court shall specify”)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: The dissent, the duty and the legal grounds are carried, with 'in whole or part' attached to the basis of the dissent, as in both versions. The text: “the judgment of the court shall specify any grounds in law”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: the condition reads “dissenting from the court's judgment, in whole or in part”. In the text the phrase describes the legal basis: “on which the dissent, in whole or in part, is based” / « fondée en tout ou en partie sur une question de droit ». Reading A: the phrase has been moved to the wrong thing, and the condition disagrees with the rule's own statement. Reading B: a judge who dissents in part still “expresses an opinion dissenting from the judgment”, so the trigger is not changed, and the statement has the phrase in the right place. The reader classed this wrong."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The list is empty. Missing: CC-673-1A, for “a judge of the court of appeal”, a term defined for this Part."
+        }
+      },
+      "patterns": [
+        18,
+        67,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English requires the judgment to specify “any grounds in law on which the dissent, in whole or in part, is based”; French requires « les motifs de toute dissidence fondée en tout ou en partie sur une question de droit ». French could be read as all the reasons of a partly legal dissent. Shared meaning: the legal grounds of the dissent, which the record states. French also shows that \"in whole or in part\" goes with the legal basis.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-678-1",
+      "provision": "678(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall give notice” / « donne avis » is mandatory: duty is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches “An appellant who proposes to appeal to the court of appeal or to obtain the leave of that court to appeal”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: Both notices, the manner and the period are carried. The text: “shall give notice of appeal or notice of his application for leave to appeal”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The first half is the true trigger. The second half, 'the notice is given in the manner and within the period directed by court rules', restates the duty itself: “shall give notice of appeal or notice of his application for leave to appeal in such manner and within such period as may be directed by rules of court”. Reading A: conditions are cumulative, so the duty would arise only once it had been performed (compare pattern 48, a required term recast as performance). Reading B: it only records the limits on how the notice is given, which the conditions field may hold."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-673-1A is the only defined term used."
+        }
+      },
+      "patterns": [
+        48,
+        95
+      ],
+      "bilingualPass": "agree: “in such manner and within such period as may be directed by rules of court” / « de la manière et dans le délai que les règles de cour peuvent prescrire ».",
+      "gapCalls": [
+        {
+          "what": "The manner and period for the notice",
+          "where": "rules of court of each court of appeal",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-678-2",
+      "provision": "678(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may at any time extend” / « peut proroger » authorizes the court to act: power is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches “The court of appeal or a judge thereof”."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: the statement ends with “Prose conditions are marked debt under Design Plan v2.”, an editorial note with no counterpart in the text. Pattern 95 names this sentence as an instance of the defect. docs/design-plan.md asks for the debt to be marked, but the operative statement is not the place. It has no legal effect. The reader classed this contestable; it is wrong here for consistency with earlier runs by this judge (cc-case-management-judge, cpp-admin-finance). Otherwise: Holder, power, \"at any time\" and both notices are carried. The text: “may at any time extend the time within which notice of appeal or notice of an application for leave to appeal may be given”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Names both notices. 'Extension may be granted at any time' restates the power rather than a condition, but it narrows nothing."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The power changes a period set under 678(1), but the text has no override words to quote, so no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-673-1A is the only defined term used."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English “may at any time extend the time”; French « peut proroger le délai », with no words for \"at any time\". The French power has no time limit stated either, so the shared meaning is an open power to extend. The record keeps the English words without noting that French lacks them.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Text only: neither version says what test applies to an extension or whether it may follow expiry of the period; English \"at any time\" points to yes. Case law was not checked."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-678-1A",
+      "provision": "678.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may be effected substitutionally” / « peut être signifié » allows another way to serve: permission is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision names no actor (“service of the notice of appeal or the notice of the application for leave to appeal may be effected”); the record's description is fair."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement says only 'the notice' and never says which. The provision covers “a notice of appeal or notice of an application for leave to appeal” / « Un avis d’appel ou un avis d’une demande d’autorisation d’appel », and no field of the record names them; only the quote does. The rest (not found, reasonable efforts, manner and period directed by a judge) is right. It also ends with the 'Prose conditions are marked debt' sentence (pattern 95, same point as the sibling rules)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the trigger, “cannot be found after reasonable efforts have been made to serve the respondent”, and the limit to the manner and period directed by a judge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount, period or threshold of its own; section and paragraph numbers are citations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes no amount; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no words that override, limit or deem against another provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-673-1A is the only defined term used."
+        }
+      },
+      "patterns": [
+        89,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English speaks of “reasonable efforts have been made to serve the respondent”; French of « tentatives raisonnables en ce sens », that is, attempts to find the respondent. English has service “substitutionally in the manner and within the period directed by a judge”; French has service « conformément à une ordonnance d’un juge de la cour d’appel ». Shared meaning: the respondent cannot be found after reasonable efforts to reach them, and service then follows a judge's directions.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

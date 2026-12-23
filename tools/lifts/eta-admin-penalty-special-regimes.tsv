@@ -1,0 +1,35 @@
+# Assessments marked prior precede the action and exclude vacated assessments. Test exclusions per amount.
+ETA-285.01-2-a	(c.uses || ((c.knows || c.neglect || c.carelessness || c.wilfulDefault) && (c.participates || c.assents || c.acquiesces))) && (c.suppressionDevice || c.similarDeviceOrSoftware) && c.usedForRequiredRecords && c.historyKnown && !(c.priorDeviceAssessmentETA || c.priorDeviceAssessmentITA)
+ETA-285.01-2-b	(c.uses || ((c.knows || c.neglect || c.carelessness || c.wilfulDefault) && (c.participates || c.assents || c.acquiesces))) && (c.suppressionDevice || c.similarDeviceOrSoftware) && c.usedForRequiredRecords && (c.priorDeviceAssessmentETA || c.priorDeviceAssessmentITA)
+ETA-285.01-3-a	(c.acquires || c.possesses) && (c.suppressionDevice || c.rightInDevice) && (c.capableForRecords || c.intendedCapable) && c.historyKnown && !(c.priorDeviceAssessmentETA || c.priorDeviceAssessmentITA)
+ETA-285.01-3-b	(c.acquires || c.possesses) && (c.suppressionDevice || c.rightInDevice) && (c.capableForRecords || c.intendedCapable) && (c.priorDeviceAssessmentETA || c.priorDeviceAssessmentITA)
+ETA-285.01-4-a	(c.designs || c.develops || c.manufactures || c.holdsForSale || c.offers || c.sells || c.transfers || c.otherwiseMakesAvailable || c.installs || c.upgrades || c.maintains) && c.suppressionDevice && (c.capableForRecords || c.intendedCapable) && c.historyKnown && !(c.priorUseOrPossessionETA || c.priorUseOrPossessionITA) && !(c.priorSupplyETA || c.priorSupplyITA)
+ETA-285.01-4-b	(c.designs || c.develops || c.manufactures || c.holdsForSale || c.offers || c.sells || c.transfers || c.otherwiseMakesAvailable || c.installs || c.upgrades || c.maintains) && c.suppressionDevice && (c.capableForRecords || c.intendedCapable) && c.historyKnown && (c.priorUseOrPossessionETA || c.priorUseOrPossessionITA) && !(c.priorSupplyETA || c.priorSupplyITA)
+ETA-285.01-4-c	(c.designs || c.develops || c.manufactures || c.holdsForSale || c.offers || c.sells || c.transfers || c.otherwiseMakesAvailable || c.installs || c.upgrades || c.maintains) && c.suppressionDevice && (c.capableForRecords || c.intendedCapable) && (c.priorSupplyETA || c.priorSupplyITA)
+ETA-285.01-5	c.devicePenaltyAssessed && c.otherDevicePenalty && c.actionBeforeAssessment
+ETA-285.01-6	c.devicePenaltyAssessed && c.diligenceDefence && c.outsideSubsectionSeven
+ETA-285.01-7	(c.possessionPenalty || c.supplyPenalty) && c.prudentPreventiveCareDiligenceSkill
+ETA-285.01-8	c.devicePenaltyAssessed && c.vacated
+ETA-285.02	c.recipient && (c.evades || c.attemptsEvasion) && c.divisionTwoSupplyTax && (c.registeredE || c.requiredRegistrationE) && (c.falseInformation || (c.consumer && c.registrationEvidenceD))
+ETA-285.03-2	(c.engages || c.participates || c.assents || c.acquiesces) && c.planning && (c.knowsAvoidance325 || c.expectedToKnowButForGrossNegligence)
+ETA-285.03-3	c.onlyServices && (c.clerical || c.secretarial)
+ETA-285.1-2	(c.makes || c.furnishes || c.participates || c.causesOther) && (c.knowsFalse || c.expectedToKnowButForCulpableConduct) && c.usableByAnotherPartIX
+ETA-285.1-3-a	c.liableUnderTwo && (c.planning || c.valuation)
+ETA-285.1-3-b	c.liableUnderTwo && c.outsidePlanningAndValuation
+ETA-285.1-4	(c.makes || c.participates || c.assents || c.acquiesces) && c.statementToOrForOther && (c.knowsFalse || c.expectedToKnowButForCulpableConduct) && c.usableByOrForOtherPartIX
+ETA-285.1-5	c.liableUnderFour
+ETA-285.1-6	c.advisorForOther && c.soleBasisRelianceOrConsequentOmission && c.goodFaith && c.infoFromOrForOther
+ETA-285.1-7	c.advisor && (c.makes || c.participates || c.assents || c.acquiesces) && c.excludedActivity
+ETA-285.1-8-a	(c.makes || c.furnishes || c.participates || c.causesOther) && decide (c.falseStatementCount ≥ 2) && (c.samePlanningSubject || c.sameValuationSubject) && c.outsideFourAndFive
+ETA-285.1-9	c.onlyServices && ((c.clerical && c.notBookkeeping) || c.secretarial)
+ETA-285.1-10	c.valueStatement && (c.opined || c.excludedActivity) && c.valuesKnown && decide (c.statedCents * 10000 ≠ c.prescribedBasisPointCount * c.marketCents)
+ETA-285.1-11	c.reasonableValueProved && c.goodFaithProved && (c.assumptionTestInapplicable || c.absenceOfDisqualifyingAssumptionsProved)
+ETA-285.1-12-a	c.assessedTwo && c.grossEntitlementBasis && (c.planning || c.valuation) && c.laterAssessment
+ETA-285.1-12-b	c.grossEntitlementBasis && (c.planning || c.valuation) && (c.makes || c.furnishes || c.participates || c.causesOther) && c.falseStatement && c.penaltyThreeA && c.sameStatement && c.notVoid && c.noticeBeforeTime
+ETA-285.1-12-c	c.assessedFour && c.penaltyFive && c.notVoid && c.usedByOrForOther && c.noticeBeforeTime
+ETA-285.1-13	(c.assessedTwo || c.assessedFour) && c.vacated
+ETA-285.1-14	c.liableUnderTwo && c.liableUnderFour && c.sameStatement
+ETA-285.1-15-a	c.employedByOther && c.notSpecifiedEmployee && c.outsideExcludedActivity && c.usableByOrForOtherPartIX
+ETA-285.1-15-b	c.employedByOther && c.notSpecifiedEmployee && c.outsideExcludedActivity && c.section285AppliedToOther
+ETA-285.1-16	c.partIXAppeal && c.ministerAssessed && (c.penalty285OneAtIssue || c.penalty285AtIssue)
+#test	ETA-285.1-10	false	valueStatement=true,opined=true,valuesKnown=true,statedCents=80,prescribedBasisPointCount=8000,marketCents=100

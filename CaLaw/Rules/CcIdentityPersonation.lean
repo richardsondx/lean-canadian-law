@@ -22,7 +22,8 @@ def rule_CC_402_dot_1_IDENTITY_INFORMATION : Rule :=
     overrides := [],
     quote := "identity information means any information — including biological or physiological information — of a type that is commonly used alone or in combination with other information to identify or purport to identify an individual",
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    identityCond := some .infoScope }
 
 def rule_CC_402_dot_2_1 : Rule :=
   { id := "CC-402.2-1",
@@ -35,7 +36,8 @@ def rule_CC_402_dot_2_1 : Rule :=
     overrides := [],
     quote := "obtains or possesses another person’s identity information with intent to use it to commit an indictable offence that includes fraud, deceit or falsehood as an element of the offence",
     amounts := [],
-    defLinks := ["CC-402.1-IDENTITY-INFORMATION"] }
+    defLinks := ["CC-402.1-IDENTITY-INFORMATION"],
+    identityCond := some .theft }
 
 def rule_CC_402_dot_2_2 : Rule :=
   { id := "CC-402.2-2",
@@ -48,7 +50,8 @@ def rule_CC_402_dot_2_2 : Rule :=
     overrides := [],
     quote := "transmits, makes available, distributes, sells or offers for sale another person’s identity information, or has it in their possession for any of those purposes, knowing that or being reckless as to whether the information will be used to commit an indictable offence that includes fraud, deceit or falsehood as an element of the offence",
     amounts := [],
-    defLinks := ["CC-402.1-IDENTITY-INFORMATION"] }
+    defLinks := ["CC-402.1-IDENTITY-INFORMATION"],
+    identityCond := some .trafficking }
 
 def rule_CC_402_dot_2_3 : Rule :=
   { id := "CC-402.2-3",
@@ -61,7 +64,8 @@ def rule_CC_402_dot_2_3 : Rule :=
     overrides := [],
     quote := "an indictable offence referred to in either of those subsections includes an offence under any of the following sections",
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    identityCond := some .offenceScope }
 
 def rule_CC_402_dot_2_4 : Rule :=
   { id := "CC-402.2-4",
@@ -74,7 +78,8 @@ def rule_CC_402_dot_2_4 : Rule :=
     overrides := [],
     quote := "may be tried and punished by any court having jurisdiction to try that offence in the place where the offence is alleged to have been committed or in the place where the accused is found, is arrested or is in custody. However, no proceeding in respect of the offence shall be commenced in a province without the consent of the Attorney General of that province if the offence is alleged to have been committed outside that province",
     amounts := [],
-    defLinks := ["CC-2-AG"] }
+    defLinks := ["CC-2-AG"],
+    identityCond := some .venue }
 
 def rule_CC_402_dot_2_5_A : Rule :=
   { id := "CC-402.2-5-A",
@@ -87,7 +92,8 @@ def rule_CC_402_dot_2_5_A : Rule :=
     overrides := [],
     quote := "is guilty of an indictable offence and liable to imprisonment for a term of not more than five years",
     amounts := [("maxImprisonmentYears", ⟨5, 1⟩)],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    identityCond := some .theftOrTrafficking }
 
 def rule_CC_402_dot_2_5_B : Rule :=
   { id := "CC-402.2-5-B",
@@ -100,7 +106,8 @@ def rule_CC_402_dot_2_5_B : Rule :=
     overrides := [],
     quote := "is guilty of an offence punishable on summary conviction",
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    identityCond := some .theftOrTrafficking }
 
 def rule_CC_403_1_A : Rule :=
   { id := "CC-403-1-A",
@@ -113,7 +120,8 @@ def rule_CC_403_1_A : Rule :=
     overrides := [],
     quote := "with intent to gain advantage for themselves or another person",
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-403-2-PERSONATING"] }
+    defLinks := ["CC-2-PERSON", "CC-403-2-PERSONATING"],
+    identityCond := some .advantage }
 
 def rule_CC_403_1_B : Rule :=
   { id := "CC-403-1-B",
@@ -126,7 +134,8 @@ def rule_CC_403_1_B : Rule :=
     overrides := [],
     quote := "with intent to obtain any property or an interest in any property",
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-2-PROP", "CC-403-2-PERSONATING"] }
+    defLinks := ["CC-2-PERSON", "CC-2-PROP", "CC-403-2-PERSONATING"],
+    identityCond := some .property }
 
 def rule_CC_403_1_C : Rule :=
   { id := "CC-403-1-C",
@@ -139,7 +148,8 @@ def rule_CC_403_1_C : Rule :=
     overrides := [],
     quote := "with intent to cause disadvantage to the person being personated or another person",
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-403-2-PERSONATING"] }
+    defLinks := ["CC-2-PERSON", "CC-403-2-PERSONATING"],
+    identityCond := some .disadvantage }
 
 def rule_CC_403_1_D : Rule :=
   { id := "CC-403-1-D",
@@ -152,7 +162,8 @@ def rule_CC_403_1_D : Rule :=
     overrides := [],
     quote := "with intent to avoid arrest or prosecution or to obstruct, pervert or defeat the course of justice",
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-403-2-PERSONATING"] }
+    defLinks := ["CC-2-PERSON", "CC-403-2-PERSONATING"],
+    identityCond := some .justice }
 
 def rule_CC_403_2_PERSONATING : Rule :=
   { id := "CC-403-2-PERSONATING",
@@ -165,7 +176,8 @@ def rule_CC_403_2_PERSONATING : Rule :=
     overrides := [],
     quote := "personating a person includes pretending to be the person or using the person’s identity information — whether by itself or in combination with identity information pertaining to any person — as if it pertains to the person using it",
     amounts := [],
-    defLinks := ["CC-402.1-IDENTITY-INFORMATION"] }
+    defLinks := ["CC-402.1-IDENTITY-INFORMATION"],
+    identityCond := some .personationScope }
 
 def rule_CC_403_3_A : Rule :=
   { id := "CC-403-3-A",
@@ -178,7 +190,8 @@ def rule_CC_403_3_A : Rule :=
     overrides := [],
     quote := "is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years",
     amounts := [("maxImprisonmentYears", ⟨10, 1⟩)],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    identityCond := some .personationOffence }
 
 def rule_CC_403_3_B : Rule :=
   { id := "CC-403-3-B",
@@ -191,7 +204,8 @@ def rule_CC_403_3_B : Rule :=
     overrides := [],
     quote := "is guilty of an offence punishable on summary conviction",
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    identityCond := some .personationOffence }
 
 def rule_CC_405 : Rule :=
   { id := "CC-405",
@@ -204,7 +218,8 @@ def rule_CC_405 : Rule :=
     overrides := [],
     quote := "without lawful authority or excuse, acknowledges, in the name of another person before a court or a judge or other person authorized to receive the acknowledgment, a recognizance, undertaking, release order, confession of judgment, consent to judgment or judgment, deed or other instrument or act",
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-2-RECOGNIZANCE", "CC-2-RELEASE-ORDER"] }
+    defLinks := ["CC-2-PERSON", "CC-2-RECOGNIZANCE", "CC-2-RELEASE-ORDER"],
+    identityCond := some .falseAcknowledgment }
 
 def rule_CC_405_A : Rule :=
   { id := "CC-405-A",
@@ -217,7 +232,8 @@ def rule_CC_405_A : Rule :=
     overrides := [],
     quote := "an indictable offence and liable to imprisonment for a term of not more than five years",
     amounts := [("maxImprisonmentYears", ⟨5, 1⟩)],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    identityCond := some .falseAcknowledgment }
 
 def rule_CC_405_B : Rule :=
   { id := "CC-405-B",
@@ -230,7 +246,8 @@ def rule_CC_405_B : Rule :=
     overrides := [],
     quote := "an offence punishable on summary conviction",
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    identityCond := some .falseAcknowledgment }
 
 def definitionIds : List String := [rule_CC_402_dot_1_IDENTITY_INFORMATION.id, rule_CC_402_dot_2_3.id, rule_CC_403_2_PERSONATING.id, CcAppealsSupremeCourt.rule_CC_2_PERSON.id, FoundationsGeneral.rule_CC_2_PROP.id, FoundationsGeneral.rule_CC_2_AG.id, CcSummaryAppealProcedure.rule_CC_2_RECOGNIZANCE.id, CcSummaryAppealProcedure.rule_CC_2_RELEASE_ORDER.id]
 def sectionLabels : List String := ["402.1", "402.2", "403", "404", "405"]
@@ -248,5 +265,61 @@ theorem golden_rule_identity_theft_intended_fraud : (rules.map Rule.id).contains
 theorem golden_rule_reckless_identity_trafficking : (rules.map Rule.id).contains "CC-402.2-2" = true := by decide
 theorem golden_rule_personation_advantage_or_justice : (rules.map Rule.id).contains "CC-403-1-A" = true := by decide
 theorem golden_rule_false_name_acknowledgment_hybrid : (rules.map Rule.id).contains "CC-405" = true := by decide
+
+def matchesCase (r : Rule) (c : IdentityCase) : Bool :=
+  r.identityCond.any (IdentityCond.eval c)
+
+theorem all_conditions_typed : rules.all (fun r => r.identityCond.isSome) = true := by decide
+
+-- Definition queries use the target offence being interpreted:
+-- theft and trafficking refer to 402.2(1)/(2), personation to 403(1).
+example : matchesCase rule_CC_402_dot_1_IDENTITY_INFORMATION
+    { definitionUse := .personation } = true := by decide
+example : matchesCase rule_CC_402_dot_1_IDENTITY_INFORMATION {} = false := by decide
+example : matchesCase rule_CC_402_dot_2_3 { definitionUse := .theft } = true := by decide
+example : matchesCase rule_CC_402_dot_2_3 { definitionUse := .personation } = false := by decide
+example : matchesCase rule_CC_403_2_PERSONATING { definitionUse := .personation } = true := by decide
+example : matchesCase rule_CC_403_2_PERSONATING { definitionUse := .trafficking } = false := by decide
+
+private def sale : IdentityCase :=
+  { anotherPersonsInfo := true, commonlyUsedToIdentifyOrPurportAloneOrCombined := true,
+    transfers := [.offerForSale], recklessAsToUseForOffence := true, codeSection := some "380" }
+
+example : matchesCase rule_CC_402_dot_2_2 sale = true := by decide
+example : matchesCase rule_CC_402_dot_2_2 { sale with codeSection := some "380.1" } = false := by decide
+example : matchesCase rule_CC_402_dot_2_2 { sale with transfers := [], possessed := true } = false := by decide
+example : matchesCase rule_CC_402_dot_2_5_B
+    { sale with transfers := [], possessed := true, possessionPurposes := [.sell] } = true := by decide
+example : matchesCase rule_CC_402_dot_2_1
+    { sale with obtained := true, intendsUseForOffence := true, codeSection := none, indictable := true, deceitElement := true } = true := by decide
+example : matchesCase rule_CC_402_dot_2_1 { sale with obtained := true } = false := by decide
+
+private def venue : IdentityCase :=
+  { chargedUnder := .theft, courtCompetent := true, arrestedHere := true,
+    allegedOutsideCommencingProvince := some true }
+
+example : matchesCase rule_CC_402_dot_2_4 venue = false := by decide
+example : matchesCase rule_CC_402_dot_2_4 { venue with provincialAGConsent := true } = true := by decide
+example : matchesCase rule_CC_402_dot_2_4
+    { venue with allegedOutsideCommencingProvince := some false } = true := by decide
+
+private def pretense : IdentityCase :=
+  { fraudulent := true, pretendsToBeAnother := true, intents := [.advantageOther, .avoidArrest] }
+
+example : matchesCase rule_CC_403_1_A pretense = true := by decide
+example : matchesCase rule_CC_403_1_B pretense = false := by decide
+example : matchesCase rule_CC_403_1_C { pretense with intents := [.disadvantageOther] } = true := by decide
+example : matchesCase rule_CC_403_1_D pretense = true := by decide
+example : matchesCase rule_CC_403_3_A { pretense with fraudulent := false } = false := by decide
+example : matchesCase rule_CC_403_3_B
+    { sale with fraudulent := true, usesInfoAsOwn := true, intents := [.propertyInterest] } = true := by decide
+
+private def acknowledgment : IdentityCase :=
+  { acknowledged := some .recognizance, inAnothersName := true,
+    beforeOtherAuthorizedRecipient := true, lawfulAuthority := some false, lawfulExcuse := some false }
+
+example : matchesCase rule_CC_405 acknowledgment = true := by decide
+example : matchesCase rule_CC_405_A { acknowledgment with lawfulExcuse := some true } = false := by decide
+example : matchesCase rule_CC_405_B { acknowledgment with lawfulAuthority := none } = false := by decide
 
 end CaLaw.Rules.CcIdentityPersonation

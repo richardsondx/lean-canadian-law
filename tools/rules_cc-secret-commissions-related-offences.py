@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Drafter: OpenAI Codex GPT-6 (condition lift only)
+# Reader: OpenAI Codex GPT-6 (same-family second reading of the lift)
 """Criminal Code Part X, ss. 424, 424.1, 425, 425.1 and 426.
 Claim #1811, approved split #1800, retained #1671 / #976, stmt-464bad8c.
 Drafting family: OpenAI Codex. Reading family: Google Gemini.
@@ -117,6 +119,117 @@ add("426(4)","definition","the Act","In section 426, agent includes an employee.
 add("426(4)","definition","the Act","In section 426, principal includes an employer.",
     ["The inclusive definition applies only in section 426."],suffix="-PRINCIPAL")
 
+# Each group is a required element. A space separates alternatives within it.
+# Facts concern the same incident, person, information or writing as applicable.
+listed = " ".join("threat" + n.replace(".", "p") for n in offences.replace(" or ", ", ").split(", "))
+employment = ["employer employerAgent", "wrongfully", "withoutLawfulAuthority"]
+disclosure = [
+    "employer actingForEmployer authorityOverEmployee",
+    "discipline demote terminate otherAdverseEmployment threatenAdverseEmployment",
+    "employeeBelievesPastOffence employeeBelievesOngoingOffence",
+    "federalAct federalRegulation provincialAct provincialRegulation",
+    "byEmployer byOfficer byEmployee byCorporateEmployerDirector",
+    "recipientEnforcesFederalLaw recipientEnforcesProvincialLaw",
+]
+exchange = [
+    "corruptly", "direct indirect", "reward advantage benefit", "principalBusinessOrAffairs", "asConsiderationForConduct",
+    "futureAct pastAct futureOmission pastOmission showFavour withholdFavour showDisfavour withholdDisfavour",
+]
+document = [
+    "intentDeceivePrincipal", "receipt account otherWriting", "principalInterested",
+    "falseStatement erroneousStatement defectiveStatement", "materialParticular", "intendedMisleadPrincipal",
+]
+GATES = {
+    "protectedThreat": [listed, "internationallyProtectedPerson"],
+    "threat431": ["threat431"],
+    "offence424": ["committed424"],
+    "unThreat": [listed, "unPersonnel associatedPersonnel", "intendCompelListedPartyToAct intendCompelListedPartyToRefrain"],
+    "threat4311": ["threat431p1", "intendCompelListedPartyToAct intendCompelListedPartyToRefrain"],
+    "offence4241": ["committed424p1"],
+    "unionMembership": employment + [
+        "refuseEmployment dismiss", "solelyForMembership", "lawfulUnion qualifyingLawfulAssociation qualifyingLawfulCombination"],
+    "unionCoercion": employment + [
+        "seekCompelWorkerNonmembership", "lawfulRightToBelong",
+        "intimidation threatenedPositionOrJobLoss actualPositionOrJobLoss threatenedPecuniaryPenalty imposedPecuniaryPenalty"],
+    "unionAgreement": employment + [
+        "conspire combine agree arrange", "withOtherEmployer withOtherEmployerAgent", "object425a object425b"],
+    "offence425": ["committed425"],
+    "withholding": disclosure + ["intendCompelNondisclosure"],
+    "retaliation": disclosure + ["employeeProvidedInformation", "intendRetaliateForReport"],
+    "offence4251": ["committed425p1sub1"],
+    "giveBenefit": exchange + ["give offer agreeGive agreeOffer", "toAgent forAgentBenefit"],
+    "receiveBenefit": exchange + ["actorAgent", "demand accept offerToAccept agreeAccept", "forSelf forAnother"],
+    "giveWriting": document + ["giveToPrincipalAgent"],
+    "useWriting": document + ["actorAgent", "useWriting"],
+    "privy": ["committed426sub1", "knowinglyPrivy"],
+    "offence426": ["committed426"],
+    "section426": ["within426"],
+}
+BINDINGS = {
+    "424-PROTECTED": "protectedThreat", "424-431": "threat431",
+    "424-A": "offence424", "424-B": "offence424",
+    "424.1-UN": "unThreat", "424.1-431.1": "threat4311",
+    "424.1-A": "offence4241", "424.1-B": "offence4241",
+    "425-A": "unionMembership", "425-B": "unionCoercion",
+    "425-C": "unionAgreement", "425-PENALTY": "offence425",
+    "425.1-1-A": "withholding", "425.1-1-B": "retaliation",
+    "425.1-2-A": "offence4251", "425.1-2-B": "offence4251",
+    "426-1-A-GIVER": "giveBenefit", "426-1-A-AGENT": "receiveBenefit",
+    "426-1-B-GIVER": "giveWriting", "426-1-B-AGENT": "useWriting",
+    "426-2": "privy", "426-3-A": "offence426", "426-3-B": "offence426",
+    "426-4-AGENT": "section426", "426-4-PRINCIPAL": "section426",
+}
+if {"CC-" + k for k in BINDINGS} != {r["id"] for r in RULES if r["conditions"]}:
+    raise ValueError("Update commission gates for changed rule ids")
+for rule in RULES:
+    rule["commissionCond"] = BINDINGS[rule["id"][3:]]
+
+
+def typed_logic():
+    lines = [
+        "/-- Established facts about a single incident. Offence findings are independent",
+        "    inputs for penalties. Compulsion and knowing privity follow the English reading. -/",
+        "inductive CommissionFact where",
+    ]
+    facts = dict.fromkeys(f for groups in GATES.values() for g in groups for f in g.split())
+    lines.extend("  | " + f for f in facts)
+    lines += ["  deriving BEq, DecidableEq, Repr", "",
+              "def matchesCommission (facts : List CommissionFact) : CommissionCond → Bool"]
+    for name, groups in GATES.items():
+        lines.append(f"  | .{name} =>")
+        lines.append("      " + " &&\n      ".join(
+            "(" + " || ".join("facts.contains ." + f for f in g.split()) + ")" for g in groups))
+    lines += ["", "def evalCommission (r : Rule) (facts : List CommissionFact) : Bool :=",
+              "  r.commissionCond.any (matchesCommission facts)", "",
+              "theorem all_conditions_lifted : rules.all (fun r => r.commissionCond.isSome) = true := by decide", ""]
+    for r in RULES:
+        name = lean_name(r["id"])
+        groups = GATES[r["commissionCond"]]
+        witness = ["." + group.split()[0] for group in groups]
+        lines += [f"theorem {name}_applies :",
+                  f"    evalCommission {name} [{', '.join(witness)}] = true := by decide",
+                  f"theorem {name}_missing_element :",
+                  f"    evalCommission {name} [{', '.join(witness[:-1])}] = false := by decide", ""]
+    lines.extend("""
+theorem associated_personnel_require_compulsion :
+    evalCommission rule_CC_424p1_UN [.threat279p1, .associatedPersonnel] = false ∧
+    evalCommission rule_CC_424p1_UN [.threat279p1, .associatedPersonnel,
+      .intendCompelListedPartyToRefrain] = true := by decide
+
+theorem union_membership_requires_no_authority :
+    evalCommission rule_CC_425_A [.employerAgent, .wrongfully, .dismiss,
+      .solelyForMembership, .qualifyingLawfulCombination] = false := by decide
+
+theorem indirect_offer_requires_exchange :
+    evalCommission rule_CC_426_1_A_GIVER [.corruptly, .indirect, .advantage,
+      .principalBusinessOrAffairs, .withholdDisfavour, .offer, .forAgentBenefit] = false ∧
+    evalCommission rule_CC_426_1_A_GIVER [.corruptly, .indirect, .advantage,
+      .principalBusinessOrAffairs, .withholdDisfavour, .offer, .forAgentBenefit,
+      .asConsiderationForConduct] = true := by decide
+""".splitlines())
+    return lines
+
+
 EXPECTED_EN_SHA256="acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518"
 EXPECTED_FR_SHA256="b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
 def verify_source_pins():
@@ -208,6 +321,7 @@ def build_lean() -> str:
         lines.append(f"    amounts := {lean_amounts(r['amounts'])},")
         lines.append(f"    overrides := {lean_overrides(r['overrides'])},")
         lines.append(f"    quote := {lean_str(r['quote'])},")
+        lines.append(f"    commissionCond := some .{r['commissionCond']},")
         lines.append(f"    defLinks := {lean_str_list(r['defLinks'])} }}")
         lines.append("")
 
@@ -228,6 +342,7 @@ def build_lean() -> str:
     lines.append("theorem local_commission_definitions_linked :")
     lines.append('  rule_CC_426_1_A_GIVER.defLinks.contains rule_CC_426_4_AGENT.id = true ∧')
     lines.append('  rule_CC_426_1_B_AGENT.defLinks.contains rule_CC_426_4_PRINCIPAL.id = true := by decide')
+    lines.extend(typed_logic())
     lines.append("end CaLaw.Rules.CcSecretCommissionsRelatedOffences")
     lines.append("")
     return "\n".join(lines)
@@ -235,7 +350,7 @@ def build_lean() -> str:
 def main():
     verify_source_pins()
     (ROOT/"CaLaw/Rules/CcSecretCommissionsRelatedOffences.lean").write_text(build_lean(),encoding="utf-8",newline="\n")
-    keys=["id","provision","section","kind","actor","statement","conditions","overrides","quote","defLinks","amounts","formula"]
+    keys=["id","provision","section","kind","actor","statement","conditions","overrides","quote","defLinks","amounts","formula","commissionCond"]
     (ROOT/"results/cc-secret-commissions-related-offences-rules.json").write_text(
         json.dumps([{k:r[k] for k in keys} for r in RULES],indent=2,ensure_ascii=False)+"\n",encoding="utf-8",newline="\n")
     print(f"cc-secret-commissions-related-offences: {len(RULES)} rules; source pins and quotes verified")

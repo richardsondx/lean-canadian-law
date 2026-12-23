@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-remote-attendance-b-rab-715.24-gate-v1",
+  "provision": "C-46 715.24",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:715.24",
+      "language": "en",
+      "text": "Proceedings not expressly provided for715.24In any proceedings in respect of which this Act does not expressly authorize the court to allow an accused or offender to appear by audioconference or videoconference or limit or prohibit their appearance by those means, the court may allow the accused or offender to appear by either of those means.2019, c. 25, s. 2922022, c. 17, s. 46",
+      "sha256": "89d55d1a5fc7ab926b2855f3e6203a1e8f8d4bdda9614725b4ec3756f32c5b1d"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:715.24",
+      "language": "fr",
+      "text": "Procédure non expressément visée715.24Le tribunal peut permettre à l’accusé ou au contrevenant de comparaître par audioconférence ou vidéoconférence lors de toute procédure à l’égard de laquelle la présente loi, à la fois, n’autorise pas expressément le tribunal à permettre à l’accusé ou au contrevenant de comparaître par ces moyens, ni ne limite ou ne prohibe la comparution par ces moyens.2019, ch. 25, art. 2922022, ch. 17, art. 46",
+      "sha256": "53580c317214671aea1ac6939642765cbfeefcba7130f7b587a2a8b5d9094d75"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "Subject to section 715.23, the court may allow an accused or offender to appear by audioconference or videoconference in a proceeding where the Code does not expressly authorize the court to allow their appearance by those means or limit or prohibit appearance by those means.",
+    "formal_gate": "x.method.isSome = true ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ x.codeExpresslyAuthorizesRemoteAppearance = false ∧ x.codeLimitsOrProhibitsRemoteAppearance = false",
+    "scope": "Criminal Code 715.24 (RAB-715.24). Typed condition before overrides. Test x.method.isSome = true ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ x.codeExpresslyAuthorizesRemoteAppearance = false ∧ x.codeLimitsOrProhibitsRemoteAppearance = false."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

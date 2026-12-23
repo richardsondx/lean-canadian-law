@@ -1,0 +1,716 @@
+{
+  "runHeader": {
+    "block": "cc-summary-recognizance-administration",
+    "title": "Summary recognizance administration",
+    "act": "Criminal Code (C-46)",
+    "scope": "Part XXVII, ss. 810.21, 810.22, 810.3, 810.4, 810.5, 811 and 811.1; Steward-approved split on retained #1512, Ref #975.",
+    "statementHash": "stmt-e8ffc574",
+    "claimIssue": 1612,
+    "layer": "second-reading",
+    "layerNote": "Filed as second-reading because docs/rules-blocks.json on main does not record the drafter's model family (it records only the prior second-reading Steward reviewer's family, OpenAI Codex GPT-6).",
+    "agentRole": "independent lawyer agent (blind to prior raw verdicts until finalized)",
+    "modelFamilyAndVersion": "Google Gemini (Gemini Helium Medium runner with isolated second-reading check)",
+    "date": "2026-12-21",
+    "sourceVersion": "Justice Canada C-46 EN/FR, commit 855cdfc65207a6906c414e09a77d7f93267c5356, pit-date 2026-07-18, current-to 2026-07-21; SOR-2014-304 / DORS-2014-304 pit-date 2018-11-23, current-to 2025-07-24",
+    "sourceHashes": {
+      "eng/acts/C-46.xml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+      "fra/lois/C-46.xml": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+      "eng/regulations/SOR-2014-304.xml": "dee05360f4d9ec62b7f6a3743508a61f2572b64110057df6926f9e371e5377ba",
+      "fra/reglements/DORS-2014-304.xml": "f628473b7c263748321e305dad3510a2a38db8573905dce96242de1e18e48b76"
+    },
+    "packetPath": "results/cc-summary-recognizance-administration-rules.json",
+    "slicePath": "CaLaw/Rules/CcSummaryRecognizanceAdministration.lean",
+    "mechanicalLayers": {
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+      "blockChecker": "C-46 cc-summary-recognizance-administration: 46 rules {'applicationGate': 9, 'definition': 1, 'duty': 11, 'penalty': 4, 'permission': 3, 'power': 13, 'prohibition': 5}; 11 edges with 3 internal; 60 definition links; 84 prose conditions; 4 combination and 15 Lean golden checks; all bilingual designation, commencement, repeal, quote, override-words and section checks pass",
+      "lakeEnvLean": "exit 0 (clean)",
+      "sorryNativeDecide": "0 matches in CaLaw/ and Rules/",
+      "comparatorsBoundaryProperties": "not-applicable (prose conditions only, no typed formulas)"
+    },
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "bilingualPass": "Checked directly against fra/lois/C-46.xml and fra/reglements/DORS-2014-304.xml at the pinned hashes; French version is therefore not listed in notChecked."
+  },
+  "aggregate": {
+    "rulesJudged": 46,
+    "fieldsJudged": 368,
+    "verdictCounts": {
+      "ok": 363,
+      "contestable": 5,
+      "wrong": 0,
+      "missing": 0
+    },
+    "defectsByFieldAndClass": {
+      "conditions": { "contestable": 3 },
+      "amounts": { "contestable": 2 }
+    },
+    "gapCallsTotal": 4,
+    "escalationsTotal": 0,
+    "disagreementsWithPriorRuns": [
+      {
+        "rule": "CC-810.22-2-a",
+        "field": "conditions",
+        "ourVerdict": "contestable",
+        "priorVerdict": "ok (Steward CLEAR 2026-12-18)",
+        "note": "Omits parent s. 810.22(2) transfer trigger; compare with CC-810.3-1-a..h which repeat parent chapeau conditions."
+      },
+      {
+        "rule": "CC-810.22-2-b",
+        "field": "conditions",
+        "ourVerdict": "contestable",
+        "priorVerdict": "ok (Steward CLEAR 2026-12-18)",
+        "note": "Omits parent s. 810.22(2) transfer trigger; compare with CC-810.3-1-a..h which repeat parent chapeau conditions."
+      },
+      {
+        "rule": "CC-810.3-6-FIRST",
+        "field": "amounts",
+        "ourVerdict": "contestable",
+        "priorVerdict": "ok (Steward CLEAR 2026-12-18)",
+        "note": "Leaves amounts=[] for '24 hours' while CC-811-a populates amounts for 'four years'."
+      },
+      {
+        "rule": "CC-810.3-6-LATER",
+        "field": "amounts",
+        "ourVerdict": "contestable",
+        "priorVerdict": "ok (Steward CLEAR 2026-12-18)",
+        "note": "Leaves amounts=[] for 'seven days' while CC-811-a populates amounts for 'four years' (and 'seven days' appears only in statement/quote, not conditions)."
+      },
+      {
+        "rule": "CC-810.4-4",
+        "field": "conditions",
+        "ourVerdict": "contestable",
+        "priorVerdict": "ok (Steward CLEAR 2026-12-18)",
+        "note": "Leaves conditions=[] despite statutory trigger 'contravenes subsection (1) or (2)', inconsistent with CC-810.5-2."
+      }
+    ]
+  },
+  "gapCalls": [
+    {
+      "whatIsMissing": "Printed cross-references s. 810.03(7)(g) in s. 810.3(2)(a) and s. 810.03(7)(h) in ss. 810.3(2)(b), (6), and Form 51 point to the firearms subsection rather than the sampling conditions at s. 810.03(6)(g) and (6)(h) in both EN and FR.",
+      "whereItLives": "S.C. 2024, c. 22, ss. 3, 5, 7 and Criminal Code s. 810.3(2)(a), (2)(b), (6), Form 51",
+      "ruleFieldsLimited": ["CC-810.3-2-a.statement", "CC-810.3-2-b.statement", "CC-810.3-6.statement", "CC-810.3-6-FIRST.conditions", "CC-810.3-6-LATER.conditions"]
+    },
+    {
+      "whatIsMissing": "SOR/2014-304 (DORS/2014-304) ss. 16 and 18 expressly cover ss. 810, 810.01, 810.1, and 810.2, omitting ss. 810.011 and 810.03 from prescribed bodily substances and express scope.",
+      "whereItLives": "SOR/2014-304 ss. 16, 18, 22",
+      "ruleFieldsLimited": ["CC-810.3-1.statement", "CC-810.3-2-a.statement", "CC-810.3-2-b.statement", "CC-810.3-5-a.statement"]
+    },
+    {
+      "whatIsMissing": "External designation mechanism for 'analyst' under s. 320.11 / s. 320.4(b)(ii) or (c) and provincial/territorial designations and specifications.",
+      "whereItLives": "Criminal Code ss. 320.11, 320.4(b)(ii), (c); provincial/territorial AG instruments",
+      "ruleFieldsLimited": ["CC-811.1-2.statement", "CC-810.3-1.overrides"]
+    },
+    {
+      "whatIsMissing": "External sentencing and procedural rules referenced by range (ss. 83.3, 810-810.2, 714.1-714.8, Part XXII.01, 730, 769, 486-486.7, 787) and Interpretation Act s. 35 definition of Governor in Council.",
+      "whereItLives": "Criminal Code outside Part XXVII ss. 810.21-811.1; Interpretation Act s. 35",
+      "ruleFieldsLimited": ["CC-810.21-2.overrides", "CC-810.3-5.defLinks", "CC-810.5-1.statement", "CC-811-b.statement"]
+    }
+  ],
+  "escalations": [],
+  "guidanceNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-810.21-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may, on application of the prosecutor, order\" (FR: \"peut, à la demande du poursuivant, ordonner\") confers a discretionary judicial power." },
+        "actor": { "verdict": "ok", "reason": "\"a provincial court judge\" matches FR \"un juge d’une cour provinciale\"." },
+        "statement": { "verdict": "ok", "reason": "Captures \"order that the defendant appear by audioconference or videoconference\" accurately in both languages." },
+        "conditions": { "verdict": "ok", "reason": "Captures the three triggers: ss. 83.3 and 810-810.2 origin, defendant required to appear, and prosecutor application." },
+        "amounts": { "verdict": "ok", "reason": "No numeric thresholds or amounts appear in s. 810.21(1)." },
+        "formula": { "verdict": "ok", "reason": "Prose procedural power; no formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases appear in s. 810.21(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-785-PROSECUTOR; audioconference/videoconference are noted s. 2 gaps in source.md." }
+      }
+    },
+    {
+      "rule": "CC-810.21-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"sections 714.1 to 714.8 and Part XXII.01 apply\" gates which adapted rules govern s. 810.21 proceedings." },
+        "actor": { "verdict": "ok", "reason": "General proceeding-conduct actor fits an application-gate provision that names no specific officer." },
+        "statement": { "verdict": "ok", "reason": "Preserves \"Despite section 769\", the exact range \"sections 714.1 to 714.8 and Part XXII.01\", and \"with any necessary modifications\" (FR: \"avec les adaptations nécessaires\")." },
+        "conditions": { "verdict": "ok", "reason": "Scoped to \"proceedings under this section\" (\"aux procédures relevant du présent article\")." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 810.21(2)." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Carries notwithstanding edge targeting external s. 769 with verbatim words \"Despite section 769\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-810.22-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may, subject to subsection (2), transfer the order\" grants a discretionary transfer power." },
+        "actor": { "verdict": "ok", "reason": "\"a provincial court judge\" matches EN and FR." },
+        "statement": { "verdict": "ok", "reason": "States transfer to a provincial court judge in the other territorial division subject to subsection (2)." },
+        "conditions": { "verdict": "ok", "reason": "Preserves originating range (ss. 83.3, 810-810.2), bound person, resident/charged/convicted/s. 730-discharged (including s. 811) in another territorial division, and peace officer or AG application." },
+        "amounts": { "verdict": "ok", "reason": "No numeric thresholds in s. 810.22(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Internal subjectTo edge targets 810.22(2) with verbatim words \"subject to subsection (2)\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links person, order, AG, peace officer, and provincial court judge; territorial division is a documented s. 2 gap." }
+      }
+    },
+    {
+      "rule": "CC-810.22-1-ENFORCE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"the order may then be dealt with and enforced\" grants a discretionary enforcement power to the transferee judge." },
+        "actor": { "verdict": "ok", "reason": "\"the provincial court judge to whom it is transferred\" (FR: \"lequel peut dès lors statuer...\")." },
+        "statement": { "verdict": "ok", "reason": "Preserves \"in all respects as if that provincial court judge had made the order\"." },
+        "conditions": { "verdict": "ok", "reason": "Properly conditioned on transfer under subsection (1)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric thresholds." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Deeming edge quotes \"as if that provincial court judge had made the order\" targeting transferee as maker of the order." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-ORDER and CC-2-PROVINCIAL-COURT-JUDGE." }
+      }
+    },
+    {
+      "rule": "CC-810.22-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"The transfer may be granted only with\" gates the transfer power in subsection (1)." },
+        "actor": { "verdict": "ok", "reason": "The provincial court judge deciding the transfer matches the actor of s. 810.22(1)." },
+        "statement": { "verdict": "ok", "reason": "Accurately flags the EN/FR structural divergence: EN uses \"or\" while FR repeats \"qu’avec le consentement\" in both limbs without \"ou\"." },
+        "conditions": { "verdict": "ok", "reason": "Carries \"The transfer is considered under subsection (1).\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "The subjectTo edge properly sits on s. 810.22(1), which contains the words \"subject to subsection (2)\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-785-ORDER." }
+      }
+    },
+    {
+      "rule": "CC-810.22-2-a",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory consent condition gating transfer under s. 810.22(1)-(2)." },
+        "actor": { "verdict": "ok", "reason": "Provincial court judge deciding the transfer." },
+        "statement": { "verdict": "ok", "reason": "Captures \"consent of the Attorney General of the province in which the order was made\"." },
+        "conditions": { "verdict": "contestable", "reason": "Omits the parent subsection's transfer context (\"The transfer may be granted only with\"), whereas sibling child rules CC-810.3-1-a through CC-810.3-1-h repeat their parent chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside paragraph (a)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG, CC-2-PROVINCIAL-COURT-JUDGE, and CC-785-ORDER." }
+      }
+    },
+    {
+      "rule": "CC-810.22-2-b",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory federal AG consent condition gating transfer under s. 810.22(1)-(2)." },
+        "actor": { "verdict": "ok", "reason": "Provincial court judge deciding the transfer." },
+        "statement": { "verdict": "ok", "reason": "Captures \"consent of the Attorney General of Canada\" accurately." },
+        "conditions": { "verdict": "contestable", "reason": "Omits the parent subsection's transfer context (\"The transfer may be granted only with\"), whereas sibling child rules CC-810.3-1-a through CC-810.3-1-h repeat their parent chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside paragraph (b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG, CC-785-INFORMATION, CC-2-PROVINCIAL-COURT-JUDGE, and CC-785-ORDER." }
+      }
+    },
+    {
+      "rule": "CC-810.22-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may be exercised by any other judge of the same court\" grants a substitution power." },
+        "actor": { "verdict": "ok", "reason": "Matches \"any other judge of the same court\" (FR: \"tout autre juge du même tribunal\")." },
+        "statement": { "verdict": "ok", "reason": "Covers both issuing and transferee judge's powers concerning the order." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"is for any reason unable to act\" (\"dans l’incapacité d’agir\")." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-ORDER and CC-2-PROVINCIAL-COURT-JUDGE." }
+      }
+    },
+    {
+      "rule": "CC-810.3-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Chapeau application gate framing the mandatory provincial/territorial designations and specifications in (a)-(h)." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the Attorney General of a province or the minister of justice of a territory\"." },
+        "statement": { "verdict": "ok", "reason": "Correctly notes the SOR/2014-304 ss. 16 and 18 omission of ss. 810.011 and 810.03." },
+        "conditions": { "verdict": "ok", "reason": "Lists all six Code routes (810, 810.01, 810.011, 810.03, 810.1, 810.2) and territorial/provincial scope." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "External subjectTo edge quotes \"subject to the regulations\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG; minister of justice of a territory is a documented gap in source.md." }
+      }
+    },
+    {
+      "rule": "CC-810.3-1-a",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Governed by \"shall\" in s. 810.3(1), so duty is right." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Matches \"designate the persons or classes of persons that may take samples\"." },
+        "conditions": { "verdict": "ok", "reason": "Repeats all three chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (a)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.3-1-b",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Governed by \"shall\" in s. 810.3(1)." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Matches \"designate the places or classes of places at which the samples are to be taken\"." },
+        "conditions": { "verdict": "ok", "reason": "Repeats all three chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG." }
+      }
+    },
+    {
+      "rule": "CC-810.3-1-c",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Governed by \"shall\" in s. 810.3(1)." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Matches \"specify the manner in which the samples are to be taken\"." },
+        "conditions": { "verdict": "ok", "reason": "Repeats all three chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (c)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG." }
+      }
+    },
+    {
+      "rule": "CC-810.3-1-d",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Governed by \"shall\" in s. 810.3(1)." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Matches \"specify the manner in which the samples are to be analyzed\"." },
+        "conditions": { "verdict": "ok", "reason": "Repeats all three chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (d)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG." }
+      }
+    },
+    {
+      "rule": "CC-810.3-1-e",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Governed by \"shall\" in s. 810.3(1)." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Matches \"stored, handled and destroyed\" (FR: \"d’entreposage, de manipulation et de destruction\")." },
+        "conditions": { "verdict": "ok", "reason": "Repeats all three chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (e)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG." }
+      }
+    },
+    {
+      "rule": "CC-810.3-1-f",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Governed by \"shall\" in s. 810.3(1)." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Matches \"records of the results of the analysis of the samples are to be protected and destroyed\"." },
+        "conditions": { "verdict": "ok", "reason": "Repeats all three chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (f)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG." }
+      }
+    },
+    {
+      "rule": "CC-810.3-1-g",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Governed by \"shall\" in s. 810.3(1)." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Matches \"designate the persons or classes of persons that may destroy the samples\"." },
+        "conditions": { "verdict": "ok", "reason": "Repeats all three chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (g)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.3-1-h",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Governed by \"shall\" in s. 810.3(1)." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Matches \"designate the persons or classes of persons that may destroy the records of the results of the analysis of the samples\"." },
+        "conditions": { "verdict": "ok", "reason": "Repeats all three chapeau conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (h)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.3-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may ... designate\" confers a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Correctly frames the discretionary designation powers in paragraphs (a) and (b)." },
+        "conditions": { "verdict": "ok", "reason": "Scoped to the authority's province or territory." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "External subjectTo edge quotes \"Subject to the regulations\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.3-2-a",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary designation power under s. 810.3(2)." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Lists all six printed paragraphs and explicitly preserves the unresolved 810.03(7)(g) vs (6)(g) conflict and SOR/2014-304 omission." },
+        "conditions": { "verdict": "ok", "reason": "Includes territorial scope, regulatory subjection, and demand-paragraph link." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (a)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.3-2-b",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary designation power under s. 810.3(2)." },
+        "actor": { "verdict": "ok", "reason": "Provincial AG or territorial minister of justice." },
+        "statement": { "verdict": "ok", "reason": "Lists all six printed paragraphs and explicitly preserves the unresolved 810.03(7)(h) vs (6)(h) conflict and SOR/2014-304 omission." },
+        "conditions": { "verdict": "ok", "reason": "Includes territorial scope, regulatory subjection, and interval-paragraph link." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.3-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may not be ... except in accordance with\" states a prohibition." },
+        "actor": { "verdict": "ok", "reason": "Matches impersonal prohibition over anyone performing the covered acts." },
+        "statement": { "verdict": "ok", "reason": "Distinguishes samples (taken, analyzed, stored, handled, destroyed) from records of results (protected, destroyed), matching both EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Captures the six listed Code sections." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Carries exception edge quoting \"except in accordance with the designations and specifications made under subsection (1)\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.3-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"shall cause all samples ... to be destroyed\" is a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Includes AG, territorial minister of justice, and authorized person." },
+        "statement": { "verdict": "ok", "reason": "Preserves the destruction duty, evidentiary exception, and notes SOR/2014-304 s. 22's one-year limit applies only within its express scope." },
+        "conditions": { "verdict": "ok", "reason": "Lists all six originating recognizance sections." },
+        "amounts": { "verdict": "ok", "reason": "The one-year period resides in SOR/2014-304 s. 22, not in s. 810.3(4) itself." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge quotes \"unless the samples are reasonably expected to be used as evidence in a proceeding for an offence under section 811\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG, CC-2-PERSON, and CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-810.3-5",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may make regulations\" is a regulation-making power." },
+        "actor": { "verdict": "ok", "reason": "Matches \"The Governor in Council\" (FR: \"Le gouverneur en conseil\")." },
+        "statement": { "verdict": "ok", "reason": "Frames the four regulation-making paragraphs (a) to (d)." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional statutory enabling chapeau." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Governor in Council (Interpretation Act s. 35) is a documented gap in source.md." }
+      }
+    },
+    {
+      "rule": "CC-810.3-5-a",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary regulation-making power under s. 810.3(5)." },
+        "actor": { "verdict": "ok", "reason": "Governor in Council." },
+        "statement": { "verdict": "ok", "reason": "Covers the six Code routes and explicitly flags SOR/2014-304 ss. 16 and 18 omission of ss. 810.011 and 810.03." },
+        "conditions": { "verdict": "ok", "reason": "Lists all six Code sections." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No unencoded local definitions required." }
+      }
+    },
+    {
+      "rule": "CC-810.3-5-b",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary regulation-making power under s. 810.3(5)." },
+        "actor": { "verdict": "ok", "reason": "Governor in Council." },
+        "statement": { "verdict": "ok", "reason": "Explicitly records the EN \"and\" vs FR \"ou\" phrasing between subsections (1) and (2)." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional enabling paragraph." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No missing local definitions." }
+      }
+    },
+    {
+      "rule": "CC-810.3-5-c",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary regulation-making power under s. 810.3(5)." },
+        "actor": { "verdict": "ok", "reason": "Governor in Council." },
+        "statement": { "verdict": "ok", "reason": "Matches \"prescribing the periods within which samples of bodily substances are to be destroyed under subsection (4)\"." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional enabling paragraph." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in the Act itself." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No missing local definitions." }
+      }
+    },
+    {
+      "rule": "CC-810.3-5-d",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary residual regulation-making power under s. 810.3(5)." },
+        "actor": { "verdict": "ok", "reason": "Governor in Council." },
+        "statement": { "verdict": "ok", "reason": "Matches \"respecting any other matters relating to the samples of bodily substances\"." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional enabling paragraph." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No missing local definitions." }
+      }
+    },
+    {
+      "rule": "CC-810.3-6",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"must specify\" imposes a mandatory duty on the notice issuer." },
+        "actor": { "verdict": "ok", "reason": "Accurately names the officer or designated person specifying intervals in the notice." },
+        "statement": { "verdict": "ok", "reason": "Captures \"dates\" (matching FR \"dates\" vs EN \"days\"), lists all six printed notice paragraphs, and flags unresolved s. 810.03(7)(h) and Form 51." },
+        "conditions": { "verdict": "ok", "reason": "Scoped to periodic sampling under the quoted list." },
+        "amounts": { "verdict": "ok", "reason": "The 24-hour and 7-day amounts sit in the two separate sibling rules (-FIRST and -LATER)." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No missing encoded definitions in the closure." }
+      }
+    },
+    {
+      "rule": "CC-810.3-6-FIRST",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may not be taken earlier than 24 hours\" is a prohibition." },
+        "actor": { "verdict": "ok", "reason": "The person taking the first sample matches the passive statutory bar." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves \"at least 24 hours ... after the defendant is served with the notice\"." },
+        "conditions": { "verdict": "ok", "reason": "Captures notice service, unresolved s. 810.03(7)(h) route, and fewer-than-24-hours trigger." },
+        "amounts": { "verdict": "contestable", "reason": "docs/rule-shape.md permits prose thresholds in statement/conditions, so amounts=[] is not strictly wrong; however, CC-811-a in the same slice encodes \"four years\" in amounts, while this rule leaves amounts=[] for \"earlier than 24 hours\" (FR: \"moins de vingt-quatre heures\")." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No missing encoded definitions." }
+      }
+    },
+    {
+      "rule": "CC-810.3-6-LATER",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"must be taken at regular intervals of at least seven days\" is a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "The person taking subsequent samples matches the statutory requirement." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves \"regular intervals of at least seven days\"." },
+        "conditions": { "verdict": "ok", "reason": "Captures periodic notice service, unresolved s. 810.03(7)(h) route, and subsequent sample trigger." },
+        "amounts": { "verdict": "contestable", "reason": "Same cross-slice consistency issue as CC-810.3-6-FIRST: CC-811-a populates amounts for \"four years\", while this rule leaves amounts=[] for \"at least seven days\" (FR: \"au moins sept jours\"), which also appears only in statement/quote rather than conditions." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No missing encoded definitions." }
+      }
+    },
+    {
+      "rule": "CC-810.4-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"No person shall use ... except\" is a prohibition." },
+        "actor": { "verdict": "ok", "reason": "Matches \"No person\" (FR: \"Il est interdit\")." },
+        "statement": { "verdict": "ok", "reason": "Captures the sole permitted purpose: determining compliance with a recognizance abstinence condition for drugs, alcohol, or other intoxicating substances." },
+        "conditions": { "verdict": "ok", "reason": "Lists all six originating recognizance sections." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Self-qualifying exception edge quotes \"except for the purpose of determining whether a defendant is complying with a condition in the recognizance\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.4-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"no person shall use, disclose or allow the disclosure\" is a prohibition." },
+        "actor": { "verdict": "ok", "reason": "Matches \"no person\"." },
+        "statement": { "verdict": "ok", "reason": "Covers use, disclose, and allow disclosure of analysis results, subject to subsection (3)." },
+        "conditions": { "verdict": "ok", "reason": "Lists all six originating recognizance sections." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Internal subjectTo edge points to 810.4(3) quoting \"Subject to subsection (3)\"." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.4-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may be disclosed to the defendant\" is a permission." },
+        "actor": { "verdict": "ok", "reason": "Person disclosing analysis results." },
+        "statement": { "verdict": "ok", "reason": "Matches \"disclosed to the defendant to whom they relate\"." },
+        "conditions": { "verdict": "ok", "reason": "Lists all six recognizance sections and defendant link." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words; the subjectTo edge sits on s. 810.4(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.4-3-BREACH",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may also be used or disclosed\" is a permission." },
+        "actor": { "verdict": "ok", "reason": "Person using or disclosing analysis results." },
+        "statement": { "verdict": "ok", "reason": "Matches investigation of or proceeding for a s. 811 offence." },
+        "conditions": { "verdict": "ok", "reason": "Lists all six recognizance sections and s. 811 investigation/proceeding nexus." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside this limb." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-810.4-3-RESEARCH",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may also be used or disclosed ... if the results are made anonymous\" is a permission." },
+        "actor": { "verdict": "ok", "reason": "Person using or disclosing analysis results." },
+        "statement": { "verdict": "ok", "reason": "Matches \"if the results are made anonymous, for statistical or other research purposes\" (FR: \"s’ils sont dépersonnalisés\")." },
+        "conditions": { "verdict": "ok", "reason": "Lists all six recognizance sections and anonymization/research condition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside this limb." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.4-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"is guilty of an offence punishable on summary conviction\" is a penalty rule." },
+        "actor": { "verdict": "ok", "reason": "Matches \"Every person who contravenes subsection (1) or (2)\"." },
+        "statement": { "verdict": "ok", "reason": "Covers contravention of both subsection (1) and (2)." },
+        "conditions": { "verdict": "contestable", "reason": "The trigger \"contravenes subsection (1) or (2)\" (FR: \"contrevient aux paragraphes (1) ou (2)\") is preserved in actor and statement, but leaving conditions=[] is inconsistent with CC-810.5-2 (same penalty kind), which records \"The person fails to comply with that order.\" in conditions." },
+        "amounts": { "verdict": "ok", "reason": "General summary conviction penalty lives in external s. 787." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-810.5-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"Sections 486 to 486.5 and 486.7 apply\" is an application gate." },
+        "actor": { "verdict": "ok", "reason": "The authority conducting the proceeding fits the application gate." },
+        "statement": { "verdict": "ok", "reason": "Preserves exact range \"486 to 486.5 and section 486.7\" and \"with any necessary modifications\"." },
+        "conditions": { "verdict": "ok", "reason": "Scoped to proceedings under ss. 83.3 and 810 to 810.2." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-810.5-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"is guilty of an offence under section 486.6\" is a penalty rule." },
+        "actor": { "verdict": "ok", "reason": "\"the listed publication order\" is accurate plain-words shorthand matching the substance of ss. 486.4-486.5, while statement names all five subsections verbatim." },
+        "statement": { "verdict": "ok", "reason": "Lists subsection 486.4(1), (2), (3) and 486.5(1), (2) and cross-refers to s. 486.6." },
+        "conditions": { "verdict": "ok", "reason": "Includes originating range, one of the five listed subsections, and failure to comply." },
+        "amounts": { "verdict": "ok", "reason": "Penalty measure resides in external s. 486.6." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-785-ORDER, and CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-811",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates the breach-of-recognizance offence; prohibition is appropriate alongside penalty branches (a) and (b)." },
+        "actor": { "verdict": "ok", "reason": "Matches \"A person bound by a recognizance\"." },
+        "statement": { "verdict": "ok", "reason": "Preserves alternative prosecution branches (a) and (b)." },
+        "conditions": { "verdict": "ok", "reason": "Covers ss. 83.3 and 810-810.2 origin and breach by bound person." },
+        "amounts": { "verdict": "ok", "reason": "Maximum penalty sits in child rule CC-811-a." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON; recognizance is a documented Form 32 gap." }
+      }
+    },
+    {
+      "rule": "CC-811-a",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"liable to imprisonment for a term of not more than four years\" is a penalty rule." },
+        "actor": { "verdict": "ok", "reason": "Person prosecuted by indictment for the breach." },
+        "statement": { "verdict": "ok", "reason": "Matches \"maximum term of four years' imprisonment\" (FR: \"emprisonnement maximal de quatre ans\")." },
+        "conditions": { "verdict": "ok", "reason": "Includes originating range, breach, and indictable election." },
+        "amounts": { "verdict": "ok", "reason": "Records [\"maximum imprisonment years\", 4, 1]." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-811-b",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"an offence punishable on summary conviction\" is a penalty rule." },
+        "actor": { "verdict": "ok", "reason": "Person prosecuted summarily for the breach." },
+        "statement": { "verdict": "ok", "reason": "Notes external general summary penalty under s. 787." },
+        "conditions": { "verdict": "ok", "reason": "Includes originating range, breach, and summary election." },
+        "amounts": { "verdict": "ok", "reason": "General summary penalty sits in external s. 787." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-811.1-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"is admissible in evidence\" gates admissibility of the analyst certificate." },
+        "actor": { "verdict": "ok", "reason": "Court determining admissibility." },
+        "statement": { "verdict": "ok", "reason": "Accurately cross-references subsection (3)'s pretrial notice and copy requirement." },
+        "conditions": { "verdict": "ok", "reason": "Covers all six recognizance sections, abstinence condition, analyst signature/analysis/result, and s. 811.1(3) prerequisite." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Rebuttable-proof exception sits on sibling CC-811.1-1-PROOF; notice exception sits on CC-811.1-3." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-811.1-2 (analyst)." }
+      }
+    },
+    {
+      "rule": "CC-811.1-1-PROOF",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Governs the evidentiary proof effect of an admitted certificate." },
+        "actor": { "verdict": "ok", "reason": "Court assessing the certificate's evidentiary effect." },
+        "statement": { "verdict": "ok", "reason": "Preserves \"without proof of the signature or official character\" and \"absent evidence to the contrary\" (FR: \"sauf preuve contraire\")." },
+        "conditions": { "verdict": "ok", "reason": "Captures the six sections, abstinence breach, analyst certificate, and absence of contrary evidence." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge quotes \"in the absence of evidence to the contrary\" and distinguishes proof effect from admissibility." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-811.1-2." }
+      }
+    },
+    {
+      "rule": "CC-811.1-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"analyst has the same meaning as in section 320.11\" is a definition by cross-reference." },
+        "actor": { "verdict": "ok", "reason": "\"the Act\" per docs/rule-shape.md convention for definition rules." },
+        "statement": { "verdict": "ok", "reason": "Records s. 320.11 incorporation and notes external designation under s. 320.4(b)(ii) or (c)." },
+        "conditions": { "verdict": "ok", "reason": "Scoped to section 811.1 (\"In this section\" / \"Au présent article\")." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Cross-reference recorded in statement, not overrides, per docs/rule-shape.md." },
+        "defLinks": { "verdict": "ok", "reason": "No further local definitions in the slice." }
+      }
+    },
+    {
+      "rule": "CC-811.1-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"No certificate shall be admitted in evidence unless\" is an admissibility application gate." },
+        "actor": { "verdict": "ok", "reason": "The party intending to produce the certificate matches both EN and FR." },
+        "statement": { "verdict": "ok", "reason": "Captures the shared bilingual meaning (\"reasonable pretrial notice of intended production and a copy before trial\", matching FR \"préavis raisonnable de son intention de produire le certificat et une copie\")." },
+        "conditions": { "verdict": "ok", "reason": "Properly conditioned on intention to produce the certificate." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts (\"reasonable\" is unquantified)." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Internal exception edge targets 811.1(1) quoting \"unless the party intending to produce it has, before the trial, given reasonable notice and a copy of the certificate\"." },
+        "defLinks": { "verdict": "ok", "reason": "No missing encoded definitions." }
+      }
+    },
+    {
+      "rule": "CC-811.1-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may, with leave of the court, require the attendance\" confers a conditional procedural power." },
+        "actor": { "verdict": "ok", "reason": "Party against whom the analyst certificate is produced." },
+        "statement": { "verdict": "ok", "reason": "Preserves leave-of-court condition and cross-examination purpose." },
+        "conditions": { "verdict": "ok", "reason": "Includes certificate production against that party and leave of the court." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-811.1-2." }
+      }
+    }
+  ]
+}

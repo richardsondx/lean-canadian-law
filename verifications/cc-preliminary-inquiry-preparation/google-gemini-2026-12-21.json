@@ -1,0 +1,573 @@
+{
+  "block": "cc-preliminary-inquiry-preparation",
+  "title": "Preliminary inquiry preparation",
+  "act": "Criminal Code (C-46)",
+  "scope": "Part XVIII §§ 536.3, 536.4, 536.5, 537, 538 and 539",
+  "statementHash": "stmt-aa1c5b41",
+  "claimIssue": 1665,
+  "layer": "cross-family-judge",
+  "agentRole": "independent cross-family lawyer agent (Google Gemini)",
+  "modelFamily": "Google Gemini",
+  "modelVersion": "Gemini Helium (Medium)",
+  "drafterFamilyOnMain": "OpenAI Codex GPT-6 (recorded in docs/rules-blocks.json on upstream/main: 'Separate Steward reviewer, OpenAI Codex GPT-6, same family as author')",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired Criminal Code C-46 point in time 2026-07-18, XML current-date 2026-07-21",
+  "sourceFiles": {
+    "en": {
+      "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+      "pitDate": "2026-07-18",
+      "currentDate": "2026-07-21",
+      "inForce": "yes"
+    },
+    "fr": {
+      "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+      "pitDate": "2026-07-18",
+      "currentDate": "2026-07-21",
+      "inForce": "yes"
+    }
+  },
+  "packetPath": "results/cc-preliminary-inquiry-preparation-rules.json",
+  "mechanicalChecks": {
+    "blockChecker": "python3 tools/rules_cc-preliminary-inquiry-preparation.py -> cc-preliminary-inquiry-preparation: 26 rules; 2 edges (0 resolved, 2 marked unencoded); 43 definition links; 30 prose conditions; all quote, override-words and section checks pass",
+    "leanSlice": "lake env lean CaLaw/Rules/CcPreliminaryInquiryPreparation.lean -> exit 0 (clean)",
+    "sorryNativeDecideGrep": "CLEAN: no sorry or native_decide in CaLaw/ or Rules/",
+    "golden": "python3 tools/check_golden.py --committed-only -> GOLDEN CHECK PASSED (committed-only)",
+    "counts": "python3 tools/check_counts.py -> COUNTS CHECK PASSED",
+    "accounting": "python3 tools/accounting.py --rules results/cc-preliminary-inquiry-preparation-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml -> accounting: 26 rules, 0 unaccounted items",
+    "comparators": "python3 tools/comparators.py --rules results/cc-preliminary-inquiry-preparation-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml -> comparator accounting: 0 formula rules, 0 unaccounted items",
+    "boundary": "not-applicable (no typed formulas)",
+    "properties": "not-applicable (no typed formulas)"
+  },
+  "applicableIntervalNote": "Checked XML inforce-start-date and repealed markers for §§ 536.3–539: s. 536.3 (2011-08-15), s. 536.4 (2004-06-01), s. 536.5 (2019-09-19 EN / lastAmendedDate 2019-09-19 FR), s. 537(1)(a)–(i) (2008-05-29; (i) 2019-09-19), s. 537(1)(j)–(j.1) (2023-01-14), s. 537(1)(k) repealed 2022, c. 17, s. 35, s. 537(1.001) (2026-07-18; transitional 2026, c. 19, s. 108 applies to ongoing proceedings), s. 537(1.01) and (1.02) (2019-09-19), s. 537(1.1) and (2) (2008-05-29), s. 537(3)-(4) repealed 1991, c. 43, s. 9, s. 538 (2004-03-31), s. 539(1)–(3) (2006-01-02), s. 539(4) repealed 2005, c. 32, s. 18. All encoded rules are live operative text at pit-date 2026-07-18; repealed placeholders are excluded.",
+  "rulesJudged": 26,
+  "fieldsJudged": 208,
+  "defectCounts": {
+    "ok": 207,
+    "wrong": 0,
+    "missing": 1,
+    "contestable": 0,
+    "byField": {
+      "kind": {"ok": 26, "wrong": 0, "missing": 0, "contestable": 0},
+      "actor": {"ok": 26, "wrong": 0, "missing": 0, "contestable": 0},
+      "statement": {"ok": 26, "wrong": 0, "missing": 0, "contestable": 0},
+      "conditions": {"ok": 25, "wrong": 0, "missing": 1, "contestable": 0},
+      "amounts": {"ok": 26, "wrong": 0, "missing": 0, "contestable": 0},
+      "formula": {"ok": 26, "wrong": 0, "missing": 0, "contestable": 0},
+      "overrides": {"ok": 26, "wrong": 0, "missing": 0, "contestable": 0},
+      "defLinks": {"ok": 26, "wrong": 0, "missing": 0, "contestable": 0}
+    },
+    "byClass": {
+      "Pattern 33/35 (structured condition omitted while present in statement)": 1
+    }
+  },
+  "notChecked": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedNote": "The French XML text of §§ 536.3–539 was read in full and compared per rule (see bilingualPass on each rule). 'French version' is retained in the fixed 5-item menu solely to document that broader French cross-references outside §§ 536.3–539 (such as ss. 482, 482.1, 556, 715, 715.01, and Part XVI) were not re-audited in French here.",
+  "verdicts": [
+    {
+      "rule": "CC-536.3",
+      "provision": "536.3",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory phrasing 'shall ... provide' / 'doit ... fournir' establishes a duty."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the prosecutor or, if the request was made by the accused, counsel for the accused'."},
+        "statement": {"verdict": "ok", "reason": "Captures both paragraphs (a) issues and (b) witnesses, recipient (court and other party), fallback to accused's counsel when accused requested, and FR nuance 'le nom des témoins'."},
+        "conditions": {"verdict": "ok", "reason": "Includes both the preliminary inquiry request trigger and the rules-of-court (ss. 482/482.1) or justice-fixed period."},
+        "amounts": {"verdict": "ok", "reason": "No statutory dollar amounts, percentages, or numeric thresholds appear in s. 536.3."},
+        "formula": {"verdict": "ok", "reason": "No computation formula appears in s. 536.3."},
+        "overrides": {"verdict": "ok", "reason": "The fallback 'if there are no such rules' allocates deadline-fixing authority rather than overriding another provision."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROSECUTOR, CC-2-JUSTICE, and CC-2-COUNSEL, covering all linked s. 2 terms in the provision."}
+      },
+      "bilingualPass": "Minor divergence noted and recorded: EN says 'the witnesses that the requesting party wants to hear', FR says 'le nom des témoins que la partie faisant la demande veut entendre'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-536.4-1",
+      "provision": "536.4(1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Discretionary 'may order' / 'peut ... ordonner' establishes a judicial power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the justice before whom a preliminary inquiry is to be held' / 'Le juge de paix qui tiendra l’enquête préliminaire'."},
+        "statement": {"verdict": "ok", "reason": "Captures all three paragraphs: (a) identifying issues, (b) identifying witnesses accounting for their needs and circumstances, and (c) encouraging consideration of other matters promoting a fair and expeditious inquiry."},
+        "conditions": {"verdict": "ok", "reason": "Captures all three initiation routes (prosecutor application, accused application, own motion) and the ss. 482/482.1 or justice-fixed timing rule."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 536.4(1)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 536.4(1)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming phrases appear in s. 536.4(1)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE and CC-2-PROSECUTOR."}
+      },
+      "bilingualPass": "Versions agree substantially. EN (c) says 'any other matters' while FR (c) says 'toute question' (no material divergence in operative scope).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-536.4-2",
+      "provision": "536.4(2)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "'shall record' / 'consigne au dossier' establishes a mandatory duty."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the justice' / 'le juge de paix'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures both EN ('admissions of fact agreed to by the parties and any agreement reached by the parties') and FR ('tout aveu et tous points qui ont fait l’objet d’un accord entre les parties')."},
+        "conditions": {"verdict": "ok", "reason": "Matches 'When the hearing is completed' / 'Une fois l’audience terminée'."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 536.4(2)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 536.4(2)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 536.4(2)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Minor phrasing nuance recorded in statement: EN 'admissions of fact ... and any agreement' vs FR 'tout aveu et tous points qui ont fait l’objet d’un accord'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-536.5-AGREE",
+      "provision": "536.5",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "'may agree to limit' / 'peuvent, d’un commun accord, limiter' is a permission granted to the parties."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the prosecutor and the accused'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures both the power to limit scope to specific issues and 'whether or not a hearing is held under section 536.4'."},
+        "conditions": {"verdict": "ok", "reason": "No prerequisite condition is imposed on reaching the agreement; the hearing independence is stated directly."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 536.5."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 536.5."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 536.5."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROSECUTOR."}
+      },
+      "bilingualPass": "Versions agree ('may agree to limit the scope ... to specific issues' / 'peuvent, d’un commun accord, limiter l’enquête préliminaire à des questions données').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-536.5-FILE",
+      "provision": "536.5",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "'shall be filed ... or recorded' / 'est déposé ... ou consigné' creates a mandatory procedural duty."},
+        "actor": {"verdict": "ok", "reason": "Properly notes 'the filer or the recording justice, as applicable' because the statute uses passive voice without naming the filer."},
+        "statement": {"verdict": "ok", "reason": "Accurately states both filing with the court and recording under s. 536.4(2), and flags the unspecified filer."},
+        "conditions": {"verdict": "ok", "reason": "Requires an existing agreement to limit scope to specific issues."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 536.5."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 536.5."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 536.5."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROSECUTOR and CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        {"what": "Identity of the party required to file a s. 536.5 agreement with the court", "where": "s. 536.5 passive wording ('shall be filed')", "limits": "actor"}
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-a",
+      "provision": "537(1)(a)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Subsection (1) chapeau 'may' / 'peut' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part' (Part XVIII)."},
+        "statement": {"verdict": "ok", "reason": "Accurately states both adjournment from time to time and changing the place of hearing."},
+        "conditions": {"verdict": "ok", "reason": "Captures all three grounds: absence of a witness, ill witness unable to attend the ordinary sitting place, or any other sufficient reason."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1)(a)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(a)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1)(a)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Versions agree ('appears to be desirable' / 'paraît opportune'; 'usually sits' / 'siège ordinairement').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-b",
+      "provision": "537(1)(b)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Verbatim match to statutory power, including the Identification of Criminals Act purpose."},
+        "conditions": {"verdict": "ok", "reason": "The purpose limit 'for the purposes of the Identification of Criminals Act' is embedded in the power description in statement; no separate conditional trigger appears."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1)(b)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(b)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1)(b)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Versions agree ('Identification of Criminals Act' / 'Loi sur l’identification des criminels').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-c",
+      "provision": "537(1)(c)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states remand to custody in a prison by warrant in Form 19."},
+        "conditions": {"verdict": "ok", "reason": "Correctly encodes the Part XVI carve-out ('not authorized under Part XVI to be at large')."},
+        "amounts": {"verdict": "ok", "reason": "Form 19 is a form identifier, not a numeric threshold or dollar amount."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(c)."},
+        "overrides": {"verdict": "ok", "reason": "Carries an exception edge with exact verbatim words 'except where the accused is authorized pursuant to Part XVI to be at large', pointing externally (targetEncoded: false) in the right direction."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Versions agree ('except where the accused is authorized pursuant to Part XVI to be at large' / 'sauf lorsque le prévenu est, en application de la partie XVI, autorisé à être en liberté').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-d",
+      "provision": "537(1)(d)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states resuming an inquiry before the adjournment period expires."},
+        "conditions": {"verdict": "ok", "reason": "Correctly parses the boolean grouping: prosecutor consents AND (accused OR counsel for the accused consents)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1)(d)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(d)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1)(d)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE, CC-2-PROSECUTOR, and CC-2-COUNSEL."}
+      },
+      "bilingualPass": "Versions agree ('consent of the prosecutor and the accused or his counsel' / 'consentement du poursuivant et du prévenu ou de son avocat').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-e",
+      "provision": "537(1)(e)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Captures written Form 30 order and both appearance targets (that justice or any other justice for the same territorial division)."},
+        "conditions": {"verdict": "ok", "reason": "Captures 'before the expiration of the time for which the accused has been remanded'."},
+        "amounts": {"verdict": "ok", "reason": "Form 30 is a form identifier, not a numeric amount."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(e)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1)(e)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Versions agree ('in Form 30' / 'selon la formule 30'; 'same territorial division' / 'même circonscription territoriale').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-f",
+      "provision": "537(1)(f)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a power to grant or refuse permission."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Captures all three address types: opening, summing up, and reply to evidence given on behalf of the accused."},
+        "conditions": {"verdict": "ok", "reason": "No separate threshold condition is attached beyond the charge/evidence context stated."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1)(f)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(f)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1)(f)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE, CC-2-PROSECUTOR, and CC-2-COUNSEL."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-g",
+      "provision": "537(1)(g)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states receiving evidence on behalf of the prosecutor or accused after hearing any evidence already given on behalf of either."},
+        "conditions": {"verdict": "missing", "reason": "The structured conditions list is empty, omitting the explicit temporal precondition 'after hearing any evidence that has been given on behalf of either of them' (FR: 'après avoir entendu les témoignages rendus pour le compte de l’un ou l’autre d’entre eux'), even though statement preserves it (cf. CC-537-1-e, which places its temporal limit in conditions, and error patterns 33/35)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1)(g)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(g)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1)(g)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE and CC-2-PROSECUTOR."}
+      },
+      "bilingualPass": "Versions agree on the sequencing rule ('after hearing any evidence that has been given on behalf of either of them' / 'après avoir entendu les témoignages rendus pour le compte de l’un ou l’autre d’entre eux').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-h",
+      "provision": "537(1)(h)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a power to make an exclusion order."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Captures both 'access to' and 'remain in' the inquiry room and preserves the three exempted categories (prosecutor, accused, their counsel)."},
+        "conditions": {"verdict": "ok", "reason": "Captures 'where it appears to him that the ends of justice will be best served by so doing'."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1)(h)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(h)."},
+        "overrides": {"verdict": "ok", "reason": "The internal carve-out ('other than the prosecutor, the accused and their counsel') defines the scope of the order rather than overriding another statutory rule."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE, CC-2-PROSECUTOR, CC-2-PERSON, and CC-2-COUNSEL."}
+      },
+      "bilingualPass": "Versions agree ('ends of justice will be best served' / 'les fins de la justice seront ainsi mieux servies').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-i",
+      "provision": "537(1)(i)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a procedural regulation power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Captures the power to regulate the course of the inquiry, including promoting a fair and expeditious inquiry."},
+        "conditions": {"verdict": "ok", "reason": "Captures consistency with the Act, adherence to ss. 536.4(2) and 536.5 admissions/agreements, the 'contrary to the best interests of the administration of justice' exception, and the FR nuance 'l’intérêt de la justice'."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1)(i)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(i)."},
+        "overrides": {"verdict": "ok", "reason": "Carries an exception edge with exact verbatim words 'unless the justice is satisfied that to do so would be contrary to the best interests of the administration of justice', accurately scoped to adherence to agreements (targetEncoded: false)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Minor divergence recorded in conditions: EN 'best interests of the administration of justice' vs FR 'l’intérêt de la justice'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-j",
+      "provision": "537(1)(j)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states allowing the accused to appear by counsel for the part of the inquiry concerned."},
+        "conditions": {"verdict": "ok", "reason": "Captures both joint consent (prosecutor and accused) and the carve-out excluding parts where a witness's evidence is taken."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1)(j)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(j)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1)(j)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE, CC-2-PROSECUTOR, and CC-2-COUNSEL."}
+      },
+      "bilingualPass": "Versions agree ('part in which the evidence of a witness is taken' / 'présentation de la preuve testimoniale').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1-j.1",
+      "provision": "537(1)(j.1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Chapeau 'may' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states permitting absence during whole or part of the inquiry on appropriate conditions."},
+        "conditions": {"verdict": "ok", "reason": "Captures 'on the request of the accused' / 'au prévenu qui en fait la demande'."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1)(j.1)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1)(j.1)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1)(j.1)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1.001",
+      "provision": "537(1.001)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "'shall consider' / 'prend en considération' establishes a mandatory duty."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the justice' / 'le juge de paix'."},
+        "statement": {"verdict": "ok", "reason": "Captures consideration of interests of justice including victim's interests if information is readily available, and records FR nuance 'à sa disposition'."},
+        "conditions": {"verdict": "ok", "reason": "Captures both the s. 537(1)(a) adjournment trigger and the verified transitional rule (2026, c. 19, s. 108, in force 2026-07-18, applying to ongoing matters or proceedings)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1.001)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1.001)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1.001)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE and CC-2-VICTIM."}
+      },
+      "bilingualPass": "Minor phrasing nuance recorded: EN 'readily available' vs FR 'à sa disposition'. Transitional provision 2026, c. 19, s. 108 agrees in both EN and FR.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1.01",
+      "provision": "537(1.01)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "'may ... limit' / 'peut notamment limiter' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the justice' / 'le juge de paix'."},
+        "statement": {"verdict": "ok", "reason": "Captures limiting scope to specific issues and limiting witnesses, and properly flags the EN/FR divergence ('limit the witnesses' vs 'limiter ... le nombre de témoins'). Minor note: omits 'among other things' / 'notamment' (non-exhaustive indicator)."},
+        "conditions": {"verdict": "ok", "reason": "Tied to exercising the s. 537(1)(i) regulation power."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1.01)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1.01)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1.01)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Divergence recorded in statement: EN 'limit the witnesses to be heard on these issues' vs FR 'limiter ... le nombre de témoins qui peuvent être entendus sur ces questions'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1.02",
+      "provision": "537(1.02)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "'must inform' / 'avise' establishes a mandatory duty."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the Court' / 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the warning regarding admissibility under s. 715 or 715.01 and records the FR phrasing 'aux termes des articles 715 et 715.01'."},
+        "conditions": {"verdict": "ok", "reason": "Captures 'If a justice grants a request under paragraph (1)(j.1)'."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1.02)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1.02)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1.02)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Minor conjunction nuance recorded: EN 'under section 715 or 715.01' vs FR 'aux termes des articles 715 et 715.01'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-1.1",
+      "provision": "537(1.1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "'shall order' / 'ordonne' establishes a mandatory duty."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A justice acting under this Part'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures mandatory immediate cessation of the affected part of examination or cross-examination of a witness."},
+        "conditions": {"verdict": "ok", "reason": "Captures all three opinion triggers (abusive, too repetitive, otherwise inappropriate) and records that FR omits express 'immediate'."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(1.1)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(1.1)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(1.1)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Minor divergence recorded in conditions: EN requires 'immediate cessation', FR requires 'la cessation' without 'immédiate'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-537-2",
+      "provision": "537(2)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "'may continue' / 'est compétent pour la poursuivre' establishes a power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'any justice who has jurisdiction in the place to which the hearing is changed'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states continuation power and explicitly reserves overlap cases between the EN and FR formulations."},
+        "conditions": {"verdict": "ok", "reason": "Captures both EN ('other than a place in a territorial division in which the justice has jurisdiction') and FR ('dans une autre circonscription territoriale de la même province')."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 537(2)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 537(2)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 537(2)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Substantive nuance accurately flagged and reserved: EN excludes places where the original justice has territorial-division jurisdiction; FR refers to another territorial division of the same province.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-538",
+      "provision": "538",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Applies ss. 556(1) and (2) when the accused is an organization; textbook applicationGate."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the court applying Part XVIII'."},
+        "statement": {"verdict": "ok", "reason": "Matches 'subsections 556(1) and (2) apply with such modifications as the circumstances require'."},
+        "conditions": {"verdict": "ok", "reason": "Matches 'Where an accused is an organization'."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 538."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 538."},
+        "overrides": {"verdict": "ok", "reason": "ss. 556(1) and (2) are outside this slice; no encoded target edge is omitted (Pattern 40 does not apply to unencoded targets)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-ORGANIZATION."}
+      },
+      "bilingualPass": "Versions agree ('with such modifications as the circumstances require' / 'avec les adaptations nécessaires').",
+      "gapCalls": [
+        {"what": "Substantive rules of ss. 556(1) and (2) incorporated by reference", "where": "outside this slice (Part XIX)", "limits": "statement"}
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-539-1-PROSECUTOR",
+      "provision": "539(1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Paragraph (a) 'may, if application therefor is made by the prosecutor' establishes a discretionary power."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the justice holding the inquiry'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures publication/broadcast/transmission ban and both endpoints (discharge or end of trial) for each accused."},
+        "conditions": {"verdict": "ok", "reason": "Captures both pre-evidence timing and prosecutor application."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 539(1)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 539(1)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 539(1)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE and CC-2-PROSECUTOR."}
+      },
+      "bilingualPass": "Versions agree substantially (EN 'published in any document or broadcast or transmitted in any way'; FR 'publiée ou diffusée de quelque façon que ce soit').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-539-1-ACCUSED",
+      "provision": "539(1)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Paragraph (b) 'shall, if application therefor is made by any of the accused' establishes a mandatory duty."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the justice holding the inquiry'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures mandatory ban order and both endpoints (discharge or end of trial) for each accused."},
+        "conditions": {"verdict": "ok", "reason": "Captures both pre-evidence timing and application by any of the accused."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 539(1)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 539(1)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 539(1)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-539-2",
+      "provision": "539(2)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "'shall ... inform' / 'doit ... faire part' establishes a mandatory duty."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the justice holding the inquiry'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states duty to inform accused of the right to apply under s. 539(1)."},
+        "conditions": {"verdict": "ok", "reason": "Captures both unrepresented-by-counsel condition and pre-evidence timing."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 539(2)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 539(2)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 539(2)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-JUSTICE and CC-2-COUNSEL."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-539-3",
+      "provision": "539(3)",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Offence-creating provision for failing to comply with a s. 539(1) order; prohibition is an established convention in Criminal Code slices (note: penalty is also a plausible reading since it specifies 'punishable on summary conviction')."},
+        "actor": {"verdict": "ok", "reason": "Matches 'Every one who fails to comply with an order made pursuant to subsection (1)'."},
+        "statement": {"verdict": "ok", "reason": "Accurate statement of summary conviction offence."},
+        "conditions": {"verdict": "ok", "reason": "Captures the prerequisite that an order has been made under s. 539(1)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in s. 539(3)."},
+        "formula": {"verdict": "ok", "reason": "No numeric formula appears in s. 539(3)."},
+        "overrides": {"verdict": "ok", "reason": "No override or deeming language in s. 539(3)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PERSON."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

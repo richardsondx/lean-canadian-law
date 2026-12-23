@@ -1,0 +1,20 @@
+# Days share an epoch. For s.280(4.1) select capitalization or initial accrual with testingAddition.
+ETA-278-1	c.returnRequired
+ETA-278-2	(c.paymentRequired || c.remittanceRequired) && c.noOtherCollector221
+ETA-278-3	decide (c.amountCents ≥ 1000000) && c.electronicPaymentReasonable
+ETA-278p1-2	c.returnRequired && c.writtenMinisterialCriteriaMet
+ETA-278p1-21	c.prescribedPersonForPeriod || c.prescribedClassForPeriod
+ETA-278p1-3	c.filedElectronically
+ETA-279-A	((c.isReturn && c.notElectronic) || c.certificate || c.otherPartDocument) && c.nonIndividual
+ETA-279-B	c.corporation || c.association || (c.organization && c.dulySelectedOfficers) || (c.estate && c.personalRepresentativeSigns)
+ETA-280-1	c.partPaymentDue && c.receiverGeneralNotPaidInTime
+ETA-280-11	c.netTaxRequired228 && c.shortfallAtDeadline
+ETA-280-2	c.instalmentRequired237 && c.shortfallAtDeadline
+ETA-280-4	c.instalmentRequired237 && c.interestRequired280Two && c.unpaidAtTaxRemittanceDeadline
+ETA-280-401	c.selectedListedInstitution && c.netTaxRequired228 && c.interestRequired280OneOne && c.unpaidAtFinalReturnDeadline
+ETA-280-41	c.partPaymentDue && c.receiverGeneralNotPaidInTime && c.interestCompounded && (!c.testingAddition || c.unpaidEndOfNextDay)
+ETA-280-7	c.demandCoversAllLiabilities && c.paidFullTotal && c.datesKnown && decide (c.paymentDays ≤ c.deadlineDays)
+ETA-280p1	c.periodReturnRequired && c.failedTimelyFiling
+ETA-280p2	c.paidFullPeriodLiabilities && c.priorTotalsKnown && decide (c.interestCents + c.penaltiesCents ≤ 2500)
+#test	ETA-278-3	true	amountCents=1000000,electronicPaymentReasonable=true
+#test	ETA-278-3	false	amountCents=999999,electronicPaymentReasonable=true

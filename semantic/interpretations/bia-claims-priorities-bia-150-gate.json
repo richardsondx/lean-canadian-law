@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-bia-claims-priorities-bia-150-gate-v1",
+  "provision": "B-3 150",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:150",
+      "language": "en",
+      "text": "Right of creditor who has not proved claim before declaration of dividend150A creditor who has not proved his claim before the declaration of any dividend is entitled on proof of his claim to be paid, out of any money for the time being in the hands of the trustee, any dividend or dividends he may have failed to receive before that money is applied to the payment of any future dividend, but he is not entitled to disturb the distribution of any dividend declared before his claim was proved for the reason that he has not participated therein, except on such terms and conditions as may be ordered by the court.R.S., c. B-3, s. 121",
+      "sha256": "45e70f2d1d24cfb4f641e18196282f53671ec773ce8a0689d34778033037b9f6"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:150",
+      "language": "fr",
+      "text": "Droit d’un créancier qui n’a pas prouvé sa réclamation avant la déclaration du dividende150Un créancier qui n’a pas prouvé sa réclamation avant la déclaration d’un dividende a droit, sur preuve de cette réclamation, au paiement, sur tout montant d’argent qui se trouve alors entre les mains du syndic, d’un ou de plusieurs dividendes qu’il n’a pas reçus, avant que ce montant soit appliqué au paiement d’un dividende ultérieur; il n’a toutefois pas le droit de déranger la distribution d’un dividende déclaré avant que sa réclamation ait été prouvée, à cause du fait qu’il n’y a pas participé, sauf aux conditions que le tribunal peut prescrire.S.R., ch. B-3, art. 121",
+      "sha256": "6b01831b1d249ce627acdca54c09e02a40536561cffe8e6fb8d327415a77a05d"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a creditor. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The creditor had not proved before the declaration of a dividend",
+    "p2 = The creditor has now proved its claim"
+  ],
+  "readings": {
+    "encoded_statement": "A creditor who proves after a dividend is declared is paid the missed dividends out of money in the trustee's hands before any future dividend, but may not disturb a dividend already declared, except on the court's terms.",
+    "formal_gate": "actor & p1 & p2 & invoked",
+    "scope": "bia-claims-priorities 150 (BIA-150). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

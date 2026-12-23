@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-bia-claims-priorities-bia-111-gate-v1",
+  "provision": "B-3 111",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:111",
+      "language": "en",
+      "text": "Creditor secured by bill or note111A creditor shall not vote in respect of any claim on or secured by a current bill of exchange or promissory note held by him, unless he is willing to treat the liability to him thereon of every person who is liable thereon antecedently to the debtor, and who is not a bankrupt, as a security in his hands and to estimate the value thereof and for the purposes of voting, but not for the purposes of dividend, to deduct it from his claim.R.S., c. B-3, s. 89",
+      "sha256": "9a9d5f5934370357fd6d922d7382d0c814ffe71aa956700f933ddcc73b4ed065"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:111",
+      "language": "fr",
+      "text": "Créancier garanti par lettre de change ou billet111Un créancier ne peut voter à l’égard d’une réclamation motivée ou garantie par une lettre de change courante ou un billet à ordre qu’il détient, à moins qu’il ne consente à considérer, comme titre de garantie en sa possession, ce qui lui en est dû par toute personne qui en est responsable antérieurement au débiteur et qui n’est pas un failli, et à en estimer la valeur et, pour les fins de la votation mais non pour les objets du dividende, à déduire cette valeur de sa réclamation.S.R., ch. B-3, art. 89",
+      "sha256": "9f3379919531c4044a683ec8be77618605c75e3d7f2af2d3c56fc78d2cb090b2"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a creditor. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The claim is on or secured by a current bill of exchange or promissory note held by the creditor",
+    "p2 = The creditor is not willing to treat prior parties' liability as security, value it and deduct it for voting"
+  ],
+  "readings": {
+    "encoded_statement": "A creditor may not vote on a claim on or secured by a current bill of exchange or promissory note it holds unless it treats the liability of each prior party who is not bankrupt as security, values it and deducts it from its claim for voting (not for dividend).",
+    "formal_gate": "actor & p1 & p2 & performed",
+    "scope": "bia-claims-priorities 111 (BIA-111). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

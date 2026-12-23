@@ -1,0 +1,17 @@
+CC-672.34	(c.trierFindsChargedAct || c.trierFindsChargedOmission) && c.trierFindsMentalDisorderAtTime && c.exempt16sub1
+CC-672.35	c.ncrMentalDisorderVerdict
+CC-672.35-a	c.ncrMentalDisorderVerdict && c.subsequentChargeSameOffence
+CC-672.35-b	c.ncrMentalDisorderVerdict && (c.interimReleaseApplication || ((c.dispositionConsidered || c.sentenceConsidered) && c.otherOffence))
+CC-672.35-c	c.ncrMentalDisorderVerdict && (c.paroleApplication || c.recordSuspensionApplication) && c.otherOffence
+CC-672.36	c.federalOffence && c.enhancedForPriorConvictions
+CC-672.37-2	c.federalEmploymentForm && (c.absoluteDischarge || c.noRemainingDisposition)
+CC-672.37-3	c.federalEmploymentForm && c.contravenesSub2 && (c.usesForm || c.authorizesUse)
+CC-672.38-3	(c.exercisePowers || c.performDuties) && (c.goodFaithAct || c.goodFaithDefault || c.goodFaithNeglect)
+CC-672.39-OTHER	c.membersKnown && decide (c.psychiatryEntitledCount = 1)
+CC-672.4-2	c.boardBefore6724sub1 && c.chairUnqualified && (c.otherJudiciallyQualified || c.otherProvincialBar)
+CC-672.41-2	c.boardBefore67241 && c.chairUnqualified
+CC-672.43	c.boardHearing && (c.makeDisposition || c.reviewDisposition)
+CC-672.44-1	c.lieutenantGovernorInCouncilApprovesRules
+CC-672.44-2-APPLICATION	c.rulesMadeSub1 && c.withinMakingBoardJurisdiction
+CC-672.44-2-PUBLICATION	c.rulesMadeSub1
+CC-672.44-3-PRIORITY	c.regulationSub3 && c.rulesMadeSub1 && c.sameMatter

@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-csfa-repayment-csfa-20.1-2-gate-v1",
+  "provision": "S-22.7 20.1(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:20.1",
+      "language": "en",
+      "text": "Interest-free period — loan to full-time student20.1(1)If a borrower ceased to be a full-time student at any time during the six months before the day on which section 325 of the Budget Implementation Act, 2019, No. 1 comes into force, no interest is payable by them on a student loan referred to in paragraph 7(1)(a), as it read on November 1, 2019, for the period that begins on that day and ends on the last day of the sixth month after the month in which the borrower ceased to be a full-time student.Interest-free period — loan to part-time student(2)If a borrower ceased to be a student, whether a part-time or full-time student, at any time during the six months before the day on which section 325 of the Budget Implementation Act, 2019, No. 1 comes into force, no interest is payable by them on a student loan referred to in paragraph 7(1)(b), as it read on November 1, 2019, for the period that begins on that day and ends on the last day of the sixth month after the month in which the borrower ceased to be a student, whether a part-time or full-time student.2019, c. 29, s. 3262022, c. 19, s. 162",
+      "sha256": "63ceaec080a1487646a05b446da478ca2619f31a92322c0c8c76e6c71fc0296c"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:20.1",
+      "language": "fr",
+      "text": "Exemption du paiement de l’intérêt : prêt consenti à un étudiant à temps plein20.1(1)Si l’emprunteur a cessé d’être étudiant à temps plein dans les six mois précédant la date d’entrée en vigueur de l’article 325 de la Loi no 1 d’exécution du budget de 2019, le prêt d’études visé à l’alinéa 7(1)a), dans sa version au 1er novembre 2019, ne porte pas intérêt pour lui pour la période commençant à cette date et se terminant le dernier jour du sixième mois suivant celui où il a cessé d’être étudiant à temps plein.Exemption du paiement de l’intérêt : prêt consenti à un étudiant à temps partiel(2)Si l’emprunteur a cessé d’être étudiant, tant à temps partiel qu’à temps plein, dans les six mois précédant la date d’entrée en vigueur de l’article 325 de la Loi no 1 d’exécution du budget de 2019, le prêt d’études visé à l’alinéa 7(1)b), dans sa version au 1er novembre 2019, ne porte pas intérêt pour lui pour la période commençant à cette date et se terminant le dernier jour du sixième mois suivant celui où il a cessé d’être étudiant, tant à temps partiel qu’à temps plein.2019, ch. 29, art. 3262022, ch. 19, art. 162",
+      "sha256": "7ddaa8506753379400a44e23fdcfa35f7216d5e4afb078bcced0fc5901e71cd0"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a borrower who ceased to be a student, whether a part-time or full-time student, during the six months before section 325 of the Budget Implementation Act, 2019, No. 1 comes into force. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the borrower ceased to be a student, whether a part-time or full-time student, at any time during the six months before the day on which section 325 of the Budget Implementation Act, 2019, No. 1 comes into force",
+    "p2 = the student loan is one referred to in paragraph 7(1)(b) as it read on November 1, 2019",
+    "p3 = the interest-free period begins on that coming-into-force day and ends on the last day of the sixth month after the month in which the borrower ceased to be a student, whether a part-time or full-time student",
+    "The additional typed condition uses the existing CsfaRepayCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "If a borrower ceased to be a student, whether a part-time or full-time student, at any time during the six months before the day on which section 325 of the Budget Implementation Act, 2019, No. 1 comes into force, no interest is payable by them on a student loan referred to in paragraph 7(1)(b), as it read on November 1, 2019, for the period that begins on that day and ends on the last day of the sixth month after the month in which the borrower ceased to be a student, whether a part-time or full-time student. The text of paragraph 7(1)(b) as it read on November 1, 2019 is not in the current consolidation and is not encoded. The coming-into-force day of section 325 of the Budget Implementation Act, 2019, No. 1 is not stated in this Act.",
+    "formal_gate": "actor & p1 & p2 & p3 & candidate & typed",
+    "scope": "csfa-repayment 20.1(2) (CSFA-20.1-2). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

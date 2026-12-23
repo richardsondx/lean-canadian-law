@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-cpp-disability-cpp-59-2-gate-v1",
+  "provision": "C-8 59(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:59",
+      "language": "en",
+      "text": "Amount of benefit59(1)Except in the case of a dependent child described in subparagraph (b)(ii) of the definition dependent child in subsection 42(1), a disabled contributor’s child’s benefit payable to the child of a disabled contributor and an orphan’s benefit payable to the orphan of a contributor, is a basic monthly amount consisting of(a)in the year 1991, one hundred and thirteen dollars and fourteen cents;(b)in the year 1992, the aggregate of(i)one hundred and thirteen dollars and fourteen cents, multiplied by the ratio referred to in subparagraph (c)(ii), and(ii)thirty-five dollars; or(c)in the year 1993 or any subsequent year, an amount calculated by multiplying(i)the amount of the benefit that would have been payable for a month in the year preceding that yearby(ii)the ratio that the Pension Index for the year in which the benefit commences to be payable bears to the Pension Index for the year preceding that year.Benefit — part-time student(2)In the case of a dependent child described in subparagraph (b)(ii) of the definition dependent child in subsection 42(1), a disabled contributor’s child’s benefit payable to the child of a disabled contributor and an orphan’s benefit payable to the orphan of a contributor, is a basic monthly amount equal to 50% of the amount that would otherwise be calculated under paragraph (1)(c).R.S., 1985, c. C-8, s. 59; R.S., 1985, c. 30 (2nd Supp.), s. 27; 1991, c. 44, s. 132024, c. 17, s. 190",
+      "sha256": "d51275dd5178008a9c09f4d66493688f2107ace7fab850035dd515a2e388c38a"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:59",
+      "language": "fr",
+      "text": "Montant de la prestation59(1)Sauf dans le cas d’un enfant à charge décrit au sous-alinéa b)(ii) de la définition de enfant à charge au paragraphe 42(1), une prestation d’enfant de cotisant invalide payable à l’enfant d’un cotisant invalide et une prestation d’orphelin payable à l’orphelin d’un cotisant est un montant mensuel de base égal à :a)pour l’année 1991, cent treize dollars et quatorze cents;b)dans le cas d’une prestation dont le paiement est dû au cours de l’année 1992, un montant de cent treize dollars et quatorze cents majoré du montant fixé aux termes du sous-alinéa c)(ii) plus trente-cinq dollars;c)pour l’année 1993 et pour toute année subséquente, un montant obtenu par la multiplication :(i)du montant de la prestation qui aurait été payable pour un mois de l’année qui précède cette annéepar(ii)le rapport entre l’indice de pension pour l’année au cours de laquelle la prestation commence à être payable et l’indice de pension pour l’année qui précède cette année.Montant de la prestation en cas de fréquentation scolaire à temps partiel(2)Dans le cas où l’enfant d’un cotisant invalide ou l’orphelin d’un cotisant est un enfant à charge décrit au sous-alinéa b)(ii) de la définition de enfant à charge au paragraphe 42(1), une prestation d’enfant de cotisant invalide payable à l’enfant d’un cotisant invalide et une prestation d’orphelin payable à l’orphelin d’un cotisant est un montant égal à cinquante pour cent du montant qui serait autrement calculé conformément à l’alinéa (1)c).L.R. (1985), ch. C-8, art. 59; L.R. (1985), ch. 30 (2e suppl.), art. 27; 1991, ch. 44, art. 132024, ch. 17, art. 190",
+      "sha256": "afebe773e17b7ce7dc95267d6e73e213a1c1caf3da879d91faad91404f47ead2"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Dependent child is a part-time student described in subpara. (b)(ii) of the s. 42(1) definition of dependent child",
+    "The additional typed condition uses the existing BenefitClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Part-time student disabled contributor's child's benefit: for a part-time post-secondary dependent child (subpara. (b)(ii) of s. 42(1) definition, named gap), basic monthly amount equals 50% of the full para. 59(1)(c) amount. Typed formula computes 50% x fullChildBenefit.",
+    "formal_gate": "actor & p1 & candidate & typed",
+    "scope": "cpp-disability 59(2) (CPP-59-2). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

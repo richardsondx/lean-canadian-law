@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-bia-property-exemptions-bia-80-gate-v1",
+  "provision": "B-3 80",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:80",
+      "language": "en",
+      "text": "Protection of trustee80If the trustee has seized or disposed of property in the possession or on the premises of a bankrupt without notice of any claim in respect of the property and after the seizure or disposal it is made to appear that the property, at the date of the bankruptcy, was not the property of the bankrupt or was subject to an unregistered security or charge, the trustee is not personally liable for any loss or damage arising from the seizure or disposal sustained by any person claiming the property, interest in property or, in the Province of Quebec, a right in property, or for the costs of proceedings taken to establish a claim to that property, interest or right, unless the court is of opinion that the trustee has been negligent with respect to the trustee’s duties in relation to the property.R.S., 1985, c. B-3, s. 80; 1997, c. 12, s. 71; 2004, c. 25, s. 48",
+      "sha256": "3f0da82a6138cc18ae956f66cd7199f4a300ced8a4ab18811dde34951a8dd6a9"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:80",
+      "language": "fr",
+      "text": "Protection du syndic80Lorsque le syndic a saisi des biens en la possession ou dans le local d’un failli, ou en a disposé, sans qu’ait été donné avis de réclamation relativement aux biens, et lorsqu’il est démontré que, à la date de la faillite, les biens n’étaient pas la propriété du failli ou étaient grevés d’une sûreté ou d’une charge non enregistrée, le syndic ne peut être tenu personnellement responsable du préjudice résultant de cette saisie ou disposition et subi par une personne réclamant ces biens, un intérêt ou, dans la province de Québec, un droit sur ces biens, ni des frais de procédures intentées pour établir une réclamation à cet égard, à moins que le tribunal ne soit d’avis que le syndic a été négligent en ce qui concerne ses obligations à l’égard des biens.L.R. (1985), ch. B-3, art. 80; 1997, ch. 12, art. 71; 2004, ch. 25, art. 48",
+      "sha256": "e7be527c44cd5e9598079d0de758d94b17a2e891ca15f53d643c7cfcac7db437"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = trustee. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The trustee seized or disposed of the property without notice of any claim",
+    "p2 = At the date of the bankruptcy the property was not the bankrupt's or was subject to an unregistered security or charge",
+    "p3 = The court is not of the opinion that the trustee was negligent"
+  ],
+  "readings": {
+    "encoded_statement": "A trustee who seized or disposed of property in the possession or on the premises of a bankrupt without notice of a claim is not personally liable for loss or damage, or for costs of proceedings to establish a claim, if it later appears that at the date of the bankruptcy the property was not the bankrupt's or was subject to an unregistered security or charge, unless the court finds the trustee negligent in its duties regarding the property.",
+    "formal_gate": "actor & p1 & p2 & p3 & candidate",
+    "scope": "bia-property-exemptions 80 (BIA-80). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

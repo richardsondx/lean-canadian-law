@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-csfa-forgiveness-recovery-csfa-11.1-gate-v1",
+  "provision": "S-22.7 11.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:11.1",
+      "language": "en",
+      "text": "Severe permanent disability — section 6.1 loan11.1All obligations of a borrower in respect of a loan made under an agreement entered into under section 6.1 terminate if the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower’s severe permanent disability, is unable to repay the loan and will never be able to repay it.2005, c. 30, s. 111; 2008, c. 28, s. 106",
+      "sha256": "765793172d941edc21ee9791aa764b333c247b48dd2b4ba4b564745377fdc4de"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:11.1",
+      "language": "fr",
+      "text": "Invalidité grave et permanente : prêt consenti sous le régime de l’article 6.111.1Dans le cas d’un prêt consenti sous le régime de l’article 6.1, les obligations de l’emprunteur s’éteignent lorsque, sur communication par celui-ci — ou en son nom — des renseignements qu’il détermine, le ministre est convaincu que ce dernier, en raison d’une invalidité grave et permanente, ne peut et ne pourra jamais rembourser son prêt.2005, ch. 30, art. 111; 2008, ch. 28, art. 106",
+      "sha256": "b62ad1eb3a0fe350e1bfc248d293be54db197ed196844e5c11fab33b0c8ac8c0"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a borrower of a loan made under an agreement entered into under section 6.1. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the loan was made under an agreement entered into under section 6.1",
+    "p2 = the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower's severe permanent disability, is unable to repay the loan and will never be able to repay it",
+    "The additional typed condition uses the existing StudentLoanCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "All of a borrower's obligations in respect of a loan made under a section 6.1 agreement terminate if the Minister is satisfied, on information the Minister specifies and the borrower or someone on the borrower's behalf provides, that because of a severe permanent disability the borrower is unable to repay the loan and will never be able to repay it. Section 6.1 is outside this block and not encoded.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "csfa-forgiveness-recovery 11.1 (CSFA-11.1). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

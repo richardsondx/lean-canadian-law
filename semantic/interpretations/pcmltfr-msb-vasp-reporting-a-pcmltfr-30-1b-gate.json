@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-pcmltfr-msb-vasp-reporting-a-pcmltfr-30-1b-gate-v1",
+  "provision": "SOR/2002-184 30(1)(b)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:30",
+      "language": "en",
+      "text": "30(1)A money services business shall report the following transactions and information to the Centre:(a)the receipt from a person or entity of an amount of $10,000 or more in cash in a single transaction, together with the information set out in Schedule 1;(b)the initiation, at the request of a person or entity, of an international electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 2;(c)the final receipt of an international electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 3;(d)the initiation, at the request of a person or entity, of an international electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 2, if the money services business also finally receives or is to finally receive the electronic funds transfer;(e)the final receipt of an international electronic funds transfer of $10,000 or more in a single transaction, together with the information set out in Schedule 3, if the money services business also initiated the electronic funds transfer; and(f)the receipt from a person or entity of an amount of $10,000 or more in virtual currency in a single transaction, together with the information set out in Schedule 4.(2)A money services business is not required to report the transaction and information under paragraph (1)(a) if the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.SOR/2007-122, ss. 37, 76; SOR/2008-21, s. 6; SOR/2016-153, ss. 28, 81(F)SOR/2019-240, s. 28",
+      "sha256": "356f5dbde9c5d4433affb2fdb455bc94c3df9eef620ac4907e7da5a4aff21311"
+    },
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:30",
+      "language": "fr",
+      "text": "30(1)L’entreprise de services monétaires est tenue de déclarer au Centre :a)la réception d’une personne ou entité, au cours d’une seule opération, d’une somme en espèces de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 1;b)le fait qu’elle a amorcé, au cours d’une seule opération, à la demande d’une personne ou entité, un télévirement international de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 2;c)la réception à titre de destinataire, au cours d’une seule opération, d’un télévirement international de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 3;d)le fait qu’elle a amorcé, au cours d’une seule opération, à la demande d’une personne ou entité, un télévirement international de 10 000 $ ou plus dont elle est ou sera également la destinataire ainsi que les renseignements prévus à l’annexe 2;e)la réception à titre de destinataire, au cours d’une seule opération, d’un télévirement international de 10 000 $ ou plus qu’elle a amorcé ainsi que les renseignements prévus à l’annexe 3;f)la réception, au cours d’une seule opération, d’une personne ou entité, d’une somme en monnaie virtuelle de 10 000 $ ou plus ainsi que les renseignements prévus à l’annexe 4.(2)L’entreprise de services monétaires n’est pas tenue de faire la déclaration visée à l’alinéa (1)a) si la somme est reçue d’une entité financière ou d’un organisme public, ou d’une personne qui agit pour le compte d’un client qui est une entité financière ou un organisme public.DORS/2007-122, art. 37 et 76; DORS/2008-21, art. 6; DORS/2016-153, art. 28 et 81(F)DORS/2019-240, art. 28",
+      "sha256": "e59336f5bc27a3b01e537c935908e7cb929200e75daa4dfe6dd79730788c2e3d"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a money services business. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the business initiates the transfer at the request of a person or entity",
+    "p2 = the international electronic funds transfer is $10,000 or more in a single transaction",
+    "p3 = the report includes the information set out in Schedule 2"
+  ],
+  "readings": {
+    "encoded_statement": "Report initiation at the request of a person or entity of an international electronic funds transfer of at least $10,000 in a single transaction to the Centre with Schedule 2 information. Schedule 2 is not encoded. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+    "formal_gate": "actor & p1 & p2 & p3 & omitted",
+    "scope": "pcmltfr-msb-vasp-reporting-a 30(1)(b) (PCMLTFR-30-1B). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & omitted."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,643 @@
+{
+  "runHeader": {
+    "block": "cc-attendance-evidence-b",
+    "title": "Attendance evidence B: remote evidence of witnesses",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (one blind reader, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 16 December second-reading verification ('Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-bb984339",
+    "rulesExportSha256": "d25652ab263f01294f6a02de1711fc4990716c927d2f01e28ef53eb480ac0d75",
+    "packet": "results/cc-attendance-evidence-b-rules.json; ss. 714 to 714.8 EN/FR and the s. 2 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and other definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. The reader was blind to earlier verification files, the registry, the generator, the lift files and the mechanical output.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-attendance-evidence-b: 11 rules {'definition': 1, 'duty': 6, 'power': 3, 'saving': 1}; 7 edges (0 resolved, 7 marked unencoded); 0 definition links; 37 prose conditions; 6 combinations; 10 golden theorems all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.AttendanceEvidenceB succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 11 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 81,
+    "missing": 5,
+    "contestable": 2
+  },
+  "blockNotes": [
+    "The run agent saw the one-paragraph summary of the 18 December OpenAI Codex GPT-6 reading in the registry entry while checking that the block was free, before adjudicating. The blind reader did not. The only change made in adjudication is CC-714.2-2 amounts, contestable to missing."
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-714",
+      "provision": "714",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall, as far as possible, be the same as” (« sont, autant que possible, les mêmes que ») is mandatory, so duty fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor. The court and the commissioners are the people who run the four listed steps. Parties also have to follow the borrowed practice, but the text does not name them, so this is not an enumerated actor left out."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All four subjects are carried: appointment, taking of evidence, certifying and return, and use of the evidence, with “as far as possible” and the province “in which the proceedings are taken”. The opening exception is carried in the conditions and overrides."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The Part XXII commissioner scope, the “as far as possible” limit and the carve-out “Except where otherwise provided by this Part or by rules of court” are all recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both limbs of “Except where otherwise provided by this Part or by rules of court” have an edge with verbatim words. The notes say correctly that s. 714 yields to the contrary provision, and neither target is a rule in this block, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 term is used in its defined sense: the text says “the superior court of the province”, not the defined term superior court of criminal jurisdiction."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « Sauf disposition contraire de la présente partie ou des règles de cour » matches “Except where otherwise provided by this Part or by rules of court”, and « autant que possible » matches “as far as possible”.",
+      "gapCalls": [
+        {
+          "what": "Meaning of superior court and province",
+          "where": "Interpretation Act, s. 35(1); no encoded record in the packet",
+          "limits": "statement, defLinks"
+        },
+        {
+          "what": "The contrary provisions on commission evidence and the civil practice borrowed",
+          "where": "Criminal Code ss. 709 to 713.1 (outside this block), rules of court, provincial civil procedure",
+          "limits": "conditions, overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.1",
+      "provision": "714.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“A court may order” (« Le tribunal peut ordonner ») confers a discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the actor in both versions (“A court”, « Le tribunal »)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the order, the witness in Canada, both technologies and the appropriateness test “having regard to all the circumstances, including” the listed factors."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The location of the witness, the court's opinion and all seven factors (a) to (g) are present. Factor (g) keeps its limit “if the court were to order the evidence to be given by audioconference”. The factors are written as things to consider, not as facts that must be found, so a conjunctive reading does no harm."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, exception, notwithstanding or deeming words, so no edge is owed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses two defined s. 2 terms, “audioconference or videoconference”, and no link is recorded. Link CC-2-AUDIO and CC-2-VIDEO (cc-jury-trial-participation-procedure)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « s’il l’estime indiqué, eu égard aux circonstances, notamment » matches “if the court is of the opinion that it would be appropriate having regard to all the circumstances, including”. French (g) says « une partie » where English says “the parties”; the shared sense is prejudice to any party.",
+      "gapCalls": [
+        {
+          "what": "Which bodies are the court for Part XXII",
+          "where": "No definition of court for this Part in the packet",
+          "limits": "actor"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.2-1",
+      "provision": "714.2(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“A court shall receive evidence” (« le tribunal reçoit la déposition ») is mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court bears the duty in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the duty, the witness outside Canada, videoconference, and the exception with the burden on a party: “unless one of the parties satisfies the court”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The witness location, the medium and the unless clause are recorded. The unless clause is correctly negated (no party satisfies the court), so the duty applies by default."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The words are verbatim and the edge sits on the provision that contains them. The target is a description of the rule's own duty rather than a provision number, so targetEncoded false is consistent with how the target is written."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on the defined term “videoconference” (« vidéoconférence ») and no link is recorded. Link CC-2-VIDEO (cc-jury-trial-participation-procedure)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « À moins qu’une partie n’établisse à la satisfaction du tribunal que ce serait contraire aux principes de justice fondamentale » matches the English unless clause, including who must satisfy the court.",
+      "gapCalls": [
+        {
+          "what": "When receiving the testimony is contrary to the principles of fundamental justice",
+          "where": "Case law; none in the packet",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.2-2",
+      "provision": "714.2(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall give notice” (« donne un préavis ») is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is the party who wishes to call the witness, as in “A party who wishes to call a witness to give evidence under subsection (1)”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both recipients (the court that will receive the evidence and the other parties), the content of the notice and the deadline of “not less than 10 days before the witness is scheduled to testify”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger and the deadline are recorded, with both recipients. The second entry restates the duty and its deadline, which docs/rule-shape.md allows for deadlines in prose rules."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Adjudicated: “not less than 10 days before the witness is scheduled to testify” / « un préavis d’au moins dix jours » is right in the statement and condition, but amounts is empty. The reader left this contestable because docs/rule-shape.md lets a prose rule keep amounts as text; classed the same way as the like omissions in our earlier cross-family runs (ages and deadlines left out of amounts)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, exception, notwithstanding or deeming words, so no edge is owed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The subsection does not itself use a defined term; it reaches videoconference only through “evidence under subsection (1)”."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "diverge-escalate: English fixes the end point, “not less than 10 days before the witness is scheduled to testify”; French says only « un préavis d’au moins dix jours au tribunal qui recevra la déposition ainsi qu’aux parties ». The shared meaning is ten days' notice ahead of the testimony. The day count itself may differ by one day under the Interpretation Act; see the escalation.",
+      "gapCalls": [
+        {
+          "what": "How the 10 days are counted",
+          "where": "Interpretation Act, s. 27, not encoded in the packet",
+          "limits": "conditions, amounts"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Are the 10 days clear days, so that both the day of notice and the day of testimony are left out?",
+          "readingA": "Clear days. The French « au moins dix jours » is a minimum number of days, and Interpretation Act s. 27(1) in French covers « un nombre minimal de jours entre deux événements ». The rule's own wording, at least 10 days, fits this reading.",
+          "readingB": "Not clear days. The English says “not less than 10 days”, while Interpretation Act s. 27(1) in English names only clear days or the words “at least”. Under s. 27(2) the first day is excluded and the second is included.",
+          "whatTurnsOnIt": "Whether notice given exactly 10 calendar days before the scheduled testimony is in time."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.3",
+      "provision": "714.3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“The court may receive evidence” (« Le tribunal peut recevoir ») is a discretionary power, correctly different from the duty in s. 714.2(1)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the actor in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the witness outside Canada, audioconference, the appropriateness test and the reference to “those set out in paragraphs 714.1(a) to (g)”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The location, the court's opinion and the seven borrowed factors are recorded. The entry for (g) is copied from s. 714.1 and speaks of a contemplated order for audioconference; s. 714.3 receives evidence rather than ordering it, but the factor always applies here, so nothing changes."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The reference to paragraphs 714.1(a) to (g) borrows factors and overrides nothing, so no edge is owed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision turns on the defined term “audioconference” (« audioconférence ») and no link is recorded. Link CC-2-AUDIO (cc-jury-trial-participation-procedure)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « s’il l’estime indiqué, eu égard aux circonstances, notamment celles visées aux alinéas 714.1a) à g) » matches the English test and cross-reference.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.4",
+      "provision": "714.4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“it shall include in the record a statement of the reasons” (« porte au dossier les motifs ») is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the actor in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the reasons on the record and all three referring provisions. The trigger wording is judged under conditions."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The condition requires that the court decides against the order or the evidence. Reading A: the English trigger is wider, “If the court does not make an order under section 714.1 or does not receive evidence under section 714.2 or 714.3”, and does not mention a decision. Reading B: the French « les motifs de sa décision de ne pas rendre l’ordonnance » requires a decision, and the English “the reasons for not doing so” points the same way. Reading B is the better shared meaning, but the rule adopts it without recording the difference."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, exception, notwithstanding or deeming words, so no edge is owed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term is used; the technologies are reached only by section reference."
+        }
+      },
+      "patterns": [
+        65
+      ],
+      "bilingualPass": "diverge-shared-meaning: English “does not make an order” against French « sa décision de ne pas rendre l’ordonnance ». The shared meaning is a refusal or decision not to order or receive, which the rule states.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.41",
+      "provision": "714.41",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“The court may, at any time, cease the use” (« Le tribunal peut, en tout temps, mettre fin ») is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the actor in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both limbs, ceasing the use and taking “any measure that the court considers appropriate in the circumstances”, with “at any time” and the purpose of having the witness give evidence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Ceasing the use of technology under s. 714.1, 714.2 or 714.3 presupposes that it is in use. The text attaches no other condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, exception, notwithstanding or deeming words, so no edge is owed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The text refers to “the technological means referred to in section 714.1, 714.2 or 714.3” and uses no defined term itself."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « mettre fin à l’utilisation du moyen visé aux articles 714.1, 714.2 ou 714.3 et prendre toute mesure qu’il estime indiquée » matches the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.5",
+      "provision": "714.5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall be given” and « doit » are mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "French makes the witness the subject (« le témoin qui se trouve à l’étranger doit »); English is impersonal but concerns evidence “given by a witness who is outside of Canada”. The witness is the right actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the three alternatives (a), (b) and (c), then records what the French adds on timing and instrument and reserves the cases that turn on it. Recording that divergence in the statement is what the project's rules ask for."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The fourth condition says the shared reading requires the testimony instrument, before testimony, for the two oath routes, while the statement reserves exactly those situations. Reading A: French limits both routes (« Avant de déposer », « au moyen de l’instrument utilisé pour sa déposition »), so the narrower French is the shared meaning and the condition stands. Reading B: English requires only evidence given “under oath or affirmation in accordance with Canadian law” or the local law, so the limit is unsettled, as the statement says, and should not be a condition. The record takes both positions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no subject-to, exception, notwithstanding or deeming words, so no edge is owed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 term is used in its defined sense, and none of the packet's encoded records covers oath or affirmation."
+        }
+      },
+      "patterns": [
+        112
+      ],
+      "bilingualPass": "diverge-escalate: French requires the oath or affirmation « Avant de déposer » and « au moyen de l’instrument utilisé pour sa déposition »; English says only “under oath or affirmation in accordance with Canadian law” or the law of the place. The third route agrees: “in any other manner that demonstrates that the witness understands that they must tell the truth” and « de toute autre façon prouvant qu’il comprend l’obligation de dire la vérité ».",
+      "gapCalls": [
+        {
+          "what": "Who may administer the oath or affirmation, and what counts as another manner under (c)",
+          "where": "Interpretation Act s. 19, Canada Evidence Act and case law; none in the packet",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Must an oath or affirmation under s. 714.5 be taken before testimony and through the same instrument used for the testimony?",
+          "readingA": "Yes. The French is express: « Avant de déposer » and « au moyen de l’instrument utilisé pour sa déposition, prêter serment ou faire une affirmation solennelle ». As the narrower version it is the common ground.",
+          "readingB": "No. The English requires only that the evidence be given “under oath or affirmation in accordance with the law in the place where the witness is physically present” or Canadian law, and is silent on instrument.",
+          "whatTurnsOnIt": "Whether an oath administered in person by a local official, not over the video or audio link, satisfies paragraph (a) or (b)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.6",
+      "provision": "714.6",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deeming provision (“the evidence is deemed to be given in Canada”); definition is the kind the project uses for deeming rules."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry the Act as actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both deemings, the place and the oath or affirmation, and the closed list of purposes: “the laws relating to evidence, procedure, perjury and contempt of court”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The witness outside Canada, evidence under s. 714.2 or 714.3 and the purpose limit are all recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "There are two deemings and two deeming edges, both with verbatim words, and targetEncoded false is required for deeming edges. The second edge's words leave out “deemed”, but its kind and target carry the operation."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined term is used; the technologies are reached only by section reference."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: French deems the witness to testify in Canada (« est réputé le faire au Canada ») and English deems the evidence to be given there; the effect and the list of purposes (« relatif à la preuve, à la procédure, au parjure ou à l’outrage au tribunal ») are the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.7",
+      "provision": "714.7",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall pay any costs” (« supporte les coûts ») is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The actor is “a party who calls a witness” (« La partie qui fait entendre le témoin »)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the payment duty, the link to the use of the technology, the three sections and the court's power to order otherwise."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is recorded and “Unless the court orders otherwise” is correctly negated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The words “Unless the court orders otherwise” are verbatim, on the right provision and in the right direction. The target describes the rule's own default duty rather than a provision number, so targetEncoded false is consistent."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The text says “the technology referred to in section 714.1, 714.2 or 714.3” and uses no defined term itself."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English limits the duty to “any costs associated with the use of the technology”; French says « les coûts ainsi exposés », the costs so incurred by calling the witness under those sections. The shared meaning is the cost of the technology, which the rule states.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-714.8",
+      "provision": "714.8",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Nothing in sections 714.1 to 714.7 is to be construed as preventing” preserves an ability the court already has, so saving is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The preserved ability belongs to the court in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the preserved ability, both technologies, the range of sections and the consent requirement, and does not turn the saving into a duty to receive the evidence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only condition in the text, “if the parties so consent” (« si les parties y consentent »), is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number other than section references, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The words are verbatim. For a saving, docs/rule-shape.md asks for an exception edge naming the preserved power as target, which is what is recorded; the target is not a rule in this block, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses two defined s. 2 terms, “audioconference or videoconference” (« par audioconférence ou par vidéoconférence »), and no link is recorded. Link CC-2-AUDIO and CC-2-VIDEO (cc-jury-trial-participation-procedure)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « n’ont pas pour effet d’empêcher le tribunal, si les parties y consentent, de recevoir en preuve le témoignage » matches the English saving.",
+      "gapCalls": [
+        {
+          "what": "The source of the court's ability to receive remote evidence by consent apart from ss. 714.1 to 714.7",
+          "where": "Common law and rules of court; none in the packet",
+          "limits": "statement, overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

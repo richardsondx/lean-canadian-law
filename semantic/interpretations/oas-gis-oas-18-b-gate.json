@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-oas-gis-oas-18-b-gate-v1",
+  "provision": "O-9 18(b)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:18",
+      "language": "en",
+      "text": "Adjustment of payments of supplements18Where it is determined that the income for a base calendar year (in this section referred to as the “actual income”) of an applicant for a supplement does not accord with the income of the applicant (in this section referred to as the “shown income”) calculated on the basis of a statement or an estimate made under section 14, the following adjustments shall be made:(a)if the actual income exceeds the shown income, any amount by which the supplement paid to the applicant for months in the payment period exceeds the supplement that would have been paid to the applicant for those months if the shown income had been equal to the actual income shall be deducted and retained out of any subsequent payments of supplement or pension made to the applicant, in any manner that may be prescribed; and(b)if the shown income exceeds the actual income, there shall be paid to the applicant any amount by which the supplement that would have been paid to the applicant for months in the payment period if the actual income had been equal to the shown income exceeds the supplement paid to the applicant for those months.R.S., 1985, c. O-9, s. 18; 1995, c. 33, s. 9; 1998, c. 21, s. 113",
+      "sha256": "ec91b9a501decd3ab0213db8e4b0e3e57657530066c6bcacae5b85fba9c055e4"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:18",
+      "language": "fr",
+      "text": "Rectification de paiements de suppléments18Lorsqu’il est établi que le revenu du demandeur d’un supplément pour l’année de référence, appelé « revenu réel » au présent article, ne coïncide pas avec le revenu, appelé « revenu déclaré » au présent article, calculé sur la base d’une déclaration ou d’une estimation établie aux termes de l’article 14, les rectifications suivantes doivent être apportées :a)si le revenu réel dépasse le revenu déclaré, le trop-payé fait l’objet, selon les modalités réglementaires, d’une retenue opérée sur les paiements ultérieurs de supplément ou de pension;b)si le revenu déclaré dépasse le revenu réel, le moins-perçu est versé au demandeur.L.R. (1985), ch. O-9, art. 18; 1995, ch. 33, art. 9; 1998, ch. 21, art. 113",
+      "sha256": "e7fd85e00f57092e2109431dcca2c2a44d81b61fa1285de96644376cde64c8e4"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Crown. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = actual income for the base calendar year does not accord with shown income calculated on the basis of a statement or an estimate made under section 14",
+    "p2 = shown income exceeds actual income",
+    "The additional typed condition uses the existing OasGisCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Where an applicant's income calculated on the basis of a section 14 statement or estimate (“shown income”) exceeds actual base calendar year income (“actual income”), the underpayment shortfall by which the supplement payable on actual income (suppOnActual) exceeds the supplement paid (paidSupp) shall be paid to the applicant. Bilingual divergence (R. v. Daoust escalation, previously flagged in PR #37): official FR ('si le revenu déclaré dépasse le revenu réel, le moins-perçu est versé au demandeur') unambiguously requires paying the underpayment excess(suppOnActual, paidSupp), whereas literal EN s. 18(b) transposes 'actual income' and 'shown income' in the counterfactual ('if the actual income had been equal to the shown income'), which literally yields zero; the FR/purposive underpayment formula is provisionally encoded pending Layer 6 adjudication.",
+    "formal_gate": "actor & p1 & p2 & omitted & typed",
+    "scope": "oas-gis 18(b) (OAS-18-B). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

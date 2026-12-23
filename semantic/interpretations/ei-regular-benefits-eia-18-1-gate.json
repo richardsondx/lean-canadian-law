@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-18-1-gate-v1",
+  "provision": "E-5.6 18(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:18",
+      "language": "en",
+      "text": "Availability for work, etc.18(1)A claimant is not entitled to be paid benefits for a working day in a benefit period for which the claimant fails to prove that on that day the claimant was(a)capable of and available for work and unable to obtain suitable employment;(b)unable to work because of a prescribed illness, injury or quarantine, and that the claimant would otherwise be available for work; or(c)engaged in jury service.Exception(2)A claimant to whom benefits are payable under any of sections 23 to 23.3 is not disentitled under paragraph (1)(b) for failing to prove that he or she would have been available for work were it not for the illness, injury or quarantine.1996, c. 23, s. 18; 2012, c. 27, s. 15; 2014, c. 20, s. 247; 2017, c. 20, s. 233",
+      "sha256": "c30be0d7f878a03b08c232cfd7c68ce9526903594f3b7d5abb2f3122ff2e02a5"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:18",
+      "language": "fr",
+      "text": "Disponibilité, maladie, blessure, etc.18(1)Le prestataire n’est pas admissible au bénéfice des prestations pour tout jour ouvrable d’une période de prestations pour lequel il ne peut prouver qu’il était, ce jour-là :a)soit capable de travailler et disponible à cette fin et incapable d’obtenir un emploi convenable;b)soit incapable de travailler par suite d’une maladie, d’une blessure ou d’une mise en quarantaine prévue par règlement et aurait été sans cela disponible pour travailler;c)soit en train d’exercer les fonctions de juré.Exception(2)Le prestataire à qui des prestations doivent être payées au titre de l’un des articles 23 à 23.3 n’est pas inadmissible au titre de l’alinéa (1)b) parce qu’il ne peut prouver qu’il aurait été disponible pour travailler n’eût été la maladie, la blessure ou la mise en quarantaine.1996, ch. 23, art. 18; 2012, ch. 27, art. 15; 2014, ch. 20, art. 247; 2017, ch. 20, art. 233",
+      "sha256": "000b68f89b1a240bc7dd84a97aecff62a5c237246cc68ac5f563a747ea53e945"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a claimant. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Claimant fails to prove any of paragraphs (a), (b), or (c) for the working day",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Availability disentitlement: a claimant is not entitled to benefits for a working day in a benefit period unless the claimant proves they were (a) capable of and available for work and unable to obtain suitable employment, (b) unable to work due to prescribed illness, injury, or quarantine and otherwise available, or (c) engaged in jury service. 'Capable of and available for work' and 'suitable employment' are case-law/regulatory standards (named gaps; prose conditions marked debt).",
+    "formal_gate": "actor & p1 & performed & typed",
+    "scope": "ei-regular-benefits 18(1) (EIA-18-1). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

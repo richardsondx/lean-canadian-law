@@ -1,0 +1,2510 @@
+{
+  "runHeader": {
+    "block": "eta-admin-objections-appeals",
+    "title": "Objections and appeals",
+    "act": "Excise Tax Act (E-15)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family ('Blind bilingual second reading (same family, Google Gemini 4 Neon subagent)' in its notes; 'independent of the Google Gemini 4 Neon drafter' in the 15 December adversarial verification; the generator header reads 'Drafter: Google Gemini (google/gemini-4-neon)'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.5 (claude-opus-5-5), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Excise Tax Act (E-15) English (SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac) and French (SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61)",
+    "statementHash": "stmt-85ac70cd",
+    "rulesExportSha256": "68abef6052b30b818469c5b5c179e8c6fc1d433af3ecc8fa68e3634dd49fca71",
+    "packet": "results/eta-admin-objections-appeals-rules.json; ss. 301-312 EN/FR from the pinned XML (full E-15 XML available); pointers to the encoded s. 123(1) records in other ETA blocks; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry and the generator.",
+    "mechanicalLayers": {
+      "checker": "E-15 eta-admin-objections-appeals: 46 rules (1 definitions), 23 override edges (16 resolved inside the block, 7 marked unencoded), 1 defLinks, 0 typed formulas, 61 prose conditions, 12 combination theorems all quote, override-words, section, and defLink checks pass",
+      "lean": "lake build CaLaw.Rules.EtaAdminObjectionsAppeals succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "AOA-307 [quote/T0] quote not found in the official XML; packet text unavailable AOA-311-7 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ... day the determination becomes final and conclusive and not subject to any appeal, or (b) in the case of any other person, the day the perso... AOA-312 [quote/T0] quote not found in the official XML; packet text unavailable accounting: 46 rules, 4 unaccounted items Adjudicated by the run agent, none a defect: AOA-307 and AOA-312 [quote/T0] are verbatim in E-15.xml (the tool finds no packet text for sections without subsections); AOA-301-1.21 'does not apply' and AOA-311-7 'not subject to any appeal' are scope words, not displacement triggers.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 300,
+    "wrong": 9,
+    "missing": 53,
+    "contestable": 6
+  },
+  "blockNotes": [
+    "Deeming edges: AOA-301-1.3, AOA-303-6 and AOA-304-4 mark deeming edges to in-block provisions as targetEncoded true. docs/rule-shape.md says a deeming edge is never marked encoded; across results/ only 6 of about 1,586 deeming edges are true, 4 of them in this block. Recorded as a guidance note, not a defect, because the targets are encoded in this block.",
+    "Time limits: the block records the $6,000,000 threshold in amounts but none of its day and year limits (90, 30, 60 and 180 days; one year). Sibling ETA administration blocks record them (for example ETA-298-1-G, 90 days)."
+  ],
+  "verdicts": [
+    {
+      "rule": "AOA-301-1",
+      "provision": "301(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "s. 301(1) fixes the meaning of 'specified person' 'for the purposes of this section': a definition."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "docs/rule-shape.md: 'Definition rules carry \"the Act\"' (751 of 756 ETA definition records do). The actor here is 'person assessed for net tax, a payable or remittable amount, or a rebate for a reporting period', which describes the defined class, not who bears the norm. Low severity, no legal effect; should be 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both limbs faithfully: (a) 'listed financial institution described in any of subparagraphs 149(1)(a)(i) to (x) during that reporting period'; (b) 'not a charity during that reporting period' and threshold amounts under s. 249(1) 'exceed $6 million for both' fiscal years; 'or' between them; scope 'for the purposes of this section' and 'in respect of the assessment or a notice of objection'. The assessment-type trigger is left to conditions[0], which carries it; nothing is narrowed (pattern 24 checked)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions[0] carries the three assessment types (net tax for a reporting period, an amount other than net tax payable or remittable during a reporting period, a rebate of an amount paid or remitted during a reporting period); conditions[1] carries (a) OR (b) with the disjunction explicit and the strict 'exceed' and 'both' fiscal years preserved (patterns 36, 111 checked)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The only number is '$6 million' / '6 000 000 $', recorded as 6,000,000 (scale word parsed correctly, pattern 92 checked). '(i) to (x)' are labels, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words: 'for the purposes of this section' is a scope limit carried in the statement, not an edge. exceptions [] is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT); 'reporting period' (RF-123-REPORTING-PERIOD); 'net tax' (RF-225-1, s. 225(1)); 'listed financial institution' (RF-123-LFI; class list ETA-149-LISTED); 'charity' (RF-123-CHARITY); 'threshold amount' determined under s. 249(1) (RF-249-1); 'fiscal year' (RF-123-FISCAL-YEAR). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'institution financière désignée visée à l’un des sous-alinéas 149(1)a)(i) à (x) au cours de la période en question' and 'n’était pas un organisme de bienfaisance ... le montant déterminant ... dépasse 6 000 000 $ pour son exercice qui comprend cette période ainsi que pour son exercice précédent', joined by 'selon le cas'; FR present tense 'elle est' is anchored to the period by 'au cours de la période en question', same meaning as EN 'was'.",
+      "gapCalls": [
+        {
+          "what": "s. 123(1) 'rebate' has no encoded record",
+          "where": "ETA s. 123(1)",
+          "limits": "defLinks (cannot be linked until encoded)"
+        },
+        {
+          "what": "s. 149(1)(a)(i)-(x) listed financial institution classes",
+          "where": "ETA s. 149(1)(a), encoded as ETA-149-LISTED in eta-rebates",
+          "limits": "conditions[1](a), defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-1.1",
+      "provision": "301(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may ... file with the Minister a notice of objection': an entitlement of the assessed person, permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'Any person who has been assessed and who objects to the assessment' matches."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful: 90 days after the day notice of the assessment is sent, filed with the Minister, prescribed form and manner, reasons and all relevant facts. Operative-phrase accounting: time limit, recipient, form/manner, contents all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Three conditions cover the trigger (assessed and objects), the time limit ('within ninety days after the day notice of the assessment is sent') and the form/content requirements."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text states a time limit, 'within ninety days' / 'dans les 90 jours', and amounts is empty. This block records its $6 million in amounts, and the sibling ETA admin blocks record day and year periods there (eta-admin-assessments ETA-298-1-G 90 days, eta-admin-collection-core ETA-317-2 90 days). Should carry 90 (days). The number is in statement and conditions as text, so low severity (pattern 38 by analogy)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "s. 301(1.1) itself states no override. The edges that limit it (ss. 301(1.4), (1.6) 'Despite/Notwithstanding subsection (1.1)', 301(2), 303(6)) correctly sit on those provisions."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT); 'Minister' (RF-123-MINISTER); 'prescribed' (RF-123-PRESCRIBED: for a form or the manner of filing, authorized by the Minister). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        38
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'in the prescribed form and manner' / FR 'en la forme et selon les modalités déterminées par celui-ci' (the Minister). s. 123(1) 'prescribed' for a form or manner of filing means authorized by the Minister, so the meaning is shared. 'within ninety days after the day notice of the assessment is sent' / 'dans les 90 jours suivant le jour où l’avis de cotisation lui est envoyé' agree.",
+      "gapCalls": [
+        {
+          "what": "the prescribed form and manner of a notice of objection",
+          "where": "Minister’s authorized form (s. 123(1) 'prescribed' (a))",
+          "limits": "conditions[2]"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-1.2",
+      "provision": "301(1.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the notice of objection shall': a content requirement on the objector, duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Specified person objecting to an assessment matches 'Where a person objects to an assessment in respect of which the person is a specified person'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three paragraphs carried: (a) reasonably describe each issue, (b) relief sought expressed as the change in any amount relevant for the assessment, (c) facts and reasons relied on. 'and' between (b) and (c) preserved (cumulative)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger (objects to an assessment in respect of which the person is a specified person) is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 301(1.2). The relaxation 'Despite subsection (1.2)' sits correctly on AOA-301-1.3."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to AOA-301-1 ('specified person') is right and not surplus. Missing: 'person' (RF-123-PERSON); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT) (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'reasonably describe each issue to be decided' / FR 'une description suffisante' (a sufficient description) for each 'question à trancher'; both set an adequacy standard. EN (b) 'the change in any amount that is relevant for the purposes of the assessment' / FR 'sous la forme du montant qui représente le changement apporté à un montant à prendre en compte aux fins de la cotisation' agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-1.21",
+      "provision": "301(1.21)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the notice of objection shall': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a financial institution to which subsection (1.2) does not apply' matches."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful: trigger (objection 'relates in any manner to the application of section 141.02'), and (a)-(c) limited to issues 'in respect of that section'. The parenthetical '(input tax allocation)' comes from the marginal note; it is a gloss, not a narrowing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Three conditions: FI to which (1.2) does not apply, objects to an assessment, objection relates in any manner to s. 141.02. Complete."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 301(1.21); 'to which subsection (1.2) does not apply' describes the actor class and is not a 'does not apply' displacement of (1.2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'financial institution' (RF-123-FINANCIAL-INSTITUTION; also ITC-123-FI, ETA-123-FINANCIAL); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'Si une institution financière à laquelle le paragraphe (1.2) ne s’applique pas fait opposition ... laquelle opposition se rapporte de quelque façon à l’application de l’article 141.02', with (a)-(c) 'pour chaque question à trancher relativement à cet article'.",
+      "gapCalls": [
+        {
+          "what": "s. 141.02 (input tax credit allocation by financial institutions)",
+          "where": "ETA s. 141.02",
+          "limits": "conditions[2]"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-1.3",
+      "provision": "301(1.3)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Two norms in one power record: the Minister's power 'the Minister may in writing request the person to provide the information' (FR 'le ministre peut demander') and the deeming effect 'those paragraphs shall be deemed to have been complied with' (FR 'La personne est réputée'), which binds without any exercise of the power once the information is provided in time (pattern 43). Adjudicated after comparison with the 15 December OpenAI run on the same rule export, for consistency with this run's verdicts on AOA-303-1 and AOA-303-7."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister, the holder of the power to request."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries 'Despite subsection (1.2) or (1.21)', the trigger (notice by a person to whom one of those subsections applies lacks (1.2)(b)/(c) or (1.21)(b)/(c) information for a described issue), the written request, and the deemed compliance if the information is submitted in writing within 60 days after the request."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger, omission of (b)/(c) information for a described issue, and the 60-day written-submission condition for the deeming are all present."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text states 'within 60 days after the request is made' / 'dans les 60 jours suivant la date de la demande'; amounts is empty. Should carry 60 (days), per the block’s own use of amounts and the sibling ETA admin convention (pattern 38 by analogy). Low severity: the number is in statement and conditions."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two notwithstanding edges for 'Despite subsection (1.2) or (1.21)' (one per named target, pattern 54 satisfied) and two deeming edges for 'shall be deemed to be complied with', one for each set of 'those paragraphs'. Targets 301(1.2) and 301(1.21) are in this block, so targetEncoded true is right on the brief’s test (see guidance note). exceptions [] is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'Minister' (RF-123-MINISTER). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        43
+      ],
+      "bilingualPass": "agree: FR 'Malgré les paragraphes (1.2) ou (1.21) ... le ministre peut demander par écrit ... La personne est réputée s’être conformée à ces alinéas ... si, dans les 60 jours suivant la date de la demande par le ministre, elle communique par écrit les renseignements requis au ministre.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Kind: a split into a power (the Minister’s request) and a deeming rule (the person’s deemed compliance) would follow docs/rule-shape.md 'Deeming rules themselves are ordinary rules (usually kind definition)' more closely; the present single rule loses nothing because the deeming edges carry the effect.",
+        "targetEncoded on deeming edges: docs/rule-shape.md says 'a deeming edge is never marked encoded' because its target is usually a subject matter. Here the target is an in-block provision, so true is accurate; project-wide only 6 of about 1,586 deeming edges are marked true, 4 of them in this block. Worth a maintainer’s look for consistency, not a defect on the text."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-1.4",
+      "provision": "301(1.4)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Reading A (as encoded, permission): the text is cast as a conditional entitlement, 'the person may object to the particular assessment in respect of an issue (a) only if ... and (b) only with respect to the relief sought' / FR 'la personne peut faire opposition ... a) seulement si ... b) seulement à l’égard du redressement'; with the 'Despite subsection (1.1)' edge the permission-with-conditions gives the right truth set. Reading B (prohibition/limitation): the provision’s function is to cut down the s. 301(1.1) right ('Limitation on objections' / 'Restrictions touchant les oppositions'), like s. 301(1.6), which the block encodes as a prohibition; read as a permission it can look like an added right. Either is defensible; the edge prevents a wrong result."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a person to which subsection (1.2) or (1.21) applies' who filed a notice of objection matches."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful, including the earlier/particular assessment definitions, 'under subsection (3) pursuant to the notice of objection', the s. 274(8) and court-order exception, and the two 'only' limits joined by 'and'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger, s. 301(3) particular assessment pursuant to the notice, compliance with (1.2)/(1.21) on that issue, and the relief limit are all present; the carve-out is in exceptions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The notwithstanding edge to 301(1.1) ('Despite subsection (1.1)') is right. The exception edge targeting '274(8)' with words 'except where the earlier assessment was made under subsection 274(8) or in accordance with an order of a court' is wrong: s. 301(1.4) makes no exception to s. 274(8). It takes a class of earlier assessments (those made under s. 274(8) or under a court order) out of its own limitation, using s. 274(8) only as a description (pattern 94). It also leaves the court-order branch without any target. The exceptions field already carries both branches correctly. Fix: drop the edge or retarget it to the subject matter described ('earlier assessment made under s. 274(8) or per a court order'), targetEncoded false. Note T1 in tools/accounting.py has no 'except' trigger, so no tool requires this edge."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT); 'Minister' (RF-123-MINISTER). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        94
+      ],
+      "bilingualPass": "agree: FR 'Malgré le paragraphe (1.1) ... sauf si la cotisation antérieure a été établie en application du paragraphe 274(8) ou en conformité avec l’ordonnance d’un tribunal qui annule, modifie ou rétablit une cotisation ou renvoie une cotisation au ministre pour nouvel examen et nouvelle cotisation, la personne peut faire opposition ... a) seulement si ... b) seulement à l’égard du redressement'.",
+      "gapCalls": [
+        {
+          "what": "s. 274(8) assessments (outside the block)",
+          "where": "ETA s. 274(8)",
+          "limits": "exceptions[0]"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-1.5",
+      "provision": "301(1.5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'subsection (1.4) does not limit the right of the person to object' preserves the objection right from (1.4)'s effect: saving fits docs/rule-shape.md. Not a deeming, not a bar."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Any person who filed a notice of objection to an earlier assessment (not limited to (1.2)/(1.21) persons), matching the text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful, including 'an issue that was part of the particular assessment and not part of the earlier assessment'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger, s. 301(3) reassessment pursuant to the notice, and the new-issue test, all present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge to in-block 301(1.4) on 'subsection (1.4) does not limit the right', the provision the words disapply; direction right (pattern 75 checked). exceptions [] is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT); 'Minister' (RF-123-MINISTER). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'le paragraphe (1.4) n’a pas pour effet de limiter le droit de la personne de s’opposer à la cotisation donnée relativement à une question sur laquelle porte cette cotisation mais non la cotisation antérieure.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "docs/rule-shape.md describes a saving’s exception edge as 'naming the preserved power as its target'; the preserved right is the s. 301(1.1) right to object. The edge to 301(1.4) (the limiting rule) reads the 'does not limit' words naturally; an added edge to 301(1.1) would be optional, not required by the text."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-1.6",
+      "provision": "301(1.6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'no objection may be made': prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Any person who has waived in writing; 'any person' fits."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Verbatim in substance."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The written-waiver condition is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge to in-block 301(1.1) on 'Notwithstanding subsection (1.1)'."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'Malgré le paragraphe (1.1), aucune opposition ne peut être faite par une personne relativement à une question pour laquelle elle a renoncé par écrit à son droit d’opposition.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-2",
+      "provision": "301(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The Minister may accept': power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful; keeps 'prescribed manner' only (s. 301(2) does not reach the prescribed form)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty is acceptable: the power has no trigger beyond the notice being outside the prescribed manner, which the statement and the notwithstanding edge carry (pattern 33 checked; no 'if/where/unless' in the text)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge on 'notwithstanding that it was not filed in the prescribed manner' targeting 301(1.1), where the prescribed-manner requirement sits; in block, encoded."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'Minister' (RF-123-MINISTER); 'prescribed' (RF-123-PRESCRIBED: for a form or the manner of filing, authorized by the Minister). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'not filed in the prescribed manner' / FR 'qui n’a pas été produit selon les modalités qu’il détermine' (the manner the Minister determines). Shared through s. 123(1) 'prescribed' (a): the manner of filing a form authorized by the Minister.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-3",
+      "provision": "301(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the Minister shall, with all due dispatch, reconsider': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful: reconsider, then vacate, confirm or reassess, with all due dispatch."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'On receipt of a notice of objection' carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 301(3). The displacement of the duty to reconsider sits in s. 301(4) (see AOA-301-4)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'Minister' (RF-123-MINISTER); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'Sur réception d’un avis d’opposition, le ministre doit, avec diligence, examiner la cotisation de nouveau et l’annuler ou la confirmer ou établir une nouvelle cotisation.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-4",
+      "provision": "301(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the Minister may confirm the assessment without reconsideration': power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful: request in the notice of objection by a person who wishes to appeal directly to the Tax Court."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The request-in-notice trigger is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "s. 301(4) displaces the s. 301(3) duty: (3) says the Minister 'shall ... reconsider the assessment'; (4) lets the Minister 'confirm the assessment without reconsideration' / 'confirmer une cotisation sans l’examiner de nouveau'. No edge connects AOA-301-4 to in-block 301(3). Expected: an exception edge targeting 301(3), words 'the Minister may confirm the assessment without reconsideration', targetEncoded true (pattern 19)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'Minister' (RF-123-MINISTER); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        19
+      ],
+      "bilingualPass": "agree: FR 'Le ministre peut confirmer une cotisation sans l’examiner de nouveau sur demande de la personne qui lui fait part, dans son avis d’opposition, de son intention d’en appeler directement à la Cour canadienne de l’impôt.'",
+      "gapCalls": [
+        {
+          "what": "s. 123(1) 'Tax Court' has no encoded record",
+          "where": "ETA s. 123(1)",
+          "limits": "defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-301-5",
+      "provision": "301(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the Minister shall send': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful, including registered or certified mail and the person objecting as recipient."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Reconsideration under (3) or confirmation under (4) is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'Minister' (RF-123-MINISTER); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'After reconsidering an assessment under subsection (3) or confirming an assessment under subsection (4)' / FR 'Après avoir examiné de nouveau ou confirmé une cotisation' (no cross-references). The FR is wider on its face but reconsideration and confirmation after an objection only happen under (3) and (4), so the meaning is shared; the EN-based encoding is right.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-302",
+      "provision": "302",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the person may ... appeal ... or ... amend the appeal': permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Person who filed a notice of objection."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful: reassessment or additional assessment in respect of any matter dealt with in the notice; 90 days after sending; (a) appeal or (b) where an appeal is already instituted in respect of the matter, amend it by joining, as the Tax Court directs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger (notice filed; reassessment or additional assessment sent on a matter in the notice) and the 90-day limit carried. The limit is a single positive deadline, not a guarded outer bar (pattern 29 not engaged)."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text states 'within ninety days' / 'dans les 90 jours'; amounts is empty. Should carry 90 (days), consistent with the block’s use of amounts and sibling ETA admin blocks (pattern 38 by analogy). Low severity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 302; the limit on s. 302 sits on AOA-306.1-1 and -2 ('Despite sections 302 and 306')."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'Minister' (RF-123-MINISTER); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT); 'reassessment' is covered by the same record. Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        38
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN (b) 'where an appeal has already been instituted in respect of the matter' / FR 'si un appel a déjà été interjeté' (no 'in respect of the matter'); EN 'in such manner and on such terms as the Tax Court directs' / FR 'en la forme et selon les modalités fixées par cette cour' (no 'terms'). The narrower EN, which the rule follows, is the shared meaning in context ('cet appel' refers back to an appeal on the matter). 'in respect of any matter dealt with in the notice of objection' / 'concernant l’objet de l’avis d’opposition' agree.",
+      "gapCalls": [
+        {
+          "what": "s. 123(1) 'Tax Court' has no encoded record; Tax Court of Canada Act procedure for joining appeals",
+          "where": "ETA s. 123(1); Tax Court of Canada Act",
+          "limits": "defLinks; statement (b)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-303-1",
+      "provision": "303(1)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Two norms with different holders are bundled: 'a person may make an application to the Minister to extend the time' (the person’s permission) and 'the Minister may grant the application' (the Minister’s power). One rule of kind power cannot carry the person’s entitlement to apply (patterns 43, 93). Split into a permission (person) and a power (Minister), as the block does for s. 304(1) (permission) and its sibling rules."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "'person and Minister' is a combined actor across two operative clauses, the defect pattern 43 names ('Multiple statutory norms and actors collapsed into one rule'). Same defect as the kind verdict, seen in the actor field."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement follows EN 'to extend the time for filing a notice of objection or a request'. FR s. 303(1) reads 'Le ministre peut proroger le délai pour produire un avis d’opposition dans le cas où la personne qui n’a pas fait opposition ... ou de requête en application du paragraphe 274(6) ... lui présente une demande à cet effet': the extended time is that for a notice of objection only, with no 'ou la requête'. Reading A: the FR context (303(2) 'l’avis d’opposition ou la requête', 303(3), 303(6) 'l’avis d’opposition ou la requête est réputé produit', 303(7)(a) 'présenter la requête') shows both versions cover s. 274(6) requests, so the EN statement is right. Reading B: on the Daoust shared-meaning rule the narrower FR controls s. 303(1)'s grant power, so the Minister’s power to extend is limited to notices of objection. The statement records neither the divergence nor the basis for following EN (patterns 65, 25). Escalated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger (no objection under s. 301, or no s. 274(6) request, within the time otherwise provided) is carried. The grant conditions sit on AOA-303-7."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 303(1); the deemed-filing effect on the s. 301(1.1) deadline is carried by AOA-303-6's deeming edges."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'Minister' (RF-123-MINISTER); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        25,
+        43,
+        65,
+        93
+      ],
+      "bilingualPass": "diverge-escalate: EN 'extend the time for filing a notice of objection or a request' vs FR 'proroger le délai pour produire un avis d’opposition ... lui présente une demande à cet effet' (no request). FR context in ss. 303(2)-(7) points to shared coverage of requests, but s. 303(1) is the grant power and the FR text there is narrower. What turns on it: whether the Minister may extend the time for a s. 274(6) request under s. 303.",
+      "gapCalls": [
+        {
+          "what": "s. 274(6) request (outside the block)",
+          "where": "ETA s. 274(6)",
+          "limits": "conditions[0], statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Adjudicated: the reader's escalation is withdrawn. French s. 303(1) says 'proroger le délai pour produire un avis d’opposition' with no 'requête', but the French ss. 303(2), (3), (6) and (7)(a) and 304(5)(a) all treat the request as covered ('l’avis d’opposition ou la requête'). Read in context the versions share the English meaning, so this is a contestable unrecorded divergence (pattern 65), not an escalation."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-303-2",
+      "provision": "303(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'An application ... shall set out the reasons': duty (content requirement)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applicant under s. 303(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful; 'this Part' rendered as Part IX."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'An application made under subsection (1)' carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 123(1) term is used ('application', 'notice of objection', 'request' are undefined); empty is right, no surplus."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: EN 'within the time otherwise limited by this Part' / FR 'dans le délai par ailleurs imparti' (no 'by this Part'); the only otherwise-limited times in issue are Part IX’s, so the meaning is shared.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-303-3",
+      "provision": "303(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be made by delivering or mailing': duty (manner requirement); FR indicative 'est livrée ou postée' carries the same obligation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Applicant under s. 303(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful: Chief of Appeals, District Office or Taxation Centre of the CRA, with a copy of the notice of objection or of the request."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'An application under subsection (1)' carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the relaxation sits on AOA-303-4."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded s. 123(1) term is used; empty is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: FR 'La demande, accompagnée d’un exemplaire de l’avis d’opposition ou de la requête, est livrée ou postée au chef des appels d’un bureau de district ou d’un centre fiscal de l’Agence du revenu du Canada.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-303-4",
+      "provision": "303(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The Minister may accept': power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty is acceptable: no trigger beyond the misdelivery the notwithstanding edge carries (pattern 33 checked)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge to in-block 303(3) on 'notwithstanding that it was not delivered or mailed to the person or place specified in subsection (3)'."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'Minister' (RF-123-MINISTER). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'Le ministre peut recevoir la demande qui n’a pas été livrée ou postée à la personne ou à l’endroit indiqué au paragraphe (3).'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-303-5",
+      "provision": "303(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall ... consider ... grant or refuse ... and shall thereupon notify': duties of one actor with one modality; one rule is fine (pattern 93 not engaged)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful, including registered or certified mail."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Receipt of an application under s. 303(1) carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'Minister' (RF-123-MINISTER); 'person' (RF-123-PERSON). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'Sur réception de la demande, le ministre l’examine avec diligence et y fait droit ou la rejette. Dès lors, il avise la personne de sa décision par courrier certifié ou recommandé.' (FR omits 'made under subsection (1)'; the only application in s. 303 is the s. 303(1) one, so meaning is shared.)",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-303-6",
+      "provision": "303(6)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The operative words are a deeming: 'the notice of objection or the request shall be considered to have been filed on the day the decision of the Minister is mailed' / FR 'est réputé produit'. Reading A: docs/rule-shape.md says 'Deeming rules themselves are ordinary rules (usually kind definition) whose overrides carry the deeming edges', so kind definition. Reading B: applicationGate is defensible because the provision fixes the filing date on which s. 301(1.1) and s. 301(3) operate. 'usually' leaves room; no result changes."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A deeming or gate rule has no bearer of a norm; the deemed object is named. Acceptable (ETA gates use 'the Act' 54 times and other descriptions 38 times)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'An application made under subsection (1) is granted' carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number; amounts is correctly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two deeming edges on the deeming words: to in-block 301(1.1) (the objection deadline the deemed filing date meets) and to 274(6) (outside the block, false). Both deemed objects (notice of objection, request) are covered (pattern 16 checked). targetEncoded true on 301(1.1): see the AOA-301-1.3 guidance note."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'Minister' (RF-123-MINISTER); 'person' (RF-123-PERSON). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'on the day the decision of the Minister is mailed' / FR 'le jour de l’envoi de la décision du ministre' (the day it is sent). s. 303(5) requires registered or certified mail in both versions, so the sending is a mailing and the meaning is shared.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-303-7",
+      "provision": "303(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'No application shall be granted ... unless': a bar on granting, prohibition (pattern 110 checked: not an exemption)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Minister, the one who grants under s. 303."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries (a) one year after the time otherwise limited for objecting or making a s. 274(6) request, and (b)(i)(A)/(B), (ii), (iii) with the right connectives ((A) or (B); (i), (ii) and (iii) cumulative; (a) and (b)). Keeps EN (b)(i) 'within the time otherwise limited by this Part for objecting' even in request cases."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is in conditions and the releasing 'unless' clause is in exceptions, so the direction is right (pattern 121 checked)."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text states 'within one year after the expiration of the time' / 'dans l’année suivant l’expiration du délai'; amounts is empty. Should carry 1 (year), as the sibling blocks do (eta-admin-collection-core ETA-317-1 'garnishment liability horizon in years', 1) (pattern 38 by analogy). Low severity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is needed: the provision computes nothing (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The bar limits the s. 303(1) grant power ('the Minister may grant the application'), and no edge connects AOA-303-7 to in-block 303(1). Pattern 110: where a bar displaces a general norm, 'the displacement belongs on the exception override edge'. Expected: exception edge targeting 303(1), words 'No application shall be granted under this section unless', targetEncoded true (pattern 19)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses defined s. 123(1) terms that have encoded records in other ETA blocks, and defLinks does not link them: 'person' (RF-123-PERSON); 'assessment', which includes a reassessment (RF-123-ASSESSMENT; equivalents ITC-123-ASSESSMENT, ETA-123-DEF-ASSESSMENT). Brief rule: a missing link is a defect where an encoded record exists (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        19,
+        38,
+        110
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN (b)(i)(B) 'had a bona fide intention to object' / FR 'avait l’intention de faire opposition' (no 'de bonne foi'); EN (a) and (b)(i) 'limited by this Part' / FR 'par ailleurs imparti' (no Part reference). The narrower EN ('bona fide') is the shared meaning and the rule follows it; the difference is small, since an intention to object must in any case be real. Recording it in the statement would meet pattern 65's practice but is not needed for a correct result.",
+      "gapCalls": [
+        {
+          "what": "s. 274(6) request time limit (outside the block)",
+          "where": "ETA s. 274(6)",
+          "limits": "statement (a), exceptions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-304-1",
+      "provision": "304(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may apply to the Tax Court': a permission for the applicant. The closing 30-day bar limits that same permission and needs no separate rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'A person who has made an application under section 303' is carried exactly."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries both triggers, (a) refusal and (b) 90 days after service with no notice, plus the 30-day bar running from mailing under s. 303(5). Every operative phrase is accounted for."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Three conditions: the s. 303 application, the (a)/(b) disjunction and the 30-day bar. These match the text and the 'either ... or' connective."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text fixes two day counts, 'ninety days have elapsed after service' and 'thirty days after the day the decision has been mailed' (FR '90 jours', '30 jours'), but amounts is empty. Sibling ETA admin blocks record day counts in amounts (for example ETA-298-1-G records 90 days), and this provision owns these numbers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula. The time limits are deadlines stated in prose, which rule-shape.md allows for a prose rule; no amount is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'Minister' (RF-123-MINISTER), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). The link that matters is 'assessment', because it extends the rule to reassessments. The links for 'Minister' and 'person' are low impact, since sibling ETA admin blocks leave those generic terms unlinked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'mailed to the person under subsection 303(5)' / FR 'l'envoi de la décision à la personne selon le paragraphe 303(5)'. Under s. 303(5) the decision is sent by registered or certified mail, so the two readings coincide. FR (b) drops 'under subsection 303(1)', which changes nothing.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-304-2",
+      "provision": "304(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be made by filing': a mandatory manner requirement on the applicant. FR 'se fait par dépôt' is the present indicative, so duty is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The applicant under s. 304(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "A faithful restatement: Registry of the Tax Court, under the Tax Court of Canada Act, three copies of the documents filed under s. 303(3)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'An application is made under subsection 304(1)' is the only trigger."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text states a number, 'three copies of the documents filed under subsection 303(3)' (FR 'trois exemplaires'), and amounts is empty. Low impact: it is a filing count, not a deadline or a sum. Recorded because the brief asks for every number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used. 'Tax Court' is defined in s. 123(1), but no record encodes it in any ETA block."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: FR 'trois exemplaires des documents produits aux termes du paragraphe 303(3)'.",
+      "gapCalls": [
+        {
+          "what": "The Tax Court of Canada Act filing provisions incorporated by 'in accordance with the provisions of the Tax Court of Canada Act'",
+          "where": "Tax Court of Canada Act and its rules (another Act, not in the packet)",
+          "limits": "statement (manner of filing)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-304-3",
+      "provision": "304(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the Tax Court shall send': a duty. FR 'en envoie copie' is the present indicative."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Tax Court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches: a copy goes to the office of the Commissioner after receipt."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Receipt of a s. 304 application."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'Commissioner' and 'Tax Court' are s. 123(1) terms, but neither is encoded in any ETA block, so no link is possible."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: FR 'Sur réception de la demande, la Cour canadienne de l'impôt en envoie copie au bureau du commissaire.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-304-4",
+      "provision": "304(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may dispose ... by (a) dismissing it, or (b) granting it ... may impose such terms ... or order': a court power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Tax Court."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "English s. 304(4) 'order that the notice of objection or the request be deemed to be a valid objection or request'; French 'ordonner que l’avis d’opposition soit réputé valide' (no 'ou la requête'). The statement follows the English, which French s. 304(5)(a) supports ('présenter la requête en application du paragraphe 274(6)'), but does not record the divergence or why the English is followed. Adjudicated from the reader's 'missing' with escalation (patterns 25, 65)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'An application is made under subsection 304(1)' is right. The 'in granting an application' limb is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "There are two deeming edges, quoting 'order that the notice of objection or the request be deemed to be a valid objection or request as of the date of the order'. Two problems. (1) The edge to 301(1.1) carries targetEncoded true, but docs/rule-shape.md says a deeming edge's target 'is a subject matter, not a provision ... so a deeming edge is never marked encoded'. Reading A: flip it to false, or retarget the edge to the subject matter ('the notice of objection'). Reading B: the deemed notice is the one filed under s. 301(1.1), which is encoded in the slice, and the checker computes the flag, so true is tolerable. Only 6 of about 1,586 deeming edges in results/ carry true. (2) The 274(6) edge rests on 'or the request', which the French version does not contain (see the escalation)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used ('Tax Court' is not encoded)."
+        }
+      },
+      "patterns": [
+        25,
+        65
+      ],
+      "bilingualPass": "diverge-escalate: EN 'order that the notice of objection or the request be deemed to be a valid objection or request as of the date of the order' / FR 'ordonner que l'avis d'opposition soit réputé valide à compter de la date de l'ordonnance'. FR omits the s. 274(6) request.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Adjudicated: the reader's escalation is withdrawn. French s. 304(4) says 'ordonner que l’avis d’opposition soit réputé valide' with no 'requête', but French s. 304(5)(a) and (b)(i) expressly contemplate a late request ('présenter la requête en application du paragraphe 274(6)'), which would be pointless if the order could not reach it. Read in context the versions share the English meaning; contestable unrecorded divergence (pattern 65), not an escalation."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-304-5",
+      "provision": "304(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'No application shall be granted under this section unless': a bar on the Court's power, so prohibition is right (patterns 82 and 110). The direction of the 'unless' is right: the requirements sit in exceptions, not in the trigger (pattern 121)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Tax Court, the body that grants or refuses."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries (a) the one-year limit measured from the time limited 'by this Part', (b)(i) 'within the time otherwise limited by this Act for objecting' with the (A)/(B) disjunction, (ii) just and equitable, and (iii) 'as soon as circumstances permitted', with the conjunctions right. It drops 'in the person's name' after 'mandate to act', which changes nothing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is the consideration of a s. 304 application. The releasing requirements are in exceptions, which this block uses for 'unless' carve-outs."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "'within one year after the expiration of the time otherwise limited' (FR 'dans l'année suivant l'expiration') is a period this provision owns, and amounts is empty. Sibling blocks record years in amounts (for example ETA-298-1-A records 4 years)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula. The time limits are deadlines stated in prose, which rule-shape.md allows for a prose rule; no amount is computed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "'No application shall be granted under this section unless' (FR 'Il n’est fait droit à la demande que si') limits the s. 304(4) grant power, encoded as AOA-304-4, but the record carries no edge to it (patterns 110, 19). Adjudicated after comparison with the 15 December OpenAI run on the same rule export, for consistency with this run's verdicts on AOA-303-1 and AOA-303-7."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT) ('bona fide intention to object to the assessment'), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        19,
+        110
+      ],
+      "bilingualPass": "agree: FR (b)(i) 'dans le délai d'opposition par ailleurs imparti, elle n'a pu ni agir ni mandater quelqu'un pour agir en son nom, ou avait véritablement l'intention de faire opposition à la cotisation ou de présenter la requête'. FR shows (iv) as repealed ('[Abrogé, 2017, ch. 33, art. 149]'); EN has no (iv). Neither version has a live (iv), and the record carries none.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-305-1",
+      "provision": "305(1)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Two norms with different holders in one power record: the person's permission 'a person may make an application to the Tax Court' (FR 'La personne ... peut présenter à la Cour canadienne de l’impôt une demande') and the Court's power 'the Court may make an order extending the time' (FR 'Cette cour peut faire droit à la demande'). The block splits the same pair in s. 304 (AOA-304-1 and AOA-304-4) (pattern 43). Adjudicated after comparison with the 15 December OpenAI run on the same rule export, for consistency with this run's verdicts on AOA-303-1 and AOA-303-7."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Combined actor 'person and Tax Court' follows from bundling the person's permission and the Court's power (pattern 43); the reader marked it contestable. Adjudicated after comparison with the 15 December OpenAI run on the same rule export, for consistency with this run's verdicts on AOA-303-1 and AOA-303-7."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate: the 'no appeal ... instituted within the time limited by that provision' trigger, the application, the extension order and the terms."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger 'no appeal ... under section 306 has been instituted within the time limited by that provision' is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The extension operates on the s. 306 deadline by order and not by a textual override; this matches AOA-303-1 for the Minister's extension. Acceptable."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). Low impact."
+        }
+      },
+      "patterns": [
+        18,
+        43
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'a person may make an application' / FR 'La personne qui n'a pas interjeté appel en application de l'article 306 dans le délai imparti peut présenter ... une demande de prorogation'. FR names the applicant as the person who did not appeal in time, which is the natural EN reading too. EN 'make an order extending the time' / FR 'faire droit à la demande': same effect.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-305-2",
+      "provision": "305(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall set out the reasons': a duty on the applicant. FR 'doit indiquer'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The applicant under s. 305(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "An application under s. 305(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: FR 'La demande doit indiquer les raisons pour lesquelles l'appel n'a pas été interjeté dans le délai par ailleurs imparti' (FR omits 'by this Part'; same meaning).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-305-3",
+      "provision": "305(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be made by filing': a duty. FR 'est déposée'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The applicant under s. 305(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Three copies of the application with three copies of the notice of appeal, filed in the Registry under the Tax Court of Canada Act. Matches."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "An application under s. 305(1)."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text states 'three copies of the application accompanied by three copies of the notice of appeal' (FR 'trois exemplaires'), and amounts is empty. Low impact (a filing count). Recorded because the brief asks for every number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: FR 'La demande, accompagnée de trois exemplaires de l'avis d'appel, est déposée en trois exemplaires auprès du greffe'.",
+      "gapCalls": [
+        {
+          "what": "Tax Court of Canada Act filing rules incorporated by reference",
+          "where": "Tax Court of Canada Act (not in the packet)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-305-4",
+      "provision": "305(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall send': a duty. FR 'en envoie copie'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Tax Court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches: the office of the Deputy Attorney General of Canada."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Receipt of a s. 305 application."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: FR 'au bureau du sous-procureur général du Canada'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-305-5",
+      "provision": "305(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'No order shall be made under this section unless': a bar on the Court's power, so prohibition is right (patterns 82 and 110). The 'unless' direction is right (pattern 121)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Tax Court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries (a) one year measured from the time limited 'by this Part for appealing', (b)(i) (A)/(B), (ii), (iii) and (iv) 'reasonable grounds for appealing from the assessment', with the conjunctions right."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Consideration of a s. 305 application, with the requirements in exceptions."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "'within one year after the expiration of the time otherwise limited by this Part for appealing' (FR 'dans l'année suivant l'expiration') is a period this provision owns, and amounts is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula. The time limits are deadlines stated in prose, which rule-shape.md allows for a prose rule; no amount is computed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "'No order shall be made under this section unless' limits the s. 305(1) order power, encoded in AOA-305-1, but the record carries no edge to it (patterns 110, 19). Adjudicated after comparison with the 15 December OpenAI run on the same rule export, for consistency with this run's verdicts on AOA-303-1 and AOA-303-7."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT) ('reasonable grounds for appealing from the assessment'), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        19,
+        110
+      ],
+      "bilingualPass": "agree: FR (iv) 'l'appel est raisonnablement fondé' means the same as EN 'there are reasonable grounds for appealing from the assessment'. FR (b)(i)(B) 'avait véritablement l'intention d'interjeter appel' = 'bona fide intention to appeal'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-306",
+      "provision": "306",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may appeal to the Tax Court': a permission, limited by the 90-day bar."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'A person who has filed a notice of objection to an assessment under this Subdivision'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries both triggers, (a) confirmed or reassessed and (b) 180 days with no notice of vacating, confirming or reassessing, the object 'vacated or a reassessment made', and the 90-day bar from the notice under s. 301."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Three conditions mirror the text and the 'either ... or' connective."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "'one hundred and eighty days have elapsed' and 'ninety days after the day notice is sent' (FR '180 jours', '90 jours') are this provision's own periods, and amounts is empty. Sibling blocks record day counts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula. The time limits are deadlines stated in prose, which rule-shape.md allows for a prose rule; no amount is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 306. The limits on it sit on ss. 306.1, 310(2) and 311(7)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'Minister' (RF-123-MINISTER), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). The link that matters is 'assessment', because it extends the rule to reassessments. The links for 'Minister' and 'person' are low impact, since sibling ETA admin blocks leave those generic terms unlinked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'pour faire annuler la cotisation ou en faire établir une nouvelle', (a) 'la cotisation est confirmée par le ministre ou une nouvelle cotisation est établie', (b) 'un délai de 180 jours suivant la production de l'avis est expiré sans que le ministre n'ait notifié', 'nul appel ne peut être interjeté après l'expiration d'un délai de 90 jours suivant l'envoi ... aux termes de l'article 301'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-306.1-1",
+      "provision": "306.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permission ('may appeal ... only with respect to') matches the EN verb, and the 'only' limit is in the statement. FR frames it as a restriction ('ne peut interjeter appel ... qu'à l'égard des questions suivantes'), but the legal effect is the same and the block treats s. 301(1.4) the same way. Acceptable."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a person to which subsection 301(1.2) or (1.21) applies' who has filed a notice of objection."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries (a) the complied issues, (b) the s. 301(1.5) issues where no objection was required, and the relief limit attached only to (a) issues ('in the case of an issue described in paragraph (a)')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The person class and the filed notice are carried. The second entry restates the limited scope, which is acceptable."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two notwithstanding edges, to 302 and 306, on 'Despite sections 302 and 306'. Both targets are encoded in this slice (AOA-302, AOA-306), so targetEncoded true is right. The edges point the way the words point. The references to 301(1.2), (1.21) and (1.5) are cross-references, not overrides (pattern 94)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). A link to AOA-301-1 ('specified person') is not needed: the provision says 'a person to which subsection 301(1.2) or (1.21) applies', not 'specified person'."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'Malgré les articles 302 et 306 ... ne peut interjeter appel ... qu'à l'égard des questions suivantes : a) ... mais seulement à l'égard du redressement, tel qu'il est exposé dans l'avis, qu'elle demande relativement à cette question; b) une question visée au paragraphe 301(1.5)'. FR places the relief limit inside (a), which matches EN 'in the case of an issue described in paragraph (a)'. FR 'qui produit' / EN 'has filed': same meaning.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-306.1-2",
+      "provision": "306.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'a person may not appeal': a prohibition. FR 'aucun appel ne peut être interjeté'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Any person who waived."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches: 'vacated or varied', 'an issue for which the right of objection or appeal has been waived in writing by the person'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The written waiver is the trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edges to 302 and 306 on 'Notwithstanding sections 302 and 306'. Both are encoded in the slice, so true is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'faire annuler ou modifier une cotisation visant une question pour laquelle elle a renoncé par écrit à son droit d'opposition ou d'appel'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-307",
+      "provision": "307",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be instituted in the manner set out': a manner duty on the appellant."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "An appellant to the Tax Court under the ETA."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches, including the s. 18.3001 carve-out and 'or in any rules made under that Act'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision has no 'if' or 'where' trigger. Its scope ('An appeal to the Tax Court under this Act') is carried by the actor, and the 'other than' carve-out is in exceptions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An exception edge on 'other than one referred to in section 18.3001 of the Tax Court of Canada Act', with an external target and targetEncoded false. This is consistent with project practice for 'other than' carve-outs (62 such edges in results/). The exceptions entry matches."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: FR 'Un appel à la Cour canadienne de l'impôt est interjeté selon les modalités ...' omits EN 'under this Act'. The shared, narrower meaning is the EN one (appeals under the ETA), which the record follows.",
+      "gapCalls": [
+        {
+          "what": "Tax Court of Canada Act s. 18.3001 and the Court's rules",
+          "where": "Tax Court of Canada Act (another Act)",
+          "limits": "statement, overrides (carve-out scope)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-308-1",
+      "provision": "308(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall forthwith send': a duty. FR 'adresse immédiatement'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Tax Court."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Reviewer commentary in the operative statement, not in the English or French text: '(Subsection 308(2) is repealed.)' (pattern 95). Adjudicated for consistency: the reader passed it as a coverage note; coverage notes belong in the registry note."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "An appeal under Tax Court of Canada Act s. 18.3001."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'Commissioner' and 'Tax Court' are not encoded anywhere."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "agree: FR 'Dans le cas où un appel est interjeté ... aux termes de l'article 18.3001 ... la Cour adresse immédiatement copie de l'avis d'appel au bureau du commissaire'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The statement appends '(Subsection 308(2) is repealed.)'. This is the kind of editorial text pattern 95 warns about. It is accurate, so it is not marked wrong, but the drafter may prefer to move it to a block note."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-309-1",
+      "provision": "309(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may dispose of an appeal ... by (a) dismissing it; or (b) allowing it and (i) vacating ... or (ii) referring ... back': a court power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Tax Court."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Reviewer commentary in the operative statement, not in the English or French text: '(Subsection 309(2) is repealed.)' (pattern 95). Adjudicated for consistency: the reader passed it as a coverage note; coverage notes belong in the registry note."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The provision has no 'if' or 'where' trigger. The object 'an appeal from an assessment' is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'Minister' (RF-123-MINISTER) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). Here 'assessment' is load-bearing: an appeal from a reassessment is disposed of under this same power."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: FR 'peut statuer sur un appel concernant une cotisation en le rejetant ou en l'accueillant. Dans ce dernier cas, elle peut annuler la cotisation ou la renvoyer au ministre pour nouvel examen et nouvelle cotisation'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The statement appends '(Subsection 309(2) is repealed.)'. This is accurate editorial text (pattern 95); consider moving it to a block note."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-310-1",
+      "provision": "310(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'that question shall be determined by that Court': a duty on the Court. FR 'doit statuer'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Tax Court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches: the written agreement between the Minister and another person, a question arising under Part IX about any assessment or proposed assessment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The written-agreement trigger is carried in full."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'Minister' (RF-123-MINISTER), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). The link that matters is 'assessment', because it extends the rule to reassessments. The links for 'Minister' and 'person' are low impact, since sibling ETA admin blocks leave those generic terms unlinked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'doit statuer sur toute question portant sur une cotisation, réelle ou projetée, découlant de l'application de la présente partie, que le ministre et une autre personne conviennent, par écrit, de lui soumettre'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-310-2",
+      "provision": "310(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate is defensible: the provision fixes how the limitation periods in ss. 298, 301 and 306 run. 'definition' as a computation rule would also fit. Not a defect."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A descriptive subject for an Act-level computation rule."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries the excluded interval (from institution of the proceedings to final determination), the three periods (a)-(c), and the 'person who agreed in writing' limit. Minor: it drops the anaphora in 'serving a notice of objection thereto ... instituting an appeal therefrom', but the second condition restores the link to the agreeing person's assessment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The institution of proceedings under s. 310(1) and the written agreement are both carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The only number is 'the four-year periods referred to in section 298', a cross-referenced amount that s. 298 owns. Leaving it out of amounts is right (pattern 108)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "'shall not be counted in the computation of (a) the four-year periods referred to in section 298, (b) the time for service of a notice of objection to an assessment under section 301, or (c) the time within which an appeal may be instituted under section 306' modifies the running of three other provisions' periods, yet overrides is empty. An applicationGate needs edges to the provisions it governs (patterns 40, 101, 113; also pattern 19 for displacement). Missing: edges to 301(1.1) (encoded, AOA-301-1.1, the 90-day objection period), to 306 (encoded, AOA-306), and to 298 (not in this slice; ETA-298-1-* in eta-admin-assessments, targetEncoded false), on the words 'shall not be counted in the computation of'."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        19,
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "agree: FR 'La période comprise entre la date à laquelle une question est soumise à la Cour ... et la date à laquelle il est définitivement statué sur la question est exclue du calcul des délais suivants ... a) la période de quatre ans visée à l'article 298; b) le délai de signification d'un avis d'opposition ... selon l'article 301; c) le délai d'appel selon l'article 306'. FR 'soumise' / EN 'proceedings are instituted': same meaning.",
+      "gapCalls": [
+        {
+          "what": "The s. 298 four-year assessment periods",
+          "where": "eta-admin-assessments (ETA-298-1-*), another slice",
+          "limits": "overrides (unencoded target), statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-311-1",
+      "provision": "311(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'the Minister may apply': a power to initiate the reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches, including the 'opinion' standard and 'two or more persons'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The Minister's opinion, with its full object, is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "'two or more persons' is a plurality, not an amount the encoding needs. FR 'plusieurs'."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'Minister' (RF-123-MINISTER), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). The link that matters is 'assessment', because it extends the rule to reassessments. The links for 'Minister' and 'person' are low impact, since sibling ETA admin blocks leave those generic terms unlinked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'Si le ministre est d'avis qu'une même opération, un même événement ou une même série d'opérations ou d'événements soulève une question qui se rapporte à des cotisations, réelles ou projetées, relatives à plusieurs personnes'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-311-2",
+      "provision": "311(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Two 'shall' obligations (contents of the application; service by the Minister), both on the Minister: duty. One modality and one actor, so patterns 43 and 93 do not apply."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister, who makes and serves the application."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries (a)-(c) and the service on named persons and on others the Tax Court thinks likely to be affected. The compressions ('persons sought to be bound') keep the meaning."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "An application under s. 311(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT) ('assessments of each person named'), 'Minister' (RF-123-MINISTER), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). The link that matters is 'assessment', because it extends the rule to reassessments. The links for 'Minister' and 'person' are low impact, since sibling ETA admin blocks leave those generic terms unlinked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR (a)-(c) and 'Le ministre signifie un exemplaire de la demande à chacune des personnes qui y sont nommées et à toute autre personne qui, de l'avis de la Cour canadienne de l'impôt, sont susceptibles d'être visées par la décision'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-311-3",
+      "provision": "311(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'it may (a) ... proceed to determine ... or (b) ... make such order joining ... and proceed': a court power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Tax Court."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement follows EN (b) 'make such order joining a party or parties to that or those appeals', which can reach named persons who have not appealed. FR (b) reads 'rendre une ordonnance groupant dans cet ou ces appels les parties appelantes', limited to appellant parties. The divergence is not recorded (patterns 25 and 65). See the escalation."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The chapeau trigger ('satisfied that a determination ... will affect assessments ... of two or more persons ... served ... and named in an order') is carried. The branch triggers 'if none of the persons so named has appealed from such an assessment' and 'if one or more of the persons so named has or have appealed' (FR 'si aucune des personnes ainsi nommées n'en a appelé', 'si une ou plusieurs ... ont interjeté appel') appear only in the statement (patterns 33 and 35)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override words (no 'subject to', 'notwithstanding', 'except', 'despite' or deeming). Cross-references are recorded in the statement, which is correct (pattern 94). No exceptions are recorded, and none are needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        25,
+        33,
+        35,
+        65
+      ],
+      "bilingualPass": "diverge-escalate: EN (b) 'make such order joining a party or parties to that or those appeals' / FR (b) 'rendre une ordonnance groupant dans cet ou ces appels les parties appelantes'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Adjudicated: the reader's escalation is withdrawn. French s. 311(3)(b) 'groupant dans cet ou ces appels les parties appelantes' is narrower than English 'joining a party or parties to that or those appeals'. Section 311(4) binds every person named under (3) in both versions, so either reading gives the same binding effect; contestable unrecorded divergence (pattern 65), not an escalation."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-311-4",
+      "provision": "311(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate is defensible: it fixes the conclusive effect of the determination for later assessments of named persons."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A descriptive subject (the determination)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches: 'Subject to s. 311(5)', 'final and conclusive for the purposes of any assessments of persons named by [the Court] under s. 311(3)'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The determination of a question set out in a s. 311 application is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "A subjectTo edge to 311(5) on 'Subject to subsection (5)'. The target is encoded in the slice (AOA-311-5), so true is right, and the direction is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'persons named by it under subsection (3)' / FR 'à l'égard des personnes qui y sont nommées'. FR 'y' is ambiguous (the application or the decision) and does not cite subsection (3). Under R. v. Daoust the clear EN version gives the shared meaning, which the record follows. FR 'définitive et sans appel' is qualified by 'Sous réserve du paragraphe (5)', so it matches 'final and conclusive'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-311-5",
+      "provision": "311(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may ... appeal from the determination': a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister, or any served person named in a s. 311(3) order. Both limbs are kept (pattern 114 checked)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches, including the three Acts 'as they relate to appeals from or applications for judicial review of decisions of the Tax Court'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The determination and the appellant class are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The subjectTo relation is recorded on 311(4), where the words are."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'Minister' (RF-123-MINISTER), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). Low impact."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: FR 'conformément aux dispositions applicables de la présente partie, de la Loi sur la Cour canadienne de l'impôt ou de la Loi sur les Cours fédérales' omits EN 'as they relate to appeals from or applications for judicial review of decisions of the Tax Court', and FR 'nommée dans une ordonnance de la Cour' omits 'under subsection (3)'. In context both versions mean the same thing.",
+      "gapCalls": [
+        {
+          "what": "Appeal and judicial review provisions of the Tax Court of Canada Act and the Federal Courts Act",
+          "where": "those Acts (not in the packet)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-311-6",
+      "provision": "311(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate is defensible: it fixes who the parties to a s. 311(5) appeal are. A 'definition' (scope provision) would also fit. If the kind changes to definition, the overrides point below falls away."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A descriptive subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No 'if' or 'where' trigger. The class (parties bound under (4)) and the appeal under (5) are in the statement. Acceptable for a one-clause status rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "As an applicationGate whose words govern the encoded s. 311(5) appeal ('are parties to any appeal therefrom under subsection (5)'), the rule carries no edge to 311(5) (AOA-311-5, encoded). Patterns 40 and 101: an applicationGate needs a subjectTo edge to the rule it governs. Either add the edge, or re-kind the rule as a definition (scope rule)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "patterns": [
+        40,
+        101
+      ],
+      "bilingualPass": "agree: FR 'Les parties liées par une décision rendue en application du paragraphe (4) sont parties à un appel de cette décision' (omits 'under subsection (5)'; same meaning).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-311-7",
+      "provision": "311(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate is defensible for a computation rule on limitation periods (as for s. 310(2))."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A descriptive subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "It carries the start (service under (2)), the two alternative end points (a)/(b), the three excluded periods, and the purposes. It uses EN labels (c)-(e) where FR uses (a)-(c); that is a labelling difference only (pattern 12)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Service under s. 311(2) is the trigger. The (a)/(b) alternatives fix the end of the interval, not whether the rule applies, so having them in the statement is enough."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "'four-year periods referred to in section 298' is cross-referenced and owned by s. 298, so it is rightly not recorded here (pattern 108)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "'shall not be counted in the computation of (c) the four-year periods referred to in section 298, (d) the time for service of a notice of objection to an assessment under section 301, or (e) the time within which an appeal may be instituted under section 306' changes how three other provisions' periods run, yet overrides is empty (patterns 40, 101, 113 and 19). Missing: edges to 301(1.1) (AOA-301-1.1, encoded), 306 (AOA-306, encoded) and 298 (ETA-298-1-* in eta-admin-assessments, targetEncoded false)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'assessment' (s. 123(1): 'includes a reassessment'; link ITC-123-ASSESSMENT or RF-123-ASSESSMENT), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        19,
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "agree: FR 'La période comprise entre la date de signification d'une demande ... et ... la date où la décision devient définitive et sans appel ou ... la date où il lui est signifié un avis portant qu'elle n'a pas été nommée ... est exclue du calcul des délais suivants'. Paragraph labels differ (FR a-c for the periods, EN c-e). That is tagging, not substance.",
+      "gapCalls": [
+        {
+          "what": "The s. 298 four-year periods",
+          "where": "eta-admin-assessments (another slice)",
+          "limits": "overrides (unencoded target)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "AOA-312",
+      "provision": "312",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'no person has a right to recover': a bar on recovery, so prohibition is a fair fit."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Any person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches, including 'paid ... as or on account of, or taken into account ... as', and the list tax, net tax, penalty, interest or any other amount under Part IX."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No 'if' or 'where' trigger. The 'Except as specifically provided' carve-out is in exceptions and on the edges."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision has no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula, and none is required: the provision computes no amount (the block has no typed formulas)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three exception edges on 'Except as specifically provided in this Part, the Customs Act or the Financial Administration Act', to 'Part IX', 'Customs Act' and 'Financial Administration Act', all targetEncoded false. A whole Part and other Acts are correctly treated as unencoded targets. The full note sits on one edge per the convention, and the exceptions entries match."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses the s. 123(1) term(s) 'tax' (ETA-123-TAX), 'net tax' (s. 225(1), RF-225-1), 'money' (RF-123-MONEY), 'person' (ETA-123-PERSON) and encoded records exist in other ETA blocks, but defLinks is empty (pattern 18). 'net tax' and 'tax' are load-bearing: they fix which payments the bar reaches."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'Sauf disposition contraire expresse dans la présente partie, dans la Loi sur les douanes ou dans la Loi sur la gestion des finances publiques, nul n'a le droit de recouvrer de l'argent versé à Sa Majesté au titre de la taxe, de la taxe nette, d'une pénalité, des intérêts ou d'un autre montant prévu par la présente partie ou qu'elle a pris en compte à ce titre'.",
+      "gapCalls": [
+        {
+          "what": "The specific recovery provisions of the Customs Act and the Financial Administration Act",
+          "where": "those Acts (not in the packet)",
+          "limits": "overrides, exceptions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

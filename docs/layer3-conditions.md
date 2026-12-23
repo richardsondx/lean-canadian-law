@@ -1,0 +1,99 @@
+# Layer 3 condition coverage
+
+The local registry has 212 done blocks. Of these, 85 already had a lift
+stage before this batch. The new modules cover every conditional rule ID
+in the other 127 blocks. The overlay records predicate coverage. See the
+[historical comparison](lift-history.md) for the two observed snapshots,
+[rebate calculations](rebate-calculations.md) for external inputs and
+[shareholder substitutions](../verifications/ita-capital-gains-definitions/section-55-3-4.md)
+for the two readings of section 55(3.4).
+
+| Source | Blocks | Conditional records |
+| --- | ---: | ---: |
+| Criminal Code | 102 | 2,772 |
+| Excise Tax Act | 13 | 548 |
+| Canada Pension Plan | 6 | 172 |
+| Employment Insurance Act | 2 | 37 |
+| Reporting regulations | 2 | 61 |
+| Income Tax Act | 1 | 82 |
+| Canada Labour Code | 1 | 4 |
+| **Total** | **127** | **3,676** |
+
+## Running a condition
+
+Each module defines a typed CaseFacts structure and an evaluator. Use
+the rule's own block and supply findings for one case. The rebate and capital gains blocks
+have a namespace for each section, such as EtaRebates.Section252.
+The original Rule records, including quotes, formulas, overrides and
+definition links, remain in CaLaw.Rules. The ID selects a gate. Its
+predicate uses typed fields, without parsing the source prose.
+
+```lean
+import CaLaw.Lifts.ClcTermination
+import CaLaw.LiftTime
+import CaLaw.Rules.Labour
+
+open CaLaw.Lifts
+#eval ClcTermination.applies CaLaw.Rules.Labour.rule_CLC_230_1
+  { terminated := true, serviceMonths := 3 }
+```
+
+This example returns `some true`. An unmapped ID returns `none`.
+A missing field defaults to false or zero. In particular, a negated
+condition can succeed on an omitted field. Supply complete, consistent
+inputs before interpreting results. Check exceptions, other provisions
+and amounts separately. A match is only a local condition result.
+
+## Time
+
+Use DatedRule.atDay to select a supplied snapshot or half-open interval.
+The first day is included and the first excluded day is outside the
+interval. Missing version evidence, malformed intervals, unsupported
+dates and missing gates have distinct results. See
+[the integration cases](../tests/Layer3Cases.lean) for synthetic dates
+applied to an actual rule. The six earlier Criminal Code blocks also
+have a [pinned snapshot query](criminal-snapshot.md).
+
+Use one origin for day ordinals within a case. Calendar anniversaries,
+holiday-adjusted working days and date classifications require external
+evidence. A YYYYMMDD date key supports comparison only. Do not subtract
+these keys to compute elapsed time. Historical consolidations are not
+inferred from a current rule or a filing deadline.
+
+## Open review
+
+* [GST/HST rebates](../tools/lifts/eta-rebates.tsv) has 216 local branch
+  tests. Prescribed classifications, hypothetical entitlements, allocation
+  and recovery calculations and aggregation still require independent
+  findings. Do not treat a match as a computed rebate.
+* [Capital gains definitions](../tools/lifts/ita-capital-gains-definitions.tsv)
+  has 82 predicates. These refine the earlier cgDefCond inputs, including
+  the relatedness test immediately before amalgamation. The existing
+  cgDefCond implementation is unchanged. The section 55(3.4) predicate
+  checks scope only. The conflicting English and French shareholder
+  substitutions and earlier [field review](../verifications/ita-capital-gains-definitions/gemini-4-neon-2026-12-15.md)
+  remain open.
+
+OpenAI Codex GPT-6 agents drafted the expressions. Same-family checks
+included coverage comparisons, targeted rereading and boundary cases.
+They did not independently adjudicate every source reading or verify
+French equivalence. These local stages carry no contribution credit.
+
+## Reproduction
+
+1. Edit the corresponding file under tools/lifts. Each row contains a rule
+   ID, a tab and a Lean Boolean expression over c. Optional #test rows
+   specify the ID, expected result and comma-separated field assignments
+   in separate tab-delimited columns. Field suffixes Days, Hours, Years,
+   Months, Count, Cents, Age and Minutes produce Nat. Other fields are Bool.
+2. Run `python3 tools/build_lifts.py` and inspect the generated diff.
+   The SHA-256 comment pins the complete JSON rule data for that block.
+   Run `python3 tools/build_lifts.py --check` to detect drift. The generator
+   checks the conditional ID set, duplicates and existence of Lean IDs.
+3. Run `lake build CaLaw.Lifts CaLaw.LiftTime CaLaw.Rules.Labour` and
+   `lake env lean tests/Layer3Cases.lean`. CI also builds the CaLaw root.
+4. With the optional z3-solver Python package, run
+   `lake env python3 tools/test_lift_witnesses.py`. The solver searches
+   for one satisfying and one failing assignment for each gate. Lean
+   checks the resulting 7,352 examples with decide. Reachability cannot
+   establish legal correctness or that every model is a possible case.

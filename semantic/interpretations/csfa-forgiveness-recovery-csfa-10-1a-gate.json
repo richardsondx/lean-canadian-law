@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-csfa-forgiveness-recovery-csfa-10-1a-gate-v1",
+  "provision": "S-22.7 10(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:10",
+      "language": "en",
+      "text": "Death of borrower10(1)All obligations of a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the borrower dies, and in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii).Death of borrower before this subsection in force(2)If a borrower dies before this subsection comes into force, then all obligations of that borrower in respect of such a student loan terminate on the day on which this subsection comes into force.1994, c. 28, s. 10; 2009, c. 2, s. 361",
+      "sha256": "68e1a306acc056a5a7dbabc21819e55f46867a537ef5863c216eaed693bfe179"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:10",
+      "language": "fr",
+      "text": "Cas de décès10(1)Dans le cas d’un prêt d’études visé par les règlements pris en vertu de l’alinéa 15(1)j), les obligations de l’emprunteur s’éteignent au décès de celui-ci, auquel cas le ministre effectue le paiement visé au sous-alinéa 5a)(iii).Décès antérieur à l’entrée en vigueur du présent paragraphe(2)Toutefois, si le décès de l’emprunteur survient avant la date d’entrée en vigueur du présent paragraphe, les obligations de l’emprunteur s’éteignent à cette date.1994, ch. 28, art. 10; 2009, ch. 2, art. 361",
+      "sha256": "3748867e381df6890a40ed0ce4071e86428a65fbbd2b01c4cce70f5622794dc5"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a borrower of a student loan prescribed by regulations made under paragraph 15(1)(j). Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the loan is a student loan prescribed by regulations made under paragraph 15(1)(j)",
+    "p2 = the borrower dies",
+    "The additional typed condition uses the existing StudentLoanCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "All of a borrower's obligations in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the borrower dies. The regulations that prescribe the loans are not encoded.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "csfa-forgiveness-recovery 10(1) (CSFA-10-1A). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

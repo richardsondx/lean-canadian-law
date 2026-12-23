@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-cpp-disability-cpp-74-2-gate-v1",
+  "provision": "C-8 74(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:74",
+      "language": "en",
+      "text": "Persons by whom application may be made74(1)An application for a disabled contributor’s child’s benefit or orphan’s benefit may be made on behalf of a disabled contributor’s child or orphan by the child or orphan or by any other person or agency to whom the benefit would, if the application were approved, be payable under this Part.Commencement of payment of benefit(2)Subject to section 62, where payment of a disabled contributor’s child’s benefit or orphan’s benefit in respect of a contributor is approved, the benefit is payable for each month commencing with,(a)in the case of a disabled contributor’s child’s benefit, the later of(i)the month commencing with which a disability pension is payable to the contributor under this Act or under a provincial pension plan or a post-retirement disability benefit is payable under this Act, and(ii)the month next following the month in which the child was born or otherwise became a child of the contributor, and(b)in the case of an orphan’s benefit, the later of(i)the month following the month in which the contributor died, and(ii)the month next following the month in which the child was born,but in no case earlier than the twelfth month preceding the month following the month in which the application was received.No benefit in respect of more than two contributors(3)Where a disabled contributor’s child’s benefit has become payable to a child under this Act or under a provincial pension plan in respect of any contributor thereunder or an orphan’s benefit has become payable to an orphan under this Act or under a provincial pension plan in respect of any contributor thereunder, no disabled contributor’s child’s benefit or orphan’s benefit is payable to that person under this Act in respect of any other such contributor except another parent of that person, and in no case shall such a benefit be paid to that person in respect of more than two contributors.Meaning of parent(3.1)In subsection (3), parent has the reciprocal meaning to that of “child”.(4)[Repealed, 1991, c. 44, s. 18]R.S., 1985, c. C-8, s. 74; R.S., 1985, c. 30 (2nd Supp.), s. 41; 1991, c. 44, s. 18; 2018, c. 12, s. 393",
+      "sha256": "42ee8b7d59fd2d2f740054382a3657079271472f68676c9d8b1833614b140148"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:74",
+      "language": "fr",
+      "text": "Personnes admises à faire une demande74(1)Une demande de prestation d’enfant de cotisant invalide ou une demande de prestation d’orphelin peut être faite, pour le compte d’un enfant de cotisant invalide ou pour celui d’un orphelin, par cet enfant ou par cet orphelin, ou par toute autre personne ou tout autre organisme à qui la prestation serait, si la demande était approuvée, payable selon la présente partie.Début du versement de la prestation(2)Sous réserve de l’article 62, lorsque le paiement d’une prestation d’enfant de cotisant invalide ou d’une prestation d’orphelin est approuvé, relativement à un cotisant, la prestation est payable pour chaque mois à compter :a)dans le cas d’une prestation d’enfant de cotisant invalide, du dernier en date des mois suivants :(i)le mois à compter duquel une pension d’invalidité est payable au cotisant en vertu de la présente loi ou selon un régime provincial de pensions ou à compter duquel une prestation d’invalidité après-retraite lui est payable en vertu de la présente loi,(ii)le mois qui suit celui où l’enfant est né ou est devenu de quelque autre manière l’enfant du cotisant;b)dans le cas d’une prestation d’orphelin, du dernier en date des mois suivants :(i)le mois qui suit celui où le cotisant est décédé,(ii)le mois qui suit celui où l’enfant est né.Toutefois, ce mois ne peut en aucun cas être antérieur au douzième précédant le mois suivant celui où la demande a été reçue.Aucune prestation payable relativement à plus de deux cotisants(3)Lorsqu’une prestation d’enfant de cotisant invalide est devenue payable à un enfant en vertu de la présente loi ou selon un régime provincial de pensions, relativement à un cotisant visé par cette loi ou ce régime, ou lorsqu’une prestation d’orphelin est devenue payable à un orphelin en vertu de la présente loi ou selon un régime provincial de pensions, relativement à un cotisant visé par cette loi ou ce régime, aucune prestation d’enfant de cotisant invalide ni aucune prestation d’orphelin n’est payable à cette personne en vertu de la présente loi relativement à tout autre semblable cotisant, sauf un autre parent de cette personne et cette prestation ne peut en aucun cas être payée à cette personne à l’égard de plus de deux cotisants.Définition de parent(3.1)Pour l’application du paragraphe (3), parent s’entend au sens réciproque de celui de « enfant ».(4)[Abrogé, 1991, ch. 44, art. 18]L.R. (1985), ch. C-8, art. 74; L.R. (1985), ch. 30 (2e suppl.), art. 41; 1991, ch. 44, art. 18; 2018, ch. 12, art. 393",
+      "sha256": "9b3580c1733a1c792a17c44f805ca2f50e9e80b1bc32e8308937127292e1308b"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Payment of a disabled contributor's child's benefit is approved",
+    "clear1 excludes defeat by 62",
+    "The additional typed condition uses the existing BenefitClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Commencement of disabled contributor's child's benefit: subject to s. 62 (named gap), where approved, payable monthly commencing with the later of (i) the month the contributor's disability pension (CPP or provincial) or PRDB commences, and (ii) the month following the month the child was born or became a child of the contributor, but in no case earlier than the 12th month preceding the month following the month in which the application was received (maximum 11 months retroactive; para. (b) orphan's benefit belongs to cpp-survivor-death; prose conditions marked debt).",
+    "formal_gate": "actor & p1 & clear1 & candidate & typed",
+    "scope": "cpp-disability 74(2) (CPP-74-2). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,687 @@
+{
+  "block": "cc-trial-indictment-records",
+  "title": "Trial indictment records",
+  "act": "Criminal Code (C-46)",
+  "scope": "Part XIX §§ 566, 566.1, 567, 567.1, 568, 569, 570, 571 and 572",
+  "statementHash": "stmt-a3aea792",
+  "layer": "second-reading",
+  "layerReason": "docs/rules-blocks.json on upstream/main does not record the drafter's model family (it lists holder richardsondx and a prior second-reading by OpenAI Codex GPT-6 Steward), so per docs/judge-prompt.md this run is filed as second-reading rather than cross-family-judge.",
+  "who": "Independent lawyer agent (Google Gemini Helium Medium)",
+  "modelFamily": "google-gemini",
+  "modelVersion": "Google Gemini Helium Medium",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR point-in-time 2026-07-18, current to 2026-07-21",
+  "sourceDigests": {
+    "enXmlPath": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "enSha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "frXmlPath": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+    "frSha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "rulesJsonPath": "results/cc-trial-indictment-records-rules.json",
+    "rulesJsonSha256": "176dc5095503ddee81f390b68ae593429da698a925f042666b27ad7bcb4c12b2"
+  },
+  "mechanicalChecks": {
+    "checkGolden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "checkCounts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "blockGenerator": "cc-trial-indictment-records: 36 rules {'applicationGate': 14, 'duty': 15, 'permission': 2, 'power': 5}, 17 edges (2 resolved, 15 marked unencoded), 42 definition links, 87 prose conditions, 14 Lean golden assertions; all paired quote, override-words, forms, section and section 571 commencement checks pass",
+    "accounting": "accounting: 36 rules, 0 unaccounted items",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items",
+    "boundary": "not-applicable (no typed formulas)",
+    "properties": "not-applicable (no typed formulas)",
+    "sliceLean": "lake env lean CaLaw/Rules/CcTrialIndictmentRecords.lean exited 0",
+    "sorryNativeDecideGrep": "0 matches in CaLaw/ and Rules/"
+  },
+  "summary": {
+    "rulesJudged": 36,
+    "fieldsJudged": 288,
+    "countsByVerdict": {
+      "ok": 285,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 3
+    },
+    "defectsByFieldAndClass": {
+      "overrides.contestable": 1,
+      "defLinks.contestable": 2
+    },
+    "escalationsCount": 0,
+    "gapCallsCount": 3
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "bilingualPassNote": "English and French XML texts from C-46.xml (point-in-time 2026-07-18, current to 2026-07-21) were read side-by-side for all 9 sections (566, 566.1, 567, 567.1, 568, 569, 570, 571, 572). Judicial resolution of the bilingual wording differences already flagged in the rules remains unchecked (see notChecked: case law).",
+  "gapCalls": [
+    {
+      "what": "Statutory definitions and scope of Code s. 552 and external incorporated Parts XVI, XVIII (transmission provisions), XX, and XXIII",
+      "where": "Criminal Code s. 552; Parts XVI, XVIII, XX, XXIII; ss. 528, 536, 536.1, 561, 561.1, 565(2), 574, 576(1)",
+      "limits": "CC-566-2, CC-566-3, CC-566.1-2, CC-566.1-3, CC-568-JURY, CC-568-INQUIRY, CC-569-1-JURY, CC-569-1-INQUIRY, CC-570-5-528, CC-572-XVI, CC-572-XVIII, CC-572-XX, CC-572-XXIII"
+    },
+    {
+      "what": "Form contents for Forms 4, 21, 35, 36, and 37",
+      "where": "Criminal Code Part XXVIII Forms 4, 21, 35, 36, 37",
+      "limits": "CC-566-2, CC-566.1-2, CC-570-1-DRAW, CC-570-2-DRAW, CC-570-4, CC-570-5-WARRANT"
+    },
+    {
+      "what": "Case law resolving bilingual wording differences reserved by the rules (s. 566.1(1) coordination, s. 567/567.1(1) jointness, s. 567.1(1) 'le choix', s. 570(3)/(4)/(5) conviction/condamnation, s. 571(2) readily available/à sa disposition)",
+      "where": "Canadian appellate jurisprudence",
+      "limits": "CC-566.1-1, CC-567, CC-567.1-1, CC-570-3, CC-570-4, CC-570-5-WARRANT, CC-571-2-VICTIM"
+    }
+  ],
+  "rules": [
+    {
+      "rule": "CC-566-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory rule requiring a written indictment ('shall be on an indictment in writing') is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "The provision binds the trial proceeding/court under Part XIX ('The trial of an accused ... shall be on an indictment in writing')." },
+        "statement": { "verdict": "ok", "reason": "Accurately states that the trial must proceed on a written indictment setting out the offence charged; agrees with FR 'exige un acte d’accusation écrit énonçant l’infraction dont il est accusé'." },
+        "conditions": { "verdict": "ok", "reason": "Captures territorial scope (outside Nunavut per s. 566.1(4)), indictable offence, and the internal carve-out 'other than a trial before a provincial court judge'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric thresholds or dollar amounts appear in s. 566(1)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases appear in s. 566(1); the provincial court judge exclusion is an internal carve-out." },
+        "defLinks": { "verdict": "ok", "reason": "Links both CC-2-IND ('indictment') and CC-2-PROVINCIAL-COURT-JUDGE ('provincial court judge')." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-566-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive wording 'an indictment in Form 4 may be preferred' is correctly classified as permission." },
+        "actor": { "verdict": "ok", "reason": "Passive voice 'may be preferred' is appropriately attributed to the person entitled to prefer the indictment." },
+        "statement": { "verdict": "ok", "reason": "Accurately summarizes preferring a Form 4 indictment for the judge-alone trial; agrees with FR 'un acte d’accusation selon la formule 4 peut être déposé'." },
+        "conditions": { "verdict": "ok", "reason": "Captures outside-Nunavut scope and election under s. 536 or re-election under s. 561 for trial by a judge without a jury." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts; Form 4 is a form reference, not a quantitative threshold." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 566(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND for 'indictment'." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-566-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'Section 574 and subsection 576(1) apply, with such modifications as the circumstances require' is an applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to the court applying Part XIX." },
+        "statement": { "verdict": "ok", "reason": "Preserves both incorporated provisions and 'with modifications required by the circumstances' (FR 'avec les adaptations nécessaires')." },
+        "conditions": { "verdict": "ok", "reason": "Captures outside-Nunavut scope and that the indictment is preferred pursuant to s. 566(2)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words; ss. 574 and 576(1) are outside this slice." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-566.1-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory rule ('must be on an indictment in writing') is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Attributed to the court applying Part XIX." },
+        "statement": { "verdict": "ok", "reason": "Faithfully preserves both EN wording ('other than an indictable offence referred to in section 553 or an offence in respect of which ...') and FR wording ('non mentionné à l’article 553 ou autre qu’une infraction ...') and explicitly reserves outcomes turning on the coordination or request/entitlement wording." },
+        "conditions": { "verdict": "ok", "reason": "Captures Nunavut scope, indictable offence, s. 553 exclusion, and the judge-alone exception with the stated bilingual reservation." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 566.1(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-566.1-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'an indictment in Form 4 may be preferred' is correctly classified as permission." },
+        "actor": { "verdict": "ok", "reason": "Passive voice attributed to the person entitled to prefer the indictment." },
+        "statement": { "verdict": "ok", "reason": "Accurately mirrors EN and FR ('un acte d’accusation établi en la formule 4 peut être déposé')." },
+        "conditions": { "verdict": "ok", "reason": "Captures Nunavut scope, election under s. 536.1 or re-election under s. 561.1, and request for a preliminary inquiry under s. 536.1(3)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-566.1-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'Section 574 and subsection 576(1) apply' is an applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to the court applying Part XIX." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves both sections and the required-modifications clause (FR 'avec les adaptations nécessaires')." },
+        "conditions": { "verdict": "ok", "reason": "Captures Nunavut scope and preferring under s. 566.1(2)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words; external targets outside slice." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-566.1-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Territorial application/displacement clause is correctly classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to the court applying Part XIX." },
+        "statement": { "verdict": "ok", "reason": "Accurately states 'Apply section 566.1 in place of section 566.' (FR 's’applique, contrairement à l’article 566')." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The criminal proceeding is in Nunavut.'" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "contestable", "reason": "The exception edge correctly quotes 'and not section 566' and targets '566', which is encoded in this slice across CC-566-1, CC-566-2, and CC-566-3, yet targetEncoded is false because those rules use subsection anchors rather than a whole-section '566' provision string (unlike CC-567.1-2 -> '567' and CC-569-2 -> '568', which resolve with targetEncoded = true). Anchor: 'This section, and not section 566, applies in respect of criminal proceedings in Nunavut.'", "quote": "This section, and not section 566, applies in respect of criminal proceedings in Nunavut." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-567",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary authority ('may decline to record') is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Names all three statutory actors: 'a justice, provincial court judge or judge'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the power to decline to record an election, re-election or deemed election for provincial court judge or judge without jury." },
+        "conditions": { "verdict": "ok", "reason": "Captures outside-Nunavut scope, the EN 'jointly charged' vs FR single-information bilingual reservation, and non-uniform mode-of-trial elections." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts beyond 'two or more persons' which is stated in conditions[1]." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "Notwithstanding edge accurately quotes 'Despite any other provision of this Part' (FR 'Nonobstant toute autre disposition de la présente partie')." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-JUSTICE, CC-2-PROVINCIAL-COURT-JUDGE, and CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-567.1-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary authority ('may decline to record') is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Names 'a justice of the peace or a judge' (omitting provincial court judge, matching Nunavut text)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the power and explicitly reserves the FR 'le choix' vs EN 'any election, re-election or deemed election' wording difference." },
+        "conditions": { "verdict": "ok", "reason": "Captures Nunavut scope, the EN/FR jointness reservation, and non-uniform mode-of-trial elections." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts beyond 'two or more persons' stated in conditions[1]." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "Notwithstanding edge accurately quotes 'Despite any other provision of this Part'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-JUSTICE and CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-567.1-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Territorial application/displacement clause is correctly classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to the court applying Part XIX." },
+        "statement": { "verdict": "ok", "reason": "Accurately states 'Apply section 567.1 in place of section 567.'" },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The criminal proceeding is in Nunavut.'" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge quotes 'and not section 567' and resolves to CC-567 (targetEncoded = true)." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-568-JURY",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the Attorney General may require' is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Names 'the Attorney General'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the power to require trial by judge and jury; agrees with FR 'peut exiger qu’il soit jugé par un tribunal composé d’un juge et d’un jury'." },
+        "conditions": { "verdict": "ok", "reason": "Captures outside-Nunavut scope, elections/re-elections under ss. 536, 561, or 565(2), and the 'not punishable with imprisonment for five years or less' exception." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule: the 'five years or less' threshold is carried in conditions[2] per docs/rule-shape.md." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "Carries three notwithstanding edges targeting 536, 561, and 565(2), all quoting 'Even if an accused elects under section 536 or re-elects under section 561 or subsection 565(2)'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PROVINCIAL-COURT-JUDGE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-568-JURISDICTION",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Stripping jurisdiction ('has no jurisdiction to try the accused under this Part') is an applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Names 'the judge or provincial court judge, as applicable'." },
+        "statement": { "verdict": "ok", "reason": "States loss of jurisdiction under Part XIX (uses 'The judge' as shorthand while actor specifies both judge and provincial court judge)." },
+        "conditions": { "verdict": "ok", "reason": "Captures outside-Nunavut scope and valid AG jury requirement under s. 568." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge quotes 'has no jurisdiction to try the accused under this Part' targeting external Part XIX jurisdiction." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PROVINCIAL-COURT-JUDGE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-568-INQUIRY",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'a preliminary inquiry must be held' is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Passive phrasing appropriately attributed to 'the court responsible for the preliminary inquiry'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the mandatory preliminary inquiry on a qualifying request under s. 536(4)." },
+        "conditions": { "verdict": "ok", "reason": "Captures all five prerequisites: outside Nunavut, valid AG jury requirement, s. 536(4) request, no prior inquiry, and re-election not made under s. 565(2)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases; both 'unless' exceptions sit in conditions[3] and conditions[4]." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-569-1-JURY",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the Attorney General may require' is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Names 'the Attorney General'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the power to require trial by judge and jury in Nunavut." },
+        "conditions": { "verdict": "ok", "reason": "Captures Nunavut scope, elections/re-elections under ss. 536.1, 561.1, or 565(2), and the 'not punishable with imprisonment for five years or less' exception." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule: 'five years or less' lives in conditions[2]." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "Carries three notwithstanding edges targeting 536.1, 561.1, and 565(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-569-1-JURISDICTION",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'a judge has no jurisdiction to try the accused under this Part' is an applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Names 'the judge in Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states loss of jurisdiction under Part XIX." },
+        "conditions": { "verdict": "ok", "reason": "Captures Nunavut scope and valid AG jury requirement under s. 569(1)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge quotes 'has no jurisdiction to try the accused under this Part'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-569-1-INQUIRY",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'a preliminary inquiry must be held' is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Attributed to 'the court responsible for the preliminary inquiry'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states mandatory preliminary inquiry on a qualifying request under s. 536.1(3)." },
+        "conditions": { "verdict": "ok", "reason": "Captures all five prerequisites: Nunavut, valid AG jury demand, s. 536.1(3) request, no prior inquiry, and re-election not under s. 565(2)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases; both 'unless' exceptions are in conditions[3] and conditions[4]." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-569-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Territorial application/displacement clause is correctly classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to the court applying Part XIX." },
+        "statement": { "verdict": "ok", "reason": "Accurately states 'Apply section 569 in place of section 568.'" },
+        "conditions": { "verdict": "ok", "reason": "Captures 'The criminal proceeding is in Nunavut.'" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge quotes 'and not section 568' and resolves to s. 568 (targetEncoded = true)." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-1-ENDORSE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall endorse the information accordingly' is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the judge or provincial court judge, as applicable'." },
+        "statement": { "verdict": "ok", "reason": "Accurately mirrors EN and FR ('inscrit sur la dénonciation une mention en ce sens')." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX trial and determination of guilt by guilty plea or finding of guilt by the judge or provincial court judge." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-1-DISPOSE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall sentence the accused or otherwise deal with the accused in the manner authorized by law' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the judge or provincial court judge, as applicable'." },
+        "statement": { "verdict": "ok", "reason": "Accurately mirrors EN and FR ('inflige une peine au prévenu ou autrement le traite de la manière autorisée par la loi')." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX trial and determination of guilt by guilty plea or finding of guilt." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-1-DRAW",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall be drawn up' is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Passive voice appropriately attributed to 'the person responsible for drawing up the record'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both Form 35 conviction + certified copy and Form 36 order + certified copy." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX trial, guilt determination, and request by accused, prosecutor, peace officer or any other person." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts; Form 35/36 are form references." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "contestable", "reason": "Links CC-2-PROSECUTOR, CC-2-PO, and CC-2-PERSON, but omits CC-2-PROVINCIAL-COURT-JUDGE even though conditions[1] explicitly names 'The judge or provincial court judge, as applicable' (compare sibling CC-570-1-ENDORSE and CC-570-1-DISPOSE which do link it).", "quote": "determined by a judge or provincial court judge to be guilty of an offence" }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-1-DELIVER",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the certified copy shall be delivered to the person making the request' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Passive voice attributed to 'the person responsible for delivering the certified copy'." },
+        "statement": { "verdict": "ok", "reason": "Accurately mirrors EN and FR ('et la copie certifiée est remise à la personne ayant fait la demande')." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX trial, guilt determination, and qualifying request." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "contestable", "reason": "Links CC-2-PROSECUTOR, CC-2-PO, and CC-2-PERSON, but omits CC-2-PROVINCIAL-COURT-JUDGE even though conditions[1] explicitly names 'The judge or provincial court judge, as applicable' (same as CC-570-1-DRAW).", "quote": "determined by a judge or provincial court judge to be guilty of an offence" }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-2-ACQUIT",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall immediately acquit the accused' is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the judge or provincial court judge, as applicable'." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'immediately' (FR 'immédiatement') and 'in respect of the offence'." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX trial and not-guilty finding without wrongly adding a request gate." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-2-DRAW",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'an order in Form 37 shall be drawn up' is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Passive voice attributed to 'the person responsible for drawing up the order'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states drawing up an acquittal order in Form 37." },
+        "conditions": { "verdict": "ok", "reason": "Correctly omits the request condition, keeping Form 37 preparation automatic on acquittal." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts; Form 37 is a form reference." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms appear in this passive clause's own statement or conditions." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-2-COPY",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'on request, a certified copy shall be drawn up and delivered to the accused' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Passive voice attributed to 'the person responsible for drawing up and delivering the copy'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both drawing up and delivering the certified copy of the Form 37 order to the accused." },
+        "conditions": { "verdict": "ok", "reason": "Correctly adds 'A certified copy is requested.' to the acquittal prerequisites." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms appear in this clause's own statement or conditions." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the provincial court judge shall transmit' is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the provincial court judge'." },
+        "statement": { "verdict": "ok", "reason": "Lists all three items (written charge, memorandum of adjudication, conviction if any), custody directed by AG, and explicitly reserves EN 'conviction' vs FR 'la condamnation'." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX proceeding and election to be tried by a provincial court judge." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-2-AG." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Sufficiency-of-evidence rule is appropriately classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to 'the court applying the evidence rule'." },
+        "statement": { "verdict": "ok", "reason": "Accurately mirrors EN 'sufficient evidence in any legal proceedings' and FR 'une attestation suffisante, dans toutes procédures judiciaires' with the conviction/condamnation reservation." },
+        "conditions": { "verdict": "ok", "reason": "Captures Form 35/36/37 copy, certification/true-copy alternative (by judge, clerk or other proper officer, or provincial court judge), and proof of identity." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-CLERK, CC-2-PROVINCIAL-COURT-JUDGE, and CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-5-WARRANT",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall issue a warrant of committal in Form 21' is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the judge or provincial court judge, as applicable'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states Form 21 warrant issuance and explicitly reserves EN 'convicted' vs FR 'condamné'." },
+        "conditions": { "verdict": "ok", "reason": "Preserves the exclusion 'other than an organization' and the stated bilingual reservation." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts; Form 21 is a form reference." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-ORGANIZATION and CC-2-PROVINCIAL-COURT-JUDGE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-5-528",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'section 528 applies' is correctly classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to the court applying Part XIX." },
+        "statement": { "verdict": "ok", "reason": "Accurately states 'Apply section 528 to the warrant of committal.'" },
+        "conditions": { "verdict": "ok", "reason": "Correctly scopes application to warrants issued under s. 570(5)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override words; s. 528 is outside this slice." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-570-6",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Admissibility rule is appropriately classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to 'the court applying the evidence rule'." },
+        "statement": { "verdict": "ok", "reason": "Accurately mirrors EN and FR ('est admise en preuve dans toute procédure')." },
+        "conditions": { "verdict": "ok", "reason": "Captures both that a court clerk signed the warrant and that the same clerk certified the copy, without wrongly importing s. 570(5)'s issuance conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-CLERK." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-571-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may from time to time adjourn a trial' is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Names 'the judge or provincial court judge, as applicable'." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'from time to time' and 'until it is finally terminated' (FR 'jusqu’à ce qu’il soit définitivement terminé')." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX proceeding and that the trial has not finally terminated." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-571-2-JUSTICE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall consider the interests of justice' is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the judge or provincial court judge, as applicable'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states mandatory consideration of the interests of justice when deciding whether to adjourn." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX proceeding, both judge types, and the July 18, 2026 commencement/transition date (including ongoing proceedings) from 2026, c. 19." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-571-2-VICTIM",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory inclusion of victim's interests ('shall consider ... including the interests of any victim') is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the judge or provincial court judge, as applicable'." },
+        "statement": { "verdict": "ok", "reason": "Accurately reserves EN 'readily available' vs FR 'à sa disposition'." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX proceeding, both judge types, July 18, 2026 commencement/transition date, and the bilingual reservation on availability." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-2-VICTIM." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-572-XVI",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Incorporation-by-reference rule is correctly classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to 'the court applying Part XIX'." },
+        "statement": { "verdict": "ok", "reason": "Preserves Part XVI, compatibility with Part XIX, and 'with modifications required by the circumstances'." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX proceeding and consistency with Part XIX." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "subjectTo edge quotes 'in so far as they are not inconsistent with this Part' targeting Part XIX (external)." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-572-XVIII",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Incorporation-by-reference rule is correctly classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to 'the court applying Part XIX'." },
+        "statement": { "verdict": "ok", "reason": "Limits Part XVIII import to record transmission provisions by a provincial court judge holding a preliminary inquiry." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX proceeding, transmission-of-record scope limitation, and consistency with Part XIX." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "subjectTo edge quotes 'in so far as they are not inconsistent with this Part'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-572-XX",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Incorporation-by-reference rule is correctly classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to 'the court applying Part XIX'." },
+        "statement": { "verdict": "ok", "reason": "Preserves Part XX, compatibility with Part XIX, and required modifications." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX proceeding and consistency with Part XIX." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "subjectTo edge quotes 'in so far as they are not inconsistent with this Part'." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-572-XXIII",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Incorporation-by-reference rule is correctly classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Attributed to 'the court applying Part XIX'." },
+        "statement": { "verdict": "ok", "reason": "Preserves Part XXIII, compatibility with Part XIX, and required modifications." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XIX proceeding and consistency with Part XIX." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule." },
+        "overrides": { "verdict": "ok", "reason": "subjectTo edge quotes 'in so far as they are not inconsistent with this Part'." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-cpp-admin-core-cpp-104p1-2-gate-v1",
+  "provision": "C-8 104.1(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:104.1",
+      "language": "en",
+      "text": "Availability of information within federal institutions104.1(1)Despite any other Act or law, any information obtained by a public officer of the Canada Revenue Agency, the Department of Finance, the Department of Public Works and Government Services or the Department of Citizenship and Immigration for the purpose of the administration of this Act may be made available to a public officer of the Department of Employment and Social Development, the Canada Revenue Agency, the Department of Finance, the Department of Public Works and Government Services, the Department of Citizenship and Immigration or the Office of the Superintendent of Financial Institutions for the purpose of the administration of this Act.Secondary release of information(2)Information obtained under this section shall not be made available to any other person or body unless the information is made available only for the same purpose and on any conditions that the Minister may specify.1997, c. 40, s. 88; 2012, c. 19, s. 294; 2013, c. 40, s. 237",
+      "sha256": "a86f0270d98dad805c218ffb2b23f16b0cb712a2f5dfcc24b9cc83145f347eb5"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:104.1",
+      "language": "fr",
+      "text": "Accès au sein d’institutions fédérales104.1(1)Malgré toute autre loi ou règle de droit, les renseignements obtenus par un fonctionnaire public de l’Agence du revenu du Canada ou de l’un des ministères des Finances, des Travaux publics et des Services gouvernementaux ou de la Citoyenneté et de l’Immigration aux fins de mise en oeuvre de la présente loi peuvent, aux mêmes fins, être rendus accessibles à un fonctionnaire public de l’Agence du revenu du Canada, de l’un des ministères de l’Emploi et du Développement social, des Finances, des Travaux publics et des Services gouvernementaux ou de la Citoyenneté et de l’Immigration ou du Bureau du surintendant des institutions financières.Accès à d’autres personnes(2)Les renseignements obtenus au titre du paragraphe (1) ne peuvent être rendus accessibles à quiconque qu’aux mêmes fins et conformément aux conditions que le ministre peut fixer.1997, ch. 40, art. 88; 2012, ch. 19, art. 294; 2013, ch. 40, art. 237",
+      "sha256": "51d3734f813350c8691b34c99cbc1facfed8ff1a79b9168c8b032db47c1c904f"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The information was obtained under s. 104.1 and would be released to another person or body",
+    "clear1 excludes defeat by release only for the same purpose and on the Minister's conditions"
+  ],
+  "readings": {
+    "encoded_statement": "Secondary release of information: information obtained under s. 104.1 shall not be made available to any other person or body unless the information is made available only for the same purpose and on any conditions that the Minister may specify. The English text refers to information obtained under the section, and the French text expressly identifies subsection (1), the information-sharing authority in this section (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & clear1 & performed",
+    "scope": "cpp-admin-core 104.1(2) (CPP-104p1-2). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

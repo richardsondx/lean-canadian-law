@@ -1,0 +1,38 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-165.1-2-gate-v1",
+  "provision": "E-15 165.1(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:165.1",
+      "language": "en",
+      "text": "Pay telephones165.1(1)Where the consideration for a supply of a telecommunication service is paid by depositing coins in a coin-operated telephone, the tax payable in respect of the supply is equal to(a)zero where the amount deposited for the supply does not exceed $0.25; and(b)in any other case, the total of the amounts computed in accordance with subsections 165(1) and (2), except that where that total is equal to a multiple of $0.05 plus a fraction of $0.05, the fraction(i)if less than $0.025, may be disregarded for the purposes of this Part, and(ii)if equal to or greater than $0.025, shall be deemed, for the purposes of this Part, to be an amount equal to $0.05.Coin-operated devices(2)Where the consideration for a supply of tangible personal property or a service is paid by depositing a single coin in a mechanical coin-operated device that is designed to accept only a single coin of twenty-five cents or less as the total consideration for the supply and the tangible personal property is dispensed from the device or the service is rendered through the operation of the device, the tax payable in respect of the supply is equal to zero.Supply of right to use device(3)For the purpose of subsection (2), a supply of a right to use a device described in that subsection is deemed to be a supply of a service rendered through the operation of the device.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1997, c. 10, s. 160; 2007, c. 18, s. 8",
+      "sha256": "bd34c82620f1a3a22b107f1cfbea5e275058677171e7ac4dcf3d5f17a29c85ce"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:165.1",
+      "language": "fr",
+      "text": "Téléphones payants165.1(1)La taxe payable relativement à la fourniture d’un service de télécommunication dont la contrepartie est payée au moyen de pièces de monnaie insérées dans un téléphone est égal au montant suivant :a)si le montant inséré dans l’appareil est égal ou inférieur à 0,25 $, zéro;b)dans les autres cas, le total des montants calculés en application des paragraphes 165(1) et (2); toutefois, lorsque ce total est égal à la somme d’un multiple de 0,05 $ et d’une fraction de 0,05 $, les règles suivantes s’appliquent dans le cadre de la présente partie :(i)il n’est pas tenu compte des fractions inférieures à 0,025 $,(ii)les fractions égales ou supérieures à 0,025 $ sont réputées égales à 0,05 $.Appareils automatiques(2)La taxe payable relativement à la fourniture d’un bien meuble corporel distribué, ou d’un service rendu, au moyen d’un appareil automatique à fonctionnement mécanique qui est conçu pour n’accepter, comme contrepartie totale de la fourniture, qu’une seule pièce de monnaie de 0,25 $ ou moins est nulle.Fourniture du droit d’utiliser un appareil(3)Pour l’application du paragraphe (2), la fourniture du droit d’utiliser l’appareil visé à ce paragraphe est réputée être la fourniture d’un service rendu au moyen de cet appareil.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1997, ch. 10, art. 160; 2007, ch. 18, art. 8",
+      "sha256": "aa15ca8b86fc2279a3d7c2e1b8462f63ad4c5ebb93e8a631420c8b158024f0e4"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = consideration for TPP or a service paid by depositing a single coin in a mechanical coin-operated device",
+    "p2 = device is designed to accept only a single coin of $0.25 or less as total consideration",
+    "p3 = TPP is dispensed from or service is rendered through operation of the device",
+    "clear1 excludes defeat by 165(1)",
+    "clear2 excludes defeat by 165(2)",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Mechanical single-coin devices (<= $0.25): where consideration for TPP or a service is paid by depositing a single coin in a mechanical coin-operated device designed to accept only a single coin of $0.25 or less and the TPP is dispensed or service rendered through operating the device, tax payable is $0.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & clear2 & candidate & typed",
+    "scope": "eta-charging-place-of-supply 165.1(2) (ETA-165.1-2). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & clear2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

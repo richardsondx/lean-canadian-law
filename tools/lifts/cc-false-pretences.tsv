@@ -1,0 +1,22 @@
+CC-361-2	(c.exaggeratedPraiseOfQuality || c.exaggeratedDepreciationOfQuality) && c.notFraudulentMisrepresentationOfFact
+CC-361-3	(c.exaggeratedPraiseOfQuality || c.exaggeratedDepreciationOfQuality) && c.notFraudulentMisrepresentationOfFact
+CC-362-1A	c.capableOfTheft && (c.directFalsePretence || c.contractByFalsePretence)
+CC-362-1B	c.obtainedCredit && (c.byFalsePretence || c.byFraud)
+CC-362-1C	c.falseWriting && (c.financialCondition || c.means || c.abilityToPay) && (c.concernsActor || c.concernsInterestedParty || c.concernsRepresentedParty) && (c.knowinglyMakes || c.knowinglyCausesMaking) && c.intendsReliance && c.forSelfOrSubject && (c.intendsDelivery || c.intendsPayment || c.intendsLoan || c.intendsCredit || c.intendsReceivableDiscount || c.intendsListedInstrumentTransaction)
+CC-362-1D	c.falseWriting && (c.financialCondition || c.means || c.abilityToPay) && (c.concernsActor || c.concernsInterestedParty || c.concernsRepresentedParty) && c.knowsWritingMade && c.procuredOnFaithOfWriting && c.forSelfOrSubject && (c.delivery || c.payment || c.loan || c.credit || c.receivableDiscount || c.listedInstrumentTransaction)
+CC-362-2A-I	c.committed362a && (c.testamentaryInstrument || (c.valueKnown && decide (c.valueCents > 500000))) && c.indictment
+CC-362-2A-II	c.committed362a && (c.testamentaryInstrument || (c.valueKnown && decide (c.valueCents > 500000))) && c.summary
+CC-362-2B-I	c.committed362a && c.valueKnown && decide (c.valueCents ≤ 500000) && c.indictment
+CC-362-2B-II	c.committed362a && c.valueKnown && decide (c.valueCents ≤ 500000) && c.summary
+CC-362-3A	(c.committed362b || c.committed362c || c.committed362d) && c.indictment
+CC-362-3B	(c.committed362b || c.committed362c || c.committed362d) && c.summary
+CC-362-4	c.proceeding362a && c.evidenceObtainedThingByCheque && c.presentedWithinReasonableTime && (c.dishonouredNoFunds || c.dishonouredInsufficientFunds) && c.courtNotSatisfiedOfReasonableBeliefAtIssue
+CC-362-5	c.within362 && c.drawnOnInstitutionRoutinelyHonouringDepositorBills
+CC-363-A	(c.intentDefraudAnother || c.intentInjureAnother) && (c.causedByFalsePretence || c.inducedByFalsePretence) && c.valuableSecurityInWholeOrPart
+CC-363-B	(c.intentDefraudAnother || c.intentInjureAnother) && (c.causedByFalsePretence || c.inducedByFalsePretence) && c.nameOrSealOnPaperOrParchment && c.purposeEnableLaterUseAsSecurity
+CC-363-I	(c.intentDefraudAnother || c.intentInjureAnother) && (c.causedByFalsePretence || c.inducedByFalsePretence) && (c.act363a || c.act363b) && c.indictment
+CC-363-S	(c.intentDefraudAnother || c.intentInjureAnother) && (c.causedByFalsePretence || c.inducedByFalsePretence) && (c.act363a || c.act363b) && c.summary
+CC-364-1-OFF	(c.obtainedFood || c.obtainedBeverage || c.obtainedAccommodation) && c.businessProvidingItem
+CC-364-1-S	c.committed364sub1
+CC-364-2	c.proceeding364 && (c.obtainedFood || c.obtainedBeverage || c.obtainedAccommodation) && c.businessProvidingItem && c.unpaid && (c.feignedBaggage || c.falseBaggage || c.secretRemovalOrAttempt || c.absconded || c.secretDeparture || c.knowingFalseStatementForCreditOrTime || c.worthlessPaymentInstrument) && c.noContraryEvidence
+CC-364-3	c.within364 && c.drawnOnInstitutionRoutinelyHonouringDepositorBills

@@ -1,0 +1,25 @@
+ETA-333-1	c.ministerAuthorizedOrRequiredToDeliver && (c.partnership || c.union || c.otherBody || c.differentBusinessName)
+ETA-333-2	c.ministerAuthorizedOrRequiredToDeliver && c.carriesOnBusiness && ((c.partnership && c.personalServiceOnPartner) || c.leftWithAdultEmployeeAtBusiness)
+ETA-334-1	(c.firstClassMail || c.equivalentMail) && c.partIXPurpose
+ETA-334-2	(c.partIXPaymentDuty || c.partIXRemittanceDuty)
+ETA-335-1	c.mailProvidedByPartIX && c.craOfficerSwornBeforeAuthorizedPerson && c.knowledgeStated && c.registeredOrCertifiedMail && c.datedAddressedToRecipient && c.postalCertificateOrCopyExhibit && c.trueDocumentCopyExhibit
+ETA-335-2	c.personalServiceProvidedByPartIX && c.craOfficerSwornBeforeAuthorizedPerson && c.knowledgeStated && c.datedPersonalServiceOnRecipient && c.trueDocumentCopyExhibit
+ETA-335-2.1	c.electronicNoticeProvidedByPartIX && c.craOfficerSwornBeforeAuthorizedPerson && c.knowledgeStated && c.datedElectronicSendingToRecipient && c.confirmationCopyExhibit && c.noticeCopyExhibit
+ETA-335-3	c.requiredDocumentPartIX && c.craOfficerSwornBeforeAuthorizedPerson && c.recordsCustodian && c.carefulSearch && c.noDocumentFoundForPerson
+ETA-335-4	c.requiredDocumentPartIX && c.craOfficerSwornBeforeAuthorizedPerson && c.recordsCustodian && c.carefulExamination && c.filingOrMakingDateFound
+ETA-335-5	c.craOfficerSwornBeforeAuthorizedPerson && c.recordsCustodian && (c.annexedDocument || c.annexedTrueCopy || c.annexedPrintout) && c.madeByOrForMinisterDelegateOrPerson
+ETA-335-5.1	c.cbsaOfficerSwornBeforeAuthorizedPerson && c.recordsCustodian && (c.annexedDocument || c.annexedTrueCopy || c.annexedPrintout) && c.madeByOrForSafetyMinisterDelegateOrPerson
+ETA-335-6	(c.craOfficerSwornBeforeAuthorizedPerson || c.cbsaOfficerSwornBeforeAuthorizedPerson) && c.recordsCustodian && c.agencyPracticeKnown && c.recordsShowDatedPartIXAssessmentNoticeSent && c.carefulSearch && c.noTimelyObjectionOrAppealFound
+ETA-335-7	c.affidavitOffered335 && (c.apparentCRAOfficer || c.apparentCBSAOfficer)
+ETA-335-8	c.purportedPartIXExecution && (c.writtenNameMinister || c.writtenNameDeputy || c.writtenNameCommissioner || c.writtenNameAuthorizedOfficer) && c.notChallengedByMinisterOrCrown
+ETA-335-8.1	c.purportedPartIXExecution && (c.writtenNameSafetyMinister || c.writtenNameCBSAPresident || c.writtenNameAuthorizedOfficer) && c.notChallengedBySafetyMinisterOrCrown
+ETA-335-10	c.authorizedOrRequiredPartIXNoticeOrDemand && (c.mailedToRecipient || c.sentElectronicallyToRecipient)
+ETA-335-10.1	c.noBusinessNumberReference && c.readableElectronicPosting && c.secureAccount && c.unrevokedAuthorization && c.immediateAttentionAlertSent && c.mostRecentProvidedAddress
+ETA-335-10.2	c.readableElectronicPosting && c.businessNumberReference && !(c.mailRequestBeforePosting && c.specifiedManner && decide (c.leadDays ≥ 30))
+ETA-335-11	c.ministerSentAssessmentNotice && c.asRequiredPartIX
+ETA-335-12	c.partIXProsecution && c.requiredDocumentProduced && c.purportedlyFiledDeliveredMadeOrSignedForAccused
+ETA-335-12.1	c.ministerPresentsPrintout2781 && (c.admissibilityStage || c.noContraryEvidence)
+ETA-335-13	c.partIXProceeding && c.requiredDocumentProduced && c.purportedlyFiledDeliveredMadeOrSignedForPerson
+ETA-335-14	c.partIXProsecution && c.craOfficerSwornBeforeAuthorizedPerson && c.recordsCustodian && c.recordsShowNonReceiptByReceiverGeneral && (c.requiredTaxRemittance || c.requiredNetTaxRemittance || c.requiredPenaltyRemittance || c.requiredInterestRemittance)
+#test	ETA-335-10.2	true	readableElectronicPosting=true,businessNumberReference=true,mailRequestBeforePosting=true,specifiedManner=true,leadDays=29
+#test	ETA-335-10.2	false	readableElectronicPosting=true,businessNumberReference=true,mailRequestBeforePosting=true,specifiedManner=true,leadDays=30

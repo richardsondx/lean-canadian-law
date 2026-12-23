@@ -1,0 +1,38 @@
+# Eligibility and formula branches only. Amount calculations remain in the rule formulas. Month counts use a shared origin.
+CPP-46-5	c.receivesRetirement && c.receivesSurvivor && c.reduced58sub2 && (c.down46sub3 || c.down46sub3p1 || c.down46sub4) && c.noContraryAgreement
+CPP-57-1-A	c.estateDeathBenefit && c.deathYearKnown && decide (c.deathYearCount < 2019)
+CPP-57-1-B	c.estateDeathBenefit && c.deathYearKnown && decide (c.deathYearCount ≥ 2019)
+CPP-57-1.1	c.calculated57a && c.deathYearKnown && decide (c.deathYearCount ≥ 1998)
+CPP-57-1.2	c.deathYearKnown && decide (c.deathYearCount ≥ 2025) && c.estate44c && c.noRetirementEitherPlan && c.noDisabilityEitherPlan && c.noSurvivor44d
+CPP-57-2-A	c.deathYearKnown && decide (c.deathYearCount < 1987) && c.deathMonthPension && ((c.periodEndedBefore1976 && c.indexRatioApplied) || (c.periodEndedFrom1976 && c.ratioOne))
+CPP-57-2-B	c.deathYearKnown && decide (c.deathYearCount < 1987) && c.noDeathMonthPension && c.modifiedAverage57b
+CPP-57-2-C-i	c.deathYearKnown && decide (c.deathYearCount ≥ 1987) && c.noDeathMonthPension
+CPP-57-2-C-ii	c.deathYearKnown && decide (c.deathYearCount ≥ 1987) && c.deathMonthPension && (c.pensionFrom1974 || (c.pensionBefore1974 && c.uncappedIndex))
+CPP-57-3	((c.deathMonthPension && c.standard51) || (c.noDeathMonthPension && c.deathYear51)) && c.periodKnown && ((decide (c.periodMonths ≤ 36) && decide (c.divisorMonths = 36)) || (decide (c.periodMonths > 36) && decide (c.divisorMonths = c.periodMonths)))
+CPP-58-1-A	c.ageKnown && decide (c.survivorAge < 65) && c.noRetirementEitherPlan && c.yearKnown && decide (c.yearCount < 2019) && c.reductionMonthsCalculated
+CPP-58-1-A.1	c.ageKnown && decide (c.survivorAge < 65) && c.noRetirementEitherPlan && c.yearKnown && decide (c.yearCount ≥ 2019)
+CPP-58-1-B	c.ageKnown && decide (c.survivorAge ≥ 65) && c.noRetirementEitherPlan
+CPP-58-1.1-A	decide (c.yearCount = 1986)
+CPP-58-1.1-B	decide (c.yearCount ≥ 1987)
+CPP-58-2-A	c.cppSurvivor && (c.cppRetirement || c.provincialRetirement) && c.ageKnown && decide (c.survivorAge < 65) && decide (c.retirementStartYearCount ≥ 1998) && (c.postRetirementDisabilityPayable || decide (c.postRetirementDisabilityCents = 0)) && c.adjustedOwnPortions
+CPP-58-2-B	c.cppSurvivor && (c.cppRetirement || c.provincialRetirement) && c.ageKnown && decide (c.survivorAge < 65) && c.retirementStartKnown && decide (c.retirementStartYearCount < 1998)
+CPP-58-2-C	c.cppSurvivor && (c.cppRetirement || c.provincialRetirement) && c.ageKnown && decide (c.survivorAge ≥ 65) && decide (c.birthYearCount ≥ 1933) && decide (c.retirementStartYearCount ≥ 1998)
+CPP-58-2-D	c.cppSurvivor && (c.cppRetirement || c.provincialRetirement) && c.outside58abc && c.adjustedOwnBase
+CPP-58-3	c.event58abcde && c.monthKnown && decide (c.monthCount ≥ c.eventMonthCount) && c.monthYearIndexOverDeathIndex
+CPP-58-3.1	c.event58abcde && c.monthKnown && decide (c.monthCount ≥ c.eventMonthCount)
+CPP-58-3.2-A	c.noDeathMonthPension
+CPP-58-3.2-B	c.deathMonthPension
+CPP-58-3.3	(c.deathMonthPension && c.standard51) || (c.noDeathMonthPension && c.deathYear51)
+CPP-58-3.4	c.event58abcde && c.monthKnown && decide (c.monthCount ≥ c.eventMonthCount)
+CPP-58-3.5-A	c.noDeathMonthPension
+CPP-58-3.5-B	c.deathMonthPension
+CPP-58-3.6	(c.deathMonthPension && c.standard51) || (c.noDeathMonthPension && c.deathYear51)
+CPP-58-4	decide (c.survivorStartYearCount > 1973) && c.deathYearKnown && decide (c.deathYearCount < 1974)
+CPP-58-5	c.calculation58sub2 && c.provincialRetirement
+CPP-58-6	c.cppSurvivor && c.cppDisability && (decide (c.deathYearCount ≥ 1998) || decide (c.deemedDisabledYearCount ≥ 1998)) && c.laterCommencementPension && c.laterAdjustedAverage
+CPP-58-6.1	c.applies58sub6 && c.amountsKnown && decide (c.survivorCents + c.disabilityCents < c.disabilityAloneCents)
+CPP-58-6.2	c.cppSurvivor && c.cppDisability && c.outside58sub6
+CPP-58-7	c.prescribed && c.writtenRequest && c.ministerFindsAdvantage && c.amountsKnown && decide (c.survivorCents + c.disabilityCents ≤ c.aggregateSub6Cents)
+CPP-58-8	c.cppSurvivor && c.provincialDisability && c.noContraryAgreement && (decide (c.deathYearCount ≥ 1998) || decide (c.provincialDisabledYearCount ≥ 1998))
+CPP-58-8.1	c.cppSurvivor && c.provincialDisability && c.noContraryAgreement && c.outside58sub8
+CPP-70.1-9	c.disabilityReinstated && c.priorMonthFloor && c.adjustedAnnually

@@ -1,0 +1,27 @@
+# English evidentiary standard for 672.33(6).
+CC-672.23-1	c.reasonableGroundsUnfit && c.beforeVerdict
+CC-672.23-2	c.accusedApplies67223 || c.prosecutorApplies67223
+CC-672.24-1	c.reasonableGroundsUnfit && c.unrepresented
+CC-672.24-2	c.assigned67224 && c.noProvincialAid
+CC-672.24-3-APPLICATION	c.feeDisagreement || c.disbursementDisagreement
+CC-672.24-3-TAXATION	(c.feeDisagreement || c.disbursementDisagreement) && (c.agAppliesRegistrar || c.counselAppliesRegistrar)
+CC-672.25-1	(c.indictable || c.summary) && c.prosecutorNotElected
+CC-672.25-2-a	c.inquiryBeforeCrownClose && (c.noPostponement || c.endsByCallToAnswer)
+CC-672.25-2-b	c.trialBeforeCrownClose && (c.noPostponement || c.endsByDefenceOpening || (c.accusedMovesLater && c.courtDirectsLater))
+CC-672.26-a	c.judgeAndJury && c.directedBeforeJuryCharge && (c.fitnessOathOnly || c.consentsBeforeIndictmentOath)
+CC-672.26-b	c.judgeAndJury && c.directedAfterJuryCharge
+CC-672.27	c.nonJuryTrial || c.preliminaryInquiryIssue || c.otherCourtStageIssue
+CC-672.28	c.fitVerdict
+CC-672.29	c.fitVerdict && c.inCustodyAtVerdict && c.reasonableGroundsUnfitIfReleased
+CC-672.3	c.postponed67225sub2 && (c.dischargedBeforeIssue || c.acquittedBeforeIssue)
+CC-672.31	c.unfitVerdict
+CC-672.32-1	c.unfitVerdict && c.laterFit
+CC-672.32-2	c.partyAssertsLaterFitness
+CC-672.33-1	c.unfitVerdict
+CC-672.33-1.1	(c.prosecutorApplies || c.accusedApplies) && c.courtFindsExtensionNecessaryForJustice
+CC-672.33-2	c.accusedApplies && c.applicationMaterialsCastDoubtPrimaFacie
+CC-672.33-3	c.inquiry67233
+CC-672.33-4-a	c.inquiry67233
+CC-672.33-4-b	c.inquiry67233
+CC-672.33-5	c.inquiry67233 && c.courtFindsProceduresRequiredForJustice
+CC-672.33-6	c.inquiry67233Complete && c.courtSatisfiedInsufficientEvidence

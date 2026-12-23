@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-36-1-gate-v1",
+  "provision": "E-5.6 36(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:36",
+      "language": "en",
+      "text": "Labour disputes36(1)Subject to the regulations, if a claimant loses an employment, or is unable to resume an employment, because of a work stoppage attributable to a labour dispute at the factory, workshop or other premises at which the claimant was employed, the claimant is not entitled to receive benefits until the earlier of(a)the end of the work stoppage, and(b)the day on which the claimant becomes regularly engaged elsewhere in insurable employment.Regulations(2)The Commission may, with the approval of the Governor in Council, make regulations for determining the number of days of disentitlement in a week of a claimant who loses a part-time employment or is unable to resume a part-time employment because of the reason mentioned in subsection (1).Suspension of disentitlement(3)A disentitlement under this section is suspended during any period for which the claimant(a)establishes that the claimant is otherwise entitled to special benefits or benefits by virtue of section 25; and(b)establishes, in such manner as the Commission may direct, that before the work stoppage, the claimant had anticipated being absent from their employment because of any reason entitling them to those benefits and had begun making arrangements in relation to the absence.Non-application(4)This section does not apply if a claimant proves that the claimant is not participating in, financing or directly interested in the labour dispute that caused the stoppage of work.Separate branches of work(5)If separate branches of work that are commonly carried on as separate businesses in separate premises are carried on in separate departments on the same premises, each department is, for the purpose of this section, a separate factory or workshop.",
+      "sha256": "a0e3afdecf39df40744d92db9560fd18627f0c95cd966c2a0091e8e13aea72ec"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:36",
+      "language": "fr",
+      "text": "Conflits collectifs36(1)Sous réserve des règlements, le prestataire qui a perdu un emploi ou qui ne peut reprendre un emploi en raison d’un arrêt de travail dû à un conflit collectif à l’usine, à l’atelier ou en tout autre local où il exerçait un emploi n’est pas admissible au bénéfice des prestations avant :a)soit la fin de l’arrêt de travail;b)soit, s’il est antérieur, le jour où il a commencé à exercer ailleurs d’une façon régulière un emploi assurable.Règlements(2)La Commission peut, avec l’agrément du gouverneur en conseil, prendre des règlements précisant le nombre de jours d’inadmissibilité dans une semaine dans le cas du prestataire qui a perdu un emploi à temps partiel ou qui ne peut reprendre un emploi à temps partiel pour la raison mentionnée au paragraphe (1).Suspension de l’inadmissibilité(3)L’inadmissibilité prévue au présent article est suspendue pendant la période pour laquelle le prestataire établit avoir autrement droit à des prestations spéciales ou à des prestations en raison de l’article 25 à condition qu’il prouve, de la manière que la Commission peut ordonner, que l’absence de son emploi était prévue et que des démarches à cet effet avaient été effectuées avant l’arrêt de travail.Non-application(4)Le présent article ne s’applique pas si le prestataire prouve qu’il ne participe pas au conflit collectif qui a causé l’arrêt de travail, qu’il ne le finance pas et qu’il n’y est pas directement intéressé.Activités distinctes(5)Lorsque des branches d’activités distinctes, qui sont ordinairement exercées en tant qu’entreprises distinctes dans des locaux distincts, sont exercées dans des services différents situés dans les mêmes locaux, chaque service est réputé, pour l’application du présent article, être une usine ou un atelier distincts.",
+      "sha256": "4844267dbeee721ef2164b8c11428de304d2d263ce4b77a48002eccd98e2ab53"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a claimant affected by a labour dispute work stoppage. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Subject to the regulations",
+    "p2 = Claimant lost or cannot resume employment due to a workplace labour-dispute work stoppage",
+    "clear1 excludes defeat by the regulations",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Labour dispute disentitlement: subject to the regulations (named gap), a claimant who loses or cannot resume employment due to a work stoppage attributable to a labour dispute at their workplace is not entitled to benefits until the earlier of (a) the end of the work stoppage and (b) becoming regularly engaged elsewhere in insurable employment. Exceptions in s. 36(2)-(5) are named gaps (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & clear1 & performed & typed",
+    "scope": "ei-regular-benefits 36(1) (EIA-36-1). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

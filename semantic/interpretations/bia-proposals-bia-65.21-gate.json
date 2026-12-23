@@ -1,0 +1,41 @@
+{
+  "interpretation_bundle_id": "interp-bia-proposals-bia-65.21-gate-v1",
+  "provision": "B-3 65.21",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:65.21",
+      "language": "en",
+      "text": "Lease disclaimer or resiliation if lessee is a bankrupt65.21If, in respect of a proposal concerning a bankrupt person who is a commercial lessee under a lease of real property or an immovable, the lessee’s lease has been surrendered, disclaimed or resiliated in the bankruptcy proceedings, subsections 65.2(3) to (7) apply in the same manner and to the same extent as if the person was not a bankrupt but was an insolvent person in respect of which a disclaimer or resiliation referred to in those subsections applies.1997, c. 12, s. 43; 2004, c. 25, s. 38",
+      "sha256": "599285b1a1977249e44be95cb206df95bbb855068ee37607dc670a2c3bb8555d"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:65.21",
+      "language": "fr",
+      "text": "Résiliation dans le cadre de la faillite65.21Si, dans le cadre de la proposition visant un failli qui est un locataire commercial en vertu d’un bail portant sur un immeuble ou un bien réel, le bail est abandonné ou résilié pendant les procédures de faillite, les paragraphes 65.2(3) à (7) s’appliquent comme si la personne n’était pas un failli mais une personne insolvable visée par une résiliation régie par ces paragraphes.1997, ch. 12, art. 43; 2004, ch. 25, art. 38",
+      "sha256": "93a59868491e7b4b453fe2e4fe4264e9151a977be2974bbaa9512d3412617353"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The proposal concerns a bankrupt commercial lessee",
+    "p2 = The lease was surrendered, disclaimed or resiliated in the bankruptcy",
+    "clear1 excludes defeat by 65.2(3)",
+    "clear2 excludes defeat by 65.2(4)(a)",
+    "clear3 excludes defeat by 65.2(4)(b)",
+    "clear4 excludes defeat by 65.2(4)(c)",
+    "clear5 excludes defeat by 65.2(5)",
+    "clear6 excludes defeat by 65.2(6)",
+    "clear7 excludes defeat by 65.2(7)"
+  ],
+  "readings": {
+    "encoded_statement": "Where, in a proposal by a bankrupt commercial lessee of real property or an immovable, the lease was surrendered, disclaimed or resiliated in the bankruptcy, 65.2(3) to (7) apply as if the person were an insolvent person who had disclaimed or resiliated under those provisions.",
+    "formal_gate": "actor & p1 & p2 & clear1 & clear2 & clear3 & clear4 & clear5 & clear6 & clear7 & candidate",
+    "scope": "bia-proposals 65.21 (BIA-65.21). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & clear2 & clear3 & clear4 & clear5 & clear6 & clear7 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

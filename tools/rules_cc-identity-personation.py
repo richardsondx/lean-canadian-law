@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Drafter: OpenAI Codex GPT-6 (condition lift only)
+# Reader: OpenAI Codex GPT-6 (same-family second reading of the lift)
 """Checker and renderer for Criminal Code ss. 402.1, 402.2, 403 and 405.
 
 Drafting family: OpenAI Codex (GPT-6 Luna).
@@ -14,8 +16,8 @@ intent concepts (fraudulently, intent, advantage, property, disadvantage,
 arrest/prosecution, justice), indictable-offence classification, lawful
 authority or excuse, and the listed instruments/officials are external,
 plain-language, or case-law-dependent and remain named prose debt. s. 404 is
-repealed and has no operative rule. Prose conditions remain debt under Design
-Plan v2; there are no typed formulas.
+repealed and has no operative rule. Typed gates model the English conditions. The bilingual
+reservations remain open. There are no typed formulas.
 """
 from collections import Counter
 import hashlib
@@ -122,13 +124,86 @@ def labels(el):
 def lean_str(s): return '"'+s.replace('\\','\\\\').replace('"','\\"')+'"'
 def ident(s): return "rule_"+s.replace("-","_").replace(".","_dot_")
 
+GATES = {
+    "402.1-IDENTITY-INFORMATION": "infoScope",
+    "402.2-1": "theft", "402.2-2": "trafficking", "402.2-3": "offenceScope",
+    "402.2-4": "venue", "402.2-5-A": "theftOrTrafficking", "402.2-5-B": "theftOrTrafficking",
+    "403-1-A": "advantage", "403-1-B": "property", "403-1-C": "disadvantage",
+    "403-1-D": "justice", "403-2-PERSONATING": "personationScope",
+    "403-3-A": "personationOffence", "403-3-B": "personationOffence",
+    "405": "falseAcknowledgment", "405-A": "falseAcknowledgment", "405-B": "falseAcknowledgment",
+}
+
+CHECKS = """
+def matchesCase (r : Rule) (c : IdentityCase) : Bool :=
+  r.identityCond.any (IdentityCond.eval c)
+
+theorem all_conditions_typed : rules.all (fun r => r.identityCond.isSome) = true := by decide
+
+-- Definition queries use the target offence being interpreted:
+-- theft and trafficking refer to 402.2(1)/(2), personation to 403(1).
+example : matchesCase rule_CC_402_dot_1_IDENTITY_INFORMATION
+    { definitionUse := .personation } = true := by decide
+example : matchesCase rule_CC_402_dot_1_IDENTITY_INFORMATION {} = false := by decide
+example : matchesCase rule_CC_402_dot_2_3 { definitionUse := .theft } = true := by decide
+example : matchesCase rule_CC_402_dot_2_3 { definitionUse := .personation } = false := by decide
+example : matchesCase rule_CC_403_2_PERSONATING { definitionUse := .personation } = true := by decide
+example : matchesCase rule_CC_403_2_PERSONATING { definitionUse := .trafficking } = false := by decide
+
+private def sale : IdentityCase :=
+  { anotherPersonsInfo := true, commonlyUsedToIdentifyOrPurportAloneOrCombined := true,
+    transfers := [.offerForSale], recklessAsToUseForOffence := true, codeSection := some "380" }
+
+example : matchesCase rule_CC_402_dot_2_2 sale = true := by decide
+example : matchesCase rule_CC_402_dot_2_2 { sale with codeSection := some "380.1" } = false := by decide
+example : matchesCase rule_CC_402_dot_2_2 { sale with transfers := [], possessed := true } = false := by decide
+example : matchesCase rule_CC_402_dot_2_5_B
+    { sale with transfers := [], possessed := true, possessionPurposes := [.sell] } = true := by decide
+example : matchesCase rule_CC_402_dot_2_1
+    { sale with obtained := true, intendsUseForOffence := true, codeSection := none, indictable := true, deceitElement := true } = true := by decide
+example : matchesCase rule_CC_402_dot_2_1 { sale with obtained := true } = false := by decide
+
+private def venue : IdentityCase :=
+  { chargedUnder := .theft, courtCompetent := true, arrestedHere := true,
+    allegedOutsideCommencingProvince := some true }
+
+example : matchesCase rule_CC_402_dot_2_4 venue = false := by decide
+example : matchesCase rule_CC_402_dot_2_4 { venue with provincialAGConsent := true } = true := by decide
+example : matchesCase rule_CC_402_dot_2_4
+    { venue with allegedOutsideCommencingProvince := some false } = true := by decide
+
+private def pretense : IdentityCase :=
+  { fraudulent := true, pretendsToBeAnother := true, intents := [.advantageOther, .avoidArrest] }
+
+example : matchesCase rule_CC_403_1_A pretense = true := by decide
+example : matchesCase rule_CC_403_1_B pretense = false := by decide
+example : matchesCase rule_CC_403_1_C { pretense with intents := [.disadvantageOther] } = true := by decide
+example : matchesCase rule_CC_403_1_D pretense = true := by decide
+example : matchesCase rule_CC_403_3_A { pretense with fraudulent := false } = false := by decide
+example : matchesCase rule_CC_403_3_B
+    { sale with fraudulent := true, usesInfoAsOwn := true, intents := [.propertyInterest] } = true := by decide
+
+private def acknowledgment : IdentityCase :=
+  { acknowledged := some .recognizance, inAnothersName := true,
+    beforeOtherAuthorizedRecipient := true, lawfulAuthority := some false, lawfulExcuse := some false }
+
+example : matchesCase rule_CC_405 acknowledgment = true := by decide
+example : matchesCase rule_CC_405_A { acknowledgment with lawfulExcuse := some true } = false := by decide
+example : matchesCase rule_CC_405_B { acknowledgment with lawfulAuthority := none } = false := by decide
+"""
+
 def render():
+    if {"CC-" + k for k in GATES} != {r["id"] for r in DATA if r["conditions"]}:
+        raise ValueError("identity gate coverage mismatch")
+    for r in DATA:
+        r["identityCond"] = GATES[r["id"][3:]]
+
     lines=[f"-- Generated by tools/rules_{BLOCK}.py. Do not edit by hand.",f"-- Claim #{CLAIM}, statement hash {STATEMENT_HASH}.","-- Criminal Code Part X: ss. 402.1, 402.2, 403, 405; s. 404 repeal history.",*IMPORTS,"","set_option maxRecDepth 16384","",f"namespace CaLaw.Rules.{MODULE}","open CaLaw.Rules",""]
     for r in DATA:
-        lines += [f"def {ident(r['id'])} : Rule :=",f"  {{ id := {lean_str(r['id'])},",f"    provision := {lean_str(r['provision'])},",f"    sectionLabel := {lean_str(r['section'])},",f"    kind := .{r['kind']},",f"    actor := {lean_str(r['actor'])},",f"    statement := {lean_str(r['statement'])},",f"    conditions := [{', '.join(map(lean_str,r['conditions']))}],",f"    overrides := [],",f"    quote := {lean_str(r['quote'])},",f"    amounts := [{', '.join(f'({lean_str(a)}, ⟨{n}, {d}⟩)' for a,n,d in r['amounts'])}],",f"    defLinks := [{', '.join(map(lean_str,r['defLinks']))}] }}",""]
+        lines += [f"def {ident(r['id'])} : Rule :=",f"  {{ id := {lean_str(r['id'])},",f"    provision := {lean_str(r['provision'])},",f"    sectionLabel := {lean_str(r['section'])},",f"    kind := .{r['kind']},",f"    actor := {lean_str(r['actor'])},",f"    statement := {lean_str(r['statement'])},",f"    conditions := [{', '.join(map(lean_str,r['conditions']))}],",f"    overrides := [],",f"    quote := {lean_str(r['quote'])},",f"    amounts := [{', '.join(f'({lean_str(a)}, ⟨{n}, {d}⟩)' for a,n,d in r['amounts'])}],",f"    defLinks := [{', '.join(map(lean_str,r['defLinks']))}],",f"    identityCond := some .{r['identityCond']} }}",""]
     lines += [f"def definitionIds : List String := [{', '.join(DEFS.values())}]",f"def sectionLabels : List String := [{', '.join(map(lean_str,SCOPE))}]",f"def rules : List Rule := [{', '.join(ident(r['id']) for r in DATA)}]","","theorem ids_unique : idsUnique rules = true := by decide","theorem sections_exist : sectionsExist sectionLabels rules = true := by decide","theorem provisions_match_sections : provisionsMatchSections rules = true := by decide","theorem quotes_present : quotesPresent rules = true := by decide","theorem overrides_resolve : overridesResolve rules = true := by decide","theorem def_links_resolve : defLinksResolve definitionIds rules = true := by decide",""]
     lines += [f"theorem golden_{ident(c['id'])} : (rules.map Rule.id).contains {lean_str(c['rules'][0])} = true := by decide" for c in GOLDEN]
-    lines += ["",f"end CaLaw.Rules.{MODULE}",""]
+    lines += [CHECKS,f"end CaLaw.Rules.{MODULE}",""]
     (ROOT/"CaLaw"/"Rules"/f"{MODULE}.lean").write_text("\n".join(lines))
 
 def main():

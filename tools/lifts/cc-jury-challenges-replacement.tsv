@@ -1,0 +1,35 @@
+CC-638-1	c.groundName || c.groundBias || c.groundConviction || c.groundCitizenship || c.groundPhysical || c.groundLanguage
+CC-638-1-a-PANEL-NAME	c.nameAbsent
+CC-638-1-a-MISNOMER	(c.misnomer || c.misdescription) && c.sufficientDesignation
+CC-638-1-b-IMPARTIALITY	c.notImpartial
+CC-638-1-c-CONVICTION	c.convicted && c.imprisonment && decide (c.termYears ≥ 2) && c.noPardon && c.noSuspension
+CC-638-1-d-CITIZENSHIP	c.notCitizen
+CC-638-1-e-PHYSICAL-ABILITY	c.physicallyUnable && c.support627Considered
+CC-638-1-f-LANGUAGE	c.order530 && (c.lacksAccusedLanguage || c.lacksBestTestimonyLanguage || c.lacksRequiredBilingualism)
+CC-638-2	c.challengeForCause && c.outside638
+CC-639-1	c.challenge638
+CC-639-3	c.challengeMade
+CC-640-1	c.challenge638
+CC-640-2	c.challenge638 && c.pending && (c.accusedApplies || c.prosecutorApplies || c.judgeInitiative) && c.necessaryForImpartiality
+CC-641-1	c.incompleteJuryOrAlternates && c.cardsExhausted && c.standBy
+CC-641-1-SWEAR	c.incompleteJuryOrAlternates && c.cardsExhausted && c.standBy && c.recalled && c.notExcused && c.neitherChallenges
+CC-641-2	c.unsworn && c.othersAvailable
+CC-641-2-PRIORITY	c.othersAvailableBeforeOath && c.prosecutorCardProcess
+CC-642-1	c.partXXComplied && c.insufficientJurorsOrAlternates && c.prosecutorRequests
+CC-642-2	c.summoned642 && c.oralNecessary
+CC-642-3	c.summoned642
+CC-642.1-1	c.meritsEvidenceBegins
+CC-642.1-1-SUBSTITUTE	c.meritsEvidenceBegins && c.incompleteJury
+CC-642.1-2	c.alternate && c.notNeeded
+CC-643-1	c.swornPartXX && c.presentAtMeritsStart
+CC-643-1.1	c.jurorSworn
+CC-643-1.1-RETURN	c.jurorSworn && (c.excused || c.verdictGiven || c.juryDischarged) && c.returnOccasion && c.juryIssueRemains
+CC-643-2	(c.triedOtherIssue || c.drawnOtherIssue) && c.proposedReuse
+CC-643-2-RECONSTITUTE	(c.triedOtherIssue || c.drawnOtherIssue) && c.proposedReuse && (c.prosecutorObjects || c.accusedObjects || c.courtExcuses)
+CC-643-2-RECONSTITUTE-SWEAR	(c.triedOtherIssue || c.drawnOtherIssue) && c.proposedReuse && (c.prosecutorObjects || c.accusedObjects || c.courtExcuses) && c.replacementCardsDrawn
+CC-644-1	c.duringTrial && c.judgeSatisfiedShouldStop && (c.illness || c.otherReasonableCause)
+CC-644-1.1	c.cannotContinue && (c.illness || c.otherReasonableCause) && c.beforeEvidence
+CC-644-2	c.duringTrial && (c.jurorDeath || c.dischargeSub1) && c.noContraryDirection && decide (c.jurorCount ≥ 10)
+CC-644-2-CONTINUE	c.duringTrial && (c.jurorDeath || c.dischargeSub1) && c.noContraryDirection && decide (c.jurorCount ≥ 10)
+CC-644-2-VERDICT	c.duringTrial && (c.jurorDeath || c.dischargeSub1) && c.noContraryDirection && decide (c.jurorCount ≥ 10)
+CC-644-3	c.duringTrial && c.reduced && c.countKnown && decide (c.jurorCount < 10) && c.partiesConsent

@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-bia-proposals-bia-66.4-2-b-gate-v1",
+  "provision": "B-3 66.4(2)(b)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:66.4",
+      "language": "en",
+      "text": "Act to apply66.4(1)All the provisions of this Act, except Division I of this Part, in so far as they are applicable, apply, with such modifications as the circumstances require, to consumer proposals.Where consumer debtor is bankrupt(2)Where a consumer proposal is made by a consumer debtor who is a bankrupt,(a)the consumer proposal must be approved by the inspectors, if any, before any further action is taken thereon;(b)the consumer debtor must have obtained the assistance of a trustee who shall act as administrator of the proposal in the preparation and execution thereof;(c)the time with respect to which the claims of creditors shall be determined is the time at which the consumer debtor became bankrupt; and(d)the approval or deemed approval by the court of the consumer proposal operates to annul the bankruptcy and to revest in the consumer debtor, or in such other person as the court may approve, all the right, title and interest of the trustee in the property of the consumer debtor, unless the terms of the consumer proposal otherwise provide.1992, c. 27, s. 32; 1997, c. 12, s. 58",
+      "sha256": "2fbcbbd7adef28e48e69df13d420b6a3f1a91a69c477904ddb1c937d8998937a"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:66.4",
+      "language": "fr",
+      "text": "Application de la présente loi66.4(1)Toutes les dispositions de la présente loi, sauf la section I de la présente partie, dans la mesure où elles sont applicables, s’appliquent, compte tenu des adaptations de circonstance, aux propositions de consommateur.Application de la présente loi(2)Dans le cas d’une proposition de consommateur faite par un failli :a)la proposition doit être approuvée par les inspecteurs, le cas échéant, avant que toute autre mesure ne soit prise à son égard;b)le débiteur consommateur doit avoir obtenu les services d’un syndic pour agir comme administrateur dans le cadre de la préparation et de l’exécution de la proposition;c)le moment par rapport auquel les réclamations des créanciers sont déterminées est celui où le débiteur consommateur est devenu un failli;d)l’approbation — effective ou présumée — de la proposition par le tribunal a pour effet d’annuler la faillite et de réattribuer au débiteur consommateur, ou à toute autre personne que le tribunal peut approuver, le droit, le titre et l’intérêt complets du syndic aux biens du débiteur, à moins que les conditions de la proposition ne soient à l’effet contraire.1992, ch. 27, art. 32; 1997, ch. 12, art. 58",
+      "sha256": "106b6037718032bb58af4676aae5ae39d556896fc49f48e51767301ade04769c"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a consumer debtor. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The consumer debtor is a bankrupt",
+    "The additional typed condition uses the existing InsolvencyMatter evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "A bankrupt consumer debtor must have obtained the assistance of a trustee, who acts as administrator of the proposal in its preparation and execution.",
+    "formal_gate": "actor & p1 & omitted & typed",
+    "scope": "bia-proposals 66.4(2)(b) (BIA-66.4-2-b). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

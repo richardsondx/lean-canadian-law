@@ -1,0 +1,43 @@
+# Use elapsed calendar days after the named triggering event. A known filing interval of zero denotes action on that day. Day counts do not decide independent extensions or service disputes.
+AOA-301-1	(c.periodNetTaxAssessment || c.periodOtherPayableAssessment || c.periodPaidRebateAssessment) && (c.listedInstitution149 || (c.nonCharity && c.thresholdsKnown && decide (c.currentCents > 600000000) && decide (c.previousCents > 600000000)))
+AOA-301-1.1	c.assessed && c.objects && c.filedAfterNotice && c.fromNoticeIntervalKnown && decide (c.fromNoticeDays ≤ 90) && c.filedWithMinister && c.prescribedFormAndManner && c.reasonsAndRelevantFacts
+AOA-301-1.2	c.objects && c.specifiedForAssessment
+AOA-301-1.21	c.financialInstitution && c.outside301sub1p2 && c.objects && c.relatesTo14102
+AOA-301-1.3	(c.within301sub1p2 || c.within301sub1p21) && c.noticeFiled && c.issueDescribed && (c.omitsB || c.omitsC) && (c.requestStage || (c.writtenSubmissionToMinisterAfterRequest && c.fromRequestIntervalKnown && decide (c.fromRequestDays ≤ 60)))
+AOA-301-1.4	(c.within301sub1p2 || c.within301sub1p21) && c.earlierObjection && c.resultingAssessment301 && c.issueCompliant && c.reliefLimitedToNotice
+AOA-301-1.5	c.earlierObjection && c.resultingAssessment301 && c.issueInNewAssessment && c.issueAbsentFromEarlier
+AOA-301-1.6	c.writtenObjectionWaiverForIssue
+AOA-301-3	c.ministerReceivesObjection
+AOA-301-4	c.directTaxCourtAppealDesired && c.asksNoReconsiderationInObjection
+AOA-301-5	(c.reconsidered301sub3 || c.confirmed301sub4)
+AOA-302	c.noticeFiled && (c.reassessmentNotice || c.additionalAssessmentNotice) && c.matterInObjection && c.actedAfterNotice && c.fromNoticeIntervalKnown && decide (c.fromNoticeDays ≤ 90)
+AOA-303-1	(c.objectionDeadlineMissed || c.request274DeadlineMissed)
+AOA-303-2	c.application303sub1
+AOA-303-3	c.application303sub1
+AOA-303-5	c.application303sub1 && c.ministerReceived
+AOA-303-6	c.application303sub1 && c.granted
+AOA-303-7	c.considering303
+AOA-304-1	c.application303sub1 && (c.refused || (c.served && c.fromServiceIntervalKnown && decide (c.fromServiceDays ≥ 90) && c.noDecisionNotification)) && (c.decisionNotMailed || (c.decisionMailed && c.fromMailingIntervalKnown && decide (c.fromMailingDays ≤ 30)))
+AOA-304-2	c.application304sub1
+AOA-304-3	c.application304 && c.taxCourtReceived
+AOA-304-4	c.application304sub1
+AOA-304-5	c.taxCourtConsidering304
+AOA-305-1	c.appeal306DeadlineMissed
+AOA-305-2	c.application305sub1
+AOA-305-3	c.application305sub1
+AOA-305-4	c.application305 && c.taxCourtReceived
+AOA-305-5	c.taxCourtConsideringExtension305
+AOA-306	c.subdivisionDObjectionFiled && (c.confirmed || c.reassessed || (c.fromObjectionIntervalKnown && decide (c.fromObjectionDays ≥ 180) && c.noDispositionNotification)) && (c.noConfirmationOrReassessmentNotice || (c.noticeSent && c.fromNoticeIntervalKnown && decide (c.fromNoticeDays ≤ 90)))
+AOA-306.1-1	(c.within301sub1p2 || c.within301sub1p21) && c.noticeFiled && ((c.issueCompliant && c.reliefLimitedToNotice) || (c.newIssue301sub1p5 && c.noNoticeRequired))
+AOA-306.1-2	(c.writtenObjectionWaiverForIssue || c.writtenAppealWaiverForIssue)
+AOA-308-1	c.taxCourtAppeal && c.under183001
+AOA-310-1	c.ministerAgreesInWriting && c.personAgreesInWriting && c.partIXQuestion && (c.assessment || c.proposedAssessment) && c.taxCourtDetermination
+AOA-310-2	c.taxCourtProceedings310 && c.personAgreesInWriting
+AOA-311-1	c.ministerFindsCommonQuestion && (c.sameTransactionOrOccurrence || c.sameSeries) && decide (c.assessedOrProposedPersonCount ≥ 2)
+AOA-311-2	c.application311sub1
+AOA-311-3	c.courtSatisfiedAssessmentImpact && decide (c.affectedServedAndNamedCount ≥ 2)
+AOA-311-4	c.questionIn311Application && c.determinedByTaxCourt
+AOA-311-5	c.questionIn311Application && c.determinedByTaxCourt && (c.appellantMinister || (c.served && c.named311sub3))
+AOA-311-7	c.application311 && c.servedUnderSub2
+#test	AOA-301-1.1	true	assessed=true,objects=true,filedAfterNotice=true,filedWithMinister=true,prescribedFormAndManner=true,reasonsAndRelevantFacts=true,fromNoticeIntervalKnown=true,fromNoticeDays=90
+#test	AOA-301-1.1	false	assessed=true,objects=true,filedAfterNotice=true,filedWithMinister=true,prescribedFormAndManner=true,reasonsAndRelevantFacts=true,fromNoticeIntervalKnown=true,fromNoticeDays=91

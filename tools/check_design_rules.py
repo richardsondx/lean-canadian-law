@@ -212,6 +212,9 @@ except Exception:
     pass
 for bid in lifted_ids:
     gen = os.path.join(ROOT, "tools", f"rules_{bid}.py")
+    # Block-local sidecars are generated separately from the prose records.
+    if os.path.isfile(os.path.join(ROOT, "tools", "lifts", f"{bid}.tsv")):
+        gen = os.path.join(ROOT, "tools", "build_lifts.py")
     if not os.path.exists(gen):
         m = re.search(r"tools/rules_\w+\.py", notes_by_id.get(bid, ""))
         gen = os.path.join(ROOT, m.group(0)) if m else None

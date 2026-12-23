@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-bia-claims-priorities-bia-137-1-gate-v1",
+  "provision": "B-3 137(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:137",
+      "language": "en",
+      "text": "Postponement of claims — creditor not at arm’s length137(1)A creditor who, at any time before the bankruptcy of a debtor, entered into a transaction with the debtor and who was not at arm’s length with the debtor at that time is not entitled to claim a dividend in respect of a claim arising out of that transaction until all claims of the other creditors have been satisfied, unless the transaction was in the opinion of the trustee or of the court a proper transaction.(2)[Repealed, 2007, c. 36, s. 47]R.S., 1985, c. B-3, s. 137; 2000, c. 12, s. 15; 2005, c. 47, s. 89; 2007, c. 36, s. 47",
+      "sha256": "cd4fbcd455a2ca6bdaca7a163ee65981ed316f3c1b0e6b3da7f855d1383af109"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:137",
+      "language": "fr",
+      "text": "Ajournement de réclamations relatives à des transactions137(1)Le créancier qui, avant la faillite du débiteur, a conclu une transaction avec celui-ci alors qu’il existait un lien de dépendance entre eux n’a pas droit de réclamer un dividende relativement à une réclamation née de cette transaction jusqu’à ce que toutes les réclamations des autres créanciers aient été satisfaites, sauf si la transaction était, de l’avis du syndic ou du tribunal, une transaction régulière.(2)[Abrogé, 2007, ch. 36, art. 47]L.R. (1985), ch. B-3, art. 137; 2000, ch. 12, art. 15; 2005, ch. 47, art. 89; 2007, ch. 36, art. 47",
+      "sha256": "e602cdbec21b3a44f7b62b023e4c529a2c2034b11fa787dade69cfa0421e8716"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a creditor not at arm's length. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The transaction was entered into before the bankruptcy",
+    "p2 = The creditor was not at arm's length with the debtor at that time",
+    "p3 = Not a proper transaction in the opinion of the trustee or the court",
+    "clear1 excludes defeat by 141"
+  ],
+  "readings": {
+    "encoded_statement": "A creditor who, before the debtor's bankruptcy, entered into a transaction with the debtor while not at arm's length with it may not claim a dividend on a claim arising from that transaction until all other creditors' claims are satisfied, unless the trustee or the court finds it a proper transaction. Arm's length and related persons (s. 4) are not encoded.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & performed",
+    "scope": "bia-claims-priorities 137(1) (BIA-137-1). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

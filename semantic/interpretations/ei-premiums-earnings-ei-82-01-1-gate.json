@@ -1,0 +1,38 @@
+{
+  "interpretation_bundle_id": "interp-ei-premiums-earnings-ei-82-01-1-gate-v1",
+  "provision": "E-5.6 82.01(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:82.01",
+      "language": "en",
+      "text": "Excess payment — amount deemed not deducted82.01(1)Subject to subsection (2), an amount deducted by an employer under subsection 82(1) for a year after 2015 in respect of an excess payment that was paid — as a result of a clerical, administrative or system error — as remuneration to an insured person is deemed not to have been deducted for the purposes of this Act if(a)before the end of the third year after the calendar year in which the amount was deducted,(i)the employer elects to have this section apply in respect of the amount, and(ii)the insured person has repaid, or made an arrangement to repay, the employer;(b)the employer has not filed an information return correcting for the excess payment before making the election referred to in subparagraph (a)(i); and(c)any additional conditions specified by the Minister are met.Determination of amount(2)For the purposes of subsection (1), the amount that is deemed not to have been deducted is the amount that was deducted by the employer or, if the amount determined by the following formula is less than the amount that was deducted by the employer, the amount determined by the formulaA − BwhereAis the aggregate of all amounts that were deducted by the employer as the employee’s premiums for the year in question; andBis the aggregate of all amounts that would have been deducted by the employer as the employee’s premiums for that year had the employer not made the excess payment referred to in subsection (1).2019, c. 29, s. 50",
+      "sha256": "e5e8243c5c146a5dadfbbfca17b1f3db36f379f99c4d4624ad69f5b33d705160"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:82.01",
+      "language": "fr",
+      "text": "Paiement excédentaire : retenue réputée ne pas avoir été faite82.01(1)Sous réserve du paragraphe (2), le montant retenu par l’employeur en vertu du paragraphe 82(1) pour une année postérieure à 2015 à l’égard d’un paiement excédentaire effectué à titre de rétribution payée, par suite d’une erreur d’écriture, administrative ou systémique, à un assuré est réputé, pour l’application de la présente loi, ne pas avoir été retenu si, à la fois :a)avant la fin de la troisième année suivant l’année civile de la retenue :(i)d’une part, l’employeur choisit de faire appliquer le présent article à l’égard du montant,(ii)d’autre part, l’assuré a remboursé l’employeur ou a pris des mesures pour le rembourser;b)l’employeur n’a pas remis un questionnaire ayant pour effet de corriger le paiement excédentaire avant de faire le choix prévu au sous-alinéa a)(i);c)les conditions supplémentaires fixées par le ministre ont été remplies.Calcul du montant(2)Pour l’application du paragraphe (1), le montant qui est réputé ne pas avoir été retenu est le montant retenu par l’employeur ou, s’il est moins élevé, le montant obtenu au moyen de la formule suivante :A − Boù :Areprésente la somme des montants retenus par l’employeur au titre des cotisations ouvrières de l’assuré pour l’année en cause;Bla somme des montants que l’employeur aurait retenus au titre des cotisations ouvrières de l’assuré pour cette année, s’il n’avait pas effectué le paiement excédentaire visé au paragraphe (1).2019, ch. 29, art. 50",
+      "sha256": "00d1d9b374495b5ded87dfc08fa2df599a39cb4c8290af4bc71abb62fba870de"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = excess remuneration to insured person arose from clerical, administrative or system error",
+    "p2 = employer elects and insured person repays or arranges repayment before end of third year after calendar year of deduction",
+    "p3 = no correcting information return filed before election",
+    "p4 = additional Minister conditions met if specified",
+    "clear1 excludes defeat by 82.01(2)",
+    "The additional typed condition uses the existing EiPremCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Subject to subsection (2), deem the deduction not made for the Act if it was made under subsection 82(1) for a year after 2015 on an excess pay error, and the statutory election, repayment and return conditions are met.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & clear1 & candidate & typed",
+    "scope": "ei-premiums-earnings 82.01(1) (EI-82-01-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-cpp-disability-cpp-70p01-gate-v1",
+  "provision": "C-8 70.01",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:70.01",
+      "language": "en",
+      "text": "Commencement of benefit70.01Subject to section 62, if payment of a post-retirement disability benefit is approved, the benefit is payable for each month commencing with the fourth month following the month after December 2018 in which the applicant became disabled, except that if the applicant was, at any time during the five-year period next before the month in which the applicant became disabled as a result of which the payment is approved, in receipt of a disability pension payable under this Act or under a provincial pension plan or a post-retirement disability benefit,(a)the benefit is payable for each month commencing with the month next following the month after December 2018 in which the applicant became disabled as a result of which the payment is approved; and(b)the reference to “fifteen months” in paragraph 42(2)(b) shall be read as a reference to “twelve months”.2018, c. 12, s. 389",
+      "sha256": "f3d1aaab003f5273d80532ed4b2818c5705747db5f0295aebfbe8f81daa3231d"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:70.01",
+      "language": "fr",
+      "text": "Ouverture de la prestation70.01Sous réserve de l’article 62, lorsque le versement d’une prestation d’invalidité après-retraite est approuvé, la prestation est payable pour chaque mois à compter du quatrième mois qui suit le mois postérieur à décembre 2018 où le requérant est devenu invalide, sauf que lorsqu’il a bénéficié d’une pension d’invalidité prévue par la présente loi ou par un régime provincial de pensions ou d’une prestation d’invalidité après-retraite à un moment quelconque au cours des cinq années qui ont précédé le mois où a commencé l’invalidité au titre de laquelle le versement est approuvé :a)la prestation est payable pour chaque mois commençant avec le mois postérieur à décembre 2018 qui suit le mois au cours duquel est survenue l’invalidité au titre de laquelle le versement est approuvé;b)la mention « quinze mois » à l’alinéa 42(2)b) vaut mention de « douze mois ».2018, ch. 12, art. 389",
+      "sha256": "17be73c6db4efd55b795dfe49bd4737c64717cf9e49a100f1f28f6768cac0abf"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Payment of a post-retirement disability benefit is approved",
+    "clear1 excludes defeat by 62",
+    "clear2 excludes defeat by 42(2)",
+    "The additional typed condition uses the existing BenefitClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Commencement of post-retirement disability benefit (PRDB): subject to s. 62 (named gap), payable monthly commencing with the 4th month following the post-Dec 2018 month the applicant became disabled, EXCEPT if the applicant received a CPP/provincial disability pension or PRDB within the prior 5 years: (a) payable the month next following disability, and (b) the 15-month lookback in para. 42(2)(b) is read as 12 months (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & clear1 & clear2 & candidate & typed",
+    "scope": "cpp-disability 70.01 (CPP-70p01). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & clear2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

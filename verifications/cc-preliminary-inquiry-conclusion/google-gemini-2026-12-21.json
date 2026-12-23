@@ -1,0 +1,855 @@
+{
+  "runHeader": {
+    "block": "cc-preliminary-inquiry-conclusion",
+    "act": "Criminal Code (C-46)",
+    "scope": "Part XVIII §§ 548, 549, 550 and 551",
+    "role": "lawyer agent, independent verification run",
+    "modelFamilyAndVersion": "Google Gemini (Gemini Helium Medium)",
+    "layer": "second-reading",
+    "layerReason": "docs/rules-blocks.json on main does not record the drafter's model family; per docs/judge-prompt.md, filed as second-reading rather than cross-family-judge.",
+    "date": "2026-12-21",
+    "statementHash": "stmt-678232d9",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR; lims:pit-date 2026-07-18, lims:current-date 2026-07-21, lims:lastAmendedDate 2026-07-18; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "rulesFile": "results/cc-preliminary-inquiry-conclusion-rules.json",
+    "rulesFileSha256": "a9583b48fdbc4973051c432379101ede7ba617d05c279fcd527a17cc80c2b289",
+    "applicabilityPreflight": {
+      "checkingDate": "2026-12-21",
+      "enPitDate": "2026-07-18",
+      "enCurrentDate": "2026-07-21",
+      "frPitDate": "2026-07-18",
+      "frCurrentDate": "2026-07-21",
+      "sectionInForceDates": {
+        "548": "2003-01-01 (lastAmended 2003-01-01)",
+        "549": "2004-06-01 (lastAmended 2019-09-19)",
+        "550": "2003-01-01 (s. 550(2) inforce 2019-12-18, 2019 c. 25 s. 248)",
+        "551": "2019-12-18 (lastAmended 2019-12-18, 2019 c. 25 s. 249)"
+      },
+      "repealPlaceholders": "none"
+    },
+    "mechanicalLayers": {
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+      "generator": "Wrote CaLaw/Rules/CcPreliminaryInquiryConclusion.lean (15 rules) and results/cc-preliminary-inquiry-conclusion-rules.json (top-level array of 15 rules); working tree diff empty (byte-identical)",
+      "leanSlice": "lake env lean CaLaw/Rules/CcPreliminaryInquiryConclusion.lean exited 0",
+      "sorryNativeDecide": "none found in CaLaw/ or Rules/",
+      "accounting": "accounting: 15 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items",
+      "boundary": "not-applicable (prose rules only, no typed formulas)"
+    },
+    "blindNote": "Judged all 15 rules and 120 fields from the pinned EN/FR XML and s. 2 definitions closure before opening any prior verification artifact in verifications/cc-preliminary-inquiry-conclusion/."
+  },
+  "aggregate": {
+    "rulesJudged": 15,
+    "fieldsJudged": 120,
+    "counts": {
+      "ok": 109,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 11
+    },
+    "byField": {
+      "kind": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 1 },
+      "actor": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 1 },
+      "statement": { "ok": 10, "wrong": 0, "missing": 0, "contestable": 5 },
+      "conditions": { "ok": 12, "wrong": 0, "missing": 0, "contestable": 3 },
+      "amounts": { "ok": 15, "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "ok": 15, "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "ok": 14, "wrong": 0, "missing": 0, "contestable": 1 },
+      "defLinks": { "ok": 15, "wrong": 0, "missing": 0, "contestable": 0 }
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-548-1-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty matches EN 'he shall ... order' and FR 'il doit : renvoyer'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the justice' and FR 'le juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases the chapeau and paragraph (a), preserving 'sufficient evidence', 'offence charged', and 'any other indictable offence in respect of the same transaction'. Minor EN/FR nuance ('all the evidence' vs 'tous les témoignages') does not alter the operative rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes both the chapeau prerequisite ('All the evidence has been taken by the justice.') and the paragraph (a) sufficiency test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts, percentages, or numeric thresholds appear in s. 548(1)(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 548(1)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE, matching s. 2 'justice' ('juge de paix')."
+        }
+      },
+      "bilingualPass": "Versions agree in substance; EN says 'all the evidence' while FR says 'tous les témoignages'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-548-1-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty matches EN 'he shall ... discharge' and FR 'il doit : ... libérer'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the justice' and FR 'le juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the discharge duty and preserves 'on the whole of the evidence', 'no sufficient case is made out', and 'same transaction'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes both the chapeau condition and the paragraph (b) insufficient-case test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 548(1)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 548(1)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE."
+        }
+      },
+      "bilingualPass": "Versions agree in substance; EN uses 'on the whole of the evidence no sufficient case is made out' while FR uses 'la preuve ... n’est pas suffisante'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-548-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty matches EN 'the justice shall endorse' and FR 'il doit mentionner'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the justice' and FR 'le juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures endorsement on the information when ordered to stand trial for an offence other than or in addition to the offence charged."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the exact trigger ('other than or in addition to the offence charged')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 548(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 548(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE."
+        }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-548-2.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches EN 'has the power to fix' and FR 'peut fixer'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'A justice' and FR 'Le juge de paix'."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "appear in the trial court to have that date fixed",
+          "reason": "Operative content is accurate, but the statement embeds a parenthetical bilingual gloss ('(French: la date à laquelle l'accusé devra comparaître pour connaître celle de son procès, without specifying appearance in the trial court)') inline inside the rule statement rather than separating commentary from the operative rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'The justice orders that the accused is to stand trial.'"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 548(2.1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 548(2.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE."
+        }
+      },
+      "bilingualPass": "Minor divergence: EN specifies 'appear in the trial court to have that date fixed' while FR says 'comparaître pour connaître celle de son procès' without naming the trial court.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 548(2.1) require the appearance to fix the trial date to be in the trial court?",
+          "readingA": "EN: 'the date on which the accused must appear in the trial court to have that date fixed.'",
+          "readingB": "FR: 'la date à laquelle l’accusé devra comparaître pour connaître celle de son procès.'",
+          "whatTurnsOnIt": "Whether appearance in a non-trial court (e.g. remand/assignment court) satisfies the text."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-548-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Saving matches the text preserving validity of an order to stand trial against apparent facial defects unless prejudice is shown."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the court before which an objection to the information or charge is taken' and FR 'du tribunal devant lequel une objection à la dénonciation ou à l’accusation est soulevée'."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "any defect apparent on the face of the information",
+          "reason": "Accurately identifies the genuine EN/FR divergence between EN 'any defect' and FR 'un vice de forme', but appends reviewer commentary ('The English version refers to any facial defect. The French version specifies a facial defect of form. Application to a defect beyond that shared scope is reserved.') directly inside the operative statement."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "anchor": "un vice de forme apparent à la face même de la dénonciation",
+          "reason": "The second condition restates the bilingual review reservation inside a structured condition instead of expressing only the operative trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 548(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "anchor": "unless, in the opinion of the court before which an objection to the information or charge is taken, the accused has been misled or prejudiced in his defence by reason of that defect",
+          "reason": "The quoted words are verbatim and accurately capture the internal 'unless' proviso, but targeting a descriptive self-label ('548(3) validity-saving rule for orders to stand trial') with targetEncoded: false is awkward compared to external or encoded provision targets under docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "None of the three linked s. 2 provider definitions in this block (justice, prosecutor, clerk of the court) is used in s. 548(3)."
+        }
+      },
+      "bilingualPass": "Material divergence: EN 'any defect apparent on the face' vs FR 'un vice de forme apparent à la face même'. Under R. v. Daoust, the narrower shared meaning is a facial defect of form; non-form facial defects are escalated.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 548(3) save orders to stand trial from non-form (substantive) defects apparent on the face of the information or charge?",
+          "readingA": "EN: 'any defect apparent on the face of the information ... or in respect of any charge'.",
+          "readingB": "FR: 'un vice de forme apparent à la face même de la dénonciation ... ou à l’égard d’une accusation'.",
+          "whatTurnsOnIt": "Validity of an order to stand trial facing a substantive rather than formal facial defect."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-549-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches EN 'the justice may ... order' and FR 'le juge de paix peut ... astreindre'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the justice' and FR 'le juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases every clause including 'Notwithstanding any other provision', 'at any stage', consent of both accused and prosecutor, and no evidence/further evidence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both 'A preliminary inquiry is at any stage.' and 'Both the accused and the prosecutor consent.'"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 549(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Verbatim notwithstanding edge ('Notwithstanding any other provision of this Act') targeting 'any other provision of this Act' with targetEncoded: false matches docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE and CC-2-PROSECUTOR."
+        }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        {
+          "what": "s. 2 definition of 'court of criminal jurisdiction'",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks (not among the block's three linked s. 2 provider IDs)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-549-1.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches EN 'the justice ... may order' and FR 'le juge de paix peut astreindre'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the justice' and FR 'le juge de paix'."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "without taking or recording evidence on any other issues",
+          "reason": "Accurately paraphrases the rule and notes the FR text ('aucune preuve supplémentaire'), but embeds the bilingual gloss inline inside the operative statement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the s. 536.5 agreement trigger to limit the preliminary inquiry to specific issues."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 549(1.1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 549(1.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE and CC-2-PROSECUTOR."
+        }
+      },
+      "bilingualPass": "Minor divergence: EN 'without taking or recording evidence on any other issues' vs FR 'sans recueillir ni enregistrer aucune preuve supplémentaire relativement à toute question non visée par l’accord en cause'.",
+      "gapCalls": [
+        {
+          "what": "Cross-referenced s. 536.5 (agreement to limit scope of preliminary inquiry)",
+          "where": "Criminal Code s. 536.5",
+          "limits": "conditions (substantive requirements of a valid agreement live outside this block)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-549-2-endorse",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty matches EN 'the justice shall endorse' and FR indicative 'le juge de paix inscrit'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the justice' and FR 'le juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the requirement to endorse a statement of consent of the accused and the prosecutor on the information."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN 'If an accused is ordered to stand trial under this section'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 549(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming edge in this endorsement half of s. 549(2); the deeming half is encoded separately in CC-549-2-deem."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE and CC-2-PROSECUTOR."
+        }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-549-2-deem",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Per docs/rule-shape.md, deeming rules are ordinarily encoded with kind 'definition' and carry a deeming edge in overrides."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Per docs/rule-shape.md, definition rules carry actor 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases 'shall after that be dealt with in all respects as if ordered to stand trial under section 548'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'An accused is ordered to stand trial under section 549.'"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge carries verbatim words, descriptive subject-matter target ('accused ordered to stand trial under section 548'), and targetEncoded: false per docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No block-linked s. 2 defined term is used in this clause."
+        }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches EN 'may require' and FR 'peut exiger'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Faithfully preserves the specific qualifier 'the justice who held the preliminary inquiry'."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "whose evidence is, in his opinion, material",
+          "reason": "Accurately flags the EN 'material' vs FR 'essentielle' divergence, but embeds editorial/reservation prose ('The English and French thresholds differ in wording. Application to evidence that is material but not essential is reserved.') directly inside the operative statement."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "anchor": "dont la déposition est, d’après lui, essentielle",
+          "reason": "The second condition restates the bilingual review reservation inside a structured condition instead of stating only the operative threshold."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 550(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 550(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE."
+        }
+      },
+      "bilingualPass": "Material divergence: EN 'material' vs FR 'essentielle' ('essential'). Under R. v. Daoust, the narrower shared meaning requires essential evidence; escalated.",
+      "gapCalls": [
+        {
+          "what": "s. 2 definition of 'recognizance'",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks (defined in s. 2, outside this block's three linked provider IDs)"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "May a justice require a witness to enter into a recognizance under s. 550(1) when the witness's evidence is material but not essential?",
+          "readingA": "EN: 'whose evidence is, in his opinion, material'.",
+          "readingB": "FR: 'dont la déposition est, d’après lui, essentielle'.",
+          "whatTurnsOnIt": "Scope of the power to bind witnesses over under s. 550(1) and resulting committal liability under s. 550(4)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "anchor": "A recognizance entered into under this section may be set out at the end of a deposition or be separate from it.",
+          "reason": "Marginal note is 'Clarification' / 'Précision' and the text is a passive form-option rule; encoding it as 'permission' is plausible but contestable against 'definition' (scope/form clarification)."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "anchor": "A recognizance entered into under this section may be set out at the end of a deposition or be separate from it.",
+          "reason": "Neither EN nor FR names 'the justice' as the actor; the text is passive and actorless."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Closely tracks the enacted English and French text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 'A recognizance entered into under this section'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 550(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 550(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No block-linked s. 2 defined term is named in s. 550(2)."
+        }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        {
+          "what": "s. 2 definition of 'recognizance'",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks (outside this block's three linked provider IDs)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches EN 'A justice may ... require' and FR 'Un juge de paix ... peut exiger'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'A justice' and FR 'Un juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures both disjunctive options (a) sureties and (b) money deposit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both 'entering into a recognizance pursuant to section 550' and 'for any reason satisfactory to the justice'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric amounts; sureties and deposit are discretionary."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 550(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE."
+        }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        {
+          "what": "s. 2 definition of 'recognizance'",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks (outside this block's three linked provider IDs)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches EN 'may be committed by the justice' and FR 'celui-ci peut ... l’envoyer ... et l’y faire détenir'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the justice' and FR 'un juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states committal by warrant in Form 24 to a prison in the territorial division where the trial is to be held until compliance or conclusion of the trial."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "anchor": "when required to do so by a justice",
+          "reason": "Adds the word 'lawfully' ('A justice has lawfully required the witness to comply...'), which does not appear in EN or FR ('quand il en est requis par un juge de paix'), and embeds the s. 550(1) bilingual threshold reservation prose inside the condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 550(4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 550(4)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE."
+        }
+      },
+      "bilingualPass": "Versions agree on s. 550(4) itself; downstream dependency on s. 550(1)'s material/essentielle divergence persists.",
+      "gapCalls": [
+        {
+          "what": "s. 2 definitions of 'prison' and 'territorial division', and Form 24",
+          "where": "Criminal Code s. 2 and Part XXVIII Form 24",
+          "limits": "defLinks and prescribed warrant form outside this block"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power matches EN 'may, by order in Form 39, discharge' and FR 'peut, par une ordonnance rédigée selon la formule 39, le libérer'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the court before which the witness appears or a justice having jurisdiction in the territorial division where the prison is situated'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures discharge by order in Form 39 when the trial is concluded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both committal under s. 550(4) and conclusion of the trial."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 550(5)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 550(5)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE."
+        }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        {
+          "what": "s. 2 definitions of 'prison' and 'territorial division', and Form 39",
+          "where": "Criminal Code s. 2 and Part XXVIII Form 39",
+          "limits": "defLinks and prescribed order form outside this block"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-551",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty matches EN 'the justice shall immediately send' and FR indicative 'expédie immédiatement'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the justice' and FR 'Le juge de paix'."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "anchor": "given by or issued to the accused",
+          "reason": "Faithfully enumerates all transmitted items and notes the FR wording ('visant le prévenu'), but embeds the bilingual gloss inline inside the operative statement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN 'If a justice orders an accused to stand trial'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or thresholds appear in s. 551."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming phrase appears in s. 551."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE and CC-2-CLERK."
+        }
+      },
+      "bilingualPass": "Minor divergence: EN 'given by or issued to the accused' vs FR 'visant le prévenu' ('respecting / concerning the accused').",
+      "gapCalls": [
+        {
+          "what": "s. 2 definitions of 'appearance notice', 'undertaking', 'release order', and cross-referenced s. 541",
+          "where": "Criminal Code s. 2 and s. 541",
+          "limits": "defLinks and s. 541 statement-recording procedure outside this block"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "notChecked": [
+    "French version: checked for all four scoped sections (ss. 548–551) and three linked s. 2 definitions; listed here per fixed menu for transparency.",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ]
+}

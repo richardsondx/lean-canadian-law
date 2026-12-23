@@ -41,9 +41,11 @@ on:
   workflow_dispatch:
 
 jobs:
-  semantic-checks:
+  prepare:
     runs-on: ubuntu-latest
     timeout-minutes: 330
+    env:
+      LEAN_NUM_THREADS: "2"
     steps:
       - uses: actions/checkout@v4
       - name: Test verdict policy
@@ -51,6 +53,7 @@ jobs:
       - name: Replay bilingual source pins
         run: |
           python3 -m pip install lxml
+          python3 -m unittest discover -s tests -p 'test_meaning_sources.py'
           python3 tools/semantics/check_sources.py "$RUNNER_TEMP/xml" --fetch
       - name: Build the library and the semantics library
         uses: leanprover/lean-action@v1
@@ -58,39 +61,92 @@ jobs:
           build-args: "CaLaw CaLawSemantics"
       - name: Check positive and negative Criminal Code examples
         run: lake env lean tests/CriminalMeaningCases.lean
-      - name: Resolve bilingual bundles and prepare the proof workspace
-        run: python3 tools/semantics/v2.py prepare
+      - name: Test local dispositions and named defeaters
+        run: lake env lean tests/MeaningDispositions.lean
+  check-part:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    env:
+      LEAN_NUM_THREADS: "2"
+      PART: ${{ matrix.part }}
+      PARTS: ${{ strategy.job-total }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Prepare and build the complete proof workspace
+        run: |
+          python3 tools/semantics/v2.py prepare
+          curl -fsSL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          (cd .lake/semantic-v2 && "$HOME/.elan/bin/lake" build)
+          python3 tools/semantics/parallel_ci.py split "$PARTS" "$PART"
+      # The composite action has a fixed report artifact name. Use it once
+      # and run its pinned CLI commands directly for the other partitions.
       - name: Semantica binding checks
+        if: matrix.part == 0
         id: semantica
+        env:
+          LEAN_NUM_THREADS: "1"
         uses: richardsondx/semantica/.github/actions/semantica-check@88cd5754ad40a5fe5449420aaf77685029b64f15
         with:
           semantica-ref: "88cd5754ad40a5fe5449420aaf77685029b64f15"
           project-dir: ".lake/semantic-v2"
           bindings-path: "semantic/bindings.json"
-      - name: Verdict
-        if: always()
-        run: python3 tools/semantic_ci_verdict.py
-      - name: Save fresh certificates for review
-        uses: actions/upload-artifact@v4
+      - name: Run pinned Semantica on the remaining partitions
+        if: matrix.part != 0
+        run: |
+          python3 -m pip install "semantica @ git+https://github.com/richardsondx/semantica@88cd5754ad40a5fe5449420aaf77685029b64f15"
+          semantica doctor .lake/semantic-v2 --json > semantica-doctor.json
+          semantica check --changed --project .lake/semantic-v2 --json > semantica-check.json
+          semantica report .lake/semantic-v2 > semantica-report.json
+      - name: Replay each proof against the full manifest and compare committed certificates
+        run: python3 tools/semantics/parallel_ci.py replay "$PARTS" "$PART"
+      - uses: actions/upload-artifact@v4
         with:
-          name: issued-certificates
+          name: verified-${{ matrix.part }}
+          path: |
+            semantica-check.json
+            semantica-report.json
+            semantica-doctor.json
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: issued-certificates-${{ matrix.part }}
           path: .lake/semantic-v2/semantic/certificates/*.json
           include-hidden-files: true
           if-no-files-found: error
-      - name: Replay each v2 proof and compare committed certificates
-        run: python3 tools/semantics/v2.py replay --jobs 2
-      - name: Publish scoped federal coverage
+  semantic-checks:
+    if: always()
+    needs: [prepare, check-part]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require every check and replay to pass
+        env:
+          PREPARE: ${{ needs.prepare.result }}
+          PARTS: ${{ needs.check-part.result }}
+        run: test "$PREPARE" = success && test "$PARTS" = success
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verified-*
+          path: reports
+      - name: Verify the complete inventory and publish scoped federal coverage
         run: |
+          python3 tools/semantics/parallel_ci.py collect 8
+          python3 tools/semantic_ci_verdict.py
           python3 tools/semantic_coverage.py semantica-check.json current-coverage
           cat current-coverage/coverage.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Upload the check output
-        if: always()
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: semantic-checks-output
-          if-no-files-found: ignore
           path: |
-            semantica-doctor.json
             semantica-check.json
-            semantica-report.json
             current-coverage/
+          if-no-files-found: error

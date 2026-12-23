@@ -1,0 +1,36 @@
+# Use civil anniversaries rather than fixed days. Shared forum and party scope only where bilingual readings differ.
+CC-574-1	c.orderedToStandTrial
+CC-574-1-a	c.orderedToStandTrial && c.sameCharge
+CC-574-1-b	c.orderedToStandTrial && c.inquiryDisclosesFoundingFacts
+CC-574-1.1	(c.noInquiryRequest || c.noEntitlement) && c.sharedPartyScope && (c.election || c.reelection || c.deemedElection) && (c.chargeInInformation || c.includedCharge)
+CC-574-1.2	c.eligibleUnderOne && c.eligibleUnderOneOne
+CC-574-2	(c.under574One || c.under574OneOne || c.under574OneTwo) && c.chargeOutsideScope && c.accusedConsents
+CC-574-2-OTHER-PROVINCE	(c.under574One || c.under574OneOne || c.under574OneTwo) && c.chargeOutsideScope && c.accusedConsents && c.whollyOtherProvince && c.commonForumProvince
+CC-574-3	c.otherProsecutor && c.noAGIntervention && (c.under574One || c.under574OneOne || c.under574OneTwo)
+CC-577	((c.agConducts || c.agIntervenes) && (c.personalAGConsent || c.personalDeputyConsent) && c.writtenConsentFiled) || (c.otherProsecutor && c.noAGIntervention && c.judicialOrder)
+CC-577-a	c.agConducts || c.agIntervenes
+CC-577-b	c.otherProsecutor && c.noAGIntervention
+CC-578-1	(c.notice579Two || c.indictmentFiledHere) && c.courtFindsAttendanceNecessary
+CC-578-1-a	(c.notice579Two || c.indictmentFiledHere) && c.courtFindsAttendanceNecessary
+CC-578-1-b	(c.notice579Two || c.indictmentFiledHere) && c.courtFindsAttendanceNecessary
+CC-578-2	(c.summonsIssued || c.warrantIssued) && c.under578One
+CC-579-1	c.proceedingsStarted && c.beforeJudgment
+CC-579-1-ENTRY	(c.attorneyGeneral || c.instructedCounsel) && c.directionUnder579One
+CC-579-1-EFFECT	c.directionUnder579One && c.enteredOnRecord
+CC-579-2	c.stayed579One && (c.attorneyGeneral || c.instructedCounsel) && c.clerkNotified && c.noticeDatesKnown && decide (c.stayDays ≤ c.noticeDays) && decide (c.noticeDays ≤ c.lastNoticeDays) && (c.noCommencementLimit || (c.limitKnown && decide (c.noticeDays < c.expiryDays)))
+CC-579-2-LATE-NOTICE	c.stayed579One && (c.oneYearPassed || c.commencementLimitExpired) && c.noTimelyNotice
+CC-579.001-1	c.preclearanceOfficerConduct && c.proceedingsStarted && c.beforeJudgment && c.usPrimaryJurisdictionNotice
+CC-579.001-2	c.stayDirected && c.under579001One
+CC-579.001-2-EFFECT	c.stayDirected && c.under579001One && (c.clerkEntered || c.properOfficerEntered)
+CC-579.001-3	c.preclearanceStayEntered && (c.attorneyGeneral || c.instructedCounsel) && c.officerNotified && (c.usWaiverNotice || ((c.usDeclines || c.usUnable) && c.accusedReturned)) && c.onOrBeforeAnniversary
+CC-579.001-3-a	c.usNotice && c.articleX15Waiver
+CC-579.001-3-b	(c.usDeclines || c.usUnable) && c.accusedReturned
+CC-579.001-4	c.preclearanceStayEntered && c.anniversaryPassed && c.noTimelyNotice
+CC-579.001-5	c.agreementTerm && c.under579001
+CC-579.01	c.agIntervenes && c.no579Stay
+CC-579.1-1	(c.federalPowerToCommence || c.federalPowerToConduct) && c.notInstitutedByAG && c.beforeJudgment && c.noProvincialAGIntervention
+CC-579.1-2	(c.canadianAG || c.directorPublicProsecutions) && c.intervenes579One
+CC-580	c.paperIndictment && c.formFour
+# Supply the last permitted notice day for the one-year period following the stay, before applying the independent commencement limit.
+#test	CC-579-2	true	stayed579One=true,attorneyGeneral=true,clerkNotified=true,noticeDatesKnown=true,stayDays=10,noticeDays=375,lastNoticeDays=375,limitKnown=true,expiryDays=376
+#test	CC-579-2	false	stayed579One=true,attorneyGeneral=true,clerkNotified=true,noticeDatesKnown=true,stayDays=10,noticeDays=375,lastNoticeDays=375,limitKnown=true,expiryDays=375

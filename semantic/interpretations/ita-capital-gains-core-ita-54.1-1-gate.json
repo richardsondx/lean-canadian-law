@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ita-capital-gains-core-ita-54.1-1-gate-v1",
+  "provision": "I-3.3 54.1(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:54.1",
+      "language": "en",
+      "text": "Exception to principal residence rules54.1(1)A taxation year in which a taxpayer does not ordinarily inhabit the taxpayer’s property as a consequence of the relocation of the place of employment of the taxpayer or the taxpayer’s spouse or common-law partner while the taxpayer or the taxpayer’s spouse or common-law partner, as the case may be, is employed by an employer who is not a person to whom the taxpayer or the taxpayer’s spouse or common-law partner is related is deemed not to be a previous taxation year referred to in paragraph (d) of the definition principal residence in section 54 if(a)the property subsequently becomes ordinarily inhabited by the taxpayer during the term of the taxpayer’s or the taxpayer’s spouse’s or common-law partner’s employment by that employer or before the end of the taxation year immediately following the taxation year in which the taxpayer’s or the spouse’s or common-law partner’s employment by that employer terminates; or(b)the taxpayer dies during the term of the taxpayer’s or the spouse’s or common-law partner’s employment by that employer.Definition of property(2)In this section, property, in relation to a taxpayer, means a housing unit(a)owned by the taxpayer,(b)in respect of which the taxpayer has a leasehold interest, or(c)in respect of which the taxpayer owned a share of the capital stock of a co-operative housing corporation if the share was acquired for the sole purpose of acquiring the right to inhabit a housing unit owned by the corporationwhether jointly with another person or otherwise in the year and that at all times was at least 40 kilometres farther from the taxpayer’s or the taxpayer’s spouse’s or common-law partner’s new place of employment than was the taxpayer’s subsequent place or places of residence.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] R.S., 1985, c. 1 (5th Supp.), s. 54.1; 2000, c. 12, s. 142; 2001, c. 17, s. 238(E); 2013, c. 34, s. 192(E)",
+      "sha256": "f2f444315a5d4fbb6701fb2fccbe0c0ee0accb25db37a0518b9d25ef358e67b7"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:54.1",
+      "language": "fr",
+      "text": "Exception aux règles de la résidence principale54.1(1)L’année d’imposition au cours de laquelle le contribuable n’habite pas habituellement son bien en raison du changement du lieu de son emploi ou de celui de son époux ou conjoint de fait pendant la durée de son emploi ou de celui de son époux ou conjoint de fait, selon le cas, par un employeur auquel le contribuable ou son époux ou conjoint de fait n’est pas lié est réputée ne pas être une année d’imposition antérieure visée à l’alinéa d) de la définition de résidence principale à l’article 54 si le contribuable :a)reprend la résidence habituelle de ce bien pendant la durée de son emploi ou de celui de son époux ou conjoint de fait chez cet employeur ou avant la fin de l’année d’imposition qui suit celle où se termine son emploi ou celui de son époux ou conjoint de fait chez cet employeur;b)meurt pendant la durée de son emploi ou de celui de son époux ou conjoint de fait chez cet employeur.Définition de bien(2)Au présent article, bien s’entend, pour ce qui concerne un contribuable, d’un logement, selon le cas :a)qu’il possède;b)sur lequel il a un droit de tenure à bail;c)au titre duquel il possède une action du capital-actions d’une société coopérative d’habitation pourvu que l’action ait été acquise dans le seul but d’acquérir le droit d’habiter un logement de la société,soit conjointement avec une autre personne, soit autrement, au cours de l’année et qui, à tout moment, était plus éloigné d’au moins 40 kilomètres de son nouveau lieu d’emploi ou de celui de son époux ou conjoint de fait que de son ou ses lieux ultérieurs de résidence.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] L.R. (1985), ch. 1 (5e suppl.), art. 54.1; 2000, ch. 12, art. 142; 2001, ch. 17, art. 238(A); 2013, ch. 34, art. 192(A)",
+      "sha256": "ed33b243ed26786bd0a44ab5aad6175c39ca9bd9c107b3ea1664caa7015db595"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the taxpayer does not ordinarily inhabit the property as a consequence of the relocation of the place of employment of the taxpayer or the spouse or common-law partner",
+    "p2 = the employer is not a person to whom the taxpayer or the spouse or common-law partner is related",
+    "p3 = the property is later ordinarily inhabited during the employment or before the end of the taxation year following the one in which it terminates, or the taxpayer dies during the employment",
+    "The additional typed condition uses the existing CapGainCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "A taxation year in which a taxpayer does not ordinarily inhabit the taxpayer's property because the place of employment of the taxpayer or the taxpayer's spouse or common-law partner was relocated, while employed by an unrelated employer, is deemed not to be a previous taxation year referred to in para. (d) of the principal residence definition, if (a) the property subsequently becomes ordinarily inhabited by the taxpayer during that employment or before the end of the year following the year the employment ends, or (b) the taxpayer dies during that employment.",
+    "formal_gate": "actor & p1 & p2 & p3 & candidate & typed",
+    "scope": "ita-capital-gains-core 54.1(1) (ITA-54.1-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-pcmltfr-msb-vasp-reporting-b-pcmltfr-124-4-gate-v1",
+  "provision": "SOR/2002-184 124(4)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:124",
+      "language": "en",
+      "text": "124(1)For the purposes of section 9.5 of the Act, the prescribed persons or entities are the financial entities, money services businesses, foreign money services businesses and casinos that are required to keep a record under these Regulations in respect of an electronic funds transfer.(2)For the purposes of section 9.5 of the Act, the prescribed electronic funds transfers are(a)electronic funds transfers, as defined in subsection 1(2), that are SWIFT MT-103 messages or their equivalent; and(b)international electronic funds transfers other than, in respect of financial entities and casinos, those carried out by means of a credit or debit card or a prepaid payment product if the beneficiary has an agreement with the payment service provider that permits payment by that means for the provision of goods and services.(3)For the purposes of paragraph 9.5(a) of the Act, the prescribed information is(a)the beneficiary’s name and address; and(b)if applicable, the account number or other reference number, if any, of the beneficiary.(4)Every person or entity referred in subsection (1) must develop and apply written risk-based policies and procedures for determining, in the case of an electronic funds transfer received by them that, despite reasonable measures taken under paragraph 9.5(b) of the Act, does not have included with it any of the information required under paragraph 9.5(a) of the Act, whether they should suspend or reject the electronic funds transfer and any follow-up measures to be taken.SOR/2019-240, s. 44SOR/2020-112, s. 10(F)SOR/2022-76, s. 8",
+      "sha256": "50ca9ed3683942a04d43e6855932706bfe4f07c147e3d7cb543e6e5f36e57bd1"
+    },
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:124",
+      "language": "fr",
+      "text": "124(1)Pour l’application de l’article 9.5 de la Loi, les personnes ou entités sont les entités financières, les entreprises de services monétaires, les entreprises de services monétaires étrangères et les casinos qui doivent tenir un document en application du présent règlement à l’égard d’un télévirement.(2)Pour l’application de l’article 9.5 de la Loi, les télévirements sont :a)les télévirements, au sens du paragraphe 1(2), qui sont des messages SWIFT MT-103 ou leurs équivalents;b)les télévirements internationaux autres que, à l’égard des entités financières et des casinos, ceux effectués au moyen d’une carte de crédit ou de débit ou au moyen d’un produit de paiement prépayé si le bénéficiaire a conclu avec le fournisseur de services de paiement un accord permettant le paiement de biens et services à l’aide d’un tel moyen.(3)Pour l’application de l’alinéa 9.5a) de la Loi, les renseignements visés sont les suivants :a)les nom et adresse du bénéficiaire;b)le cas échéant, le numéro de compte ou tout autre numéro de référence du bénéficiaire.(4)La personne ou entité visée au paragraphe (1) élabore, par écrit des principes et des mesures axés sur le risque qu’elle applique afin d’établir, lorsqu’elle reçoit un télévirement qui, malgré la prise de mesures raisonnables au titre de l’alinéa 9.5b) de la Loi, n’est pas accompagné des renseignements requis par l’alinéa 9.5a) de la Loi, si elle devrait suspendre ou refuser le télévirement et quelles mesures de suivi elle doit prendre.DORS/2019-240, art. 44DORS/2020-112, art. 10(F)DORS/2022-76, art. 8",
+      "sha256": "a2f86a076dacfa1679bfa06b9c0e2d6adf9ead0dec19363e25feaf4b1a91597f"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a person or entity referred to in subsection 124(1). Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the person or entity is referred to in subsection 124(1)",
+    "p2 = an electronic funds transfer is received by the person or entity",
+    "p3 = despite reasonable measures taken under paragraph 9.5(b) of the Act, the transfer does not have included with it any of the information required under paragraph 9.5(a) of the Act"
+  ],
+  "readings": {
+    "encoded_statement": "Every person or entity referred to in subsection 124(1) must develop and apply written risk-based policies and procedures for determining whether to suspend or reject an incoming electronic funds transfer and what follow-up measures to take when, despite reasonable measures taken under paragraph 9.5(b) of the Act, the received transfer lacks any information required under paragraph 9.5(a) of the Act. English omits 'to' in 'referred in subsection (1)'; French reads 'visée au paragraphe (1)' with identical meaning. Paragraphs 9.5(a) and (b) of the Act are external named gaps. Prose conditions are marked debt under Design Plan v2.",
+    "formal_gate": "actor & p1 & p2 & p3 & omitted",
+    "scope": "pcmltfr-msb-vasp-reporting-b 124(4) (PCMLTFR-124-4). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & omitted."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

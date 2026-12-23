@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-sch9-p4-3-gate-v1",
+  "provision": "E-15 Sch. IX, Part IV(3)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:Sch. IX, Part IV",
+      "language": "en",
+      "text": "PART IVReal Property1A supply of real property is made in a province if the property is situated in the province.2A supply of a service in relation to real property is made in a province if(a)all or substantially all of the real property that is situated in Canada is situated in the province; or(b)the place of negotiation of the supply is in the province and it is not the case that all or substantially all of the real property is situated outside the province.3Subject to section 2, where a supply of a service in relation to real property is made and the real property that is situated in Canada is situated primarily in participating provinces, the supply is made in the participating province in which the greatest proportion of the real property that is situated in the participating provinces is situated, unless the place of negotiation of the supply is outside Canada and it is not the case that all or substantially all of the property is situated in Canada.",
+      "sha256": "d70258a7496f1e37f71ca7f07a4580358c10600a8b7d66a7fea4fdc2458f8dad"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:Sch. IX, Part IV",
+      "language": "fr",
+      "text": "PARTIE IVImmeubles1La fourniture d’un immeuble est effectuée dans une province si l’immeuble est situé dans la province.2La fourniture d’un service lié à un immeuble est effectuée dans une province si, selon le cas :a)la partie de l’immeuble qui est située au Canada est située en totalité, ou presque, dans la province;b)le lieu de négociation de la fourniture se trouve dans la province, et il ne n’agit pas d’un cas où l’immeuble est situé en totalité, ou presque, à l’extérieur de la province.3Sous réserve de l’article 2, lorsque la fourniture d’un service lié à un immeuble est effectuée et que la partie de l’immeuble qui est située au Canada est située principalement dans les provinces participantes, la fourniture est effectuée dans la province participante où se trouve la plus grande proportion de l’immeuble qui est situé dans les provinces participantes, sauf si le lieu de négociation de la fourniture se trouve à l’étranger et sauf si le bien n’est pas situé en totalité, ou presque, au Canada.",
+      "sha256": "91be4dc3b18d80bfb5bb5482119eac450acbb0de593e022e4bc802fc01bb1cc3"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = subject to Schedule IX Part IV s. 2",
+    "p2 = real property situated in Canada is situated primarily in participating provinces",
+    "p3 = carve-out (EN conjunctive shared meaning; FR bilingual divergence noted): does not apply if place of negotiation is outside Canada AND not all or substantially all of the property is situated in Canada",
+    "clear1 excludes defeat by Sch. IX, Part IV(2)",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Participating-province greatest-proportion fallback for real-property services: subject to Part IV s. 2, where the Canadian real property is situated primarily in participating provinces, the supply is made in the participating province with the greatest proportion, unless place of negotiation is outside Canada and it is not the case that all or substantially all of the property is in Canada. Bilingual contestable note: EN uses one conjunctive exception ('unless A and B'); FR reads 'sauf si A et sauf si B', which could read as two independent exceptions (unlike parallel Part V s. 3 FR, which is conjunctive); encoded following the narrower shared conjunctive meaning.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & candidate & typed",
+    "scope": "eta-charging-place-of-supply Sch. IX, Part IV(3) (ETA-SCH9-P4-3). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

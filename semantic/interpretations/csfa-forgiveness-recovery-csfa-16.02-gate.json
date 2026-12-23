@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-csfa-forgiveness-recovery-csfa-16.02-gate-v1",
+  "provision": "S-22.7 16.02",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:16.02",
+      "language": "en",
+      "text": "Waiver16.02On application by a qualifying student or a borrower, the Minister may, to avoid undue hardship to the student or borrower, waive(a)a requirement of the regulations with respect to the times within which the student or borrower’s confirmation of enrolment or certificate of eligibility is to be submitted; or(b)a requirement of the regulations, or a requirement determined or approved by the Minister, with respect to the form or manner in which information in respect of the student or borrower is to be provided.2008, c. 28, s. 109",
+      "sha256": "5d32fbe8208fb86da22fab757dfa28851d4422d0d1db5edccc569b3a0cb5703e"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:16.02",
+      "language": "fr",
+      "text": "Renonciation16.02À la demande d’un étudiant admissible ou d’un emprunteur, le ministre peut, pour éviter qu’un préjudice injustifié ne soit causé à celui-ci, l’exempter de l’obligation :a)de respecter les délais prévus par règlement en ce qui a trait à la remise de sa confirmation d’inscription ou de son certificat d’admissibilité;b)de respecter les modalités — de forme et autres — prévues par règlement, ou déterminées ou approuvées par le ministre, selon lesquelles les renseignements à son égard doivent être fournis.2008, ch. 28, art. 109",
+      "sha256": "2eaba1f1e8b662cd8be6e45af26946d36d94bf629df03314ecbc0d5580110c63"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = a qualifying student or a borrower applies",
+    "p2 = the waiver is to avoid undue hardship to the student or borrower",
+    "p3 = (a) the requirement waived is a requirement of the regulations about the times within which the student's or borrower's confirmation of enrolment or certificate of eligibility is to be submitted, or",
+    "p4 = (b) the requirement waived is a requirement of the regulations, or one determined or approved by the Minister, about the form or manner in which information about the student or borrower is to be provided",
+    "The additional typed condition uses the existing StudentLoanCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "On application by a qualifying student or a borrower, the Minister may waive, to avoid undue hardship to that person, either (a) a regulatory time limit for submitting the person's confirmation of enrolment or certificate of eligibility, or (b) a regulatory requirement, or one the Minister determined or approved, about the form or manner in which information about the person is to be provided. The regulations and the Minister's requirements that may be waived are not encoded.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & invoked & typed",
+    "scope": "csfa-forgiveness-recovery 16.02 (CSFA-16.02). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

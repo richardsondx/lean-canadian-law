@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-csfa-loans-certificates-limits-csfa-12-4-gate-v1",
+  "provision": "S-22.7 12(4)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:12",
+      "language": "en",
+      "text": "Issue of certificates12(1)Subject to the regulations, the appropriate authority for a province designated under paragraph 3(1)(a) may, on application of a qualifying student, issue or cause to be issued a certificate of eligibility in the prescribed form, for a period of studies at a designated educational institution in or outside Canada, to or in respect of the student if that authority considers the student(a)to have attained a satisfactory scholastic standard; and(b)to be in need of financial assistance.Amount needed(2)Where the appropriate authority considers that a qualifying student meets the criteria set out in paragraphs (1)(a) and (b), it shall determine the amount the student needs, taking into consideration(a)the program of studies in which the qualifying student is registered;(b)the cost of books and other course-related supplies; and(c)whether the qualifying student is enrolled in an institution outside the province of residence of the student.Contents(3)A certificate of eligibility must set out the social insurance number of the qualifying student and the maximum amount of the financial assistance that may be given to the student.Maximum amount for certain full-time students(4)In the case of a full-time student, the maximum amount, for a province, of a student loan prescribed by regulations made under paragraph 15(1)(j), and in respect of which a certificate of eligibility is issued, is the lesser of(a)the amount prescribed for that province, and(b)the product obtained by multiplying(i)the amount determined under subsection (2) for the studentby(ii)the percentage prescribed for that province.Escalator(5)The amount referred to in paragraph (4)(a) may be adjusted annually by an escalator determined in accordance with the prescribed formula.Maximum amount for part-time students(6)In the case of a part-time student, the maximum amount, for a province, of a student loan in respect of which a certificate of eligibility is issued is the prescribed amount.Maximum amount(7)The maximum amount of financial assistance in respect of which a certificate of eligibility is issued, other than a loan to which subsection (4) or (6) applies, is the prescribed amount, or the amount calculated in accordance with the prescribed formulas.Idem(8)The maximum amount of financial assistance in respect of which a certificate of eligibility is not required is the prescribed amount, or the amount calculated in accordance with the prescribed formulas.1994, c. 28, s. 12; 2008, c. 28, ss. 107, 110",
+      "sha256": "464521986116aef0265420837dcdbb36cb093b29875e457ab83cc38757a63d41"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:12",
+      "language": "fr",
+      "text": "Délivrance des certificats12(1)Sous réserve des règlements, l’autorité compétente visée à l’alinéa 3(1)a) peut, sur demande de l’étudiant admissible, délivrer ou faire délivrer à celui-ci ou à son égard, en la forme déterminée par le ministre, un certificat d’admissibilité pour une période d’études donnée dans un établissement agréé situé au Canada ou à l’extérieur du pays, si elle estime que :a)d’une part, il a atteint un niveau et des résultats satisfaisants;b)d’autre part, il a besoin d’aide financière.Montant nécessaire(2)Si tel est le cas, l’autorité compétente détermine le montant nécessaire à l’étudiant; ce montant prend notamment en compte le programme d’études auquel l’étudiant admissible est inscrit, les frais de fournitures scolaires, ainsi que le fait que l’étudiant admissible fréquente un établissement agréé situé à l’extérieur de sa province de résidence.Mentions(3)Le certificat d’admissibilité doit préciser le numéro d’assurance sociale de l’étudiant admissible et le plafond de l’aide financière qui peut lui être octroyée.Plafond pour certains étudiants à temps plein(4)Dans le cas d’un étudiant à temps plein, le plafond pour la province du prêt d’études visé par les règlements pris en vertu de l’alinéa 15(1)j) est le moindre des éléments suivants :a)le montant qui représente le plafond réglementaire pour la province;b)le produit des éléments suivants :(i)le montant visé au paragraphe (2),(ii)le pourcentage réglementaire pour la province.Facteur de progression(5)Le plafond visé à l’alinéa (4)a) peut être rajusté annuellement par application du facteur de progression déterminé selon la formule réglementaire.Plafond pour étudiant à temps partiel(6)Dans le cas d’un étudiant à temps partiel, le plafond du prêt d’études pour la province est celui déterminé par règlement.Montant maximal(7)Le montant maximal de toute autre aide financière est fixé par règlement ou calculé conformément aux formules réglementaires.Idem(8)Le montant maximal de l’aide financière, quand un certificat d’admissibilité n’est pas requis, est fixé par règlement ou calculé conformément aux formules réglementaires.1994, ch. 28, art. 12; 2008, ch. 28, art. 107 et 110",
+      "sha256": "3a8566449957164cd45e2e750f182f5451c3207f36db7b200d45423d7103428e"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the student is a full-time student",
+    "p2 = a certificate of eligibility is issued in respect of the loan",
+    "The additional typed condition uses the existing CsfaClCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "In the case of a full-time student, the maximum amount, for a province, of a student loan prescribed by regulations made under paragraph 15(1)(j), and in respect of which a certificate of eligibility is issued, is the lesser of (a) the amount prescribed for that province, and (b) the product obtained by multiplying (i) the amount determined under subsection 12(2) for the student by (ii) the percentage prescribed for that province. The prescribed amount and the prescribed percentage are set by the regulations, which are not encoded in this block; the formula's variables carry them.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "csfa-loans-certificates-limits 12(4) (CSFA-12-4). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

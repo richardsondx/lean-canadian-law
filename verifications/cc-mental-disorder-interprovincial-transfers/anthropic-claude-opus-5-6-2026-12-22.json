@@ -1,0 +1,912 @@
+{
+  "runHeader": {
+    "block": "cc-mental-disorder-interprovincial-transfers",
+    "title": "Interprovincial transfers",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (one blind reader, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 16 December second-reading verification ('Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-1ef89170",
+    "rulesExportSha256": "43e2bf25daee06fbd0a27db44ac0493346fd6eb2216185921c638e29e220054f",
+    "packet": "results/cc-mental-disorder-interprovincial-transfers-rules.json; ss. 672.86 to 672.89 EN/FR and the s. 672.1 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and Part XX.1 definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. The reader was blind to earlier verification files, the registry, the generator and the mechanical output.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-mental-disorder-interprovincial-transfers: 16 rules {'applicationGate': 2, 'duty': 6, 'permission': 2, 'power': 6}; 5 edges (2 resolved, 3 marked unencoded); 50 definition links; 25 prose conditions; 3 combinations; 13 golden theorems all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcMentalDisorderInterprovincialTransfers succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-672.86-3 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...ect that the accused attend at a specified place in canada, subject to any conditions that the review board of the province to or from which... CC-672.86-3-b [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...ect that the accused attend at a specified place in canada, subject to any conditions that the review board of the province to or from which... accounting: 16 rules, 2 unaccounted items Adjudicated by the run agent, not defects: “subject to any conditions” in s. 672.86(3)(b) describes the terms of the attendance order, not a displaced provision.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 120,
+    "contestable": 8
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-672.86-1",
+      "provision": "672.86(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be transferred\" / \"peut ... être transféré\" allows the transfer, so permission fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision is passive and names no one who carries out the transfer. The label is a neutral description that adds no named office."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Transfer to another place in Canada, the recommendation and the two consents are all carried. The French officer wording \"le fonctionnaire que désigne l’un ou l’autre\" is a marked reservation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The status limb keeps both sources, \"a court or Review Board under paragraph 672.54(c) or a court under section 672.58\". The four purposes match \"reintegration of the accused into society or the recovery, treatment or custody of the accused\", and both consents are required."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, age or time limit appears in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation, so none is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection has no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to accused, Review Board, the s. 2 Attorney General record and the s. 672.1(2) reading rule match the terms used. Court, disposition and hospital are also used in the subsection and linked. None is surplus."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English ties the purposes to the recommendation (\"recommends a transfer for the purpose of\"), French to the transfer (\"être transféré, à des fins de réinsertion sociale, de guérison, de garde ou de traitement\"); the four purposes are the same. The officer wording \"le fonctionnaire que désigne l’un ou l’autre\" is reserved in the statement.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-2",
+      "provision": "672.86(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall sign a warrant\" is a duty. French \"il est nécessaire qu’un mandat soit signé\" is also mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"an officer authorized by the Attorney General of the province where the accused is being detained\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries signature and destination (\"specifying the place in Canada\"), and records the French necessity wording."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"is detained in custody\" and \"is to be transferred\" are both carried. \"under the statutory transfer procedure\" is a gloss, but it is wide enough to cover the s. 672.86(3)(a) route, which uses the same warrant."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused and Attorney General are the defined terms used; the s. 672.1(2) reading rule expressly names subsection 672.86(2)."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English imposes a duty on the officer (\"shall sign a warrant\"), French makes the warrant necessary (\"il est nécessaire qu’un mandat soit signé\"), which the statement records. French calls the destination \"le nouveau lieu de détention\" and English \"the place in Canada to which the accused is to be transferred\"; for an accused in custody these name the same place.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-2.1",
+      "provision": "672.86(2.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be transferred\" / \"peut ... être transféré\" is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive and names no transferring authority; the label is neutral."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the transfer, the recommendation and both consents. It marks the French custody purpose, \"en liberté\" and the French officer wording as reserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Status, recommendation and both consents are carried. The purposes follow the English \"reintegration of the accused into society or the recovery or treatment of the accused\"; the added French \"de garde\" is expressly reserved in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to accused, Review Board, the s. 2 Attorney General record and the s. 672.1(2) reading rule match the terms used. The subsection does not use court, disposition or hospital, so their absence is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-escalate: French adds custody as a purpose (\"à des fins de réinsertion sociale, de guérison, de garde ou de traitement\"); English lists only \"reintegration of the accused into society or the recovery or treatment of the accused\". The rule marks and reserves this.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Can an accused who is not in custody be transferred under s. 672.86(2.1) for the purpose of custody alone?",
+          "readingA": "No. English lists \"reintegration of the accused into society or the recovery or treatment of the accused\", while subsection (1) adds \"custody\", so the omission looks deliberate; it is also the narrower version.",
+          "readingB": "Yes. French says \"à des fins de réinsertion sociale, de guérison, de garde ou de traitement\", and s. 672.86(3)(a) lets the Board \"direct that the accused be taken into custody\".",
+          "turnsOn": "Whether a recommendation resting only on custody is enough. The rule reserves the case."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-3",
+      "provision": "672.86(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall, by order\" / \"rend une ordonnance\" is mandatory, so duty is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Review Board of the province from which the accused is being transferred\" is the actor in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the two routes as alternatives (\"or\" / \"soit ... soit\"), and lets either Board's view set the conditions of attendance."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"in accordance with subsection (2.1)\" is the only trigger and is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to any conditions\" refers to terms of the order, not to another provision, so no edge is needed. The cross-references to (2) and (2.1) override nothing."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused and Review Board are the defined terms used; both are linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"direct that the accused be taken into custody and transferred\" and \"prévoir la détention de l’accusé et son transfèrement\" match, as do the attendance limbs.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-3-a",
+      "provision": "672.86(3)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An order in one of the two forms is mandatory under \"shall, by order\"; the choice of route is held in the conditions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The sending Review Board, as the chapeau says."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"taken into custody and transferred pursuant to a warrant under subsection (2)\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau trigger is inherited, and the choice between (a) and (b) is recorded so the duty does not become cumulative."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The reference to subsection (2) borrows the warrant and overrides nothing."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused and Review Board are linked; no other defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"prévoir la détention de l’accusé et son transfèrement en vertu du mandat visé au paragraphe (2)\" has the same content.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.86-3-b",
+      "provision": "672.86(3)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall, by order\" governs this paragraph as well, so duty is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The sending Review Board makes the order, as the chapeau says."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers the specified place in Canada and conditions that either the receiving or the sending Board \"considers appropriate\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau trigger and the choice of route are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to any conditions\" concerns terms of the order, not another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused and Review Board are linked. The paragraph says \"specified place\", not hospital, so no hospital link is needed."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"sous réserve des modalités qu’elle ou la commission d’examen de la province d’arrivée juge indiquées\" names the same two Boards.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.87-a",
+      "provision": "672.87(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"sufficient authority ... to have the accused taken into custody\" authorizes action on the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"any person who is responsible for the custody of an accused\" / \"le responsable de la garde de l’accusé\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both acts, taking into custody and conveying, and the recipient \"the person in charge of the place specified in the warrant\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The s. 672.86(2) warrant and responsibility for custody are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the reference to s. 672.86(2) only identifies the warrant."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "English \"any person who is responsible for the custody of an accused\" uses \"person\", and the encoded s. 2 record CC-2-PERSON is not linked. Reading A: the s. 2 definition applies throughout the Act and an organization can hold this role, so the link is missing. Reading B: the word is used in its ordinary sense for an individual, and French says \"le responsable de la garde de l’accusé\", so no link is needed. The accused link is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: French \"le remettre à la garde du responsable de l’autre lieu où il doit être détenu\" spells out delivery into custody, which English expresses as \"conveyed to the person in charge of the place specified in the warrant\".",
+      "gapCalls": [
+        {
+          "what": "Whether an organization can be \"any person who is responsible for the custody of an accused\"",
+          "where": "s. 2 \"every one, person and owner\" and case law",
+          "limits": "defLinks, actor"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.87-b",
+      "provision": "672.87(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"sufficient authority ... to detain the accused\" is an authority to act, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the person specified in the warrant\" / \"la personne désignée dans le mandat\" is carried."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Detention \"in accordance with\" the paragraph 672.54(c) disposition is carried."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The second condition requires an \"operative\" s. 672.54(c) disposition. Reading A: French \"l’ordonnance rendue à son égard en vertu de l’alinéa 672.54c) qui est en cours de validité\" assumes an order in force, which supports it. Reading B: English \"any disposition made in respect of the accused under paragraph 672.54(c)\" has no in-force wording and can mean \"if any\", so the warrant alone is authority. The record adopts the French limit without marking the difference."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"in accordance with any disposition\" sets the manner of detention and overrides nothing."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "English \"the person specified in the warrant\" uses \"person\", and the encoded s. 2 record CC-2-PERSON is not linked. Reading A: the s. 2 definition applies throughout the Act and an organization can hold this role, so the link is missing. Reading B: the word is used in its ordinary sense for an individual, and French says \"la personne désignée dans le mandat\", so no link is needed. The accused and disposition links are right."
+        }
+      },
+      "patterns": [
+        18,
+        65
+      ],
+      "bilingualPass": "diverge-escalate: French limits the authority to an order \"qui est en cours de validité\"; English says \"any disposition made in respect of the accused under paragraph 672.54(c)\". The record does not mention the difference.",
+      "gapCalls": [
+        {
+          "what": "Whether an organization can be \"the person specified in the warrant\"",
+          "where": "s. 2 \"every one, person and owner\" and case law",
+          "limits": "defLinks, actor"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the warrant authorize detention at the destination when no s. 672.54(c) disposition is in force, for example when a detained accused is transferred under a s. 672.58 treatment disposition?",
+          "readingA": "No. French ties detention to \"l’ordonnance rendue à son égard en vertu de l’alinéa 672.54c) qui est en cours de validité\".",
+          "readingB": "Yes. English makes the warrant \"sufficient authority\" and requires compliance only with \"any disposition\" of that kind, while s. 672.86(1) also covers an accused \"detained in custody\" under \"a court under section 672.58\".",
+          "turnsOn": "Whether the second condition is a true prerequisite of the power."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.88-1-JURISDICTION",
+      "provision": "672.88(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Reading A: the \"as if\" clause fixes how ss. 672.5 and 672.81 to 672.84 apply to the receiving Board, so applicationGate is arguable. Reading B: \"has exclusive jurisdiction over the accused\" / \"a compétence exclusive à son égard\" directly grants authority to a named body and does not fix when another rule applies, so power (or definition, as a scope provision) fits better."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The receiving province's Review Board (\"to which an accused is transferred\") is carried."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exclusive jurisdiction and the treatment of the Board as maker of the disposition are both stated, the latter limited to the listed powers and duties."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger \"transferred under section 672.86\" is carried and covers both (1) and (2.1) transfers."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number apart from section references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The deeming edge quotes the text correctly and is rightly not encoded. Reading A: because the kind is applicationGate and the statement applies ss. 672.5 and 672.81 to 672.84, subjectTo edges to those outside provisions are needed. Reading B: \"the powers and ... the duties mentioned in sections 672.5 and 672.81 to 672.84\" is a cross-reference that overrides nothing. This depends on the kind."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, disposition and Review Board are the defined terms used, and all are linked."
+        }
+      },
+      "patterns": [
+        82,
+        113
+      ],
+      "bilingualPass": "agree: \"a compétence exclusive à son égard\" and \"comme si elle avait rendu la décision à l’égard de l’accusé\" match the English.",
+      "gapCalls": [
+        {
+          "what": "Sections 672.5 and 672.81 to 672.84 are outside this block; the rule refers to their powers and duties without listing them.",
+          "where": "ss. 672.5 and 672.81 to 672.84, encoded in other blocks if at all",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.88-1-POWERS",
+      "provision": "672.88(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may exercise the powers\" / \"peut exercer\" is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The receiving Review Board, as the text says."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the listed sections and the \"as if it had made the disposition\" limit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger \"transferred under section 672.86\" is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number apart from section references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: the statement relies on “as if that Review Board had made the disposition in respect of the accused”, words that modify “may exercise the powers”, but only CC-672.88-1-JURISDICTION carries the deeming edge. Reading A: one edge on the sibling rule for the same subsection is enough. Reading B: the fiction operates in this rule, so it needs its own edge. Classed the same way as the branches of s. 672.51(9) in cc-mental-disorder-hearing-records."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, disposition and Review Board are used and linked."
+        }
+      },
+      "patterns": [
+        49
+      ],
+      "bilingualPass": "agree: \"peut exercer toutes les attributions mentionnées aux articles 672.5 et 672.81 à 672.84\" covers the powers.",
+      "gapCalls": [
+        {
+          "what": "Sections 672.5 and 672.81 to 672.84 are outside this block; the rule refers to their powers and duties without listing them.",
+          "where": "ss. 672.5 and 672.81 to 672.84, encoded in other blocks if at all",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.88-1-DUTIES",
+      "provision": "672.88(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall perform the duties\" is a duty in English; the French modal is marked in the statement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The receiving Review Board, as the text says."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the duties, the listed sections and the \"as if\" limit, and reserves the French \"peut exercer toutes les attributions\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger \"transferred under section 672.86\" is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number apart from section references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: the statement relies on “as if that Review Board had made the disposition in respect of the accused”, words that modify “shall perform the duties”, but only CC-672.88-1-JURISDICTION carries the deeming edge. Reading A: one edge on the sibling rule for the same subsection is enough. Reading B: the fiction operates in this rule, so it needs its own edge. Classed the same way as the branches of s. 672.51(9) in cc-mental-disorder-hearing-records."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, disposition and Review Board are used and linked."
+        }
+      },
+      "patterns": [
+        49
+      ],
+      "bilingualPass": "diverge-escalate: English \"shall perform the duties\", French \"peut exercer toutes les attributions\". The rule marks and reserves this.",
+      "gapCalls": [
+        {
+          "what": "Sections 672.5 and 672.81 to 672.84 are outside this block; the rule refers to their powers and duties without listing them.",
+          "where": "ss. 672.5 and 672.81 to 672.84, encoded in other blocks if at all",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 672.88(1) itself oblige the Board to perform the listed duties, or only empower it?",
+          "readingA": "It obliges: English says \"shall perform the duties\", and the French \"attributions\" covers duties already imposed by the listed sections.",
+          "readingB": "It only empowers: French uses the single verb \"peut exercer toutes les attributions\" for every attribution.",
+          "turnsOn": "Whether this subsection is an independent source of duty. The rule reserves disputes on the modal wording."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.88-2",
+      "provision": "672.88(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may enter into an agreement\" / \"peut conclure une entente\" is an authority to act, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The receiving province's Attorney General is the grammatical subject in both versions; the statement names the sending Attorney General as the other party."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the agreement, its being subject to the Code, the sending Board as the body enabled, and the agreement's circumstances and terms."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The accused's transfer is carried, and s. 672.86 is the right source because the subsection builds on (1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"Notwithstanding subsection (1)\" points to 672.88(1), which is encoded in this block. \"subject to this Act\" points to the Code as a whole and is rightly not encoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to accused, Review Board, the s. 2 Attorney General record and the s. 672.1(2) reading rule match the terms used. Disposition is not used in the subsection."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: \"Par dérogation au paragraphe (1)\" and \"sous réserve des autres dispositions de la présente loi\" match the English apart from \"autres\", which changes nothing.",
+      "gapCalls": [
+        {
+          "what": "Sections 672.5 and 672.81 to 672.84 are outside this block; the rule refers to their powers and duties without listing them.",
+          "where": "ss. 672.5 and 672.81 to 672.84, encoded in other blocks if at all",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.89-1-JURISDICTION",
+      "provision": "672.89(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Reading A: the subsection allocates continuing jurisdiction for transfers outside s. 672.86, so it could be seen as a scope gate. Reading B: \"has exclusive jurisdiction over the accused\" / \"a compétence exclusive à son égard\" directly grants authority to a named Board, and this rule names no other rule that it switches on, so power (or definition, as a scope provision) fits better."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Review Board of the province from which the accused is transferred\" is carried."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exclusive jurisdiction stays with the sending Board. \"Retains\" fits \"continue\" in the same subsection."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule keeps detention under a Review Board disposition, transfer to another province, and \"otherwise than under section 672.86\" / \"dans un cas non visé à l’article 672.86\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number apart from section references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The jurisdiction clause has no override or deeming words. \"otherwise than under section 672.86\" describes the kind of transfer and is held in the conditions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, disposition and Review Board are used and linked."
+        }
+      },
+      "patterns": [
+        82
+      ],
+      "bilingualPass": "agree: \"la commission d’examen de la province d’origine a compétence exclusive à son égard\" matches.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.89-1-POWERS",
+      "provision": "672.89(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may continue to exercise the powers\" / \"peut continuer à exercer\" is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The sending Review Board, as the text says."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries continuity and the listed sections. No \"as if\" clause appears in this subsection and none is claimed."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule keeps detention under a Review Board disposition, transfer to another province, and \"otherwise than under section 672.86\" / \"dans un cas non visé à l’article 672.86\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number apart from section references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in the powers clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, disposition and Review Board are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"peut continuer à exercer les attributions\" covers the powers.",
+      "gapCalls": [
+        {
+          "what": "Sections 672.5 and 672.81 to 672.84 are outside this block; the rule refers to their powers and duties without listing them.",
+          "where": "ss. 672.5 and 672.81 to 672.84, encoded in other blocks if at all",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.89-1-DUTIES",
+      "provision": "672.89(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall continue to perform the duties\" is a duty in English; the French modal is marked in the statement."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The sending Review Board, as the text says."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the continuing duties and the listed sections, and reserves the French \"peut continuer à exercer les attributions\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The rule keeps detention under a Review Board disposition, transfer to another province, and \"otherwise than under section 672.86\" / \"dans un cas non visé à l’article 672.86\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number apart from section references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in the duties clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, disposition and Review Board are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-escalate: English \"shall continue to perform the duties\", French \"peut continuer à exercer les attributions\". The rule marks and reserves this.",
+      "gapCalls": [
+        {
+          "what": "Sections 672.5 and 672.81 to 672.84 are outside this block; the rule refers to their powers and duties without listing them.",
+          "where": "ss. 672.5 and 672.81 to 672.84, encoded in other blocks if at all",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 672.89(1) itself oblige the Board to perform the listed duties, or only empower it?",
+          "readingA": "It obliges: English says \"shall continue to perform the duties\", and the French \"attributions\" covers duties already imposed by the listed sections.",
+          "readingB": "It only empowers: French uses the single verb \"peut continuer à exercer les attributions\" for every attribution.",
+          "turnsOn": "Whether this subsection is an independent source of duty. The rule reserves disputes on the modal wording."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.89-2",
+      "provision": "672.89(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "English \"may ... enter into an agreement\" is a power. French frames it as preserving the \"pouvoir ... de conclure\" an agreement, so both versions recognize the power, and the edge note records the saving form."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both Attorneys General are named, matching \"the Attorneys General of the provinces to and from which the accused is to be transferred\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the timing \"after the transfer is made\", the agreement being subject to the Code, the receiving Board as the body enabled, and the agreement's terms and circumstances."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The subsection (1) transfer is fully restated. It is put in the past tense, which fits \"after the transfer is made\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection; \"after the transfer is made\" sets no period."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"Notwithstanding subsection (1)\" points to 672.89(1), which is encoded in this block, and the French saving form is noted. \"subject to this Act\" points to the Code and is rightly not encoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links to accused, Review Board, the s. 2 Attorney General record and the s. 672.1(2) reading rule match the terms used. Disposition is used through the subsection (1) transfer that the conditions restate."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"Notwithstanding subsection (1)\" grants the power; French \"La présente loi ne porte pas atteinte au pouvoir\" preserves it. French also places \"sous réserve de la présente loi et de l’entente\" on the Board's exercise, English \"subject to this Act\" on the agreement. Both allow a post-transfer agreement that cannot displace the Code.",
+      "gapCalls": [
+        {
+          "what": "Sections 672.5 and 672.81 to 672.84 are outside this block; the rule refers to their powers and duties without listing them.",
+          "where": "ss. 672.5 and 672.81 to 672.84, encoded in other blocks if at all",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

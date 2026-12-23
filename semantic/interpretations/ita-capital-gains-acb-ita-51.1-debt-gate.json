@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ita-capital-gains-acb-ita-51.1-debt-gate-v1",
+  "provision": "I-3.3 51.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:51.1",
+      "language": "en",
+      "text": "Conversion of debt obligation51.1Where(a)a taxpayer acquires a bond, debenture or note of a debtor (in this section referred to as the “new obligation”) in exchange for a capital property of the taxpayer that is another bond, debenture or note of the same debtor (in this section referred to as the “convertible obligation”),(b)the terms of the convertible obligation conferred on the holder the right to make the exchange, and(c)the principal amount of the new obligation is equal to the principal amount of the convertible obligation,the cost to the taxpayer of the new obligation and the proceeds of disposition of the convertible obligation shall be deemed to be equal to the adjusted cost base to the taxpayer of the convertible obligation immediately before the exchange.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1995, c. 21, s. 50",
+      "sha256": "25350dcaa8fed570622d298b49ca4e901942f34aee54a5b754bca36628137eb2"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:51.1",
+      "language": "fr",
+      "text": "Conversion d’un titre de créance51.1Le coût, pour un contribuable, de l’obligation ou du billet qu’il acquiert auprès d’un débiteur (appelé « nouveau titre » au présent article) en échange d’une immobilisation du contribuable qui constitue une autre obligation ou un autre billet du même débiteur (appelé « titre convertible » au présent article) et le produit de disposition du titre convertible sont réputés correspondre au prix de base rajusté du titre convertible pour le contribuable immédiatement avant l’échange, si les conditions suivantes sont réunies :a)les conditions du titre convertible confèrent détenteur le droit d’effectuer l’échange;b)le principal du nouveau titre est égal au principal du titre convertible.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1995, ch. 21, art. 50",
+      "sha256": "cf87c8c96a310dd3d6620820d5193756862ae2b39d9ee40ce1043c5cb605dd2c"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the taxpayer acquires a bond, debenture or note of a debtor in exchange for capital property that is another bond, debenture or note of the same debtor",
+    "p2 = the terms of the convertible obligation conferred on the holder the right to make the exchange",
+    "p3 = the principal amount of the new obligation equals the principal amount of the convertible obligation",
+    "The additional typed condition uses the existing AcbCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Where a taxpayer acquires a bond, debenture or note of a debtor ('new obligation') in exchange for capital property that is another bond, debenture or note of the same debtor ('convertible obligation'), the convertible obligation's terms conferred the right to make the exchange, and the principal amount of the new obligation equals the principal amount of the convertible obligation, both the cost of the new obligation and the proceeds of disposition of the convertible obligation are deemed equal to the convertible obligation's adjusted cost base immediately before the exchange.",
+    "formal_gate": "actor & p1 & p2 & p3 & candidate & typed",
+    "scope": "ita-capital-gains-acb 51.1 (ITA-51.1-DEBT). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

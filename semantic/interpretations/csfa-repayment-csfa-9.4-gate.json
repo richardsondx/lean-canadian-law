@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-csfa-repayment-csfa-9.4-gate-v1",
+  "provision": "S-22.7 9.4",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:9.4",
+      "language": "en",
+      "text": "Suspension of interest9.4During the period that begins on April 1, 2021 and ends on March 31, 2023, no interest is payable by a borrower on a student loan.2021, c. 7, s. 72021, c. 23, s. 266",
+      "sha256": "daef9751604a05a938a37f363ac2c9149c4ecffcfff0cf946c6bc997ec1d13b3"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:9.4",
+      "language": "fr",
+      "text": "Suspension des intérêts9.4Au cours de la période commençant le 1er avril 2021 et se terminant le 31 mars 2023, les prêts d’études ne portent pas intérêt pour l’emprunteur.2021, ch. 7, art. 72021, ch. 23, art. 266",
+      "sha256": "e58f0afadf746a72278bcb4bfb5698db066e948ec999aac8eced4a519f725ee0"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a borrower on a student loan. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the day falls in the period that begins on April 1, 2021 and ends on March 31, 2023",
+    "p2 = the amount would otherwise be interest payable by a borrower on a student loan",
+    "The additional typed condition uses the existing CsfaRepayCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "During the period that begins on April 1, 2021 and ends on March 31, 2023, no interest is payable by a borrower on a student loan.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "csfa-repayment 9.4 (CSFA-9.4). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

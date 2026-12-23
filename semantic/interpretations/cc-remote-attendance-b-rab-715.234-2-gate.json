@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-remote-attendance-b-rab-715.234-2-gate-v1",
+  "provision": "C-46 715.234(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:715.234",
+      "language": "en",
+      "text": "Plea715.234(1)The court may, with the consent of the prosecutor and the accused, allow an accused to appear by audioconference or videoconference for the purpose of making a plea.Limitation(2)The court may allow the accused to appear by audioconference only if it is satisfied that(a)videoconferencing is not readily available; and(b)the appearance by audioconference would permit the court to inquire into the conditions for accepting a plea of guilty under subsection 606(1.1) despite the fact that the court would not be able to see the accused.2022, c. 17, s. 46",
+      "sha256": "ad56a2498a04519a4e42a30a6d90c4dcf2e44d403413f8822a010e1774e65972"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:715.234",
+      "language": "fr",
+      "text": "Plaidoyer715.234(1)Avec le consentement du poursuivant et de l’accusé, le tribunal peut permettre à ce dernier de comparaître par audioconférence ou vidéoconférence pour enregistrer son plaidoyer.Restriction(2)Toutefois, le tribunal ne peut permettre à l’accusé de comparaître par audioconférence que s’il est convaincu, à la fois, que :a)la vidéoconférence n’est pas facilement accessible;b)la comparution par audioconférence lui permettrait de vérifier si les conditions pour accepter un plaidoyer de culpabilité qui sont prévues au paragraphe 606(1.1) sont remplies, même s’il ne peut voir l’accusé.2022, ch. 17, art. 46",
+      "sha256": "70798e4bee15bfed57e85215639ed263e462ea76c493acb674bb67a40e147ac2"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "Within the plea authority in subsection (1), the court may allow audioconference only if satisfied that videoconferencing is not readily available and that audio would let it inquire into the s. 606(1.1) guilty-plea conditions despite being unable to see the accused. Both consents and the general s. 715.23 requirement remain applicable.",
+    "formal_gate": "(x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ (x.purpose == some .accusedMakingPlea) = true ∧ ((x.method == some .audio) = true ∧ x.courtSatisfiedVideoNotReadilyAvailableForPlea = true ∧ x.courtSatisfiedAudioPermitsGuiltyPleaInquiry = true)",
+    "scope": "Criminal Code 715.234(2) (RAB-715.234-2). Typed condition before overrides. Test (x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ (x.purpose == some .accusedMakingPlea) = true ∧ ((x.method == some .audio) = true ∧ x.courtSatisfiedVideoNotReadilyAvailableForPlea = true ∧ x.courtSatisfiedAudioPermitsGuiltyPleaInquiry = true)."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

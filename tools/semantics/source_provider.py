@@ -50,12 +50,40 @@ def _sections(path: Path, modified_ns: int):
                 if "XXV" in sections:
                     raise ValueError("ambiguous Part XXV schedule")
                 sections["XXV"] = schedule
+    if path.name == "E-15.xml":
+        for sch in tree.iter("{*}Schedule"):
+            label = sch.find(".//{*}Label")
+            if label is None:
+                continue
+            title = _text(label).upper()
+            if title in ("SCHEDULE VIII", "ANNEXE VIII"):
+                sections["Sch. VIII"] = sch
+            elif title in ("SCHEDULE IX", "ANNEXE IX"):
+                for group in sch.iter("{*}Group"):
+                    heading = group.find("./{*}GroupHeading/{*}Label")
+                    if heading is None:
+                        continue
+                    match = re.fullmatch(r"(?:PART|PARTIE) ([IVX]+)", _text(heading).upper())
+                    if match:
+                        sections["Sch. IX, Part " + match[1]] = group
     return sections
 
 
+def relative_path(act: str, lang: str) -> str:
+    if act == "C.R.C., c. 945":
+        return {"en": "eng/regulations/C.R.C.,_c._945.xml",
+                "fr": "fra/reglements/C.R.C.,_ch._945.xml"}[lang]
+    if act == "SOR/2002-184":
+        return {"en": "eng/regulations/SOR-2002-184.xml",
+                "fr": "fra/reglements/DORS-2002-184.xml"}[lang]
+    if not re.fullmatch(r"[A-Z]-[0-9.]+", act):
+        raise ValueError(f"unsupported source {act}")
+    directory = {"en": "eng/acts", "fr": "fra/lois"}[lang]
+    return f"{directory}/{act}.xml"
+
+
 def _section(root: Path, lang: str, act: str, label: str):
-    sub = "eng/acts" if lang == "en" else "fra/lois"
-    path = root / sub / f"{act}.xml"
+    path = root / relative_path(act, lang)
     sec = _sections(path, path.stat().st_mtime_ns).get(label)
     if sec is None:
         raise SystemExit(f"section {label} not found in {act} ({lang})")

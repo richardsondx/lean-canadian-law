@@ -1,0 +1,8 @@
+# English paragraph scope for the additional AG reference. French scope reserved.
+CC-672.1-ASSESSMENT	(c.order67211 || c.order672121) && (c.medicalPractitioner || c.agDesignatedQualified) && (c.underlyingAssessment || (c.incidentalObservationOrExam && c.relatedToAssessment))
+CC-672.1-DUAL-STATUS	c.imprisonmentSentence && c.custody67254c && c.differentOffences
+CC-672.1-HIGH-RISK	c.courtFinding67264
+CC-672.1-HOSPITAL	c.provincialHealthMinisterDesignatedForPurpose && (c.assessmentOrder || c.disposition || c.placementDecision)
+CC-672.1-PARTY	(c.court || c.reviewBoard) && (c.makingDisposition || c.reviewingDisposition) && (c.accused || (c.hospitalHead && (c.detainedThere || c.requiredAttendanceThere) && (c.assessmentOrder || c.disposition)) || c.agDesignated6725sub3 || c.interestedDesignated6725sub4 || (c.court && c.makingDisposition && c.chargeProsecutor))
+CC-672.1-NCR-VERDICT	(c.chargedAct || c.chargedOmission) && c.notResponsibleDueToMentalDisorder
+CC-672.1-AG-REFERENCE	(c.territory || (c.canadaInitiated && (c.canadaConducts || c.conductedForCanada))) && (c.ref6725sub3 || c.ref6725sub5 || c.ref67286sub2 || c.ref67286sub2p1 || c.ref67288sub2 || c.ref67289sub2 || c.ref67286sub1b)

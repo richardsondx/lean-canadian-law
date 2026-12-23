@@ -1,0 +1,49 @@
+# Local conditions only. Actor and conduct are supplied by the cited rule.
+CC-394-1-A-I	(c.lease || c.licence) && (c.miningAct || c.ownerOfProspectiveMineralLand)
+CC-394-1-A-II	(c.lease || c.licence) && (c.miningAct || c.ownerOfProspectiveMineralLand)
+CC-394-1-B	(c.lease || c.licence) && (c.miningAct || c.ownerOfProspectiveMineralLand)
+CC-394-2	c.notOwner && c.notAgent && c.noOtherAuthority
+CC-394-4-A	(c.proceedingTwo || c.proceedingThree) && c.noContraryReasonableDoubt
+CC-394-4-B	(c.proceedingTwo || c.proceedingThree) && c.noContraryReasonableDoubt
+CC-394-5-A	c.breachOne || c.breachTwo || c.breachThree
+CC-394-5-B	c.breachOne || c.breachTwo || c.breachThree
+CC-394-6	c.convicted394 && (c.personalProperty || c.builtForPurpose || c.significantlyModifiedForPurpose)
+CC-394-7	c.realProperty && c.notBuiltForPurpose && c.noSignificantModificationForPurpose
+CC-394.1-2	c.reasonableGrounds && (c.theft || c.unlawfulDealing394) && c.noContraryReasonableDoubt
+CC-394.1-3-A	c.contravention && c.under394OneOne
+CC-394.1-3-B	c.contravention && c.under394OneOne
+CC-394.1-4	c.convicted394One && (c.personalProperty || c.builtForPurpose || c.significantlyModifiedForPurpose)
+CC-394.1-5	c.realProperty && c.notBuiltForPurpose && c.noSignificantModificationForPurpose
+CC-395-1	c.writtenInformation && c.oath && c.beforeJustice && (c.peaceOfficer || (c.publicOfficer && (c.appointed || c.designated) && (c.federalLaw || c.provincialLaw) && c.federalEnforcementDuties)) && c.justiceSatisfiedReasonableGrounds && (c.mineralsDeposited || c.mineralsHeld) && c.contraryToFederalAct
+CC-395-1.1-A	c.warrantUnderOne && c.territorialAuthority
+CC-395-1.1-B	c.warrantUnderOne && c.officerExecutes
+CC-395-2-SEIZE	c.foundOnSearch && c.itemUnderOne
+CC-395-2-A	c.seizedThing && c.beforeCompetentJustice
+CC-395-2-B-I	c.notDetainedForInquiryOrTrial && c.ownerAscertainable
+CC-395-2-B-II	c.notDetainedForInquiryOrTrial && c.ownerUnascertainable
+CC-395-3	c.order && c.underTwoB
+CC-396-1-A-P	c.offence396A || c.offence396B
+CC-396-1-B-P	c.offence396A || c.offence396B
+CC-396-2-A	c.itemUnderOne && (c.additionProved || c.removalProved) && c.noContraryEvidence
+CC-396-2-B	c.itemUnderOne && c.tamperingProved && c.noContraryEvidence
+CC-397-1-A	c.intendsFraud
+CC-397-1-B	c.intendsFraud
+CC-397-1-A-P	c.offenceEstablished && c.under397One
+CC-397-1-B-P	c.offenceEstablished && c.under397One
+CC-397-2	c.privyTo397One && c.intendsCreditorFraud
+CC-397-2-P-A	c.offenceEstablished && c.under397Two
+CC-397-2-P-B	c.offenceEstablished && c.under397Two
+CC-398-P	c.employmentRecordFalsified && c.deceptionIntent
+CC-399-A	(c.receipt || c.custody || c.management) && c.publicRevenueEntrustment && c.knowinglyFurnishes && (c.falseStatement || c.falseReturn) && (c.moneyCollected || c.moneyEntrusted)
+CC-399-B	(c.receipt || c.custody || c.management) && c.publicRevenueEntrustment && c.knowinglyFurnishes && (c.falseStatement || c.falseReturn) && (c.balanceHeld || c.balanceControlled)
+CC-399-A-P	c.offenceEstablished && c.under399
+CC-399-B-P	c.offenceEstablished && c.under399
+CC-400-A	(c.makes || c.circulates || c.publishes) && (c.prospectus || c.statement || c.account) && c.knowsMaterialFalsehood && (c.induceShareholding || c.inducePartnership)
+CC-400-B	(c.makes || c.circulates || c.publishes) && (c.prospectus || c.statement || c.account) && c.knowsMaterialFalsehood && (c.deceive || c.defraud) && (c.members || c.shareholders || c.creditors)
+CC-400-C-I	(c.makes || c.circulates || c.publishes) && (c.prospectus || c.statement || c.account) && c.knowsMaterialFalsehood && (c.induceEntrustment || c.induceAdvance)
+CC-400-C-II	(c.makes || c.circulates || c.publishes) && (c.prospectus || c.statement || c.account) && c.knowsMaterialFalsehood && c.induceSecurityForCompany
+CC-400-A-P	c.offenceEstablished && c.under400One
+CC-400-B-P	c.offenceEstablished && c.under400One
+CC-401-1-P	c.offenceEstablished && c.under401One
+CC-401-2	c.convicted && c.under401One
+CC-401-2-POWER	c.forfeiture && c.under401Two

@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-eta-import-goods-imp-212-1-gate-v1",
+  "provision": "E-15 212",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:212",
+      "language": "en",
+      "text": "Imposition of goods and services tax212Subject to this Part, every person who is liable under the Customs Act to pay duty on imported goods, or who would be so liable if the goods were subject to duty, shall pay to Her Majesty in right of Canada tax on the goods calculated at the rate of 5% on the value of the goods.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 1993, c. 27, s. 77; 1997, c. 10, s. 198; 2006, c. 4, s. 19; 2007, c. 35, s. 186",
+      "sha256": "5ae5d974d0c06c110de1286ac04bebe10aa3b3a892406b2547d82ff792664e1c"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:212",
+      "language": "fr",
+      "text": "Taux de la taxe sur les produits et services212Sous réserve des autres dispositions de la présente partie, la personne qui est redevable de droits imposés, en vertu de la Loi sur les douanes, sur des produits importés, ou qui serait ainsi redevable si les produits étaient frappés de droits, est tenue de payer à Sa Majesté du chef du Canada une taxe calculée au taux de 5 % sur la valeur des produits.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 1993, ch. 27, art. 77; 1997, ch. 10, art. 198; 2006, ch. 4, art. 19; 2007, ch. 35, art. 186",
+      "sha256": "0d061d9b88e3b6c0bf2d920e6401ff58b1a91005d497e5f4b1112eed7649d083"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = every person who is liable under the Customs Act to pay duty on imported goods, or who would be so liable if the goods were subject to duty. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Subject to Part IX",
+    "p2 = The goods are imported goods",
+    "p3 = The value of the goods is the s. 215 value",
+    "clear1 excludes defeat by this Part",
+    "The additional typed condition uses the existing EtaImpCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Tax on imported goods: the person shall pay to Her Majesty in right of Canada tax on the goods calculated at the rate of 5% of the value of the goods (the s. 215 value). Section 213 takes goods included in Schedule VII out of the charge.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & omitted & typed",
+    "scope": "eta-import-goods 212 (IMP-212-1). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

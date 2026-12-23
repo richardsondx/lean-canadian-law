@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-csfa-repayment-csfa-7-2-gate-v1",
+  "provision": "S-22.7 7(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:7",
+      "language": "en",
+      "text": "No accrual of interest7(1)Beginning on April 1, 2023, no interest is payable by a borrower on a student loan.Clarification(1.1)For greater certainty, nothing in this section relieves a borrower from liability for interest that accrued before April 1, 2023 on a student loan.No fees(2)No fee of any kind may be charged to a borrower on a student loan in respect of any period of studies during which the borrower is a full-time or part-time student or in respect of any subsequent period ending on(a)in the case of a student loan that is made to a full-time student, the last day of the sixth month after the month in which the borrower ceases to be a full-time student; and(b)in the case of a student loan that is made to a part-time student, the last day of the sixth month after the month in which the borrower ceases to be a student, whether a part-time or full-time student.1994, c. 28, s. 7; 2008, c. 28, s. 110; 2011, c. 15, s. 182019, c. 29, s. 3252022, c. 19, s. 156",
+      "sha256": "2865eabdbc5481b98163a599d88369216f156faf2b2f9d9490523bd0bf70d030"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:7",
+      "language": "fr",
+      "text": "Aucune accumulation d’intérêts7(1)Les prêts d’études ne portent pas intérêt pour l’emprunteur à compter du 1er avril 2023.Précision(1.1)Il est entendu que le présent article ne dégage pas l’emprunteur de sa responsabilité à l’égard des intérêts courus avant le 1er avril 2023 pour tout prêt d’études.Aucuns frais(2)Aucuns frais afférents aux prêts d’études ne peuvent être imposés à l’emprunteur pour la période d’études qu’il accomplit comme étudiant à temps plein ou à temps partiel ou toute période ultérieure se terminant :a)dans le cas d’un prêt d’études consenti à un étudiant à temps plein, le dernier jour du sixième mois suivant celui où il cesse d’être étudiant à temps plein;b)dans le cas d’un prêt d’études consenti à un étudiant à temps partiel, le dernier jour du sixième mois suivant celui où il cesse d’être étudiant, tant à temps partiel qu’à temps plein.1994, ch. 28, art. 7; 2008, ch. 28, art. 110; 2011, ch. 15, art. 182019, ch. 29, art. 3252022, ch. 19, art. 156",
+      "sha256": "82f4c203ec2b7b4358f1158d1dbd4be4122bc92db757cfea7122d8c2a8737fac"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = any person who would charge a fee to a borrower on a student loan. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the charge would be a fee of any kind charged to a borrower on a student loan",
+    "p2 = the fee is in respect of a period of studies during which the borrower is a full-time or part-time student, or in respect of a subsequent period ending on the last day of the sixth month after the month in which the borrower ceases to be a full-time student, in the case of a student loan made to a full-time student",
+    "p3 = or the fee is in respect of that subsequent period ending on the last day of the sixth month after the month in which the borrower ceases to be a student, whether a part-time or full-time student, in the case of a student loan made to a part-time student",
+    "The additional typed condition uses the existing CsfaRepayCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "No fee of any kind may be charged to a borrower on a student loan in respect of any period of studies during which the borrower is a full-time or part-time student, or in respect of any subsequent period ending on the last day of the sixth month after the month in which the borrower ceases to be a full-time student, where the student loan is made to a full-time student, or ceases to be a student, whether a part-time or full-time student, where the student loan is made to a part-time student.",
+    "formal_gate": "actor & p1 & p2 & p3 & performed & typed",
+    "scope": "csfa-repayment 7(2) (CSFA-7-2). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,36 @@
+CC-762-1	(c.undertaking || c.releaseOrder || c.recognizance) && c.applicationForInstrumentAmountForfeiture
+CC-763-1	(c.undertaking || c.releaseOrder || c.recognizance) && c.boundToAppearBeforeCourtJudgeOrJustice && (c.sessionAdjourned || c.sittingsAdjourned || c.proceedingsAdjourned || c.venueChangedByOrder)
+CC-764-1	(c.undertaking || c.releaseOrder) && c.boundToAppearForTrial && (c.arraigned || c.convicted)
+CC-764-2	(c.undertaking || c.releaseOrder) && c.boundToAppearForTrial
+CC-764-3	c.releaseOrder && c.boundToAppearForTrial && c.committedUnder764sub2
+CC-765	(c.undertaking || c.releaseOrder) && c.boundToAppearForTrial && c.arrestedOnAnotherCharge
+CC-766-1-APPLICATION	(c.releaseOrder || c.recognizance) && c.suretyUnderInstrument
+CC-766-1-ORDER	(c.releaseOrder || c.recognizance) && c.suretyUnderInstrument && c.suretyAppliesInWriting766
+CC-766-2-DELIVERY	c.committalOrder766sub1
+CC-766-2-ARREST	c.committalOrder766sub1 && c.suretyReceivedOrder
+CC-766-2-KEEPER	c.committalOrder766sub1 && c.namedPersonDeliveredWithOrderToNamedKeeper
+CC-766-3	c.committalOrder766sub1 && c.issuerReceivedSheriffCertificateOfCommittal
+CC-766-4	c.committalEndorsed766sub3
+CC-767-RENDER	(c.releaseOrder || c.recognizance) && c.suretyUnderInstrument && c.courtSitting && c.trialNotBegun
+CC-767-COMMIT	c.renderedToCourtBySurety767
+CC-767.1-1	(c.releaseOrder || c.recognizance) && c.suretyUnderInstrument && (c.renderedToCourtBySurety767 || c.appliedForRelief766)
+CC-767.1-2-DISCHARGE	c.substituteSurety7671 && (c.signedReleaseOrder || c.signedRecognizance)
+CC-767.1-2-PRESERVE	c.substituteSurety7671 && (c.signedReleaseOrder || c.signedRecognizance)
+CC-768	(c.releaseOrder || c.recognizance) && c.suretyUnderInstrument && c.existingRightToTakeAndDeliverIntoCustody
+CC-769-INTERIM	c.suretyRendered && c.committedAfterRender
+CC-769-APPEARANCE	c.suretyRendered && c.committedAfterRender
+CC-SCH-XXV-ON-APPEAL	c.ontario && (c.releaseOrder || c.recognizance) && c.appearanceOntarioCourtOfAppeal
+CC-SCH-XXV-ON-SUPERIOR	c.ontario && (c.undertaking || ((c.releaseOrder || c.recognizance) && c.outsideOntarioAppealRow))
+CC-SCH-XXV-QC	c.quebec
+CC-SCH-XXV-NS	c.novaScotia
+CC-SCH-XXV-NB	c.newBrunswick
+CC-SCH-XXV-BC-SUPERIOR	c.britishColumbia && (c.undertaking || c.releaseOrder || c.recognizance) && (c.appearanceBCSupreme || c.appearanceBCAppeal)
+CC-SCH-XXV-BC-PROVINCIAL	c.britishColumbia && (c.undertaking || c.releaseOrder || c.recognizance) && (c.appearanceBCProvincialJudge || c.appearanceJustice)
+CC-SCH-XXV-PE	c.princeEdwardIsland
+CC-SCH-XXV-MB	c.manitoba
+CC-SCH-XXV-SK	c.saskatchewan
+CC-SCH-XXV-AB	c.alberta
+CC-SCH-XXV-NL	c.newfoundlandAndLabrador
+CC-SCH-XXV-YT	c.yukon
+CC-SCH-XXV-NT	c.northwestTerritories
+CC-SCH-XXV-NU	c.nunavut

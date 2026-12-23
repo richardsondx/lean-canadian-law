@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-summary-conviction-adjudication-cc-806-1-copy-gate-v1",
+  "provision": "C-46 806(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:806",
+      "language": "en",
+      "text": "Memo of conviction or order806(1)If a defendant is convicted or an order is made in relation to the defendant, a minute or memorandum of the conviction or order must be made by the summary conviction court indicating that the matter was dealt with under this Part and, on request by the defendant, the prosecutor or any other person, a conviction or order in Form 35 or 36, as the case may be, and a certified copy of the conviction or order must be drawn up and the certified copy must be delivered to the person making the request.Warrant of committal(2)Where a defendant is convicted or an order is made against him, the summary conviction court shall issue a warrant of committal in Form 21 or 22, and section 528 applies in respect of a warrant of committal issued under this subsection.Admissibility of certified copy(3)If a warrant of committal in Form 21 is signed by a clerk of a court, a copy of the warrant of committal, certified by the clerk, is admissible in evidence in any proceeding.R.S., 1985, c. C-46, s. 806; R.S., 1985, c. 27 (1st Supp.), s. 185(F); 1994, c. 44, s. 802019, c. 25, s. 318",
+      "sha256": "be85a5b4d7089f7d23834606720f220cc391f47eb0aacf420e14570c66e89072"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:806",
+      "language": "fr",
+      "text": "Procès-verbal de la condamnation ou de l’ordonnance806(1)Lorsqu’un défendeur est déclaré coupable ou qu’une ordonnance est rendue à son égard, la cour des poursuites sommaires dresse, sans frais, un procès-verbal de la déclaration de culpabilité ou de l’ordonnance indiquant que l’affaire a été traitée sous le régime de la présente partie et, à la demande du défendeur, du poursuivant ou de toute autre personne, une déclaration de culpabilité ou une ordonnance suivant la formule 35 ou 36 est rédigée, selon le cas, et une copie certifiée est dressée et remise à la personne ayant présenté la demande.Mandat de dépôt(2)Lorsqu’un défendeur est déclaré coupable ou qu’une ordonnance est rendue contre lui, un mandat de dépôt selon la formule 21 ou 22 est délivré par la cour des poursuites sommaires, et l’article 528 s’applique à l’égard de ce mandat de dépôt.Admission en preuve de la copie(3)La copie du mandat de dépôt rédigé selon la formule 21 et signé par le greffier du tribunal lorsqu’elle est certifiée conforme par celui-ci est admise en preuve dans toute procédure.L.R. (1985), ch. C-46, art. 806; L.R. (1985), ch. 27 (1er suppl.), art. 185(F); 1994, ch. 44, art. 802019, ch. 25, art. 318",
+      "sha256": "1e4a3d0ba0152e4c1f074f2f052ec297d5edd86361f0b7104924dc94559be2a1"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "The court must draw up the conviction or order in Form 35 or 36, as appropriate, draw up a certified copy, and deliver it to the requester.",
+    "formal_gate": "x.convictionOrOrderRequested = true ∧ (((x.outcome == some .conviction) = true ∨ (x.outcome == some .orderAgainstDefendant) = true) ∨ (x.outcome == some .orderInRelationToDefendant) = true)",
+    "scope": "Criminal Code 806(1) (CC-806-1-COPY). Typed condition before overrides. Test x.convictionOrOrderRequested = true ∧ (((x.outcome == some .conviction) = true ∨ (x.outcome == some .orderAgainstDefendant) = true) ∨ (x.outcome == some .orderInRelationToDefendant) = true)."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

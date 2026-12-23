@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-ita-dividends-integration-div-121-b-gate-v1",
+  "provision": "I-3.3 121(b)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:121",
+      "language": "en",
+      "text": "Deduction for taxable dividends121There may be deducted from the tax otherwise payable under this Part by an individual for a taxation year the total of(a)the product of the amount, if any, that is required by subparagraph 82(1)(b)(i) to be included in computing the individual’s income for the year multiplied by(i)for the 2018 taxation year, 8/11, and(ii)for taxation years after 2018, 9/13, and(b)the product of the amount, if any, that is required by subparagraph 82(1)(b)(ii) to be included in computing the individual’s income for the year multiplied by(i)for the 2009 taxation year, 11/18,(ii)for the 2010 taxation year, 10/17,(iii)for the 2011 taxation year, 13/23, and(iv)for taxation years after 2011, 6/11.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] R.S., 1985, c. 1 (5th Supp.), s. 121; 2007, c. 2, s. 48; 2008, c. 28, s. 17; 2013, c. 33, s. 11; 2015, c. 36, s. 10; 2016, c. 7, s. 26; 2018, c. 12, s. 14",
+      "sha256": "cb66a760d8b0364c6d53d8624877ef8934fdf5546099038f9d4694a56943f77e"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:121",
+      "language": "fr",
+      "text": "Déduction pour dividendes imposables121Est déductible de l’impôt qu’un particulier est par ailleurs tenu de payer en vertu de la présente partie pour une année d’imposition le total des sommes suivantes :a)le produit de la somme qui est à inclure dans le calcul de son revenu pour l’année selon le sous-alinéa 82(1)b)(i) et de la fraction applicable suivante :(i)8/11 pour l’année d’imposition 2018,(ii)9/13 pour les années d’imposition postérieures à 2018;b)le produit de la somme qui est à inclure dans le calcul de son revenu pour l’année selon le sous-alinéa 82(1)b)(ii) par la fraction applicable suivante :(i)11/18 pour l’année d’imposition 2009,(ii)10/17 pour l’année d’imposition 2010,(iii)13/23 pour l’année d’imposition 2011,(iv)6/11 pour les années d’imposition postérieures à 2011.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] L.R. (1985), ch. 1 (5e suppl.), art. 121; 2007, ch. 2, art. 48; 2008, ch. 28, art. 17; 2013, ch. 33, art. 11; 2015, ch. 36, art. 10; 2016, ch. 7, art. 26; 2018, ch. 12, art. 14",
+      "sha256": "132a07b3cde1e3fdc99901d1eb1bdb8b64dcc491fa5931214d74b4cb9e35541e"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = individual. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = taxpayer is an individual with a subparagraph 82(1)(b)(ii) eligible gross-up inclusion",
+    "p2 = formula encodes subparagraph 121(b)(iv) ('for taxation years after 2011', 6/11); historical subparas (i)-(iii) (2009: 11/18, 2010: 10/17, 2011: 13/23) are recorded in amounts; note s. 121(b) has no 2006-2008 fraction in the consolidated text",
+    "The additional typed condition uses the existing ItaDivCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "An individual may deduct from Part I tax otherwise payable the eligible dividend tax credit equal to the subparagraph 82(1)(b)(ii) gross-up multiplied by 6/11 for taxation years after 2011 (subpara (iv); formula operative for post-2011 years), or 11/18 (2009), 10/17 (2010), 13/23 (2011).",
+    "formal_gate": "actor & p1 & p2 & invoked & typed",
+    "scope": "ita-dividends-integration 121(b) (DIV-121-B). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

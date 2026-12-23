@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-pcmltfr-msb-vasp-reporting-a-pcmltfr-31-gate-v1",
+  "provision": "SOR/2002-184 31",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:31",
+      "language": "en",
+      "text": "31A money services business shall keep a large cash transaction record in respect of every amount of $10,000 or more in cash that they receive from a person or entity in a single transaction, unless the amount is received from a financial entity or public body or from a person who is acting on behalf of a client that is a financial entity or public body.SOR/2007-122, s. 38; SOR/2016-153, s. 29SOR/2019-240, s. 28",
+      "sha256": "de00a567c4019c46edded637bd84636e1a287b3281026375a2cb6e45a11c8398"
+    },
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:31",
+      "language": "fr",
+      "text": "31L’entreprise de services monétaires tient un relevé d’opération importante en espèces à l’égard de toute somme en espèces de 10 000 $ ou plus qu’elle reçoit d’une personne ou entité au cours d’une seule opération, sauf celle qu’elle reçoit d’une entité financière ou d’un organisme public, ou d’une personne qui agit pour le compte d’un client qui est une entité financière ou un organisme public.DORS/2007-122, art. 38; DORS/2016-153, art. 29DORS/2019-240, art. 28",
+      "sha256": "9c462e4ae5706bc7d9ea6312b11a33ad8861479b815da11567c3282d2c7381ea"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a money services business. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the amount is $10,000 or more in cash",
+    "p2 = the business receives it from a person or entity in a single transaction",
+    "p3 = the amount is not received from a financial entity or public body or from a person acting on behalf of such a client",
+    "clear1 excludes defeat by receipt from a financial entity or public body or from a person acting for such a client"
+  ],
+  "readings": {
+    "encoded_statement": "Keep a large cash transaction record for each amount of at least $10,000 in cash received from a person or entity in a single transaction, subject to the stated source exclusion and the section 32.1 transport exemptions. Prose conditions are marked debt under Design Plan v2. The $10,000 threshold remains prose because Cond has no reporting transaction domain; no formula is encoded.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & omitted",
+    "scope": "pcmltfr-msb-vasp-reporting-a 31 (PCMLTFR-31). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & omitted."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

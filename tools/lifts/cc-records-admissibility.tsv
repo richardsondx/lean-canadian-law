@@ -1,0 +1,13 @@
+# Use one qualifying offence in a multi-charge proceeding. Record categories are distinct. Notice interval is measured from the later service or filing.
+CC-278.29-1	(c.listedOffence || (c.federalOffence && (c.sexualNature || c.sexualPurpose)) || c.historicalEquivalent) && (c.record || c.therapeuticRecord) && c.relatesToComplainant && (c.accusedPossession || c.accusedControl) && c.accusedIntendsToAdduce
+CC-278.29-2	c.judicialDetermination && (c.procedure2783 || c.procedure27831 || c.procedure27835) && (!c.subjectTo276 || (c.meets276Two && c.factorsConsidered)) && ((c.record && c.relevantAtTrial && c.significantProbativeValue && c.notSubstantiallyOutweighed) || (c.therapeuticRecord && c.likelyReasonableDoubt && c.noAlternativeEvidenceCapable))
+CC-278.3-5	c.applicationComplies278ThreeTwo && c.copyToProsecutor && c.filedWithClerk && ((c.intervalKnown && decide (c.noticeDays ≥ 60)) || (c.shorterIntervalAuthorizedInJusticeInterests && c.withinAuthorizedInterval)) && c.capableOfAdmission
+CC-278.3-6	c.applicationGranted && c.hearingAgreed
+CC-278.31-3	c.complainantParticipates
+CC-278.32-2	c.contravenes27832One
+CC-278.33	c.admittedAtTrial && c.basedOn27831Four
+CC-278.35-6	c.recordOrPart && c.determinedAdmissible
+CC-278.36-2	c.contravenes27836One
+CC-278.37	c.admittedAtTrial && c.basedOn27835Four
+CC-278.98-1	c.proceeding && c.listed27898Offence
+CC-278.98-2	c.allegedConduct && c.wouldQualifyAtOrAfterCommencement

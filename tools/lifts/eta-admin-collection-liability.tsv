@@ -1,0 +1,44 @@
+# Use elapsed calendar periods. For s. 323(2) the claim interval runs from the earlier applicable liquidation or dissolution event, or the relevant bankruptcy event. Do not round a partial month down.
+# A stage flag selects the part of a compound rule being evaluated. The s. 322.1(5) gate selects the service duty; the 72-hour deadline is the consequence, subject to the stated judicial variation.
+ETA-321-1	c.partIXDefault && (c.noticeStage || ((c.registeredMail || c.certifiedMail) && c.latestAddress && c.noticeGiven && decide (c.elapsedDays ≥ 30) && c.unpaidAtExpiry))
+ETA-321-2	c.seized321 && (c.holdingStage || (c.auctionStage && c.elapsedKnown && decide (c.sinceSeizureDays ≥ 10) && c.notPaidWithExpensesByDeadline))
+ETA-321-3	c.sale321sub2 && c.nonPerishable
+ETA-321-4	c.sale321sub2 && c.amountsKnown && decide (c.saleCents > c.owingCents + c.expensesCents)
+ETA-321-5	c.defaulterGoods && c.exemptProvincialSuperiorExecution
+ETA-322-1	(c.suspectsLeftCanada || c.suspectsAboutToLeave) && (c.personalService || (c.registeredMail && c.latestAddress)) && c.beforeOrdinaryPaymentDay
+ETA-322-2	c.required322sub1 && c.unpaid
+ETA-322.1-2	c.ministerExParteForPeriod && c.judgeReasonableGroundsPositiveOrdinaryNetTax && c.judgeReasonableGroundsDelayJeopardizesCollection
+ETA-322.1-3A	c.authorizationForPeriod && c.hearingBeforeLastDay && (c.subparagraphI || (c.subparagraphII && c.fiscalYear))
+ETA-322.1-3B	c.authorizationForPeriod
+ETA-322.1-3C	c.authorizationForPeriod
+ETA-322.1-3D	c.authorizationForPeriod
+ETA-322.1-3E	c.authorizationForPeriod && (c.eligibleCreditConsidered || c.eligibleDeductionConsidered)
+ETA-322.1-3F	c.authorizationForPeriod
+ETA-322.1-4	c.affidavitFiled3221 && (c.noBeliefStatements || c.groundsIncluded)
+ETA-322.1-5	c.authorization3221 && (c.noOtherTimeOrdered || c.otherTimeSpecifiedInAuthorization)
+ETA-322.1-6	c.serviceFor3221sub5
+ETA-322.1-7	c.timelyServiceNotReasonablyPossible
+ETA-322.1-8	c.authorization3221 && c.noticeToDeputyAG && decide (c.clearDays ≥ 6)
+ETA-322.1-9	(c.served && c.sinceServiceIntervalKnown && decide (c.sinceServiceDays ≤ 30)) || (c.withinJudicialExtension && c.judgeSatisfiedAsSoonAsPracticable)
+ETA-322.1-10	c.requestsPrivateReview && c.judgeSatisfiedPrivacyJustified
+ETA-322.1-11	c.review3221sub8 && c.beforeJudge
+ETA-322.1-12	c.authorizationSetAside3221sub11
+ETA-322.1-13	c.proceduralQuestion3221 && c.noRelevantDirection
+ETA-323-1	(c.failedRemit228sub2 || c.failedRemit228sub2p3 || c.failedRepayRefund2301) && c.directorWhenDue
+ETA-323-2	c.unsatisfiedExecution316 || (c.claimProved && (c.liquidation || c.dissolution || c.bankruptcyAssignment || c.bankruptcyOrder) && c.elapsedKnown && decide (c.sinceEventMonths ≤ 6))
+ETA-323-3	c.prudentCare && c.prudentDiligence && c.prudentSkill && c.aimedAtPreventingFailure
+ETA-323-4	c.payable323 && (c.assessmentStage || c.noticeSent)
+ETA-323-5	c.ceasedDirectorship && c.cessationDatesKnown && decide (c.nowDays > c.secondAnniversaryOfLastCessationDays)
+ETA-323-6	c.executionIssued323sub2a
+ETA-323-7	c.directorPaidCorporateLiability && c.claimProvedInLiquidationDissolutionOrBankruptcy && (c.preferenceStage || c.certificateRegistered)
+ETA-323-8	c.director && c.satisfiedClaim323
+ETA-324-1	c.outsideExcludedBodyTypes && c.partIXDuty && (c.memberOfficer || (c.noMemberOfficers && (c.managementCommitteeMember || (c.noCommittee && c.member))))
+ETA-324-2	c.liable324 && (c.assessmentStage || c.noticeSent)
+ETA-324-3	c.assessment324sub2 && (c.generalRule || (c.twoYearBar && c.noGrossNegligence && c.noInvolvementInFalseStatementOrOmission))
+ETA-325-1	c.propertyTransferred && (c.spouseOrPartner || c.laterSpouseOrPartner || (c.individual && c.ageKnown && decide (c.transfereeAge < 18)) || c.nonArmLength)
+ETA-325-2	c.transferee && c.payable325
+ETA-325-3	c.jointSeveralOrSolidary325sub1 && c.partIXLiability
+ETA-325-4	c.individual && c.transferredProperty && c.spouseOrPartner && (c.tribunalDecreeOrderOrJudgment || c.writtenSeparationAgreement) && c.separatedAndApartAtTransfer && c.dueToBreakdown
+ETA-325-5A	c.transferInTransactionOrSeries && c.nonArmLengthDuringWindow && c.reasonableInferencePurposeAvoidJointLiability
+ETA-325-5B	c.transferInTransactionOrSeries && (c.reasonableInferencePurposeAvoidFutureTransferorPayment || c.reasonableInferencePurposeAvoidFutureTransfereePayment)
+ETA-325-5C	c.transferInTransactionOrSeries && (c.generalValuation || (c.elementB && c.heldAtLowestValueTime && c.excludesUnreplacedCancelledOrExtinguished))

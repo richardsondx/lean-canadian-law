@@ -1,0 +1,1425 @@
+{
+  "runHeader": {
+    "block": "cc-jury-prior-convictions-jurisdiction",
+    "title": "Previous convictions, jurisdiction and jury formalities",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 18 December second-reading verification ('Fresh isolated blind second-reading subagent, OpenAI Codex GPT-6; same model family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-5c40d22a",
+    "rulesExportSha256": "13e1952a26f98c1409a6a50252d19aadde970a978fc65112d70b35702cf3ab6d",
+    "packet": "results/cc-jury-prior-convictions-jurisdiction-rules.json; ss. 664 to 672 EN/FR and the s. 2 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and other definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the lift files, the mechanical output and each other.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-jury-prior-convictions-jurisdiction: 25 rules {'definition': 9, 'duty': 2, 'permission': 6, 'power': 2, 'prohibition': 5, 'saving': 1}; 7 edges with 2 internal; 52 definition links; 51 prose conditions; 6 golden checks source snapshot 855cdfc65207a6906c414e09a77d7f93267c5356; EN/FR designation, commencement, repeal, quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcJuryPriorConvictionsJurisdiction succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-667-1-a [defLinks/D1] defined term 'justice' is used in the provision text but its definition (CC-2-JUSTICE) is not linked accounting: 25 rules, 1 unaccounted items Adjudicated by the run agent, not a defect: the word 'justice' on CC-667-1-a is matched inside the title “Youth Criminal Justice Act”.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 155,
+    "missing": 5,
+    "contestable": 18,
+    "wrong": 22
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-2-OFFENDER",
+      "provision": "2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 2 fixes the meaning of a term: \"offender means a person who has been determined by a court to be guilty\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry \"the Act\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the court determination, the offence, and both routes: \"whether on acceptance of a plea of guilty or on a finding of guilt\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition is unconditional; its elements are in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The definition is built on \"a person who has been determined by a court to be guilty\". Person is a defined term (\"every one, person and owner, and similar expressions, include Her Majesty and an organization\"), encoded as CC-2-PERSON, and an organization can be found guilty, so the defined sense is used. The link to CC-2-PERSON is absent."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: EN \"determined by a court to be guilty of an offence, whether on acceptance of a plea of guilty or on a finding of guilt\"; FR \"dont la culpabilité à l’égard d’une infraction a été déterminée par le tribunal, soit par acceptation de son plaidoyer de culpabilité soit en la déclarant coupable\". Same two routes.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-2-JUSTICE",
+      "provision": "2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Section 2 fixes the meaning of a term: \"justice means a justice of the peace or a provincial court judge\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry \"the Act\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both office holders and the plural limb are carried. The wording \"requires or authorizes them to act or have jurisdiction\" is a fair paraphrase of \"by law, required to act or, by law, act or have jurisdiction\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The definition is unconditional; the limit on the plural limb is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "\"Two or more justices\" describes the plural form of the office, not an amount or threshold the rule applies; it is in the statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text uses \"a provincial court judge\", itself defined in s. 2 (\"provincial court judge means a person appointed or authorized to act by or pursuant to an Act of the legislature of a province\") and encoded as CC-2-PROVINCIAL-COURT-JUDGE. The list is empty."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: EN \"two or more justices where two or more justices are, by law, required to act or, by law, act or have jurisdiction\"; FR \"deux ou plusieurs juges de paix lorsque la loi exige qu’il y ait deux ou plusieurs juges de paix pour agir ou quand, en vertu de la loi, ils agissent ou ont juridiction\".",
+      "gapCalls": [
+        {
+          "what": "Justice of the peace is not defined in the Code",
+          "where": "Provincial and territorial justices of the peace legislation",
+          "limits": "statement: who holds the office"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-664",
+      "provision": "664",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"No indictment ... shall contain\" is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text regulates the document (\"No indictment\") and names no person. Naming the indictment follows the text and invents no actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the class of offence and the bar on \"any reference to previous convictions\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one limit, \"an offence for which, by reason of previous convictions, a greater punishment may be imposed\", is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Indictment is used in its s. 2 sense and links to CC-2-IND. No other encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN \"shall contain any reference to previous convictions\"; FR \"ne peut contenir une mention de condamnations antérieures\". Both limit the bar to offences where a greater punishment (« une plus forte peine ») may be imposed because of previous convictions.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-666",
+      "provision": "666",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"The prosecutor may ... adduce evidence\" / « le poursuivant peut » is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names \"the prosecutor\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the trial setting, the good character trigger, the answer, the time limit and \"including any previous conviction by reason of which a greater punishment may be imposed\". That the convictions are the accused's is plain from the context."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the trigger (\"the accused adduces evidence of his good character\") and the limits (\"in answer thereto, before a verdict is returned\") are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prosecutor is used in its s. 2 sense and links to CC-2-PROSECUTOR. Accused has no Act-wide definition, so its absence is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN \"evidence of his good character\" / FR « des preuves de son honorabilité »; EN \"before a verdict is returned\" / FR « avant qu’un verdict soit rendu »; EN \"for any offences\" / FR « pour toute infraction ».",
+      "gapCalls": [
+        {
+          "what": "What counts as adducing evidence of good character",
+          "where": "Case law, not in the packet",
+          "limits": "conditions: when the permission opens"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-667-1-a",
+      "provision": "667(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the evidentiary effect of a document or fact. None of the nine kinds is made for that; definition is the closest under the convention in docs/rule-shape.md, and the text states no duty, prohibition or power."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text says the item \"is, on proof that the accused or defendant is the offender referred to in the certificate, evidence\" and names no person who bears a norm. Reading A: docs/rule-shape.md says definition rules carry \"the Act\", so the actor should be \"the Act\". Reading B: the court is the body that gives the evidence its effect, so \"the court\" is a fair plain-words actor."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The first sentence makes the certificate evidence once identity is proved, whoever signed it; the second ties the listed signatories only to the dispensation from proving the signature. The text makes signature by a listed person a condition of the whole effect: \"if it is signed by\". The French settles the attachment, joining the two conditions of « fait preuve »: « sur preuve que l’accusé ou le défendeur est le contrevenant visé dans le certificat et si celui-ci est signé ». As stated, a certificate signed by someone outside (i) to (iii) would be evidence under s. 667. The rule's own fourth condition and the statement of CC-667-2 have it right."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Particularity, the listed dispositions, proof of identity and signature by a person in (i) to (iii) are all recorded, and read together they give the right result. The fifth item only repeats the fourth for the dispensation; it is redundant and repeats the narrower attachment found in the statement, so it is best dropped when the statement is fixed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is out of scope: s. 716 says \"In this Part,\" \"accused includes a defendant\" and governs Part XXIII, while s. 667 is in Part XX. The text covers defendants expressly (\"the accused or defendant\"), so the link is surplus. CC-2-CLERK is also missing: (a)(ii) uses \"the clerk of the court in which the conviction, order for the discharge or finding of guilt was made\", as CC-667-2 recognizes. The CC-2-PERSON link is doubtful, since \"the person who made the conviction\" is an individual, not Her Majesty or an organization. CC-2-OFFENDER and CC-667-5-FINGERPRINT-EXAMINER are right."
+        }
+      },
+      "patterns": [
+        18,
+        20,
+        87,
+        112
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN places \"if it is signed by\" after \"without proof of the signature or the official character\", which taken alone could attach to the dispensation only; FR « sur preuve que l’accusé ou le défendeur est le contrevenant visé dans le certificat et si celui-ci est signé » makes signature a condition of the whole effect. The shared meaning is the French one, which the English also bears.",
+      "gapCalls": [
+        {
+          "what": "The weight of a document that is \"evidence\" of a fact without words making it conclusive",
+          "where": "Interpretation Act s. 25(1) (R.S.C. 1985, c. I-21), not encoded in this block",
+          "limits": "statement: the rule states the evidentiary effect but not that the fact is deemed established absent evidence to the contrary"
+        },
+        {
+          "what": "What a discharge under s. 730 is and its effect",
+          "where": "Criminal Code s. 730, outside this block",
+          "limits": "statement: the discharge limb"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-667-1-b",
+      "provision": "667(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the evidentiary effect of a document or fact. None of the nine kinds is made for that; definition is the closest under the convention in docs/rule-shape.md, and the text states no duty, prohibition or power."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text says the item \"is, in the absence of evidence to the contrary, proof\" and names no person who bears a norm. Reading A: docs/rule-shape.md says definition rules carry \"the Act\", so the actor should be \"the Act\". Reading B: the court is the body that gives the evidence its effect, so \"the court\" is a fair plain-words actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the matching prints, the (1)(a)(iii) certificate, the rebuttal limit and the inference that the accused or defendant is the offender in that certificate."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text says \"evidence that the fingerprints of the accused or defendant are the same\" is proof of identity; the second condition requires that they \"are proved to be the same\". Reading A: only evidence of the match is needed, as the statement says, so the condition sets a higher test. Reading B: French « la preuve que les empreintes digitales de l’accusé ou du défendeur sont identiques » allows \"proved\", and a trier must accept the match before drawing the inference. The other conditions are right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The \"in the absence of evidence to the contrary\" limit is quoted verbatim, sits on the provision that contains it, and points to a fact, not a rule, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Two links are surplus. CC-716-ACCUSED is out of scope: s. 716 says \"In this Part,\" \"accused includes a defendant\" and governs Part XXIII, while s. 667 is in Part XX. The text says \"the accused or defendant\" expressly. CC-2-PERSON is not used: paragraph (b) reads \"the fingerprints of the accused or defendant are the same as the fingerprints of the offender\" and never uses the word person. CC-2-OFFENDER is right."
+        }
+      },
+      "patterns": [
+        20,
+        24
+      ],
+      "bilingualPass": "agree: EN \"in the absence of evidence to the contrary, proof that the accused or defendant is the offender\" / FR « fait preuve, en l’absence de toute preuve contraire, que l’accusé ou le défendeur est le contrevenant ». French « preuve » covers both English \"evidence\" and \"proof\"; the result is the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-667-1-c",
+      "provision": "667(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the evidentiary effect of a document or fact. None of the nine kinds is made for that; definition is the closest under the convention in docs/rule-shape.md, and the text states no duty, prohibition or power."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text says the item \"is evidence of the statements contained in the certificate\" and names no person who bears a norm. Reading A: docs/rule-shape.md says definition rules carry \"the Act\", so the actor should be \"the Act\". Reading B: the court is the body that gives the evidence its effect, so \"the court\" is a fair plain-words actor."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The text gives effect to \"the statements contained in the certificate\" (« des déclarations contenues dans le certificat »). The rule says evidence of \"those statements\", meaning the comparison and the match. Reading A: this drops other statements in the certificate, such as the signer's designation (Form 45 opens \"a fingerprint examiner designated as such for the purposes of section 667 of the Criminal Code\"). Reading B: the comparison and the match are the statements the paragraph itself describes, so nothing of substance is lost."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The list is empty although the effect depends on a certificate \"of a fingerprint examiner stating that he has compared the fingerprints\" with those in a certificate issued under (a)(iii) \"and that they are those of the same person\". These prerequisites, and the shared opening words \"In any proceedings\" that paragraphs (a) and (b) record, appear nowhere in conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Fingerprint examiner is used and links to CC-667-5-FINGERPRINT-EXAMINER. The words \"the same person\" and \"the person appearing to have signed\" are individuals, so no CC-2-PERSON link is needed."
+        }
+      },
+      "patterns": [
+        24,
+        31,
+        36,
+        46
+      ],
+      "bilingualPass": "agree: EN \"is evidence of the statements contained in the certificate without proof of the signature or the official character\" / FR « fait preuve des déclarations contenues dans le certificat sans qu’il soit nécessaire de prouver l’authenticité de la signature ou la qualité officielle du signataire ».",
+      "gapCalls": [
+        {
+          "what": "The weight of a document that is \"evidence\" of a fact without words making it conclusive",
+          "where": "Interpretation Act s. 25(1) (R.S.C. 1985, c. I-21), not encoded in this block",
+          "limits": "statement: the rule states the evidentiary effect but not that the fact is deemed established absent evidence to the contrary"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-667-1-d",
+      "provision": "667(1)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The wording \"may be in Form 44\" / « peut être rédigé selon la formule 44 » is permissive."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "No person is named; \"the certifier\" is a fair description of whoever issues the certificate, here the fingerprint examiner in both cases."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Pairs each certificate with the right form: (a)(iii) with Form 44 and (c) with Form 45, and keeps \"may\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The permission is unconditional; the two classes of certificate are in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Paragraph (d) uses only cross-references to certificates and no encoded defined term."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN \"may be in Form 44 ... may be in Form 45\" / FR « peut être rédigé selon la formule 44 ... peut être rédigé selon la formule 45 ».",
+      "gapCalls": [
+        {
+          "what": "The content of Forms 44 and 45",
+          "where": "Criminal Code, Part XXVIII forms, not encoded",
+          "limits": "statement: what a certificate in the form says"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-667-2",
+      "provision": "667(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the evidentiary effect of a document or fact. None of the nine kinds is made for that; definition is the closest under the convention in docs/rule-shape.md, and the text states no duty, prohibition or power."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text says the item \"is, on proof that the accused or defendant is the offender referred to in the copy of the summary conviction, evidence\" and names no person who bears a norm. Reading A: docs/rule-shape.md says definition rules carry \"the Act\", so the actor should be \"the Act\". Reading B: the court is the body that gives the evidence its effect, so \"the court\" is a fair plain-words actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the copy, both dispositions, the Canadian limit, both signatories, proof of identity and the dispensation. Signature is correctly made part of the evidentiary effect."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The disposition, the signatory and proof of identity are all recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is out of scope: s. 716 says \"In this Part,\" \"accused includes a defendant\" and governs Part XXIII, while s. 667 is in Part XX. Subsection (2) says \"the accused or defendant\" expressly, so the link is surplus. CC-2-OFFENDER and CC-2-CLERK (\"the clerk of the court in which the conviction or order for the discharge was made\") are right. CC-2-PERSON is doubtful, since \"the person who made the conviction\" is an individual."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN \"evidence of the conviction or discharge\"; FR « fait foi », where paragraph (1)(a) has « fait preuve ». Neither version says the copy is conclusive, and subsection (2.1) uses « fait foi, en l’absence de preuve contraire » for \"evidence\" as well. Shared meaning: the copy is evidence, not conclusive proof, which is what the rule says.",
+      "gapCalls": [
+        {
+          "what": "The weight of a document that is \"evidence\" of a fact without words making it conclusive",
+          "where": "Interpretation Act s. 25(1) (R.S.C. 1985, c. I-21), not encoded in this block",
+          "limits": "statement: the rule states the evidentiary effect but not that the fact is deemed established absent evidence to the contrary"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-667-2.1",
+      "provision": "667(2.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision fixes the evidentiary effect of a document or fact. None of the nine kinds is made for that; definition is the closest under the convention in docs/rule-shape.md, and the text states no duty, prohibition or power."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text says the item \"is, in the absence of evidence to the contrary, evidence that the defendant is the offender\" and names no person who bears a norm. Reading A: docs/rule-shape.md says definition rules carry \"the Act\", so the actor should be \"the Act\". Reading B: the court is the body that gives the evidence its effect, so \"the court\" is a fair plain-words actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the summary conviction setting, both source documents, the limit \"in respect of a summary conviction\", the rebuttal limit and the inference."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Proceeding type, similarity of name with the right two subparagraphs, and the absence of contrary evidence are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The \"in the absence of evidence to the contrary\" limit is verbatim, on the right provision, and points to a fact, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Three links are surplus. CC-716-ACCUSED is out of scope: s. 716 says \"In this Part,\" \"accused includes a defendant\" and governs Part XXIII, while s. 667 is in Part XX. Subsection (2.1) uses only \"defendant\". CC-785-SUMMARY-CONVICTION-COURT is not used: the text says \"In any summary conviction proceedings\", not summary conviction court, and s. 785 is limited to Part XXVII. CC-2-PERSON is not used: the word person does not appear in \"the name of a defendant is similar to the name of an offender\". CC-2-OFFENDER is right."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN \"is, in the absence of evidence to the contrary, evidence that the defendant is the offender\"; FR « fait foi, en l’absence de preuve contraire, du fait que le défendeur est le contrevenant ». Both are rebuttable, and the result is the same.",
+      "gapCalls": [
+        {
+          "what": "How similar the names must be",
+          "where": "Case law, not in the packet",
+          "limits": "conditions: the similarity test"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-667-3",
+      "provision": "667(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The wording \"may, with leave of the court, require the attendance\" / « peut, avec l’autorisation du tribunal, exiger la présence » is a permission given to the accused."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names \"An accused against whom a certificate ... is produced\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the two certificates, leave, the signer and the purpose of cross-examination."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Production against the accused and leave of the court are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is out of scope: s. 716 says \"In this Part,\" \"accused includes a defendant\" and governs Part XXIII, while s. 667 is in Part XX. Here the text says only \"An accused against whom a certificate\" is produced, while subsections (1) and (2) say \"the accused or defendant\", so importing the Part XXIII definition would widen the class without authority. CC-2-PERSON is doubtful, since \"the person who signed the certificate\" is an individual."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "agree: EN \"require the attendance of the person who signed the certificate for the purposes of cross-examination\" / FR « exiger la présence, pour contre-interrogatoire, de la personne qui a signé le certificat ».",
+      "gapCalls": [
+        {
+          "what": "Whether a defendant in summary conviction proceedings has this right",
+          "where": "Criminal Code s. 795, which applies Part XX to Part XXVII \"with any necessary modifications\", outside this block",
+          "limits": "actor and defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-667-4",
+      "provision": "667(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"No certificate ... shall be received in evidence unless\" is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The bar on receiving evidence falls on the court that would receive it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both certificate types, reasonable notice to the accused and the copy, with \"unless\" the right way round."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The second condition records the releasing event as a trigger. The text bars receipt \"unless the party intending to produce it has given to the accused reasonable notice of his intention together with a copy of the certificate\". Conditions are read together as all needed for the rule to apply, so the record bars the certificate when notice was given. The condition should be that reasonable notice or the copy was not given. The French has the same direction: « n’est admissible en preuve que si »."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The words \"shall be received in evidence unless\" restrict the evidentiary effect given by paragraphs (1)(a) (for (iii) certificates) and (1)(c), both encoded in this block, and the text names them: \"issued under subparagraph (1)(a)(iii) or paragraph (1)(c)\". Exception edges to 667(1)(a) and 667(1)(c) are absent."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Both links are surplus. CC-716-ACCUSED is out of scope: s. 716 says \"In this Part,\" \"accused includes a defendant\" and governs Part XXIII, while s. 667 is in Part XX. CC-2-PERSON is not used: subsection (4) speaks of \"the party intending to produce it\" and \"the accused\", never of a person."
+        }
+      },
+      "patterns": [
+        20,
+        121,
+        124
+      ],
+      "bilingualPass": "agree: EN \"No certificate ... shall be received in evidence unless\" and FR « n’est admissible en preuve que si la partie qui se dispose à le produire a donné à l’accusé un avis raisonnable de son intention de le faire, avec une copie du certificat » set the same precondition.",
+      "gapCalls": [
+        {
+          "what": "What notice is reasonable",
+          "where": "Case law, not in the packet",
+          "limits": "conditions: the notice test"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-667-5-FINGERPRINT-EXAMINER",
+      "provision": "667(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the meaning of a term: \"fingerprint examiner means a person designated as such\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry \"the Act\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the section-only scope, the designation, its purpose and the Minister."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The scope words \"In this section\" are in the statement; nothing else is attached."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, period, rate or other quantity appears in the provision; section, paragraph and form numbers are references, not amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing, so a null formula is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision has no \"subject to\", \"notwithstanding\", \"except\", \"does not apply\" or deeming words, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No link is needed. The \"person designated\" is the individual who, under (1)(c), \"has compared the fingerprints\", so person is not used in the extended s. 2 sense."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN \"a person designated as such for the purposes of this section by the Minister of Public Safety and Emergency Preparedness\" / FR « toute personne désignée à ce titre pour l’application du présent article par le ministre de la Sécurité publique et de la Protection civile ».",
+      "gapCalls": [
+        {
+          "what": "Who has been designated",
+          "where": "Ministerial designations, outside the statute",
+          "limits": "statement: membership of the class"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-669.1-1",
+      "provision": "669.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"has jurisdiction for the purpose of the hearing and adjudication\" authorizes another adjudicator to act: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches \"any judge, court or provincial court judge having jurisdiction to try the accused or defendant\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the plea, the \"has not commenced to hear evidence\" trigger, the jurisdiction requirement and the grant for the hearing and adjudication."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three conditions are the plea taken, evidence not commenced, and jurisdiction to try; all are cumulative in the text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is surplus: section 716 opens \"In this Part, accused includes a defendant\" and so is confined to Part XXIII, while this section is in Part XX. The text also names both persons itself: \"to try the accused or defendant\". CC-2-PERSON and CC-2-JUSTICE are surplus too: neither \"person\" nor \"justice\" appears in subsection (1), which lists only \"any judge, court or provincial court judge\". CC-2-PROVINCIAL-COURT-JUDGE is right."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "agree: \"has not commenced to hear evidence\" matches \"n’a pas commencé l’audition de la preuve\", and \"has jurisdiction for the purpose of the hearing and adjudication\" matches \"sont compétents aux fins de l’audition et de la décision\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-669.1-2",
+      "provision": "669.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "\"may, at any time before or after the plea of the accused or defendant is taken, adjourn the proceedings\". Reading A: permission, because \"may\" allows something to be done. Reading B: power, because a court, judge, clerk or justice is authorized to act on the proceedings (docs/rule-shape.md). B fits better; other encoded court adjournment rules (for example CC-799-ADJOURN and CC-606-3-ADJOURN) are powers."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Covers every named actor, including \"any clerk or other proper officer of the court\" and \"any justice\" for summary conviction offences."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All actors, the summary conviction limit on justices and the before-or-after-plea timing are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Each condition is expressly tied to its own class of actor, so neither limit spreads to the clerk or officer."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is surplus: section 716 opens \"In this Part, accused includes a defendant\" and so is confined to Part XXIII, while this section is in Part XX. The text names \"an accused or a defendant\" itself. CC-2-JUSTICE, CC-2-PROVINCIAL-COURT-JUDGE and CC-2-CLERK are used and right."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "diverge-shared-meaning: English attaches \"proper\" to the officer (\"any clerk or other proper officer of the court\"); French makes both competent (\"un greffier ou autre fonctionnaire du tribunal qui sont compétents\"). The phrase \"other proper officer\" already implies a proper clerk, so the shared meaning is a clerk or officer acting within their authority. The timing words agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-669.2-1",
+      "provision": "669.2(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the proceedings may be continued before another judge\" allows something to be done; permission is a fair kind."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "\"the proceedings may be continued before another judge, provincial court judge, justice or other person, as the case may be, who has jurisdiction\". Reading A: \"the proceedings\" follows the grammatical subject, a convention used elsewhere (CC-546-A). Reading B: docs/rule-shape.md asks who bears the norm, and that is the succeeding adjudicator with jurisdiction, as in the sibling rules for subsections (2) to (4)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The three modes of trial, death or inability \"for any reason\", and the successor's jurisdiction to try are all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Mode of trial, death or inability, successor jurisdiction and the section-wide limit are each stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Adjudicated: \"Subject to this section\" points inside this block: subsections 669.2(2), (3), (4) and (5) are all encoded here and govern how the continued proceedings run (French: \"Sous réserve des autres dispositions du présent article\"). The rule has one words-only edge marked not encoded and no subjectTo edge to any of the four encoded targets."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is surplus: section 716 opens \"In this Part, accused includes a defendant\" and so is confined to Part XXIII, while this section is in Part XX. The text names \"an accused or a defendant\" itself. CC-2-JUSTICE and CC-2-PROVINCIAL-COURT-JUDGE are right. CC-785-SUMMARY-CONVICTION-COURT is accepted: \"summary conviction court\" is used in paragraph (b) and has no section 2 definition, although section 785 is written for Part XXVII. CC-2-PERSON is weak: the \"other person\" here sits as a court and can die, so the extension to Her Majesty and organizations does no work."
+        }
+      },
+      "patterns": [
+        20,
+        53
+      ],
+      "bilingualPass": "diverge-shared-meaning: English \"dies or is for any reason unable to continue\"; French \"décède ou pour une autre raison devient incapable d’assumer ses fonctions\". French speaks of becoming unable to carry out one's functions, English of being unable to continue; both leave the reason open, so the shared meaning is an inability, for whatever reason, to go on with the trial.",
+      "gapCalls": [
+        {
+          "what": "What counts as being \"for any reason unable to continue\" (for example recusal or reassignment)",
+          "where": "Case law",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-669.2-2",
+      "provision": "669.2(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall, without further election by an accused, impose the punishment or make the order\" is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The succeeding adjudicator is the one \"before whom the proceedings are continued\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statute says \"Where a verdict was rendered by a jury or an adjudication was made by a judge, provincial court judge, justice or other person\" (French: \"un verdict a été rendu par le jury\"). The statement makes the original adjudicator the one who \"rendered a jury verdict\". The verdict is the jury's; the two limbs have different actors."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Second condition repeats the error: \"That original adjudicator rendered a jury verdict or made an adjudication.\" The text is \"a verdict was rendered by a jury or an adjudication was made by a judge\". That proceedings are being continued is carried by the actor field (\"succeeding\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is surplus: section 716 opens \"In this Part, accused includes a defendant\" and so is confined to Part XXIII, while this section is in Part XX. The text here uses only \"an accused\". CC-2-JUSTICE and CC-2-PROVINCIAL-COURT-JUDGE are used and right."
+        }
+      },
+      "patterns": [
+        20,
+        114
+      ],
+      "bilingualPass": "agree: \"a verdict was rendered by a jury\" matches \"un verdict a été rendu par le jury\"; \"shall, without further election by an accused\" matches \"doit, sans nouveau choix de la part de l’accusé\"; \"authorized by law in the circumstances\" matches \"que la loi autorise dans les circonstances\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-669.2-3",
+      "provision": "669.2(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall, without further election by an accused, commence the trial again\" is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the person \"before whom the proceedings are continued\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Subject-to clause, trial begun, neither adjudication nor verdict, no further election, and the restart as if no evidence on the merits had been taken are all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"no adjudication was made or verdict rendered\" is correctly read as neither. The continuation of the proceedings is carried by the actor field and the jury alternative by the edges."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"Subject to subsections (4) and (5)\" is quoted correctly, both edges are subjectTo, and 669.2(4) and 669.2(5) are both rules in this block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is surplus: section 716 opens \"In this Part, accused includes a defendant\" and so is confined to Part XXIII, while this section is in Part XX. The text here uses only \"an accused\". CC-2-JUSTICE and CC-2-PROVINCIAL-COURT-JUDGE are used and right."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "agree: \"no adjudication was made or verdict rendered\" matches \"aucune décision ni aucun verdict n’a été rendu\", and \"commence the trial again as if no evidence on the merits had been taken\" matches \"recommencer le procès comme si aucune preuve sur le fond n’avait été présentée\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-669.2-4",
+      "provision": "669.2(4)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "\"may, without further election by an accused, continue the trial or commence the trial again\". Reading A: permission, because \"may\" allows either course. Reading B: power, because a judge is authorized to decide how the proceedings go on (docs/rule-shape.md). B is the better fit for a judicial choice."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the judge before whom the proceedings are continued\" is the succeeding judge."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Jury court, trial begun, neither adjudication nor verdict, no further election, and both options are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers are stated; continuation before a new judge is carried by the actor field."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (4). The priority over subsection (3) is stated in, and recorded on, subsection (3)."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is surplus: section 716 opens \"In this Part, accused includes a defendant\" and so is confined to Part XXIII, while this section is in Part XX. CC-2-JUSTICE and CC-2-PROVINCIAL-COURT-JUDGE are also surplus: subsection (4) speaks only of \"a court composed of a judge and a jury\" and \"the judge before whom the proceedings are continued\"; neither defined term appears."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "agree: \"may, without further election by an accused, continue the trial or commence the trial again\" matches \"peut, sans nouveau choix de la part de l’accusé, continuer les procédures ou recommencer le procès\". English \"trial\" against French \"procédures\" makes no difference here.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-669.2-5",
+      "provision": "669.2(5)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "\"is deemed to have been adduced before the judge\" makes definition right for the deeming. \"any part of that evidence may be adduced again\" is a second, permissive norm. Reading A: one deeming with a proviso, which the French supports (\"à moins que les parties ne consentent à la présenter de nouveau\"). Reading B: a separate permission that should have its own rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Act\" is the convention for a deeming carried as a definition."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: the statement gives the English in full and reports the main French difference (“but, if the prosecutor and the accused consent” against « à moins que les parties ne consentent »). It leaves out the French « en tout ou en partie », so it reads as if only the English allowed part of the evidence to be heard again, and it does not say that the French lacks “Where a trial is continued under subsection (4)”. Its last sentence, on reserved outcomes, is a drafting note. Reading A: the French is misreported. Reading B: the difference that matters is recorded and reserved, and the rest is shortening. The reader classed this wrong."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Conditions are read as cumulative, so the second one makes consent a requirement of the deeming. The text deems the evidence adduced whenever the trial is continued; consent matters only for hearing it again: \"but, if the prosecutor and the accused consent, any part of that evidence may be adduced again\". The third condition is a drafting note on the French, not a condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming edge quotes the text correctly, its target is a legal state, and targetEncoded false is right for a deeming."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-ACCUSED is surplus: section 716 opens \"In this Part, accused includes a defendant\" and so is confined to Part XXIII, while this section is in Part XX. The text here says \"the prosecutor and the accused\". CC-2-PROSECUTOR is right."
+        }
+      },
+      "patterns": [
+        20,
+        65,
+        67,
+        93,
+        95,
+        111
+      ],
+      "bilingualPass": "diverge-escalate: English keeps the deeming and adds a right to hear evidence again (\"but, if the prosecutor and the accused consent, any part of that evidence may be adduced again\"); French lifts the deeming to the extent the parties consent (\"à moins que les parties ne consentent à la présenter de nouveau, en tout ou en partie\"). A second difference has a shared meaning: only English says \"Where a trial is continued under subsection (4)\", but a trial restarted under (4) runs \"comme si aucune preuve sur le fond n’avait été présentée\", so French must also mean a continued trial.",
+      "gapCalls": [
+        {
+          "what": "Whether the first version of re-presented evidence stays in the record",
+          "where": "Case law or adjudication of the two language versions",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "When the parties consent to present evidence again under subsection 669.2(5), does the original evidence still count as adduced before the new judge?",
+          "readingA": "Yes. The deeming is unconditional once the trial is continued, and consent only adds a second hearing. Basis: \"is deemed to have been adduced before the judge before whom the trial is continued but, if the prosecutor and the accused consent, any part of that evidence may be adduced again\".",
+          "readingB": "No. For whatever the parties agree to present again, the deeming does not operate. Basis: \"est réputée avoir été présentée au juge devant qui se poursuivent les procédures, à moins que les parties ne consentent à la présenter de nouveau, en tout ou en partie\".",
+          "whatTurns": "If a witness who is heard again gives a different account, or cannot be heard after consent is given, reading A leaves the first evidence before the jury and the new judge; reading B does not."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-669.3",
+      "provision": "669.3",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "\"he or she continues to have jurisdiction in respect of the trial until its completion\" (French: \"conserve sa compétence\"). Reading A: power, because it states authority to go on with the trial. Reading B: saving, because it preserves a jurisdiction that the appointment might otherwise end."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge or provincial court judge who \"is conducting a trial\" is the one who keeps jurisdiction."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "It says the English does not state that the trial may be with or without a jury. The English opens \"Where a court composed of a judge and a jury, a judge or a provincial court judge is conducting a trial\", which covers both, as does the French \"en présence d’un jury ou non\". The statement drops the jury limb, reports a difference that does not exist, and reserves outcomes on it."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trial under way, appointment to another court and trial not completed are all stated; a judge sitting with a jury is a judge conducting a trial, so the first condition covers both modes."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or deeming words in the section."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" is the only term used that has an encoded definition applying here, and it is linked."
+        }
+      },
+      "patterns": [
+        95,
+        112,
+        122
+      ],
+      "bilingualPass": "agree: English \"a court composed of a judge and a jury, a judge or a provincial court judge\" and French \"procès qu’il préside, en présence d’un jury ou non\" both cover trials with and without a jury; \"until its completion\" matches \"jusqu’à son terme\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-670-a-JURY-IRREGULARITY",
+      "provision": "670(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"Judgment shall not be stayed or reversed\" is a prohibition."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "\"Judgment shall not be stayed or reversed after verdict\" names no actor. Reading A: \"the court reviewing a judgment\" means any court asked to stay or reverse it. Reading B: the phrase suggests only an appeal court, while staying a judgment after verdict can also be asked of the trial court, so the actor is narrower than the text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries verdict, indictment, stay or reversal, and \"any irregularity in the summoning or empanelling of the jury\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Verdict on an indictment and the asserted ground are both stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No express override words; no other provision is named."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"indictment\" is used in its section 2 sense and CC-2-IND is linked. No other defined term appears in the opening words or paragraph (a)."
+        }
+      },
+      "patterns": [
+        114
+      ],
+      "bilingualPass": "agree: \"stayed or reversed after verdict on an indictment\" matches \"suspendu ou infirmé après verdict rendu sur un acte d’accusation\"; \"summoning or empanelling\" matches \"l’assignation ou la constitution du jury\".",
+      "gapCalls": [
+        {
+          "what": "Which jury defects are mere irregularities and which go to the validity of the trial",
+          "where": "Case law, read with the appeal powers in Part XXI",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-670-b-UNRETURNED-JUROR",
+      "provision": "670(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"Judgment shall not be stayed or reversed\" is a prohibition."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "\"Judgment shall not be stayed or reversed after verdict\" names no actor. Reading A: \"the court reviewing a judgment\" means any court asked to stay or reverse it. Reading B: the phrase suggests only an appeal court, while staying a judgment after verdict can also be asked of the trial court, so the actor is narrower than the text."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries verdict, indictment, stay or reversal, and the ground \"for the reason that a person who served on the jury was not returned as a juror by a sheriff or other officer\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Verdict and the unreturned juror are stated; the causal link (\"for the reason that\") is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No express override words; no other provision is named."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "CC-2-IND is right. CC-2-PERSON is open to two readings. A: the word is used (\"a person who served on the jury\"), so the link follows the text. B: the definition only adds \"Her Majesty and an organization\", neither of which can serve on a jury, so the word has its ordinary sense and the link is surplus."
+        }
+      },
+      "patterns": [
+        20,
+        114
+      ],
+      "bilingualPass": "agree: \"was not returned as a juror by a sheriff or other officer\" matches \"n’a pas été mise au nombre des jurés désignés par un shérif ou un autre fonctionnaire\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-671",
+      "provision": "671",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"No omission to observe the directions\" \"is a ground for impeaching or quashing a verdict\" bars a use of the omission; prohibition is a fair kind."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor; the court asked to impeach or quash the verdict is a fair reading."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "English: no omission \"is a ground for impeaching or quashing a verdict\". French: it does not constitute \"un motif suffisant pour attaquer ou annuler un verdict\". Reading A: the omission is no ground at all, as the statement says. Reading B: it is not a sufficient ground by itself, which leaves open its weight beside something else. The statement follows English without recording the French word. All the listed jury matters are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Verdict in criminal proceedings and the asserted omission are stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No monetary amount, percentage, term or count in the provision; empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No express override words; the directions \"contained in any Act\" are not displaced, only the effect of breaching them is."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-2-PERSON is surplus: section 671 speaks of \"the qualification, selection, balloting or distribution of jurors\" and never uses \"person\". The defined term it does use, \"Act\", has no encoded record, so that is a gap and not a missing link."
+        }
+      },
+      "patterns": [
+        20,
+        65
+      ],
+      "bilingualPass": "diverge-shared-meaning: English \"is a ground\"; French \"ne constitue un motif suffisant\". The shared meaning is that an omission of this kind does not, by itself, upset a verdict. The list of jury matters agrees.",
+      "gapCalls": [
+        {
+          "what": "Section 2 definition of \"Act\", which includes \"an Act of the legislature of a province\"; it matters here because juror qualification is largely set by provincial law",
+          "where": "Criminal Code s. 2, not encoded in any block",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672",
+      "provision": "672",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"Nothing in this Act alters, abridges or affects any power or authority\" preserves existing powers and practice: a saving."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"a court or judge\" holds the preserved powers; a practice or form has no holder of its own."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The text reads \"except where the power or authority, practice or form is expressly altered by or is inconsistent with this Act\" (French: \"sauf dans le cas où\"). The statement says \"except to the extent\". Reading A: a harmless paraphrase. Reading B: it turns a yes-or-no exception into a partial one, so the consistent part of a practice would survive; the rule's own third condition follows the statute and not the statement."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Existence immediately before April 1, 1955, the jury subject matter, and no express alteration or inconsistency are all stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The only number is the date April 1, 1955, which is not an amount; it is carried in the statement and conditions."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "docs/rule-shape.md has a saving carry an exception edge that names the preserved power. The saving words, \"Nothing in this Act alters, abridges or affects any power or authority that a court or judge had immediately before April 1, 1955\", have no edge. The only edge targets the opposite class, the powers and practices that the closing \"except where\" clause leaves unprotected."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "CC-716-COURT is surplus: section 716 opens \"In this Part\" and so is confined to Part XXIII, while section 672 is in Part XX and speaks of any \"court or judge\" as it stood before 1955. No other listed definition is used."
+        }
+      },
+      "patterns": [
+        19,
+        20,
+        75
+      ],
+      "bilingualPass": "diverge-shared-meaning: English \"jury process\"; French \"la convocation du jury\". French is the more specific, so the shared meaning of that item is the process for summoning a jury; the neighbouring items \"trials by jury\" and \"juries or jurors\" agree in both versions, so little turns on it. The date and the exception agree.",
+      "gapCalls": [
+        {
+          "what": "Which powers, practices and forms on jury matters existed immediately before April 1, 1955",
+          "where": "Case law and pre-1955 practice",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

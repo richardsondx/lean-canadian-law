@@ -1,0 +1,1330 @@
+{
+  "block": "cc-summary-appeal-procedure",
+  "title": "Summary appeal procedure",
+  "act": "Criminal Code (C-46)",
+  "scope": "Part XXVII, ss. 821-828, including the s. 823 repeal marker and 2 s. 2 closure definitions",
+  "statementHash": "stmt-c796e0dd",
+  "claimIssue": 1628,
+  "layer": "cross-family-judge",
+  "reviewerOfRecord": {
+    "role": "independent cross-family lawyer agent",
+    "agent": "Google Gemini",
+    "modelFamily": "google-gemini",
+    "modelFamilyVersion": "Google Gemini (Gemini Helium Medium)",
+    "date": "2026-12-21",
+    "sameFamilyAsDrafter": false,
+    "drafterFamilyOnMain": "OpenAI Codex (recorded in docs/rules-blocks.json notes: 'Independent blind second reader: OpenAI Codex GPT-6 Luna, 2026-12-18, same model family as drafter')"
+  },
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English (eng/acts/C-46.xml, sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (fra/lois/C-46.xml, sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, current-to 2026-07-21",
+  "packetPath": "results/cc-summary-appeal-procedure-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+  "mechanicalLayers": {
+    "golden": "GOLDEN CHECK PASSED (committed-only)",
+    "counts": "COUNTS CHECK PASSED",
+    "leanSlice": "lake env lean CaLaw/Rules/CcSummaryAppealProcedure.lean exited 0",
+    "forbiddenTokens": "0 sorry/native_decide hits in CaLaw/ and Rules/",
+    "accounting": "accounting: 29 rules, 0 unaccounted items",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items (not-applicable)",
+    "boundary": "not-applicable (0 typed formulas)",
+    "properties": "not-applicable (0 typed formulas)"
+  },
+  "aggregate": {
+    "rulesJudged": 29,
+    "fieldsJudged": 232,
+    "verdictCounts": {
+      "ok": 226,
+      "wrong": 0,
+      "missing": 6,
+      "contestable": 0
+    },
+    "defectsByFieldAndClass": {
+      "defLinks": {
+        "missing": 6
+      }
+    },
+    "defectRuleIds": [
+      "CC-821-3",
+      "CC-822-4",
+      "CC-827-3",
+      "CC-828-2",
+      "CC-2-RECOGNIZANCE",
+      "CC-2-RELEASE-ORDER"
+    ],
+    "escalationsCount": 0,
+    "gapCallsCount": 3
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "frenchVersionChecked": true,
+  "bilingualSummary": "All 29 rules were compared against both EN (eng/acts/C-46.xml) and FR (fra/lois/C-46.xml) at commit 855cdfc65207a6906c414e09a77d7f93267c5356 (lims:pit-date 2026-07-18, current-to 2026-07-21). The known ss. 827(1)-(2) divergence (EN 'clerk of the court' vs FR 'greffier de la cour d'appel') is explicitly recorded in the rules and both clerk definitions are linked. Minor wording nuances noted on s. 824(2) (EN 'readily available' vs FR 'à sa disposition') and s. 822(7)(a)(iv) (EN 'deceived or misled' / FR 'trompé ou induit ... en erreur').",
+  "rules": [
+    {
+      "rule": "CC-821-1",
+      "provision": "821(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory notification duty using 'shall notify' (FR: 'donne avis de l'appel')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the clerk of the appeal court' (FR: 'le greffier de la cour d'appel')."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures notification to the summary conviction court that made the conviction or order or imposed the sentence appealed against."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the chapeau trigger: notice of appeal given in accordance with the rules referred to in section 815."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or durations appear in this clause."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, or deeming language in this notification clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-SUMMARY-CONVICTION-COURT, CC-2-CLERK, CC-785-CLERK-OF-APPEAL-COURT, CC-785-ORDER, and CC-785-SENTENCE."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-821-1-TRANSMIT",
+      "provision": "821(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory transmission obligation: 'shall transmit' (FR: 'transmet')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'that summary conviction court' receiving notification."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the conviction, order or order of dismissal, all other proceeding materials in its possession, before the hearing, or within any further time the appeal court directs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures 'on receipt of the notification'; s. 815 compliance is inherited via CC-821-1."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or fixed deadlines."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in this transmission clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-SUMMARY-CONVICTION-COURT, CC-785-PROCEEDINGS, and CC-785-ORDER."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-821-1-RECORD",
+      "provision": "821(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory custody obligation: 'shall be kept' (FR: 'conserve les documents aux archives de ce tribunal')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the clerk of the appeal court' (FR: 'le greffier de la cour d'appel')."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the duty to keep transmitted materials with the appeal court's records."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures prerequisite that materials have been transmitted to the appeal court."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts or durations."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in this record-keeping clause."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-2-CLERK, and CC-785-CLERK-OF-APPEAL-COURT."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-821-2",
+      "provision": "821(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as 'saving': prevents dismissal of an appeal solely due to another person's procedural non-compliance."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court' (FR: 'La cour d'appel')."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'by reason only' (FR: 'du seul fait') and 'a person other than the appellant'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures non-compliance with this Part's appeal provisions by a person other than the appellant."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries an exception edge quoting 'An appeal shall not be dismissed by the appeal court by reason only that a person other than the appellant failed to comply', properly marked targetEncoded=false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, and CC-2-PERSON."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-821-3",
+      "provision": "821(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory transcript duty: 'the appellant shall ... cause a transcript thereof ... to be furnished' (FR: 'l'appelant doit ... faire fournir')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appellant' (FR: 'l'appelant')."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures sworn stenographer or sound recording apparatus, certification by stenographer or under s. 540(6), delivery to appeal court and respondent, and both 'unless' carve-outs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the recording-method trigger and the dual 'unless' exception (court order or s. 815 rules)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Internal 'unless' carve-outs are carried cleanly in conditions and statement."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The enacted text states 'Where the evidence on a trial before a summary conviction court has been taken' (FR: 'lors d'un procès devant une cour des poursuites sommaires'), but defLinks omits CC-785-SUMMARY-CONVICTION-COURT, which is in the block's reused definition closure. Because statement paraphrased 'trial evidence', the generator's substring scan missed it."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-822-1",
+      "provision": "822(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Correctly classified as 'applicationGate': incorporates ss. 683-689 with modifications, excluding ss. 683(3) and 686(5)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the appeal court' identifies the forum to which the incorporated appeal powers apply."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves s. 813 trigger, all five dispositions (conviction, acquittal, sentence, verdict, order), incorporated range ss. 683-689, both exclusions, and 'with necessary modifications'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the s. 813 appeal trigger for a listed disposition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two separate exception edges exclude s. 683(3) and s. 686(5), quoting 'with the exception of subsections 683(3) and 686(5)' (targetEncoded=false)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-ORDER, and CC-785-SENTENCE."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [
+        {
+          "what": "Incorporated procedures in ss. 683-689 (excluding ss. 683(3) and 686(5)) are referenced, not re-encoded here.",
+          "where": "Criminal Code ss. 683-689",
+          "limits": "CC-822-1 statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-822-2",
+      "provision": "822(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory venue rule: 'shall be held before a summary conviction court other than...' (FR: 'se tient devant une autre cour des poursuites sommaires')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Appropriately neutral phrasing for the authority holding the ordered new trial."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves default different summary conviction court and the appeal court's power to direct the original court."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger: the appeal court has ordered a new trial."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge quotes 'unless the appeal court directs that the new trial be held before the summary conviction court that tried the accused in the first instance' (targetEncoded=false)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-SUMMARY-CONVICTION-COURT, and CC-785-TRIAL."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-822-3",
+      "provision": "822(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary power: 'it may make such order for the release or detention' (FR: 'elle peut ... rendre toute ordonnance')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court' (FR: 'elle', referring to 'une cour d'appel')."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves pending-trial release/detention scope, s. 515 justice equivalence, enforcement equivalence, and Part XVI application with necessary modifications."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger: the appeal court has ordered a new trial."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'as if it had been made by a justice under that section' enforcement equivalence is stated in prose; consistent with CC-828-1-a and CC-828-2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-TRIAL, CC-785-ORDER, and CC-2-JUSTICE."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [
+        {
+          "what": "Section 515 release/detention procedure and Part XVI are external statutory machinery.",
+          "where": "Criminal Code s. 515 and Part XVI",
+          "limits": "CC-822-3 statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-822-4",
+      "provision": "822(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary power: 'the appeal court may order that the appeal shall be heard by way of trial de novo' (FR: 'elle peut ordonner')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures 'Despite subsections (1) to (3)', s. 813 appeal, record condition or other reason, all four applicant classes, interests-of-justice opinion, ss. 482/482.1 rules, and ss. 793-809 incorporation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three conjunctive prerequisites (s. 813 appeal, qualifying applicant, interests-of-justice opinion) are structured explicitly."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three notwithstanding edges point to encoded targets 822(1), 822(2), and 822(3) (all targetEncoded=true), quoting 'Despite subsections (1) to (3)'."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The enacted text refers to 'the condition of the record of the trial in the summary conviction court' (FR: 'l'état du dossier de l'affaire établi par la cour des poursuites sommaires'), but defLinks omits CC-785-SUMMARY-CONVICTION-COURT, which is in the block's reused closure. Statement paraphrased this as 'the trial record's condition'."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [
+        {
+          "what": "Rules made under ss. 482/482.1 and incorporated trial procedures under ss. 793-809 are referenced, not re-encoded.",
+          "where": "Criminal Code ss. 482, 482.1, 793-809",
+          "limits": "CC-822-4 statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-822-5",
+      "provision": "822(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary evidentiary power: 'The appeal court may ... permit the evidence of any witness ... to be read' (FR: 'La cour d'appel peut ... autoriser')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures s. 822(4) context, s. 540 authentication, all three disjunctive limbs (consent of both parties; court satisfied attendance cannot reasonably be obtained; court satisfied opposite party not prejudiced), and same force and effect."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves conjunctive prerequisites (s. 822(4) trial de novo + s. 540 authentication) plus the exact disjunctive test with court satisfaction required for limbs (b) and (c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; equivalence ('same force and effect') is an evidentiary-effect clause carried in statement."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-SUMMARY-CONVICTION-COURT, and CC-785-TRIAL."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-822-6",
+      "provision": "822(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory duty: 'the appeal court shall ... consider the fitness of the sentence' (FR: 'la cour d'appel considère ... la justesse de la sentence')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures trial de novo sentence appeal context and the 'fixed by law' exclusion."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both prerequisites: trial de novo sentence appeal and sentence not fixed by law."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Internal 'unless the sentence is one fixed by law' carve-out is captured in both statement and conditions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-SENTENCE, and CC-785-TRIAL."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-822-6-DISPOSITION",
+      "provision": "822(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary disposition power: 'may ... by order, (a) dismiss the appeal, or (b) vary the sentence' (FR: 'peut ... par ordonnance')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures dismiss or vary within lawful limits, discretionary evidence ('if any'), and optional credit for time spent in custody because of the offence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger: trial de novo appeal against sentence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-SENTENCE, CC-785-TRIAL, and CC-785-ORDER."
+        }
+      },
+      "bilingual": "versions agree (FR uses 'l'accusé' in (b) and 'le défendeur' in closing clause; EN uses 'defendant' in both; no substantive divergence).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-822-7-a",
+      "provision": "822(7)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition: 'judgment shall not be given in favour of the appellant' (FR: 'ne peut être rendu en faveur de l'appelant')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court' deciding the s. 822(4) appeal."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves both grounds (i) defect in substance or form and (ii) variance between information/process and trial evidence, plus the conjunctive 'unless' exception (iii) objection raised at trial and (iv) adjournment refused despite misleading variance. Minor compression: EN says 'deceived or misled' (FR: 'trompé ou induit ... en erreur'), summarized as 'misled'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger (trial de novo appeal based on objection to an information or process concerning a defect or variance); the outer 'unless' exception is carried in statement and overrides."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge quotes 'unless it is shown' (targetEncoded=false) with note explaining both conjunctive limbs (iii) and (iv)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-INFORMATION, and CC-785-TRIAL."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-822-7-b",
+      "provision": "822(7)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory curative duty ('shall make an order curing the defect') paired with the bar against judgment for the appellant; kind 'duty' reflects the primary affirmative command."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the court' (the appeal court)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Explicitly preserves both the bar against judgment for the appellant and the mandatory order curing the defect."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger: trial de novo appeal based on a defect in a conviction or order."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation; null typed formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or exception words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-ORDER, and CC-785-TRIAL."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-823",
+      "provision": "823",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Repeal placeholder carried under 'definition' with actor 'the Act', supplying no operative rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches the rule-shape convention for non-operative markers."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correctly states that s. 823 is repealed and no operative appeal rule is stated (EN: '[Repealed, 1991, c. 43, s. 9]', FR: '[Abrogé, 1991, ch. 43, art. 9]')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is correct for a repeal placeholder."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override edges."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms used in the repeal marker."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-824-1",
+      "provision": "824(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary adjournment power: 'The appeal court may adjourn' (FR: 'La cour d'appel peut ajourner')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states power to adjourn an appeal hearing from time to time as necessary."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate threshold condition beyond necessity stated in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1 and CC-812-2."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-824-2",
+      "provision": "824(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory consideration duty: 'shall consider the interests of justice' (FR: 'prend en considération l'intérêt de la justice')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the interests-of-justice mandate and conditional inclusion of victim interests if related information is readily available. Effective 2026-07-18 in both EN and FR XML (lims:inforce-start-date='2026-07-18')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the decision trigger: deciding whether to adjourn the appeal hearing."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, and CC-2-VICTIM."
+        }
+      },
+      "bilingual": "versions agree with minor nuance: EN 'readily available' vs FR 'à sa disposition' (at its disposal / available to it); both indicate victim-interest information already available to the court without mandating a fresh inquiry.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-825-a",
+      "provision": "825(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary dismissal power: 'The appeal court may ... order that the appeal be dismissed' (FR: 'peut ordonner que l'appel soit rejeté')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves proof of notice and appellant's noncompliance with a condition of a s. 816 release order or s. 817 recognizance."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conjunctive proof requirements (notice of appeal given; noncompliance with s. 816 release order or s. 817 recognizance condition) are stated explicitly."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-ORDER, CC-2-RECOGNIZANCE, and CC-2-RELEASE-ORDER."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-825-b",
+      "provision": "825(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary dismissal power: 'may ... order that the appeal be dismissed'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves proof of notice and that the appeal has not been proceeded with or was abandoned."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conjunctive proof requirements are explicitly captured."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1 and CC-812-2."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-826",
+      "provision": "826",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary costs power: 'may make any order with respect to costs that it considers just and reasonable' (FR: 'peut rendre, relativement aux frais, toute ordonnance qu'elle estime juste et raisonnable')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all three triggers (heard and determined, abandoned, dismissed for want of prosecution) and the 'just and reasonable' standard."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all three disjunctive outcome triggers."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, and CC-785-ORDER."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-827-1",
+      "provision": "827(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory order-content duty: 'the order shall direct ... and shall fix the period' (FR: 'prescrit ... et elle est tenue de fixer')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court' issuing the costs order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Explicitly notes the bilingual difference (EN 'clerk of the court', FR 'greffier de la cour d'appel'), payment to the person entitled, and fixing the payment period."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger: ordering the appellant or respondent to pay costs."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-2-PERSON, CC-2-CLERK, CC-785-CLERK-OF-APPEAL-COURT, and CC-785-ORDER — properly covering both EN and FR clerk wording."
+        }
+      },
+      "bilingual": "versions diverge on wording (shared meaning: appeal court clerk): EN says 'clerk of the court' while FR specifies 'greffier de la cour d'appel'. Encoding records both wordings and links both clerk definitions.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-827-2",
+      "provision": "827(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory issuance duty: 'the clerk of the court shall ... issue a certificate in Form 42' (FR: 'émet ... un certificat rédigé selon la formule 42')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Explicitly states 'the clerk of the court (the French text specifies the appeal court clerk)'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves non-payment in full within fixed period, not bound by recognizance, application by or for entitled person, authorized fee payment, and Form 42 certificate certifying unpaid costs or part."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three conjunctive prerequisite groups are structured clearly."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed numeric amounts; local fee amounts are not specified in s. 827(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-2-PERSON, CC-2-CLERK, CC-785-CLERK-OF-APPEAL-COURT, and CC-2-RECOGNIZANCE."
+        }
+      },
+      "bilingual": "versions diverge on wording (shared meaning: appeal court clerk): EN says 'clerk of the court' twice while FR specifies 'greffier de la cour d'appel' twice. Encoding records both wordings and links both clerk definitions.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-827-3",
+      "provision": "827(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary committal power: 'may, on production of the certificate, by warrant in Form 26, commit' (FR: 'peut ... faire incarcérer')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'A justice having jurisdiction in the territorial division in which a certificate has been issued under subsection (2)'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures certificate production, Form 26 warrant, one-month maximum term, and the 'unless ... sooner paid' release condition including optional committal and conveyance costs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both production of the s. 827(2) certificate and non-payment of costs (and any ordered committal/conveyance costs) are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule carries the 'not exceeding one month' maximum duration in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calculation; null formula is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links CC-812-1 (appeal court) without the companion Nunavut extension CC-812-2 ('A justice having jurisdiction in the territorial division in which a certificate has been issued under subsection (2)'), creating an asymmetry with every rule that links CC-812-1 directly from 'appeal court'."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-828-1-a",
+      "provision": "828(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permissive enforcement power: 'may be enforced' (FR: 'peut être appliquée')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the passive voice of s. 828(1)(a) without inventing a narrower actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves enforcement in the same manner as if made by the summary conviction court."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger: the appeal court made the conviction or order."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'as if' equivalence is carried in prose, consistent with CC-822-3 and CC-828-2."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-SUMMARY-CONVICTION-COURT, and CC-785-ORDER."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-828-1-b",
+      "provision": "828(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permissive enforcement power: 'may be enforced ... by process of the appeal court' (FR: 'peut être appliquée ... au moyen d'un acte de procédure de la cour d'appel')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appeal court' whose process enforces the order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states enforcement by the appeal court's process."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger: the appeal court made the conviction or order."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, and CC-785-ORDER."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-828-2",
+      "provision": "828(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary power: 'may issue a warrant of committal' (FR: 'peut émettre un mandat de dépôt')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches both actors: the originating summary conviction court or a justice for the same territorial division."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves dismissed appeal against conviction or money-payment order and committal warrant 'as if no appeal had been taken'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures dismissal of an appeal against a conviction or order adjudging payment of money."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The 'as if no appeal had been taken' phrase is carried in prose, consistent with CC-822-3 and CC-828-1-a."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links CC-812-1 ('Where an appeal taken against a conviction or order adjudging payment of a sum of money is dismissed') without the companion Nunavut extension CC-812-2, even though the appeal dismissed is before the appeal court (which in Nunavut is defined by s. 812(2))."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-828-3",
+      "provision": "828(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory transmission duty: 'the clerk of the appeal court shall send' (FR: 'le greffier de la cour d'appel envoie')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the clerk of the appeal court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves conviction or order, all related writings, and all four exclusions (notice of intention to appeal, undertaking, release order, recognizance). Effective 2019-12-18 in both EN and FR XML."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the trigger: conviction or order made by the appeal court is to be enforced by a justice."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Internal 'except ...' list is preserved accurately in statement."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-812-1, CC-812-2, CC-785-ORDER, CC-2-CLERK, CC-785-CLERK-OF-APPEAL-COURT, CC-2-RECOGNIZANCE, CC-2-RELEASE-ORDER, and CC-2-JUSTICE."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-2-RECOGNIZANCE",
+      "provision": "2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule in s. 2."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches rule-shape convention for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 'recognizance means a recognizance in Form 32 entered into before a judge or justice' (FR: 'Engagement contracté devant un juge ou un juge de paix et rédigé selon la formule 32')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Notes scope of use in ss. 825(a) and 828(3)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts (Form 32 is a form identifier)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The definition text states 'means a recognizance in Form 32 entered into before a judge or justice', but defLinks is empty and omits CC-2-JUSTICE, which is in the block's reused closure."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-2-RELEASE-ORDER",
+      "provision": "2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule in s. 2."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' matches rule-shape convention for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 'release order means an order in Form 11 made by a judge as defined in section 493 or a justice' (FR: 'Ordonnance rendue selon la formule 11 par un juge, au sens de l'article 493, ou un juge de paix')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Notes scope of use in ss. 825(a) and 828(3)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts (Form 11 is a form identifier)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No calculation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The definition text states 'means an order in Form 11 made by a judge as defined in section 493 or a justice', but defLinks is empty and omits CC-2-JUSTICE, which is in the block's reused closure."
+        }
+      },
+      "bilingual": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

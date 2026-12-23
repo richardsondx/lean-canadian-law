@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-cpp-survivor-death-payment-cpp-76-2-gate-v1",
+  "provision": "C-8 76(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:76",
+      "language": "en",
+      "text": "When disabled contributor’s child’s benefit ceases to be payable76(1)A disabled contributor’s child’s benefit ceases to be payable with the payment for the month in which(a)the child ceases to be a dependent child;(b)the child dies;(c)the contributor’s disability pension or post-retirement disability benefit ceases to be payable for any reason other than that the contributor has reached 65 years of age;(d)the child is adopted legally or in fact by someone other than the disabled contributor or the disabled contributor’s spouse or common-law partner, unless the disabled contributor is maintaining the child, as defined by regulation; or(e)the disabled contributor ceases to have parenting time or decision-making responsibility in respect of the child, if the child is a child as defined in subsection 42(1) by reason of the disabled contributor having had that parenting time or decision-making responsibility.When orphan’s benefit ceases to be payable(2)An orphan’s benefit ceases to be payable with the payment for the month in which the child ceases to be a dependent child or dies.Exception(3)Where, by reason of the death of a contributor, a disabled contributor’s child’s benefit ceases to be payable to a person who is 18 years of age or older at the time of that death, an application under section 60 for an orphan’s benefit shall be deemed to have been made by that person in the month in which the contributor died.R.S., 1985, c. C-8, s. 76; R.S., 1985, c. 30 (2nd Supp.), s. 42; 1991, c. 44, s. 19; 2000, c. 12, s. 57; 2018, c. 12, s. 3942024, c. 17, s. 194",
+      "sha256": "ce5227b798ecf0dadb3a20d709649d24ba1544d011961b64ea8f7d5732b4c7e3"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:76",
+      "language": "fr",
+      "text": "La prestation d’enfant de cotisant invalide cesse d’être payable76(1)Une prestation d’enfant de cotisant invalide cesse d’être payable avec le paiement pour le mois au cours duquel :a)l’enfant cesse d’être un enfant à charge;b)l’enfant meurt;c)la pension d’invalidité ou la prestation d’invalidité après-retraite du cotisant cesse d’être payable pour un motif autre que le cotisant ayant atteint l’âge de soixante-cinq ans;d)l’enfant est adopté légalement ou de fait par quelqu’un d’autre que le cotisant invalide ou son époux ou conjoint de fait, à moins que le cotisant invalide n’entretienne l’enfant au sens où l’entendent les règlements;e)le cotisant invalide n’a plus le temps parental ou les responsabilités décisionnelles à l’égard de l’enfant, qui est un enfant visé par la définition de enfant au paragraphe 42(1), du fait que le cotisant invalide avait à son égard le temps parental ou les responsabilités décisionnelles.La prestation d’orphelin cesse d’être payable(2)Une prestation d’orphelin cesse d’être payable avec le paiement pour le mois au cours duquel l’enfant cesse d’être un enfant à charge ou meurt.Exception(3)Lorsqu’une prestation d’enfant de cotisant invalide cesse d’être payable à un enfant de cotisant invalide ayant dix-huit ans ou plus du fait du décès du cotisant invalide, la demande de prestation d’orphelin prévue par l’article 60 est réputée avoir été faite au moment du décès du cotisant.L.R. (1985), ch. C-8, art. 76; L.R. (1985), ch. 30 (2e suppl.), art. 42; 1991, ch. 44, art. 19; 2000, ch. 12, art. 57; 2018, ch. 12, art. 3942024, ch. 17, art. 194",
+      "sha256": "440ec526335f2f2b233306d0829e664add0776c30fcc7d04bd3fc952bf41ddbe"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = an orphan's benefit is payable",
+    "p2 = the child ceases to be a dependent child or dies in that month",
+    "The additional typed condition uses the existing CppSdpCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "An orphan's benefit ceases to be payable with the payment for the month in which the child ceases to be a dependent child (s. 42(1), a named gap) or dies. Prose conditions marked debt (Design Plan v2).",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "cpp-survivor-death-payment 76(2) (CPP-76-2). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,19 @@
+# English gates for victim information and jury proceedings. Dismissal without deliberations is withheld. Outside contact excludes the officer and fellow jurors.
+CC-645-3.1	c.decidingAdjournment && c.victimInformationReadilyAvailable
+CC-645-4	c.trialWithoutJury
+CC-645-4-DEEM	c.reservedDecision && c.decisionGiven
+CC-645-5	c.juryTrial && c.noJurorCalled631 && c.panelAbsent
+CC-646	c.onTrial && c.indictable
+CC-647-1	c.beforeRetirement
+CC-647-2	c.separationUnavailable || c.permissionNotGiven
+CC-647-2-COMMUNICATION	c.officerCharge && c.outsideContact && c.noJudicialLeave
+CC-647-4-a	(c.failure647 || c.failure648) && c.discoveredBeforeVerdict && c.judgeSeesMiscarriageRisk
+CC-647-4-b	(c.failure647 || c.failure648) && c.discoveredBeforeVerdict && c.judgeSeesMiscarriageRisk
+CC-647-5	c.sworn && c.together && c.beforeVerdict
+CC-648-1	c.juryAbsentForPortion && c.beforeRetirement && c.separationPermission && !c.dismissedWithoutDeliberations
+CC-648-2	c.contravenes648One
+CC-649-1	(c.juror || c.disabilitySupportProvider) && c.juryProceedingsOutsideCourtroom && c.noLaterOpenDisclosure && c.no649TwoException
+CC-649-2-a	c.forJuryOffenceInvestigation
+CC-649-2-b	c.forEvidence && c.juryOffenceProceedings
+CC-649-2-c	c.afterTrial && (c.treatment || c.therapy || c.counselling) && c.serviceRelatedHealthIssue && c.healthProfessional && c.provinciallyAuthorized
+CC-649-3	c.invokes649TwoC

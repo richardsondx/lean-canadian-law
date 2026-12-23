@@ -1,0 +1,26 @@
+# The statement and reconsideration branches are alternatives. Section 108 follows the English acquisition scope.
+CPP-96-1	(c.statementRequested && c.prescribedApplication) || (c.reconsiderationRequested && c.dissatisfied)
+CPP-97-1	c.entryYearEndKnown && decide (c.elapsedYears ≥ 4)
+CPP-97-2	c.ministerAssessment && c.amountsKnown && decide (c.recordedCents < c.correctCents)
+CPP-97-2p1	c.information105a && c.provincialInsteadOfFederal
+CPP-97-3	c.increased97sub2 && c.ministerFindsWrongAccount
+CPP-97-4	c.reduction && c.informed96Before
+CPP-98-1	(c.division55 || c.division55p1) && c.noPriorSIN
+CPP-98-2	c.ageKnown && decide (c.employmentAge ≥ 18) && c.pensionableEmployment && c.noPriorSIN
+CPP-98-3	c.requiredReturn30 && c.outside98sub1 && c.outside98sub2 && c.noPriorSIN
+CPP-98-4	c.applies && c.noPriorSIN
+CPP-98-5	c.employee98sub2
+CPP-98-6	c.requiredInform98sub5
+CPP-99-2	c.assignedSIN && c.nameChange && c.noPriorAuthorizedNotice
+CPP-102-1	c.knowinglyFurnishes && (c.falseInfo || c.misleading)
+CPP-102-2	c.assignedSIN && c.knowinglyReapplies
+CPP-102-3	c.employer && (c.noncompliance98sub5 || c.noncompliance101a)
+CPP-103-2	c.corporateOffence && (c.officer || c.director || c.agent) && (c.directed || c.authorized || c.assented || c.acquiesced || c.participated)
+CPP-104p1-1	c.obtainedForAdministration && c.availableForAdministration
+CPP-104p1-2	c.obtained104p1 && (c.releaseOtherPerson || c.releaseOtherBody)
+CPP-106-1	((c.partIAdministrationOrEnforcement && c.revenueAuthorization) || (c.thisPartAndIIAdministrationOrEnforcement && c.ministerAuthorization)) && c.inEmployment
+CPP-106-2	((c.acceptor106a && c.partIPurpose) || (c.acceptor106b && (c.thisPartPurpose || c.partIIPurpose))) && c.institutionEligible && c.commissionerPowers
+CPP-107-1	c.foreignLawBenefits && c.governorApproval
+CPP-107-3	c.agreement107sub1 && c.governorFindsNecessary
+CPP-107-4	c.provinceRequests && c.comprehensivePlan && c.foreignLawBenefits && c.governorApproval && c.planAllowsAgreement && c.planAllowsImplementation
+CPP-107p1	(c.securities || c.otherProperty) && (c.gift || c.bequest || c.otherAcquisition) && c.termsRespected

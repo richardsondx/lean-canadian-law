@@ -1,0 +1,27 @@
+# Listed or historical offence means at least one qualifying charge. Application compliance covers subsections (2) through (6).
+CC-278.11-1	(c.listed27811 || c.historical27811) && (c.record || c.therapeuticRecord) && (c.complainantRelated || c.witnessRelated) && (c.thirdPartyPossession || c.thirdPartyControl)
+CC-278.12-1	c.accusedSeeksProduction && (c.listed27811 || c.historical27811) && (c.record || c.therapeuticRecord) && (c.complainantRelated || c.witnessRelated) && (c.thirdPartyPossession || c.thirdPartyControl)
+CC-278.12-7	c.accusedPersonallyServesComplainant && (c.application || c.subpoena)
+CC-278.13-3	c.personUnder27813Two && c.participates
+CC-278.14-1	c.hearing27813Held && c.applicationComplies27812 && ((c.record && c.likelyRelevant) || (c.therapeuticRecord && c.couldRaiseReasonableDoubt)) && c.productionNecessaryForJustice
+CC-278.15-1	c.productionOrdered && c.forReview
+CC-278.15-2	c.inCameraHearing && c.judgeFindsHelpful
+CC-278.16-1	c.record && (c.likelyRelevantToTrial || c.likelyRelevantToCompetence) && c.productionNecessaryForJustice
+CC-278.16-2	c.therapeuticRecord && c.likelyReasonableDoubt && c.noOtherSource
+CC-278.16-4	c.productionOrdered && c.toAccused
+CC-278.16-5	c.productionOrdered && c.toAccused && c.noAdverseJusticeFindingForProsecutorCopy
+CC-278.16-7	c.productionToAccusedRefused && c.noContraryOrder
+CC-278.18-2	c.contravention && c.under27818One
+CC-278.2-1	(c.listed2782 || c.historical2782) && (c.record || c.therapeuticRecord) && (c.complainantRelated || c.witnessRelated) && (c.prosecutorPossession || c.prosecutorControl)
+CC-278.2-3	(c.listed2782 || c.historical2782) && (c.record || c.therapeuticRecord) && (c.complainantRelated || c.witnessRelated) && (c.prosecutorPossession || c.prosecutorControl)
+CC-278.21-1	c.accusedSeeksProduction && (c.listed2782 || c.historical2782) && (c.record || c.therapeuticRecord) && (c.complainantRelated || c.witnessRelated) && (c.prosecutorPossession || c.prosecutorControl)
+CC-278.21-7	c.accusedPersonallyServesComplainant && c.application
+CC-278.22-3	c.personUnder27822Two && c.participates
+CC-278.23-1	c.hearing27822Held && c.applicationComplies27821 && ((c.record && c.likelyRelevant) || (c.therapeuticRecord && c.couldRaiseReasonableDoubt)) && c.productionNecessaryForJustice
+CC-278.24-1	c.productionOrdered && c.forReview
+CC-278.24-2	c.inCameraHearing && c.judgeFindsHelpful
+CC-278.25-1	c.record && (c.likelyRelevantToTrial || c.likelyRelevantToCompetence) && c.productionNecessaryForJustice
+CC-278.25-2	c.therapeuticRecord && c.likelyReasonableDoubt && c.noOtherSource
+CC-278.25-4	c.productionOrdered && c.toAccused
+CC-278.25-6	c.productionToAccusedRefused && c.noContraryOrder
+CC-278.27-2	c.contravention && c.under27827One

@@ -1,0 +1,18 @@
+# English desirability and lapse tests. French wording reserved.
+CC-742.4-1	c.changedCircumstances && c.supervisorDeemsOptionalChangeDesirable
+CC-742.4-2-a	c.requestingPartyReceivedNoticeSub1
+CC-742.4-2-b	c.courtReceivedNoticeSub1
+CC-742.4-2-HEAR	c.hearingRequestedSub2 || c.hearingOrderedSub2
+CC-742.4-3-a	c.hearingHeldSub2 || c.adaptedDecisionSub5
+CC-742.4-3-b	c.hearingHeldSub2 || c.adaptedDecisionSub5
+CC-742.4-4-EFFECT	c.sub2PeriodExpired && c.noTimelyRequest && c.noTimelyOrder
+CC-742.4-4-NOTICE	c.changeEffectiveSub4
+CC-742.4-5-APPLY	(c.offenderProposes || c.prosecutorProposes) && c.optionalChange
+CC-742.4-5-HEAR	(c.offenderProposes || c.prosecutorProposes) && c.optionalChange
+CC-742.4-6	c.courtPerforming742p4Function
+CC-742.5-1-TRANSFER	c.boundByConditionalOrder && c.newResidenceOutsideIssuingDivision && c.supervisorApplies && c.receivingCourtCouldHaveMadeOrder
+CC-742.5-1-ENFORCE	c.receivedTransfer742p5sub1
+CC-742.5-1.1	c.originalCourtConsideringTransfer
+CC-742.5-1.1-a	c.differentProvinces
+CC-742.5-1.1-b	c.federalAGInitiated || c.initiatedForFederalAG
+CC-742.5-2	(c.courtIssued || c.receivedTransfer742p5sub1) && c.unableToAct && c.otherEquivalentJurisdiction && c.sameProvince

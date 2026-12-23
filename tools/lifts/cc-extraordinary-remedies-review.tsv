@@ -1,0 +1,28 @@
+CC-777-1-PROTECT	c.removedCertiorari && (c.conviction || c.orderInstrument || c.enforcementWarrant) && c.evidenceReviewed && c.satisfiedOffence && c.satisfiedJurisdiction && c.satisfiedLawfulPunishment
+CC-777-1-APPEAL-POWERS	c.certiorari777
+CC-777-2	c.certiorari777 && c.satisfiedProperConviction && c.satisfiedExcessivePunishment
+CC-777-2-a-i	c.certiorari777 && c.satisfiedProperConviction && c.satisfiedExcessivePunishment && c.correction && c.fine
+CC-777-2-a-ii	c.certiorari777 && c.satisfiedProperConviction && c.satisfiedExcessivePunishment && c.correction && c.prison && c.termsKnown && decide (c.servedDays < c.lawfulDays)
+CC-777-2-a-iii	c.certiorari777 && c.satisfiedProperConviction && c.satisfiedExcessivePunishment && c.correction && c.prison && c.fine && (c.fineCorrection || (c.prisonCorrection && c.termsKnown && decide (c.servedDays < c.lawfulDays)))
+CC-777-2-b	c.certiorari777 && c.satisfiedProperConviction && c.satisfiedExcessivePunishment && c.remittal
+CC-777-3	c.varied777sub1 || c.varied777sub2
+CC-777-4	c.inConviction && c.sufficientStatement && (c.sameInformation || c.sameSummons || c.sameOrder || c.sameWarrant)
+CC-778	c.pastInsteadPresent || c.belowLawfulPunishment || c.lawfulCircumstancesNotNegated
+CC-779-1-GENERAL-ORDER	c.certiorariQuashAuthority
+CC-779-1-SECURITY	c.generalOrderApplies && c.motionQuashRemovedItem && ((c.recognizance && c.sufficientSureties && (c.localJustices || c.judge || c.otherOfficer)) || c.prescribedDeposit) && c.prosecutionCondition && c.delayCondition && (c.noCostsOrder || c.costsCondition)
+CC-779-2	c.recognizance779
+CC-780-RETURN	c.motionToQuashRefused
+CC-780-ENFORCE	c.motionToQuashRefused
+CC-781-1	c.soleGround && (c.governorInCouncil || c.lieutenantGovernorInCouncil) && (c.proclamation || c.orderInstrument || (c.statutoryBasis && (c.ruleInstrument || c.regulation || c.bylaw))) && (c.missingInstrumentProof || c.missingFederalGazetteProof || c.missingProvincialGazetteProof)
+CC-781-2	(c.governorInCouncil || c.lieutenantGovernorInCouncil) && (c.proclamation || c.orderInstrument || (c.statutoryBasis && (c.ruleInstrument || c.regulation || c.bylaw)))
+CC-782	(c.certiorari || c.habeas) && c.soleWarrantDefect && c.warrantAllegesConviction && c.validSupportingConviction
+CC-783	c.quashApplication && (c.partXIXProvincialJudge || c.justice) && c.excessJurisdictionGround && c.quashed
+CC-784-1	(c.granted || c.refused) && (c.mandamus || c.certiorari || c.prohibition)
+CC-784-2	c.appeal784
+CC-784-3-REPEAT	c.competentJudgeRefusedHabeas && c.sameGrounds && c.noFreshEvidence
+CC-784-3-COURT-OF-APPEAL	c.competentJudgeRefusedHabeas
+CC-784-3-SUPREME-COURT	c.competentJudgeRefusedHabeas && c.refusedOnAppeal && c.sccLeave
+CC-784-4	c.judgeGrantedHabeas
+CC-784-5-COURT-OF-APPEAL	c.judgmentOnReturn && (c.applicantAppeals || c.provincialAGAppeals || c.federalAGAppeals)
+CC-784-5-SUPREME-COURT	c.judgmentOnReturn && (c.applicantAppeals || c.provincialAGAppeals || c.federalAGAppeals) && c.appealJudgment && c.sccLeave
+CC-784-6	c.habeasAppeal && c.directedToCourt

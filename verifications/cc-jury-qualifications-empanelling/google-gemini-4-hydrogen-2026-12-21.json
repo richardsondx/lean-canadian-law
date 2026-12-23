@@ -1,0 +1,2115 @@
+{
+  "block": "cc-jury-qualifications-empanelling",
+  "act": "Criminal Code (C-46)",
+  "statementHash": "stmt-fac3c78f",
+  "briefStatementHash": "stmt-f17f5e4c",
+  "layer": "cross-family-judge",
+  "layerNote": "Independent cross-family blind bilingual verification: docs/rules-blocks.json on main records the block's drafter and first second reader as OpenAI Codex GPT-6 Luna ('same model family as drafter' in verifications[0], 'same-family OpenAI Codex GPT-6 Luna' in notes); this run uses Google Gemini (Gemini 4 Hydrogen (High) runner with an isolated Gemini Pro Orchestrator Neon bilingual escalation pass) judging all 32 rules blind against official English and French C-46.xml.",
+  "who": "independent cross-family blind bilingual judge (all 32 rules, EN and FR): Google Gemini (Gemini 4 Hydrogen (High) runner with isolated Gemini Pro Orchestrator Neon statutory advisor) judging an OpenAI Codex GPT-6 Luna encoding",
+  "model": "Google Gemini (Gemini 4 Hydrogen (High); isolated Gemini Pro Orchestrator Neon advisor)",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code (C-46) EN eng/acts/C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR fra/lois/C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:lastAmendedDate 2026-07-18, lims:current-date 2026-07-21, in-force yes; applicable release window [2026-07-18, 2026-07-22)",
+  "scope": "32 of 32 rules (256 of 256 fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks), English and French, Criminal Code s. 2 (8 definitions) and Part XX ss. 626–635 (10 live sections; repeal markers s. 628 [R.S., 1985, c. 27 (1st Supp.), s. 129] and s. 634 [2019, c. 25, s. 269] verified repealed in both languages), every wrong, missing, and contestable verdict anchored to a verbatim substring of the official EN or FR XML packet",
+  "mechanical": {
+    "blockChecker": "python3 tools/rules_cc-jury-qualifications-empanelling.py: C-46 cc-jury-qualifications-empanelling: 32 rules {'definition': 9, 'duty': 11, 'permission': 8, 'power': 2, 'prohibition': 2}; 1 edges; 19 prose conditions; all bilingual designation, repeal, quote, override-words and section checks pass",
+    "goldenCheck": "python3 tools/check_golden.py --committed-only: GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "countsCheck": "python3 tools/check_counts.py: COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+    "accounting": "python3 tools/accounting.py --rules results/cc-jury-qualifications-empanelling-rules.json --xml src-data/laws-lois-xml/eng/acts/C-46.xml: accounting: 32 rules, 0 unaccounted items",
+    "comparators": "python3 tools/comparators.py --rules results/cc-jury-qualifications-empanelling-rules.json --xml-en src-data/laws-lois-xml/eng/acts/C-46.xml --xml-fr src-data/laws-lois-xml/fra/lois/C-46.xml: comparator accounting: 0 formula rules, 0 unaccounted items",
+    "boundary": "not-applicable (0 typed formula rules)",
+    "leanChecks": "PATH=\"$LEANLAWBAR_SHIMS_DIR:$PATH\" lake env lean CaLaw/Rules/CcJuryQualificationsEmpanelling.lean passed cleanly (LEAN EXIT 0); PATH=\"$LEANLAWBAR_SHIMS_DIR:$PATH\" lake build CaLaw passed cleanly (278 jobs, LAKE BUILD CALAW EXIT 0); 0 sorry/native_decide in CaLaw/ or Rules/"
+  },
+  "summary": {
+    "rulesTotal": 32,
+    "rulesAllOk": 15,
+    "fieldsTotal": 256,
+    "countsByVerdict": {
+      "ok": 229,
+      "wrong": 13,
+      "missing": 5,
+      "contestable": 9
+    },
+    "countsByField": {
+      "kind": {
+        "ok": 30,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "actor": {
+        "ok": 27,
+        "wrong": 2,
+        "missing": 0,
+        "contestable": 3
+      },
+      "statement": {
+        "ok": 22,
+        "wrong": 9,
+        "missing": 0,
+        "contestable": 1
+      },
+      "conditions": {
+        "ok": 28,
+        "wrong": 1,
+        "missing": 1,
+        "contestable": 2
+      },
+      "amounts": {
+        "ok": 32,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 32,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 31,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 1
+      },
+      "defLinks": {
+        "ok": 27,
+        "wrong": 1,
+        "missing": 4,
+        "contestable": 0
+      }
+    },
+    "anchorFailures": 0,
+    "bilingualSummary": {
+      "agree": 24,
+      "diverge-shared-meaning": 2,
+      "diverge-escalate": 6
+    },
+    "escalationsTotal": 7
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-2-AG",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'Attorney General' and FR 'procureur général' agree on all three branches (provincial AG/SG + s. 2.3(1) concurrent AG of Canada jurisdiction; territories and non-CC/CEA federal offences; DPP for Canada Elections Act)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies s. 2's definition of 'Attorney General' ('procureur général').",
+          "anchor": "Attorney General(a)with respect to proceedings to which this Act applies"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "'for proceedings under the Act' narrows EN 'with respect to proceedings to which this Act applies' and FR 'À l’égard des poursuites ou procédures visées par la présente loi' (under Interpretation Act s. 34(2), Criminal Code procedure applies to non-CC federal offences, which are not proceedings 'under the Act'). On the s. 2.3(1) clause, 'also includes' is extensionally equivalent to EN/FR concurrent alternatives despite minor phrasing compression.",
+          "anchor": "with respect to proceedings to which this Act applies"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate for a s. 2 definition whose scope branches are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in the definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming triggers appear in the definition; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no encoded slice definitions; external cross-references are recorded as gap calls.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded Criminal Code s. 2 term 'Act' ('loi'), s. 2.3(1) concurrent-jurisdiction list, Canada Elections Act, and Director of Public Prosecutions Act s. 3(1)",
+          "where": "Criminal Code ss. 2, 2.3(1); Canada Elections Act; Director of Public Prosecutions Act s. 3(1)",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-2-COUNT",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'count means a charge in an information or indictment' and FR 'chef d’accusation Inculpation dans une dénonciation ou un acte d’accusation' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies the s. 2 definition of 'count'.",
+          "anchor": "count means a charge in an information or indictment"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully reproduces the EN and FR definition of 'count'.",
+          "anchor": "count means a charge in an information or indictment"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate where definitional criteria are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND for 'indictment' ('acte d’accusation').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-2-ORGANIZATION",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN ('public body, body corporate...') and FR ('corps constitué, personne morale...') agree across paragraphs (a) and (b)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies the s. 2 definition of 'organization'.",
+          "anchor": "organization means(a)a public body, body corporate, society, company, firm, partnership, trade union or municipality"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures both paragraph (a) institutional bodies and paragraph (b) structured associations.",
+          "anchor": "organization means(a)a public body, body corporate, society, company, firm, partnership, trade union or municipality"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate where definitional criteria are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'association of persons' ('association de personnes'); unencoded s. 2 term 'municipality' is gap-called.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded Criminal Code s. 2 definition of 'municipality' ('municipalité')",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-2-PERSON",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "FR explicitly lists 'individu' alongside 'quiconque', 'personne', and 'propriétaire', which EN covers via 'and similar expressions'; both include Her Majesty and an organization."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies the s. 2 inclusive definition of 'every one, person and owner'.",
+          "anchor": "every one, person and owner, and similar expressions, include Her Majesty and an organization"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures the inclusive scope ('Her Majesty and an organization').",
+          "anchor": "every one, person and owner, and similar expressions, include Her Majesty and an organization"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate where definitional criteria are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-ORGANIZATION for 'organization'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-2-IND",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'indictment includes (a) information or a count therein, (b) a plea, replication or other pleading, and (c) any record' and FR 'Sont assimilés à un acte d’accusation...' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies the s. 2 inclusive definition of 'indictment'.",
+          "anchor": "indictment includes(a)information or a count therein,(b)a plea, replication or other pleading, and(c)any record"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures all three paragraphs (a)-(c).",
+          "anchor": "indictment includes(a)information or a count therein,(b)a plea, replication or other pleading, and(c)any record"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate where definitional criteria are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-COUNT for 'count' ('chef d’accusation'). Note: duplicates CC-2-IND already encoded in dependency pilot-cc (with CC-2-COUNT link added here).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Duplication note: CC-2-IND is already encoded in dependency pilot-cc (agent.txt directs reusing pilot-cc definitions rather than re-encoding them), though this slice adds the CC-2-COUNT defLink absent from pilot-cc.",
+          "where": "tools/rules_pilot.py (CC-2-IND) vs tools/rules_cc-jury-qualifications-empanelling.py",
+          "limits": "defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-2-PROSECUTOR",
+      "provision": "2",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN extends to 'the person who institutes proceedings to which this Act applies', whereas FR narrows to 'la personne qui intente des poursuites en vertu de la présente loi' ('under this Act')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies the s. 2 definition of 'prosecutor'.",
+          "anchor": "prosecutor means the Attorney General or"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Statement writes 'proceedings under the Act', silently adopting only the narrower FR text ('en vertu de la présente loi') and dropping EN's broader 'proceedings to which this Act applies' (which reaches private prosecutions under non-CC federal Acts governed by Criminal Code procedure via Interpretation Act s. 34(2)) without reserving the EN/FR divergence.",
+          "anchor": "means the person who institutes proceedings to which this Act applies"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate for a s. 2 definition whose fallback condition ('where the Attorney General does not intervene') is stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in the definition.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the definition; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the definition; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG, CC-2-COUNSEL, and CC-2-PERSON.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Unencoded Criminal Code s. 2 term 'Act' ('loi') and Interpretation Act s. 34(2) cross-statute procedural application",
+          "where": "Criminal Code s. 2; Interpretation Act s. 34(2)",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does 'prosecutor' in s. 2 cover a person instituting proceedings under another federal Act to which the Criminal Code's procedural provisions apply (EN), or only proceedings instituted under the Criminal Code itself (FR)?",
+          "readingA": "English 'the person who institutes proceedings to which this Act applies' includes private prosecutors under other federal Acts governed by Criminal Code procedure (Interpretation Act s. 34(2)).",
+          "readingB": "French 'la personne qui intente des poursuites en vertu de la présente loi' is narrower and shared under R. v. Daoust Step 1 unless context/purpose under Step 2 requires the broader English reach (consistent with s. 2 'Attorney General' para (a), where FR itself uses 'visées par la présente loi').",
+          "whatTurnsOnIt": "Whether statement's 'proceedings under the Act' is accurate under R. v. Daoust or omits a required bilingual reservation."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-2-CLERK",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'clerk of the court includes a person, by whatever name or title...' and FR 'greffier du tribunal Personne, sous quelque nom ou titre...' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies the s. 2 definition of 'clerk of the court'.",
+          "anchor": "clerk of the court includes a person, by whatever name or title he may be designated, who from time to time performs the duties of a clerk of the court"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the functional inclusive definition.",
+          "anchor": "clerk of the court includes a person, by whatever name or title he may be designated, who from time to time performs the duties of a clerk of the court"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate where definitional criteria are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'a person'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-2-COUNSEL",
+      "provision": "2",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'barrister or solicitor' and FR 'Avocat ou procureur' are standard bijural equivalents for provincial legal authorization."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' accurately classifies the s. 2 definition of 'counsel'.",
+          "anchor": "counsel means a barrister or solicitor, in respect of the matters or things that barristers and solicitors, respectively, are authorized by the law of a province to do or perform in relation to legal proceedings"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures provincial authorization of barristers and solicitors.",
+          "anchor": "counsel means a barrister or solicitor, in respect of the matters or things that barristers and solicitors, respectively, are authorized by the law of a province to do or perform in relation to legal proceedings"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate where definitional criteria are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no encoded slice definitions; provincial legal-profession law is an external gap.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Provincial law governing barristers' and solicitors' authority in legal proceedings",
+          "where": "Provincial legal-profession statutes",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-626-1",
+      "provision": "626(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'qualified as a juror according to, and summoned as a juror in accordance with, the laws of a province' and FR 'remplissent les conditions déterminées par la loi provinciale applicable et sont assignées en conformité avec celle-ci' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'definition' fits docs/rule-shape.md's convention for statutory qualification/scope rules.",
+          "anchor": "is qualified to serve as a juror in criminal proceedings in that province"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the Act' follows the docs/rule-shape.md convention for definition rules.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully states the two conjunctive provincial-law prerequisites for criminal juror qualification.",
+          "anchor": "is qualified to serve as a juror in criminal proceedings in that province"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Empty conditions list omits the two explicit conjunctive statutory prerequisites ('qualified as a juror according to, and summoned as a juror in accordance with, the laws of a province') from structured conditions, leaving them only in statement.",
+          "anchor": "A person who is qualified as a juror according to, and summoned as a juror in accordance with, the laws of a province"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 626(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 626(1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 626(1); empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'A person'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Provincial jury-qualification and jury-summoning statutes incorporated by reference",
+          "where": "Provincial Jury Acts",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-626-2",
+      "provision": "626(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'disqualified, exempted or excused' and FR 'ni une cause d’incapacité d’exercice, ni une cause de dispense' align substantively: 'incapacité d’exercice' means disqualification and 'dispense' covers both exemption and excusal (cf. ss. 631(3), 632)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' accurately classifies the bar on sex-based juror disqualification, exemption, or excusal.",
+          "anchor": "no person may be disqualified, exempted or excused from serving as a juror in criminal proceedings"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Actor 'a person' misidentifies the grammatical patient (protected prospective juror) of passive 'no person may be disqualified, exempted or excused' as the norm-bearer; the prohibition binds courts, judges, jury officers, and provincial authorities/laws.",
+          "anchor": "no person may be disqualified, exempted or excused from serving as a juror in criminal proceedings"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement's bilingual gloss ('The French says prevented or exempted and does not separately state excusal') mistranslates FR 'incapacité d’exercice' ('disqualification', not 'prevented') and FR 'dispense' (which covers excusal/exemption, as in s. 631(3) 'orders to excuse'/'aux dispenses' and s. 632 'Excusing jurors'/'Dispenses'), fabricating a non-existent omission.",
+          "anchor": "l’appartenance à l’un ou l’autre sexe ne constitue ni une cause d’incapacité d’exercice, ni une cause de dispense, des fonctions de juré dans des procédures criminelles"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is acceptable where the prohibited ground ('on the grounds of his or her sex') is carried directly in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 626(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 626(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Notwithstanding edge accurately targets external 'any law of a province referred to in subsection (1)' with verbatim words and targetEncoded=false.",
+          "anchor": "Notwithstanding any law of a province referred to in subsection (1)"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'person'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Provincial juror-qualification, exemption, and excusal laws referred to in s. 626(1) that s. 626(2) overrides",
+          "where": "Provincial Jury Acts",
+          "limits": "overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-626.1",
+      "provision": "626.1",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN uses permissive 'may be either' and specifies 'presided over matters pertaining to the selection of a jury before the commencement of a trial' and 'same court'; FR uses declarative 'est' ('participé à la constitution du jury', omitting 'before the commencement of a trial') and 'même juridiction'."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'permission' on EN 'may be either', whereas FR uses declarative 'est' ('Le juge présidant le procès est...') and the provision functions as an institutional/constitutive scope rule fixing who may preside as trial judge (akin to CC-626-1 'definition').",
+          "anchor": "The judge before whom an accused is tried may be either"
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Actor 'the judge before whom the accused is tried' is the grammatical subject of copular 'may be' / 'est', not a norm-bearing actor (should be 'the Act' under definition, or 'the court' under permission).",
+          "anchor": "The judge before whom an accused is tried may be either the judge who presided over matters pertaining to the selection of a jury before the commencement of a trial or another judge of the same court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement captures both EN and FR alternatives and flags the description differences (note: 'same jurisdiction' renders FR 'même juridiction', which means 'same court' in French statutory usage, and FR omits 'before the commencement of a trial').",
+          "anchor": "another judge of the same court"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 626.1.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 626.1; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 626.1; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no encoded slice definitions.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should s. 626.1 be classified as 'definition' (constitutive rule, actor 'the Act', matching FR 'est') or 'permission' (judicial-assignment authorization, matching EN 'may be either')?",
+          "readingA": "English 'may be either ... or ...' authorizes trial presidency by either judge (permission, with institutional actor 'the court').",
+          "readingB": "French 'Le juge présidant le procès est ...' states a constitutive composition/scope rule (definition, with actor 'the Act' per docs/rule-shape.md).",
+          "whatTurnsOnIt": "Rule kind classification and actor field for CC-626.1."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-627",
+      "provision": "627",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN requires the juror to be 'otherwise qualified to serve as a juror', whereas FR requires that the juror be 'capable de remplir d’une manière convenable ses fonctions' (capable of properly performing duties); category phrasing also varies slightly ('technical, personal, interpretative or other' vs 'aide technique, personnelle ou autre, ou des services d’interprétation')."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' matches 'The judge may permit' under the block's convention for judicial 'may' authorizations (though contrast 'power' in CC-631-6-a/b).",
+          "anchor": "The judge may permit"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the judge' matches both EN ('The judge') and FR ('Le juge').",
+          "anchor": "The judge"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement encodes only EN 'who is otherwise qualified to serve' and omits the material FR divergence 'mais qui est capable de remplir d’une manière convenable ses fonctions' (functional capability to perform juror duties properly), reserving only the minor support-category wording.",
+          "anchor": "mais qui est capable de remplir d’une manière convenable ses fonctions"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty conditions list omits both explicit eligibility prerequisites attached to the judge's permission: (1) juror has a physical disability, and (2) EN 'otherwise qualified to serve as a juror' / FR 'capable de remplir d’une manière convenable ses fonctions'.",
+          "anchor": "a juror with a physical disability who is otherwise qualified to serve as a juror"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 627.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 627; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 627; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no formal s. 2 defined terms in the slice (though 'qualified to serve as a juror' connects conceptually to s. 626(1)).",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, how do EN 'otherwise qualified to serve as a juror' and FR 'capable de remplir d’une manière convenable ses fonctions' reconcile in s. 627?",
+          "readingA": "EN refers to statutory/provincial juror qualification (s. 626(1)) independent of disability.",
+          "readingB": "FR requires functional ability to properly perform juror duties (with or without the requested support services), which is narrower or qualitatively distinct from formal provincial qualification.",
+          "whatTurnsOnIt": "Eligibility condition for permitting disability support services under s. 627."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-629-1",
+      "provision": "629(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'by whom the panel was returned' and FR 'qui ont constitué le tableau' align functionally in describing the sheriff or other officer responsible for the panel."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'prohibition' (golden kind) accurately captures the exclusive bar on challenging the jury panel on any other ground.",
+          "anchor": "may challenge the jury panel only on the ground of partiality, fraud or wilful misconduct"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the accused or prosecutor' matches EN and FR.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately captures both the exclusive permitted grounds and the bar on other grounds.",
+          "anchor": "may challenge the jury panel only on the ground of partiality, fraud or wilful misconduct"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is acceptable since the three exclusive grounds define the scope of the prohibition in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROSECUTOR for 'prosecutor' ('poursuivant').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-629-2",
+      "provision": "629(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall be in writing and shall state...' and FR 'se fait par écrit et déclare...' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately captures 'shall be in writing and shall state'.",
+          "anchor": "shall be in writing and shall state"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the person making the challenge' accurately identifies the challenger implied by 'A challenge under subsection (1)'.",
+          "anchor": "A challenge under subsection (1)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the written form and allegation requirement ('applicable allegation' refers back to subsection (1)'s three grounds).",
+          "anchor": "shall state that the person who returned the panel was partial or fraudulent or that he wilfully misconducted himself, as the case may be"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Empty conditions list omits the applicability precondition 'A challenge under subsection (1)' from structured conditions (inconsistent with CC-630, which lists 'A challenge is made under section 629.').",
+          "anchor": "A challenge under subsection (1) shall be in writing"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 629(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 629(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 629(2); empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for EN 'the person' (noting FR uses 'celui' rather than 'personne').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-629-3",
+      "provision": "629(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'may be in Form 40' and FR 'peut être rédigée selon la formule 40' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' accurately classifies 'may be in Form 40'.",
+          "anchor": "may be in Form 40"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the person challenging the panel' accurately reflects the subject of a challenge under s. 629.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement accurately reproduces the permissive Form 40 rule.",
+          "anchor": "may be in Form 40"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate where definitional criteria are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no encoded slice definitions; Form 40 is an external Schedule dependency.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Criminal Code Part XXVIII Form 40 (Challenge to Array)",
+          "where": "Criminal Code Part XXVIII Schedule, Form 40",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-630",
+      "provision": "630",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'true or not' and FR 'fondé ou non' align in context."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies 'the judge shall determine...'.",
+          "anchor": "the judge shall determine whether the alleged ground of challenge is true or not"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the judge' matches EN and FR.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the judge's duty to determine the challenge ground.",
+          "anchor": "the judge shall determine whether the alleged ground of challenge is true or not"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition 'A challenge is made under section 629.' matches 'Where a challenge is made under section 629'.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no encoded slice definitions.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-630-NEW-PANEL",
+      "provision": "630",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'where he is satisfied that the alleged ground of challenge is true, he shall direct a new panel to be returned' and FR 'lorsqu’il est convaincu que le motif allégué est fondé, il ordonne la présentation d’une nouvelle liste de jurés' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies 'shall direct a new panel to be returned'.",
+          "anchor": "he shall direct a new panel to be returned"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the judge' matches EN and FR.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the duty to direct a new panel when satisfied the ground is true.",
+          "anchor": "he shall direct a new panel to be returned"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites (s. 629 challenge made; judge satisfied ground is true) are accurately listed in conditions.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no encoded slice definitions.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-1",
+      "provision": "631(1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN qualifies card sizing with 'as far as possible, be of equal size', whereas FR states 'les cartes sont de format identique' without the qualification; statement explicitly reserves that difference."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies 'shall be written on a separate card, and all the cards shall...'.",
+          "anchor": "The name of each juror on a panel of jurors that has been returned, his number on the panel and his address shall be written on a separate card, and all the cards shall, as far as possible, be of equal size"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive-voice statutory text names no actor; 'the person preparing the jury-panel cards' is a neutral functional placeholder (s. 631(2) links card delivery to the returning officer).",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures name, panel number, address, and separate card requirements, and explicitly reserves the EN/FR card-size qualification difference (noting minor omission of 'on a panel of jurors that has been returned').",
+          "anchor": "The name of each juror on a panel of jurors that has been returned, his number on the panel and his address shall be written on a separate card, and all the cards shall, as far as possible, be of equal size"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate where definitional criteria are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no encoded slice definitions.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-2",
+      "provision": "631(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'shall deliver ... to the clerk of the court who shall cause them to be placed together in a box ... and to be thoroughly shaken together' and FR 'remet ... au greffier du tribunal, et ce dernier les fait placer dans une boîte ... et mêler complètement ensemble' agree, both imposing a causative duty on the clerk."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies both mandatory duties in s. 631(2).",
+          "anchor": "shall deliver the cards referred to in subsection (1) to the clerk of the court"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Actor 'the sheriff or other officer returning the panel and the clerk of the court' bundles two distinct duties on two separate actors into a single rule (Pattern 43), with quote covering only the delivery clause.",
+          "anchor": "The sheriff or other officer who returns the panel shall deliver the cards referred to in subsection (1) to the clerk of the court who shall cause them to be placed together in a box to be provided for the purpose and to be thoroughly shaken together."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement drops the operative causative ('shall cause them to be placed ... and to be thoroughly shaken' / 'les fait placer ... et mêler'), turning the clerk's causative supervision duty into personal physical performance ('who must place them together ... and thoroughly shake them'); contrast s. 631(3)'s direct personal verbs. Also compresses 'sheriff or other officer who returns the panel' to 'returning officer'.",
+          "anchor": "who shall cause them to be placed together in a box to be provided for the purpose and to be thoroughly shaken together"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate for this unconditional procedural duty.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 631(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 631(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 631(2); empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-CLERK for 'clerk of the court'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-2.1",
+      "provision": "631(2.1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'If the judge considers it advisable in the interests of justice to have one or two alternate jurors, the judge shall so order before the clerk of the court draws out the cards under subsection (3) or (3.1)' and FR 'S’il estime indiqué, dans l’intérêt de la justice, qu’il y ait un ou deux jurés suppléants, le juge l’ordonne avant que le greffier procède au tirage...' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies 'the judge shall so order' / 'le juge l’ordonne'.",
+          "anchor": "the judge shall so order before the clerk of the court draws out the cards"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the judge' matches EN and FR.",
+          "anchor": "If the judge considers"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the conditional duty and pre-draw timing.",
+          "anchor": "the judge shall so order before the clerk of the court draws out the cards under subsection (3) or (3.1)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition captures 'If the judge considers it advisable in the interests of justice to have one or two alternate jurors' (temporal pre-draw cutoff sits in statement).",
+          "anchor": "If the judge considers it advisable in the interests of justice to have one or two alternate jurors"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar/rate/percentage amounts appear ('one or two' is carried in statement and conditions).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 631(2.1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 631(2.1); empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "defLinks is empty, omitting CC-2-CLERK despite the express reference to 'before the clerk of the court draws out the cards under subsection (3) or (3.1)' ('avant que le greffier procède au tirage'); all sibling rules CC-631-2 through CC-631-5 link CC-2-CLERK.",
+          "anchor": "before the clerk of the court draws out the cards under subsection (3) or (3.1)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-2.2",
+      "provision": "631(2.2)",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN says permissive 'he or she may order', whereas FR uses mandatory present indicative 'le juge l’ordonne' (identical to s. 631(2.1) for 'shall so order', contrasting with 'peut' in ss. 627, 631(3.1), 631(6), 632, 633); FR also resolves any EN attachment ambiguity by placing the pre-draw cutoff squarely on the judge's order."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Encoded as 'permission' (golden kind) tracking EN 'he or she may order', whereas FR uses the mandatory present indicative 'le juge l’ordonne' ('duty', as in s. 631(2.1)).",
+          "anchor": "may order that 13 or 14 jurors, instead of 12, be sworn"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the judge' matches EN and FR.",
+          "anchor": "If the judge considers"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement silently encodes EN 'may order' without noting or reserving the direct bilingual modality divergence in FR 'le juge l’ordonne' (mandatory indicative once advisable in the interests of justice).",
+          "anchor": "S’il estime indiqué, dans l’intérêt de la justice, que treize ou quatorze jurés plutôt que douze soient assermentés en conformité avec la présente partie, le juge l’ordonne"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition captures 'If the judge considers it advisable in the interests of justice' (with pre-draw timing in statement).",
+          "anchor": "If the judge considers it advisable in the interests of justice"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar/rate/percentage amounts appear ('13 or 14 jurors, instead of 12' is carried in statement per prose convention).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 631(2.2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 631(2.2); empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "defLinks is empty, omitting CC-2-CLERK despite the express reference to 'before the clerk of the court draws out the cards under subsection (3) or (3.1)' ('avant que le greffier ne procède au tirage').",
+          "anchor": "before the clerk of the court draws out the cards under subsection (3) or (3.1)"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In s. 631(2.2), does 'may order' (EN) vs 'le juge l’ordonne' (FR) create a discretionary power or a conditional duty once the judge considers 13 or 14 jurors advisable in the interests of justice?",
+          "readingA": "EN 'he or she may order' retains residual judicial discretion even after finding advisability.",
+          "readingB": "FR 'le juge l’ordonne' uses mandatory indicative identical to s. 631(2.1) ('shall so order'), making the order mandatory once the judge considers it advisable in the interests of justice.",
+          "whatTurnsOnIt": "Rule kind ('permission'/'power' vs 'duty') and required bilingual reservation in statement."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-3",
+      "provision": "631(3)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the open-court drawing, number-calling, identity confirmation, and sufficiency threshold."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies 'the clerk of the court shall, in open court, draw out...'.",
+          "anchor": "the clerk of the court shall, in open court, draw out one after another the cards referred to in subsection (1), call out the number on each card as it is drawn and confirm with the person who responds that he or she is the person whose name appears on the card drawn, until the number of persons who have answered is, in the opinion of the judge, sufficient to provide a full jury and any alternate jurors ordered by the judge after allowing for orders to excuse, challenges and directions to stand by"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the clerk of the court' matches EN and FR.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the draw-call-confirm-continue duty (minor compression of 'cards referred to in subsection (1)' and 'ordered by the judge' is clear in context).",
+          "anchor": "the clerk of the court shall, in open court, draw out one after another the cards referred to in subsection (1), call out the number on each card as it is drawn and confirm with the person who responds that he or she is the person whose name appears on the card drawn, until the number of persons who have answered is, in the opinion of the judge, sufficient to provide a full jury and any alternate jurors ordered by the judge after allowing for orders to excuse, challenges and directions to stand by"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition faithfully captures the unchallenged-array or no-new-panel-ordered precondition.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-CLERK and CC-2-PERSON.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-3.1",
+      "provision": "631(3.1)",
+      "bilingual": {
+        "status": "diverge-shared-meaning",
+        "note": "EN requires the court/judge to be 'satisfied that it is necessary for the proper administration of justice', whereas FR requires 's’il estime que cela servirait la bonne administration de la justice'; under R. v. Daoust, the stricter EN necessity test is shared. However, FR 'soit également appelé' ('be also called') incorporates the number from s. 631(3) rather than omitting it."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' matches 'may ... order' under the block's convention for judicial 'may' authorizations.",
+          "anchor": "may, if the court or judge is satisfied"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the court or a judge of the court for the jury trial' accurately captures both EN and FR.",
+          "anchor": "The court, or a judge of the court, before which the jury trial is to be held"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement falsely asserts that French 'does not specify the number', misreading FR 'soit également appelé' ('be also called', i.e., in addition to the card number already required under s. 631(3)). The divergence on the necessity test ('necessary for' vs 'servirait') is genuine and properly flagged (noting 'if it serves' also softens 'estime que cela servirait').",
+          "anchor": "ordonner que le nom inscrit sur la carte soit également appelé par le greffier"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately states EN's necessity condition and flags FR's 'would serve' threshold.",
+          "anchor": "if the court or judge is satisfied that it is necessary for the proper administration of justice"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 631(3.1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 631(3.1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the enacted text of s. 631(3.1) (marginal note 'Exception' is non-enacted under Interpretation Act s. 14).",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-CLERK for 'clerk of the court'.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does s. 631(3.1) require the stricter EN standard ('satisfied that it is necessary for the proper administration of justice') or the broader FR standard ('estime que cela servirait la bonne administration de la justice')?",
+          "readingA": "EN 'necessary for' is the narrower shared meaning under Step 1 of Daoust and aligns with s. 631(3)'s juror-number default and s. 631(6)'s bilingual necessity standard.",
+          "readingB": "FR 'servirait' permits calling names whenever it would serve proper administration of justice if purpose analysis under Step 2 displaced Step 1.",
+          "whatTurnsOnIt": "Threshold for ordering jurors' names to be called out in open court."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-4",
+      "provision": "631(4)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN singular 'a juror with a physical disability' and FR plural 'aux membres du jury ayant une déficience physique' are equivalent under Interpretation Act s. 33(2); support-service wording difference is noted in statement."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies 'The clerk of the court shall swear...'.",
+          "anchor": "The clerk of the court shall swear each member of the jury, and any alternate jurors, in the order in which his or her card was drawn and shall swear any other person providing technical, personal, interpretative or other support services to a juror with a physical disability"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the clerk of the court' matches EN and FR.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures swearing jurors/alternates in draw order and swearing disability support-service providers, noting the FR category phrasing.",
+          "anchor": "The clerk of the court shall swear each member of the jury, and any alternate jurors, in the order in which his or her card was drawn and shall swear any other person providing technical, personal, interpretative or other support services to a juror with a physical disability"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate where definitional criteria are stated in statement.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-CLERK and CC-2-PERSON.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-5",
+      "provision": "631(5)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on repeating ss. (3), (3.1), and (4) until 12 jurors — or 13 or 14 jurors if an order is made under s. (2.2) — and any alternates are sworn."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies 'the clerk of the court shall proceed...'.",
+          "anchor": "the clerk of the court shall proceed in accordance with subsections (3), (3.1) and (4)"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the clerk of the court' matches EN and FR.",
+          "anchor": "the clerk of the court"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement compresses 'until 12 jurors — or 13 or 14 jurors, as the case may be, if the judge makes an order under subsection (2.2) —' to 'until the required 12, 13 or 14 jurors', omitting both the 12-juror default and the express statutory gate 'if the judge makes an order under subsection (2.2)' ('si le juge rend l’ordonnance visée au paragraphe (2.2)'); also paraphrases 'in accordance with subsections (3), (3.1) and (4)' without retaining the s. (4) support-provider cross-reference.",
+          "anchor": "until 12 jurors — or 13 or 14 jurors, as the case may be, if the judge makes an order under subsection (2.2) — and any alternate jurors are sworn."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition accurately states the insufficiency trigger under subsection (3) or (3.1).",
+          "anchor": "If the number of persons who answer under subsection (3) or (3.1) is not sufficient to provide a full jury and the number of alternate jurors ordered by the judge"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar/rate/percentage amounts appear (juror counts belong in statement).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 631(5); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 631(5); empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-CLERK and CC-2-PERSON.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-6-a",
+      "provision": "631(6)(a)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'published in any document or broadcast or transmitted in any way' and FR 'publier ou de diffuser de quelque façon que ce soit' agree on comprehensive dissemination bans."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' (golden kind) accurately classifies the judicial order-making power.",
+          "anchor": "make an order(a)directing that the identity of a juror or any information that could disclose their identity shall not be published"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the court or judge for the jury trial' captures 'the court or judge before which a jury trial is to be held'.",
+          "anchor": "the court or judge before which a jury trial is to be held"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement reduces 'published in any document or broadcast or transmitted in any way' (FR 'publier ou de diffuser de quelque façon que ce soit') to 'prohibit publication', materially dropping broadcasting and transmission in any way (as well as 'in any document').",
+          "anchor": "shall not be published in any document or broadcast or transmitted in any way"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture both the prosecutor/own-motion trigger and the proper-administration-of-justice necessity standard.",
+          "anchor": "On application by the prosecutor or on its own motion, the court or judge before which a jury trial is to be held may, if the court or judge is satisfied that such an order is necessary for the proper administration of justice"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 631(6)(a).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 631(6)(a); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 631(6)(a); empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "defLinks is empty, omitting CC-2-PROSECUTOR despite the shared s. 631(6) chapeau 'On application by the prosecutor' ('Sur demande du poursuivant'), which appears in both statement and conditions.",
+          "anchor": "On application by the prosecutor or on its own motion"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631-6-b",
+      "provision": "631(6)(b)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'limiting access to or the use of that information' and FR 'limiter l’accès à ces renseignements ou l’usage qui peut en être fait' agree."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'power' accurately classifies the judicial order-making power.",
+          "anchor": "limiting access to or the use of that information"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the court or judge for the jury trial' matches EN and FR.",
+          "anchor": "the court or judge before which a jury trial is to be held"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the power to limit access to or use of juror-identifying information.",
+          "anchor": "limiting access to or the use of that information"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture both chapeau prerequisites.",
+          "anchor": "On application by the prosecutor or on its own motion, the court or judge before which a jury trial is to be held may, if the court or judge is satisfied that such an order is necessary for the proper administration of justice"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 631(6)(b).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 631(6)(b); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 631(6)(b); empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "defLinks is empty, omitting CC-2-PROSECUTOR despite the shared s. 631(6) chapeau 'On application by the prosecutor' ('Sur demande du poursuivant'), which appears in both statement and conditions.",
+          "anchor": "On application by the prosecutor or on its own motion"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-631.1",
+      "provision": "631.1",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN 'electronic or other automated means' and FR 'moyens électroniques et d’autres moyens automatisés' align functionally."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' (golden kind) accurately classifies 'may be used'.",
+          "anchor": "Any electronic or other automated means may be used to select jurors"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Provision uses passive voice ('may be used' / 'peuvent être utilisés') without naming an actor; supplying 'the authority selecting jurors' is absent from the text and risks pointing to provincial pre-summons authorities rather than the in-court s. 631(1)–(5) actors.",
+          "anchor": "Any electronic or other automated means may be used to select jurors so long as the jurors would be randomly selected as required by the jury selection process described in subsections 631(1) to (5)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the permission for electronic/automated selection subject to s. 631(1)–(5) randomness.",
+          "anchor": "Any electronic or other automated means may be used to select jurors so long as the jurors would be randomly selected as required by the jury selection process described in subsections 631(1) to (5)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Condition captures the statutory randomness proviso.",
+          "anchor": "so long as the jurors would be randomly selected as required by the jury selection process described in subsections 631(1) to (5)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 631.1.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 631.1; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 631.1; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no encoded slice definitions.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-632",
+      "provision": "632",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN para (b) specifies 'prospective witness' vs FR 'un témoin'; EN para (c) states 'personal hardship or any other reasonable cause that, in the opinion of the judge, warrants that the juror be excused' vs FR 'toute raison valable qu’il considère acceptable, y compris un inconvénient personnel sérieux pour le juré'. Both divergences are expressly flagged and reserved."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' matches 'The judge may ... order that any juror be excused' under the block's judicial 'may' convention.",
+          "anchor": "The judge may, at any time before the commencement of a trial, order that any juror be excused"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the judge' matches EN and FR.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the timing, irrespective-of-call/challenge scope, all three grounds (a)-(c), and both EN/FR divergences.",
+          "anchor": "The judge may, at any time before the commencement of a trial, order that any juror be excused"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately capture pre-trial timing, all three grounds, and the EN/FR reservations.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-COUNSEL and CC-2-PROSECUTOR.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, how do EN 'prospective witness' / 'personal hardship or any other reasonable cause that, in the opinion of the judge, warrants...' and FR 'un témoin' / 'toute raison valable qu’il considère acceptable, y compris un inconvénient personnel sérieux' reconcile in s. 632?",
+          "readingA": "EN narrows para (b) to prospective witnesses and frames para (c) around 'personal hardship' and 'reasonable cause' warranting excusal.",
+          "readingB": "FR para (b) speaks generally of 'un témoin' and para (c) makes 'un inconvénient personnel sérieux' an example of 'toute raison valable qu’il considère acceptable'.",
+          "whatTurnsOnIt": "Scope of judicial excusal discretion under s. 632(b) and (c)."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-633",
+      "provision": "633",
+      "bilingual": {
+        "status": "diverge-escalate",
+        "note": "EN states 'personal hardship, maintaining public confidence in the administration of justice or any other reasonable cause', whereas FR states 'pour toute raison valable, y compris un inconvénient personnel sérieux pour le juré ou le maintien de la confiance du public envers l’administration de la justice' (requiring 'sérieux' hardship and treating both as examples of 'toute raison valable'). Flagged and reserved in statement and conditions."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'permission' matches 'The judge may direct a juror ... to stand by' under the block's judicial 'may' convention.",
+          "anchor": "The judge may direct a juror who has been called under subsection 631(3) or (3.1) to stand by"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the judge' matches EN and FR.",
+          "anchor": ""
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully captures the stand-by power and reserves the EN/FR scope difference.",
+          "anchor": "The judge may direct a juror who has been called under subsection 631(3) or (3.1) to stand by"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Conditions accurately list the s. 631(3)/(3.1) call prerequisite, stand-by grounds, and the EN/FR reservation.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric dollar amounts, percentages, or fractions appear in the provision.",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in the provision; null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in the provision; empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Consumes no encoded slice definitions.",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does s. 633 require 'personal hardship' (EN) or 'inconvénient personnel sérieux' (FR), and how do 'any other reasonable cause' (EN) and 'toute raison valable' (FR) align?",
+          "readingA": "EN allows stand-by for personal hardship (without 'serious'), maintaining public confidence, or any other reasonable cause.",
+          "readingB": "FR requires 'inconvénient personnel sérieux' when relying on hardship as an example of 'toute raison valable'.",
+          "whatTurnsOnIt": "Threshold for directing a juror to stand by for personal hardship under s. 633."
+        }
+      ],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-635-1",
+      "provision": "635(1)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on the alternating first-call sequence (accused first on juror 1; prosecutor and accused alternating as first caller on remaining jurors; FR 'récusation' in the second clause refers back to 'récusation motivée' after s. 634's repeal)."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' accurately classifies 'shall be called on'.",
+          "anchor": "The accused shall be called on before the prosecutor is called on to declare"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Passive-voice text ('shall be called on' / 'il est demandé') names no actor; supplying 'the court' excludes or subsumes the clerk of the court or judge without textual warrant.",
+          "anchor": "The accused shall be called on before the prosecutor is called on to declare"
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Statement drops 'to first make such a declaration' ('demandé en premier') and writes 'for each remaining juror, the prosecutor and accused are called alternately, with the prosecutor first', which grammatically reads as calling the prosecutor first on every remaining juror rather than alternating who declares first across jurors 2, 3, 4, etc.",
+          "anchor": "and after that the prosecutor and the accused shall be called on alternately, in respect of each of the remaining jurors, to first make such a declaration."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate for this sequencing rule.",
+          "anchor": ""
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 635(1).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 635(1); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases appear in s. 635(1); empty list is accurate.",
+          "anchor": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROSECUTOR for 'prosecutor' ('poursuivant').",
+          "anchor": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-635-2",
+      "provision": "635(2)",
+      "bilingual": {
+        "status": "agree",
+        "note": "EN and FR agree on co-accused exercising defence challenges in turn (indictment-name order or agreed order) before the prosecutor on the first juror and in s. 635(1) alternation on remaining jurors."
+      },
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Kind 'duty' (golden kind) accurately classifies 'all of the accused shall exercise the challenges of the defence in turn'.",
+          "anchor": "all of the accused shall exercise the challenges of the defence in turn"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'jointly tried accused' accurately captures 'two or more accused are to be tried together' ('Dans le cas des coaccusés').",
+          "anchor": "where two or more accused are to be tried together"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Statement faithfully conveys the co-accused challenge sequence (noting minor missing 'on' in 'another order they agree' and omission of explicit 'Subsection (1) applies' phrasing).",
+          "anchor": "all of the accused shall exercise the challenges of the defence in turn, in the order in which their names appear in the indictment or in any other order agreed on by them"
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "conditions[1] ('The accused exercise defence challenges in indictment order or another order they agree on.') improperly promotes the mandatory manner of performing the duty ('shall exercise ... in the order...') into an applicability precondition; only conditions[0] ('Two or more accused are to be tried together.') is a precondition.",
+          "anchor": "Subsection (1) applies where two or more accused are to be tried together, but all of the accused shall exercise the challenges of the defence in turn, in the order in which their names appear in the indictment or in any other order agreed on by them"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amounts appear in s. 635(2).",
+          "anchor": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation formula appears in s. 635(2); null is accurate.",
+          "anchor": ""
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Empty overrides list omits EN's express application and qualification of encoded rule 635(1) ('Subsection (1) applies where two or more accused are to be tried together, but...').",
+          "anchor": "Subsection (1) applies where two or more accused are to be tried together, but"
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "Includes surplus link CC-2-PERSON (Error Pattern 20): neither EN 'every one', 'person', 'owner' nor FR 'quiconque', 'individu', 'personne', 'propriétaire' appears anywhere in s. 635(2).",
+          "anchor": "Subsection (1) applies where two or more accused are to be tried together, but all of the accused shall exercise the challenges of the defence in turn, in the order in which their names appear in the indictment or in any other order agreed on by them,(a)in respect of the first juror, before the prosecutor; and(b)in respect of each of the remaining jurors, either before or after the prosecutor, in accordance with subsection (1)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "layer1Flags": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

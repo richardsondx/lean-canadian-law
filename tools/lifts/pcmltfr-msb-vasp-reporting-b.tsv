@@ -1,0 +1,24 @@
+# Half-open 24 hour windows. Elapsed days exclude event day. Supply holiday-adjusted working days for s.132(1)-(2). Set testingTimeliness to check the deadline.
+PCMLTFR-124-1	(c.financialEntity || c.msb || c.foreignMSB || c.casino) && c.eftRecordRequired
+PCMLTFR-124-2	(c.eft && (c.swiftMT103 || c.swiftEquivalent)) || (c.internationalEFT && !((c.financialEntity || c.casino) && (c.creditCard || c.debitCard || c.prepaid) && c.merchantPaymentAgreement))
+PCMLTFR-124-3	c.beneficiaryName && c.beneficiaryAddress && (!c.numberExists || c.accountOrReferenceNumber)
+PCMLTFR-124-4	(c.financialEntity || c.msb || c.foreignMSB || c.casino) && c.eftRecordRequired && c.receivedEFT && c.reasonableMeasures && c.requiredInfoAbsent
+PCMLTFR-124.1-1A	(c.financialEntity || c.msb || c.foreignMSB) && c.virtualRecordRequired && (!c.numberExists || c.accountOrReferenceNumber)
+PCMLTFR-124.1-1B	(c.financialEntity || c.msb || c.foreignMSB) && c.virtualRecordRequired && c.receivedVirtual
+PCMLTFR-124.1-2	(c.financialEntity || c.msb || c.foreignMSB) && c.virtualRecordRequired && c.receivedVirtual && c.reasonableMeasures && c.requiredVirtualInfoAbsent
+PCMLTFR-125	(c.foreignCurrency || c.virtualCurrency) && ((c.publishedRateInEffect && c.usesPublishedRate) || (c.noPublishedRate && c.usesOrdinaryRateAtTransaction))
+PCMLTFR-126	(c.cashReportingRequired || c.cashRecordRequired) && decide (c.totalCents ≥ 1000000) && decide (c.transactionCount ≥ 2) && c.intervalKnown && decide (c.elapsedSecondsCount < 86400) && (c.knowsSameActor || c.knowsSamePrincipal || c.knowsSameBeneficiary)
+PCMLTFR-127-1	c.internationalInitiationReportRequired && decide (c.totalCents ≥ 1000000) && decide (c.transactionCount ≥ 2) && c.intervalKnown && decide (c.elapsedSecondsCount < 86400) && (c.knowsSameRequester || c.knowsSamePrincipal || c.knowsSameBeneficiary)
+PCMLTFR-127-2	c.requestByOrForSubject && (c.publicBody || ((c.corporation || c.trust) && c.lastAuditedBalance && decide (c.netAssetsCents ≥ 7500000000) && (c.canadianExchange || c.designatedExchange) && c.fatfMemberCountry) || (c.pensionAdministrator && (c.federallyRegulated || c.provinciallyRegulated)))
+PCMLTFR-128-1	c.finalReceiptReportRequired && decide (c.totalCents ≥ 1000000) && decide (c.transactionCount ≥ 2) && c.intervalKnown && decide (c.elapsedSecondsCount < 86400) && (c.knowsSameRequester || c.knowsSameBeneficiary)
+PCMLTFR-128-2	c.beneficiaryIsSubject && (c.publicBody || ((c.corporation || c.trust) && c.lastAuditedBalance && decide (c.netAssetsCents ≥ 7500000000) && (c.canadianExchange || c.designatedExchange) && c.fatfMemberCountry) || (c.pensionAdministrator && (c.federallyRegulated || c.provinciallyRegulated)))
+PCMLTFR-129-1	(c.virtualReportingRequired || c.virtualRecordRequired) && decide (c.totalCents ≥ 1000000) && decide (c.transactionCount ≥ 2) && c.intervalKnown && decide (c.elapsedSecondsCount < 86400) && (c.knowsSameActor || c.knowsSamePrincipal || c.knowsSameBeneficiary)
+PCMLTFR-129-2	c.beneficiaryIsSubject && (c.publicBody || ((c.corporation || c.trust) && c.lastAuditedBalance && decide (c.netAssetsCents ≥ 7500000000) && (c.canadianExchange || c.designatedExchange) && c.fatfMemberCountry) || (c.pensionAdministrator && (c.federallyRegulated || c.provinciallyRegulated)))
+PCMLTFR-131-1	c.reportToCentreRequired && c.technicallyCapable
+PCMLTFR-131-2	c.reportToCentreRequired && c.technicallyIncapable
+PCMLTFR-131-3	c.knowsInformation && decide (c.scheduleCount ≥ 1) && decide (c.scheduleCount ≤ 7)
+PCMLTFR-132-1	c.eftReportRequired && (c.initiated || c.finalReceipt) && (!c.testingTimeliness || (c.elapsedKnown && decide (c.workingDays ≤ 5)))
+PCMLTFR-132-2	c.virtualReceiptReportRequired && c.receivedVirtual && (!c.testingTimeliness || (c.elapsedKnown && decide (c.workingDays ≤ 5)))
+PCMLTFR-132-3	(c.cashReceiptReportRequired || c.disbursementReportRequired71) && (!c.testingTimeliness || (c.elapsedKnown && decide (c.elapsedDays ≤ 15)))
+#test	PCMLTFR-132-1	false	eftReportRequired=true,initiated=true,testingTimeliness=true,elapsedKnown=true,workingDays=6
+#test	PCMLTFR-132-1	true	eftReportRequired=true,initiated=true,testingTimeliness=true,elapsedKnown=true,workingDays=5

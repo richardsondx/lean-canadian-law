@@ -1,0 +1,2739 @@
+{
+  "runHeader": {
+    "block": "eta-admin-records-inspections",
+    "title": "Records and inspections",
+    "act": "Excise Tax Act (E-15)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family (its second-reading verification: 'Google Gemini (google/gemini-4-neon) subagent reading Google Gemini (google/gemini-4-neon) draft'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Excise Tax Act (E-15) English (SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac) and French (SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61)",
+    "statementHash": "stmt-07e03f41",
+    "rulesExportSha256": "b435e67b82cd70566c8de795b21b8c736dae5de6060f2e4b2bd0b2db52e44c9e",
+    "packet": "results/eta-admin-records-inspections-rules.json; ss. 286-292 EN/FR from the pinned XML (full E-15 XML available); a list of the encoded s. 123(1) records in ETA blocks; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the mechanical output and each other.",
+    "mechanicalLayers": {
+      "checker": "E-15 eta-admin-records-inspections: 49 rules (4 definitions), 18 override edges (13 resolved inside the block, 5 marked unencoded), 26 defLinks, 0 typed formulas, 50 prose conditions, 10 combination theorems all quote, override-words, section, and defLink checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.EtaAdminRecordsInspections succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "ARI-288-3 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...authorizing an authorized person to enter the dwellinghouse subject to such conditions as are specified in the warrant, but, where the judge... ARI-289-3 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...f the federal court may, on application by the minister and subject to any conditions that the judge considers appropriate, authorize the mi... ARI-289-3 [defLinks/D1] defined term 'judge' is used in the provision text but its definition (ARI-287-JG) is not linked ARI-289.1-4 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ... may find the person in contempt of court and the person is subject to the processes and the punishments of the court to which the judge is ... ARI-290-8 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...under this section is entitled, at all reasonable times and subject to such reasonable conditions as may be imposed by the minister, to insp... ARI-292-6 [overrides/T3] the provision operates 'for the purposes of subsection (5)' and negates a status under it, but no override edge targets 292(5) accounting: 49 rules, 6 unaccounted items Adjudicated by the run agent. One is a defect recorded here: ARI-292-6 [overrides/T3], no edge to 292(5). Five are not: ARI-288-3, ARI-289-3, ARI-289.1-4 and ARI-290-8 'subject to' introduce warrant, authorization, punishment and inspection terms, not a displaced provision; ARI-289-3 [defLinks/D1] says 'A judge of the Federal Court' expressly, so the s. 287 definition of 'judge' adds nothing.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 305,
+    "missing": 61,
+    "wrong": 15,
+    "contestable": 11
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "ARI-286-1",
+      "provision": "286(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall keep all records” is mandatory, as is « doit tenir les registres »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "All three classes are named: persons carrying on a business or engaged in commercial activity in Canada, persons required to file a return, and applicants for a rebate or refund."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the necessity test and both purposes: “liabilities and obligations under this Part or the amount of any rebate or refund to which the person is entitled”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty is acceptable: the text has no separate trigger clause. Its limits define who is bound and are fully in the actor field; the necessity limit is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in s. 286(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the text; exceptions correctly empty."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text uses “person”, “business”, “commercial activity”, “Canada” and “records”, all encoded: link ETA-123-PERSON, ETA-123-BUSINESS, ETA-123-COMMERCIAL-ACTIVITY, ETA-123-2-CANADA, ITC-123-RECORD. The list is empty."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: English “carries on a business or is engaged in a commercial activity in Canada” leaves it open whether “in Canada” reaches “carries on a business”; French « exploite une entreprise au Canada ou y exerce une activité commerciale » ties both limbs to Canada. The shared meaning is Canada for both. The actor field repeats the English word order and is not wrong.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-286-1.1",
+      "provision": "286(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may specify” / « peut préciser » authorizes the Minister: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister, as the text says."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both objects are kept: “the form a record is to take and any information that the record shall contain”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The power is unconditional in the text; empty is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; exceptions correctly empty."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “Minister” and “record”, both encoded: link ETA-123-MINISTER and ITC-123-RECORD."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « la forme d’un registre ainsi que les renseignements qu’il doit contenir » matches the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-286-1.2",
+      "provision": "286(1.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“a record shall be kept in Canada” is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; the bearer inferred (the person required to keep the record under s. 286) is the only sensible one."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the place, the language and the Minister's authorization."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger beyond the authorization carve-out, which is in the exceptions field."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception is right: “Unless otherwise authorized by the Minister”. It names no provision, so no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “Minister”, “record” and “Canada”, all encoded: link ETA-123-MINISTER, ITC-123-RECORD, ETA-123-2-CANADA."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « Sauf autorisation contraire du ministre, les registres sont tenus au Canada, en français ou en anglais »; the French present indicative is obligatory.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-286-2",
+      "provision": "286(2)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "One 'power' rule holds two norms of different modality borne by different persons: “the Minister may require the person to keep such records” (power) and “the person shall thereafter keep the records so specified” (duty; « Dès lors, la personne est tenue d’obtempérer »). The person's duty is not carried as a duty anywhere in the block; it needs its own rule."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: “the Minister may require the person to keep such records” and “the person shall thereafter keep the records so specified” bind different actors; the record merges them as 'Minister (and person failing to keep adequate records)'. Taken up from the 16 December OpenAI run, and consistent with ARI-290-6."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful to both clauses."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The single trigger is recorded: “fails to keep adequate records for the purposes of this Part”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; exceptions correctly empty."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “Minister”, “person” and “records”, all encoded: link ETA-123-MINISTER, ETA-123-PERSON, ITC-123-RECORD."
+        }
+      },
+      "patterns": [
+        18,
+        43,
+        93
+      ],
+      "bilingualPass": "agree: « qui ne tient pas les registres nécessaires à l’application de la présente partie » expresses the English “adequate records for the purposes of this Part”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-286-3",
+      "provision": "286(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall retain them” / « doit les conserver »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches “Every person required under this section to keep records”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps both the default period and the prescribed alternative."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one status condition is recorded."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text states “six years after the end of the year to which they relate” (« six ans suivant la fin de l’année »), but amounts is empty. Record 6 years."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words here. Early disposal is on ARI-286-6, whose text states it."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “person”, “records” and “prescribed”, all encoded: link ETA-123-PERSON, ITC-123-RECORD, ETA-123-PRESCRIBED."
+        }
+      },
+      "patterns": [
+        18,
+        38
+      ],
+      "bilingualPass": "agree: « pendant toute autre période fixée par règlement » is “such other period as may be prescribed” (by regulation, s. 123(1) 'prescribed').",
+      "gapCalls": [
+        {
+          "what": "Any retention period prescribed by regulation",
+          "where": "Regulations under ETA Part IX",
+          "limits": "statement: the alternative period is not stated"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-286-3.1",
+      "provision": "286(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall retain them” / « doit les conserver »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the text, including the electronic-records qualifier."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the format and the borrowed period: “for the retention period set out in subsection (3)”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The condition carries both limbs (required to keep records, and does so electronically)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number is stated here; the six years belongs to s. 286(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The reference to subsection (3) borrows a period and overrides nothing; no edge is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “person” and “records”, both encoded: link ETA-123-PERSON and ITC-123-RECORD."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: “electronically readable format” against « forme électronique intelligible ». Shared meaning: an electronic form that can be read. No change in result.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-286-3.2",
+      "provision": "286(3.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“The Minister may” exempt: a power in an official to exempt, not itself an exemption of a class."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the terms-and-conditions limit, the person or class, and the requirement exempted from."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No statutory trigger; the Minister's own terms are in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge to s. 286(3.1) follows the words “from the requirement in subsection (3.1)”; the target is in this block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “Minister” and “person”, both encoded: link ETA-123-MINISTER and ETA-123-PERSON."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « dispenser une personne ou une catégorie de personnes de l’exigence visée au paragraphe (3.1) ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-286-4",
+      "provision": "286(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the person shall retain”: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Carries both the s. 286 status and the objection, appeal or reference status."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the end point and the subject-matter limit: “every record that pertains to the subject-matter of the objection, appeal or reference”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions are recorded, with the or between objecting and being a party kept."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the text does not say it applies despite s. 286(3)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “person” and “records”, both encoded: link ETA-123-PERSON and ITC-123-RECORD."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: French attaches « ou de tout appel en découlant » to the records to be kept as well as listing them; English mentions “any appeal therefrom” only for the end point. A further appeal concerns the same subject-matter, so the result does not change.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-286-5",
+      "provision": "286(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the Minister may” … “require”: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the opinion test, the manner of the demand and the period."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites are recorded: “of the opinion that it is necessary for the administration of this Part” and “by a demand served personally or by registered or certified mail”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number; the period is set by the demand."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; exceptions correctly empty."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “Minister”, “person” and “records”, all encoded: link ETA-123-MINISTER, ETA-123-PERSON, ITC-123-RECORD."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: French separates a « demande signifiée à la personne » from a « lettre envoyée par courrier recommandé ou certifié », the same two routes.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-286-6",
+      "provision": "286(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may dispose of the records”: permission to the record keeper."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person required under s. 286 to keep records."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps early disposal and the Minister's written permission."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one condition is recorded: “if written permission for their disposal is given by the Minister”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The general words “the period in respect of which the records are required to be kept” reach the periods in ss. 286(3), (4) and (5), and the format duty in (3.1), which lasts for the (3) period. All four targets are in this block; true is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “person”, “records” and “Minister”, all encoded: link ETA-123-PERSON, ITC-123-RECORD, ETA-123-MINISTER."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: English permits the person to dispose once permission is given; French puts the same norm as the Minister's power, « Le ministre peut autoriser par écrit une personne à se départir des registres ». Same result.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-287-AP",
+      "provision": "287",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“means”: definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act', the convention for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text, with its ss. 288 to 292 scope."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition beyond the scope, which is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None in the text."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “person” and “Minister”, both encoded: link ETA-123-PERSON and ETA-123-MINISTER."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « Personne autorisée par le ministre pour l’application des articles 288 à 292 ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-287-DH",
+      "provision": "287",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“means” … “and includes”: definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act', the convention for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Main limb and both inclusions are present; (b) keeps design for mobility, design as a residence, and actual use (“that is being used as such a residence”)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger; scope is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None in the text."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 123(1) term with an encoded record is used; ‘mobile home’ is a different term."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « tenu ou occupé comme résidence permanente ou temporaire » and both inclusions match.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-287-JG",
+      "provision": "287",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“means”: definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act', the convention for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both classes of judge and the provincial-jurisdiction limit are kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger; scope is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None in the text."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “province”, a s. 123(1) term with an encoded record (it includes a participating province): link ETA-123-PROVINCE. Low impact."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « Juge d’une cour supérieure compétente de la province où l’affaire prend naissance ou juge de la Cour fédérale ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-288-1",
+      "provision": "288(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“an authorized person may”: power, as in the pilot's inspection rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The authorized person."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Paragraph (a) is narrowed. The Act reaches documents, property or processes “of a person that may be relevant in determining the obligations or entitlements of that or any other person” (« dont l’examen peut aider à déterminer »); the statement says 'relevant to determining', which demands actual relevance and drops that another person's obligations suffice. In (c) it also drops the subject limit on questions, “relating to the administration and enforcement of this Part”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two limits that govern every paragraph are recorded: “at all reasonable times” and “for any purpose related to the administration or enforcement of this Part”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge to s. 288(2) from “Subject to subsection (2)”; the target is in this block, so true is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "ARI-287-AP is right, but “person”, “property”, “business” and “commercial activity” are used and encoded: link ETA-123-PERSON, ETA-123-PROPERTY, ETA-123-BUSINESS, ETA-123-COMMERCIAL-ACTIVITY."
+        }
+      },
+      "patterns": [
+        18,
+        24
+      ],
+      "bilingualPass": "diverge-shared-meaning: “all proper questions” against « toutes les questions pertinentes » (relevant questions), and “any premises or place” against « un lieu ». Shared meaning: proper questions that bear on the Part, at any such place. The French « peut aider à déterminer » confirms the low threshold in (a).",
+      "gapCalls": [
+        {
+          "what": "Definition of 'document' (includes money, a security and a record)",
+          "where": "ETA s. 123(1); no encoded record listed",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-288-2",
+      "provision": "288(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may not enter” / « ne peut y pénétrer »: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The authorized person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The dwelling-house condition and the lack of the occupant's consent are both recorded in the right direction."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "exception edge to s. 288(3) from “except under the authority of a warrant issued under subsection (3)”; the target is in this block. The exceptions entry says the same and is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "ARI-287-AP and ARI-287-DH cover the defined terms used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « sans la permission de l’occupant, à moins d’y être autorisée par un mandat décerné en application du paragraphe (3) ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-288-3",
+      "provision": "288(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the judge may issue a warrant” and “the judge may” order access: both are powers of the same judge."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statement puts all of (a) to (c) under 'if satisfied of reasonable grounds that'. In the Act that standard attaches to (a), “there are reasonable grounds to believe that a dwelling-house is a premises or place”, and to anticipated refusal in (c). For (b) the judge must be satisfied that “entry into the dwelling-house is necessary” (« il est nécessaire d’y pénétrer »), not merely that there are grounds to believe so. The statement therefore lowers the test for a warrant. It also drops the closing limit “to the extent that access was or may be expected to be refused”, which only the conditions carry."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Condition 2 says 'judge satisfied of reasonable grounds for paragraphs (a), (b), and (c)'. The Act requires satisfaction that “entry into the dwelling-house is necessary for any purpose relating to the administration or enforcement of this Part”; no reasonable-grounds qualifier attaches to (b), nor to a refusal that has already happened in (c). Conditions 1 and 3 are right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 288(3); the warrant exception sits on s. 288(2), where the words are."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "ARI-287-JG, -DH and -AP are right, but “Minister” and “property” are used and encoded: link ETA-123-MINISTER and ETA-123-PROPERTY."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        67
+      ],
+      "bilingualPass": "agree: French also puts « il existe des motifs raisonnables de croire » in (a) only, states (b) as « il est nécessaire d’y pénétrer », and uses « il est raisonnable de croire » only for the anticipated refusal in (c). It confirms the two defects.",
+      "gapCalls": [
+        {
+          "what": "Definition of 'document' (includes money, a security and a record)",
+          "where": "ETA s. 123(1); no encoded record listed",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289-1",
+      "provision": "289(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the Minister may” … “require”: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the override, the limit in subsection (2), the purposes, the notice, the reasonable time and both objects. The shortened collection clause (“payable or remittable under this Part by any person”) is only an example of a Part IX purpose and changes nothing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Purpose and notice (with a stipulated reasonable time) are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "notwithstanding edge from “Despite any other provision of this Part” (a whole Part, so false is right) and subjectTo edge to s. 289(2) from “subject to subsection (2)” (in this block, true is right). The reference to (1.1) is a manner of service, not an override."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “Minister”, “person” and “amount”, all encoded: link ETA-123-MINISTER, ETA-123-PERSON, ETA-123-AMOUNT. The list is empty."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « pour l’application ou l’exécution d’un accord international désigné ou de la présente partie » and « dans le délai raisonnable que précise l’avis » match.",
+      "gapCalls": [
+        {
+          "what": "Definition of 'document' (includes money, a security and a record)",
+          "where": "ETA s. 123(1); no encoded record listed",
+          "limits": "statement, defLinks"
+        },
+        {
+          "what": "Definition of 'listed international agreement'",
+          "where": "ETA s. 123(1); no encoded record listed",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289-1.1",
+      "provision": "289(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may be” served or sent: permission as to manner."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; the Minister gives the notice under s. 289(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three routes, with the bank or credit union consent limit."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Route (c) is open only for a bank or credit union “that has provided written consent to receive notices under subsection (1) electronically”. That prerequisite is in the statement, but conditions is empty; it should appear there, limited to route (c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; exceptions correctly empty."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “bank”, which is encoded: link ETA-123-BANK."
+        }
+      },
+      "patterns": [
+        18,
+        33,
+        35
+      ],
+      "bilingualPass": "agree: « une banque ou une caisse de crédit qui a consenti par écrit à recevoir les avis ».",
+      "gapCalls": [
+        {
+          "what": "Definition of 'credit union'",
+          "where": "ETA s. 123(1), referring to Income Tax Act ss. 137(6) and 137.1(5); no encoded record listed",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289-2",
+      "provision": "289(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall not impose”: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text; 'third party' is the section's label for “any person”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger, one or more unnamed persons, is recorded; the authorization is rightly an exception, not a trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "exception edge to s. 289(3) from “unless the Minister first obtains the authorization of a judge under subsection (3)”; in this block, true is right. The exceptions entry is right and keeps “first”."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "ARI-287-JG is right, but “Minister” and “person” are used and encoded: link ETA-123-MINISTER and ETA-123-PERSON."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: « sans y être au préalable autorisé par un juge en vertu du paragraphe (3) ».",
+      "gapCalls": [
+        {
+          "what": "Definition of 'document' (includes money, a security and a record)",
+          "where": "ETA s. 123(1); no encoded record listed",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289-3",
+      "provision": "289(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may” … “authorize the Minister”: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“A judge of the Federal Court”, correctly narrower than the s. 287 'judge'."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: statement carries repository commentary, not law ('(Subsections 289(4) to (6) are repealed.)'; the norm is “A judge of the Federal Court may, on application by the Minister”). Treated the same way across both blocks: the legal content is right, the note is editorial."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Condition (b) drops whose compliance is to be verified: “to verify compliance by the person or persons in the group” (« si cette personne ou les personnes de ce groupe ont respecté »). As written, a requirement made to verify the third party's own compliance would satisfy it. The statement has the limit; the condition should too."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; “subject to any conditions that the judge considers appropriate” concerns the judge's terms, not another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “Minister” and “person”, both encoded: link ETA-123-MINISTER and ETA-123-PERSON. ARI-287-JG is not required, since the text itself names a judge of the Federal Court."
+        }
+      },
+      "patterns": [
+        18,
+        95,
+        119
+      ],
+      "bilingualPass": "agree: « cette personne ou ce groupe est identifiable » and the compliance purpose match.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289.1-1",
+      "provision": "289.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“a judge may” … “order a person to provide”: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The law is stated correctly, but the statement carries a drafting note about this repository, 'encoded in child block eta-admin-privilege-confidentiality', inside the paraphrase of “solicitor-client privilege (within the meaning of subsection 293(1))”. Such notes do not belong in the operative statement; the link does that job."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Summary application, the failure to provide, and the privilege test (limited to information or a document) are all recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The notwithstanding edge to s. 326(2) is right (“despite subsection 326(2)”; outside the block, so false). The exception edge to s. 293(1) is not: “within the meaning of subsection 293(1)” (« au sens du paragraphe 293(1) ») only borrows a definition, and s. 293(1) is neither displaced nor limiting on its own. It belongs in defLinks. The exceptions entry on privilege is correct in substance but repeats condition (b)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "ARI-287-JG is right, but the provision expressly uses the s. 293(1) definition, encoded as APC-293-1-SCP, and also “Minister” and “person”: link APC-293-1-SCP, ETA-123-MINISTER, ETA-123-PERSON."
+        }
+      },
+      "patterns": [
+        18,
+        94,
+        95
+      ],
+      "bilingualPass": "agree: « le privilège des communications entre client et avocat, au sens du paragraphe 293(1), ne peut être invoqué à leur égard » is the English “not protected from disclosure by solicitor-client privilege”.",
+      "gapCalls": [
+        {
+          "what": "Definition of 'document' (includes money, a security and a record)",
+          "where": "ETA s. 123(1); no encoded record listed",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289.1-2",
+      "provision": "289.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“must not be heard before”: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; the judge or court hearing the application is a fair inference."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the five clear days, the starting event and the person served."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The application is recorded; the waiting period is the content of the prohibition and is in the statement."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text states “five clear days” (« cinq jours francs »), but amounts is empty. Record 5 clear days."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; exceptions correctly empty."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “person” (“the person against whom the order is sought”), which is encoded: link ETA-123-PERSON."
+        }
+      },
+      "patterns": [
+        18,
+        38
+      ],
+      "bilingualPass": "agree: « qu’une fois écoulés cinq jours francs après signification d’un avis de la demande ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289.1-3",
+      "provision": "289.1(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may impose any conditions”: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge making an order under s. 289.1(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only gate, making a subsection (1) order, is in the actor field."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None in the text."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "ARI-287-JG is the only definition the provision uses."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « les conditions qu’il estime indiquées ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289.1-4",
+      "provision": "289.1(4)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Power fits “a judge may find the person in contempt of court”. The provision also says “the person is subject to the processes and the punishments of the court”, a liability of a different person. Reading A: that is the ordinary consequence of the finding (« il est alors sujet aux procédures et sanctions »), so one power rule is enough. Reading B: it is a separate penalty norm and needs its own rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge, who holds the power."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches both clauses."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger is recorded: “fails or refuses to comply with an order”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "None in the text."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "ARI-287-JG is right, but “person” is used and encoded: link ETA-123-PERSON."
+        }
+      },
+      "patterns": [
+        18,
+        43
+      ],
+      "bilingualPass": "diverge-shared-meaning: English exposes the person to the punishments of “the court to which the judge is appointed”; French to those « du tribunal l’ayant ainsi reconnu coupable ». It is the same court in the ordinary case.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289.1-5",
+      "provision": "289.1(5)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Permission fits “may be appealed” only. The second sentence, “An appeal does not suspend the execution of the order unless it is so ordered by a judge of the court to which the appeal is made”, is a separate norm: it denies a stay and lets an appellate judge grant one. It is not a permission of the appealing party and needs its own rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; the party appealing is a fair inference for the first sentence."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both sentences are accurately restated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger beyond the existence of a subsection (1) order, which the statement and actor carry."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No amount is computed; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No edge is needed. The exceptions entry correctly restates “unless it is so ordered by a judge of the court to which the appeal is made”, but it qualifies only the second sentence, not the right of appeal."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "ARI-287-JG is right for “An order by a judge”; the judge of the appeal court is separately described and need not be a s. 287 judge."
+        }
+      },
+      "patterns": [
+        43
+      ],
+      "bilingualPass": "agree: « l’appel n’a pas pour effet de suspendre l’exécution de l’ordonnance, sauf ordonnance contraire d’un juge du tribunal saisi de l’appel ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-289.2",
+      "provision": "289.2",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "“shall not be counted in the computation of the period of time”. Reading A: applicationGate, because it suspends the running of the period in which the assessment power can be used. Reading B: definition, because rule-shape.md puts computation provisions under definition and this only says which days count; it does not say when s. 296 or 297 applies."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Not a person, but the provision names no norm-bearer; it regulates the computation of the assessment period, which is what the field says."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The text ties the suspended clock to the person served: “within which an assessment of a person may be made” and “if the person is served or sent a notice of a requirement” (FR “une cotisation peut être établie pour une personne”, “est signifié ou envoyé à la personne”). Limb (a) of the statement says only “where served or sent a s. 289(1) notice” and the opening drops “of a person”. A notice under s. 289(1) can go to a third party about someone else's tax, so on the statement's words the wrong person's assessment period could be suspended. The two periods themselves are right."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "Limb (a) requires that the person served is the one who applies for judicial review; the text is passive, “an application for judicial review in respect of the requirement is made” (FR “une demande de contrôle judiciaire est présentée relativement à l’avis”), and does not name the applicant. The condition also omits that the person served must be the person whose assessment is in question (“an assessment of a person”). Limb (b) and the OR are right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Classed as an applicationGate but it carries no edge to what it gates: “within which an assessment of a person may be made under section 296 or 297”. Expected: edges to 296 and 297 with targetEncoded false (outside this block). If the kind is changed to definition this falls away. No exceptions are stated, so the empty exceptions list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses “assessment”, “person” and “Minister”, all s. 123(1) terms with encoded records: RF-123-ASSESSMENT, ETA-123-PERSON, ETA-123-MINISTER. “assessment” is the material one (it includes a reassessment)."
+        }
+      },
+      "patterns": [
+        18,
+        24,
+        35,
+        40,
+        113
+      ],
+      "bilingualPass": "agree: same two periods, same start and end days (FR “définitivement réglée”, EN “finally disposed of”).",
+      "gapCalls": [
+        {
+          "what": "The limitation periods being computed",
+          "where": "Excise Tax Act s. 298 (s. 296 and 297 give the power; this text names only those two)",
+          "limits": "statement, overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Adjudicated: the reader's escalation is withdrawn. Whether a rule that stops days from counting is a gate or a definition is a question about the record's kind, not about what the statute means. It stays contestable under kind."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290-1",
+      "provision": "290(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“A judge may, on ex parte application by the Minister, issue a warrant” (FR “un juge peut décerner”): a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge is the one authorized to act."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Another judge may receive the thing or the report only “where that judge is unable to act” (FR “en cas d’incapacité de celui-ci”). The statement says “(or another judge of the same court)” with no trigger, which makes the second judge a free alternative. The rest tracks the text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The ex parte application by the Minister is recorded; the oath and reasonable-grounds requirements sit in ss. 290(2) and (3), encoded separately."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The judge link is right. “Minister” (ETA-123-MINISTER) and “person” (ETA-123-PERSON) are used and encoded but not linked. Generic terms only."
+        }
+      },
+      "patterns": [
+        18,
+        85
+      ],
+      "bilingualPass": "diverge-shared-meaning: FR says “un mandat écrit”, EN only “a warrant”. The s. 290(4) content requirements already presuppose writing, so the shared meaning is a written warrant and nothing changes.",
+      "gapCalls": [
+        {
+          "what": "“document” is a s. 123(1) term (it includes money, a security and a record) but no record encodes it",
+          "where": "Excise Tax Act s. 123(1) “document”; not in s123-records.json",
+          "limits": "defLinks; not charged as a defect"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290-2",
+      "provision": "290(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall be supported by information on oath” (FR “doit être appuyée par une dénonciation sous serment”): a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The application is the Minister's under s. 290(1), so the Minister bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Same content as the text, including that the oath must establish the facts on which the application is based."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is that an application under s. 290(1) is made."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "This subsection itself uses no s. 123(1) or s. 287 term, so no link is required."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290-3",
+      "provision": "290(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“A judge may issue a warrant referred to in subsection (1) where the judge is satisfied”: a power with its preconditions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three grounds are kept and joined by “and”. Limb (c) says “contain it” where the text says “such a document or thing” (FR “de tels documents ou choses”); because the antecedent in (b) is itself indefinite (“a document or thing that may afford evidence”), the class meaning survives (compare pattern 102)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Satisfaction on reasonable grounds of (a), (b) and (c), read conjunctively as the text requires. It points to the paragraphs, which the statement sets out in full."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge is linked. No Minister or person in this subsection."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "“document” is a s. 123(1) term (it includes money, a security and a record) but no record encodes it",
+          "where": "Excise Tax Act s. 123(1) “document”; not in s123-records.json",
+          "limits": "defLinks; not charged as a defect"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290-4",
+      "provision": "290(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall refer to the offence for which it is issued” (FR “Le mandat doit indiquer”): a duty as to contents."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "“A warrant issued under subsection (1) shall refer to the offence”. Reading A: follow the grammatical subject, the warrant. Reading B: rule-shape.md defines the actor as who bears the norm, and a document cannot bear a duty; the issuing judge does (s. 290(1))."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The offence, the place, the alleged offender and reasonable specificity are all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition beyond the warrant being issued under s. 290(1), which the actor field states."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“the person who is alleged to have committed the offence” uses “person”, encoded as ETA-123-PERSON (so a corporation can be the alleged offender). Generic term only."
+        }
+      },
+      "patterns": [
+        18,
+        114
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “the person who is alleged to have committed the offence”, FR “la personne accusée d’avoir commis l’infraction”. No charge need exist when a search warrant issues, so the shared meaning is the alleged offender, as encoded.",
+      "gapCalls": [
+        {
+          "what": "“document” is a s. 123(1) term (it includes money, a security and a record) but no record encodes it",
+          "where": "Excise Tax Act s. 123(1) “document”; not in s123-records.json",
+          "limits": "defLinks; not charged as a defect"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290-5",
+      "provision": "290(5)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Two modalities are bundled under one power: “may seize, in addition to the document or thing referred to in that subsection” and “shall, as soon as is practicable, bring the document or thing before” (FR “peut saisir” / “Il doit, dès que matériellement possible”). The second is a duty and needs its own rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person executing the warrant bears both the power and the duty."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The other judge is available only “where that judge is unable to act” (FR “en cas d’incapacité de celui-ci”); the statement's “(or another judge of the same court)” drops that trigger. The rest is accurate."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text is “that the person believes on reasonable grounds affords evidence” (FR “qu’il croit, pour des motifs raisonnables”). Reading A: the condition's “Reasonable grounds to believe” is shorthand for that, and the statement says “believed”. Reading B: the text needs an actual belief as well as reasonable grounds, and the condition records only the objective half."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The judge link is right. “person” (ETA-123-PERSON) is used and encoded but not linked. Generic term only."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        85,
+        93
+      ],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "“document” is a s. 123(1) term (it includes money, a security and a record) but no record encodes it",
+          "where": "Excise Tax Act s. 123(1) “document”; not in s123-records.json",
+          "limits": "defLinks; not charged as a defect"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290-6",
+      "provision": "290(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Both operative verbs are “shall” (“the judge shall”, “who shall take reasonable care”): duty."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Two separate duties on two actors are merged as “judge (and Minister)”: “the judge shall, unless the Minister waives retention, order that it be retained by the Minister” and “who shall take reasonable care to ensure that it is preserved” (FR gives the second its own sentence: “Le ministre qui retient des documents ou choses doit en prendre raisonnablement soin”). The Minister's preservation duty should be its own rule."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Preservation runs to the end of “any investigation into the offence in relation to which the document or thing was seized” (FR “toute enquête sur l’infraction en rapport avec laquelle les documents ou choses ont été saisis”). The statement says only “any investigation”, so an unrelated investigation would extend the duty."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Seizure under s. 290(1) or (5) and the bringing or reporting to a judge are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo 290(7) quotes “Subject to subsection (7)”, points the right way, and targetEncoded true is right (ARI-290-7). The exception, waiver by the Minister, is right (“unless the Minister waives retention”)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The judge link is right. “Minister” (ETA-123-MINISTER) is used and encoded but not linked. Generic term only."
+        }
+      },
+      "patterns": [
+        18,
+        43,
+        119
+      ],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "“document” is a s. 123(1) term (it includes money, a security and a record) but no record encodes it",
+          "where": "Excise Tax Act s. 123(1) “document”; not in s123-records.json",
+          "limits": "defLinks; not charged as a defect"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290-7",
+      "provision": "290(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the judge may” (FR “peut”) order a return: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge before whom the thing is brought or reported."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The power covers only things “seized under subsection (1) or (5)” (FR “saisis en vertu des paragraphes (1) ou (5)”). The statement says “a seized document or thing” with no source of seizure. The applicants, the notice, the recipients and grounds (a) and (b) are right."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The first condition has the same gap: it omits “seized under subsection (1) or (5)”, which the sibling ARI-290-6 records. The own-motion/application alternative and the satisfaction test are right."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "“on three clear days notice of application” (FR “trois jours francs avant qu’il y soit procédé”): 3 clear days is not in amounts. It is in the statement and conditions, which rule-shape.md accepts for prose rules, so this is a recording gap, not a substantive error."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two subjectTo edges quote “Subject to section 290.2”; both targets, 290.2(1) and 290.2(2), are encoded here, so targetEncoded true is right. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The judge link is right. “person” (“a person with an interest in the document or thing”) is encoded as ETA-123-PERSON but not linked. Generic term only."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        38,
+        119
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “a person with an interest in the document or thing”, FR “une personne ayant un droit dans ces documents ou choses”. Shared meaning is a legal interest or right in the thing; the result is the same.",
+      "gapCalls": [
+        {
+          "what": "“document” is a s. 123(1) term (it includes money, a security and a record) but no record encodes it",
+          "where": "Excise Tax Act s. 123(1) “document”; not in s123-records.json",
+          "limits": "defLinks; not charged as a defect"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290-8",
+      "provision": "290(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“is entitled” (FR “a le droit”) is an entitlement; permission is the closest of the nine kinds."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person from whom the thing is seized."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Reasonable times, the Minister's reasonable conditions, inspection, and one copy at the Minister's expense are all there."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty, though the text attaches limits: “at all reasonable times and subject to such reasonable conditions as may be imposed by the Minister” and, for the copy, “in the case of a document”. They appear only in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar, day or rate figure. “one copy of the document” (FR “en une seule copie”) is a quantity limit the statement carries."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“Minister” (ETA-123-MINISTER) and “person” (ETA-123-PERSON) are used and encoded but not linked. Generic terms only."
+        }
+      },
+      "patterns": [
+        18,
+        33,
+        35
+      ],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "“document” is a s. 123(1) term (it includes money, a security and a record) but no record encodes it",
+          "where": "Excise Tax Act s. 123(1) “document”; not in s123-records.json",
+          "limits": "defLinks; not charged as a defect"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290.1-1",
+      "provision": "290.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“a warrant may be issued” (FR “un mandat peut être décerné”): a power to issue."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive and names no issuer; the record says “judge / issuing authority”. Who that is depends on Criminal Code s. 487.01(1), a gap. Not linking the s. 287 “judge” is right, since this text does not use the word."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Purpose, the limit in s. 290.1(2), the recipient and the concession on peace officers are all carried."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty, though the text limits the power: “For the purposes of this Part” and the recipient must be “an authorized person” (FR “à une personne autorisée”). Both appear only in the statement and actor."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo 290.1(2) quotes “subject to subsection (2)” and is encoded here (true). notwithstanding Criminal Code 487.01(1) on “even though that person is not a peace officer” fits, as the words displace the peace-officer requirement; targetEncoded false is right. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authorized person is linked. “that person” only refers back to it."
+        }
+      },
+      "patterns": [
+        33,
+        35
+      ],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "Who may issue the warrant and on what grounds",
+          "where": "Criminal Code s. 487.01(1), outside the packet",
+          "limits": "actor, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290.1-2",
+      "provision": "290.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“is not to authorize” (FR “ne peut pas autoriser”): a prohibition."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "“The warrant is not to authorize”. Reading A: follow the grammatical subject, the warrant. Reading B: the actor is who bears the norm (rule-shape.md), which is whoever issues the warrant under s. 290.1(1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Repeats the text."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only limit is that the warrant is the one under s. 290.1(1), which the actor field states."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words here; the link to s. 290.1(1) sits correctly on that rule's subjectTo edge. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "“observation of a person” means someone physically observed, so the wide s. 123(1) meaning of person (corporation, trust) is not in play."
+        }
+      },
+      "patterns": [
+        114
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “the observation of a person”, FR “la surveillance d’une personne”. Both concern watching a person by video camera or similar device; no change in result for the encoded rule.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290.2-1",
+      "provision": "290.2(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“Subsection (2) applies to an authorized person who has seized anything”: a true application gate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The authorized person who made the seizure."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three sources of seizure are listed as alternatives, as in the text."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty, though this gate consists of its conditions: “who has seized anything” (a) “under a warrant issued under the Criminal Code”, (b) “under section 487.11 or 489 of the Criminal Code”, or (c) “in the execution of duties under this Part”. They should be recorded as alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "“Subsection (2) applies to” (FR “Le paragraphe (2) s’applique à”) names the gated rule, which is encoded here as ARI-290.2-2, yet there is no edge. Expected: subjectTo 290.2(2), targetEncoded true. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authorized person is linked; no other encoded term is used."
+        }
+      },
+      "patterns": [
+        34,
+        40,
+        45,
+        101
+      ],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "Seizure without warrant and plain-view seizure powers",
+          "where": "Criminal Code ss. 487.11 and 489",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-290.2-2",
+      "provision": "290.2(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“is, as soon as practicable, to return the thing seized and report” (FR “elle remet la chose saisie et produit un rapport”): a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The authorized person to whom s. 290.2(2) applies."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The satisfaction test, both acts, the timing and the Criminal Code reference are kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The s. 290.2(1) gate and the satisfaction test are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Authorized person is linked; no other encoded term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN “as soon as practicable”, FR “dans les plus brefs délais possibles”. FR “l’existence des circonstances” with the plural “s’appliquent” is a grammar slip with no effect.",
+      "gapCalls": [
+        {
+          "what": "The circumstances and the manner of return and report",
+          "where": "Criminal Code s. 489.1(1)(a), outside the packet",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-291-1",
+      "provision": "291(1)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Two distinct norms share one power: “may make or cause to be made one or more copies of it” (a power) and “is evidence of the nature and content of the original document and has the same probative force” (an evidentiary rule on the effect of certified copies, which gives nobody a power). FR puts them in two sentences (“peut en faire ou en faire faire des copies”; “font preuve de la nature et du contenu des documents originaux”). The second should be its own rule, kind definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Right for the copying power: the person who seized, inspected, audited, examined or received the document, or any CRA officer. The evidentiary limb has no such actor (see kind)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs are fully and accurately carried, including print-outs and certification by the Minister or an authorized person."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the trigger of the copying limb is recorded. The evidentiary limb has its own: “any document purporting to be certified by the Minister or an authorized person” and “made under this section”. These appear only in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming wording; giving a copy the original's probative force is the rule itself. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Authorized person is linked. “Minister” (ETA-123-MINISTER) and “person” (ETA-123-PERSON) are used and encoded but not linked. Generic terms only."
+        }
+      },
+      "patterns": [
+        18,
+        43,
+        87
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “is evidence of the nature and content”, FR “font preuve de la nature et du contenu”. FR could suggest proof, but both versions then give only the force the original would have if proven, so the shared meaning is evidence with that force.",
+      "gapCalls": [
+        {
+          "what": "“document” is a s. 123(1) term (it includes money, a security and a record) but no record encodes it",
+          "where": "Excise Tax Act s. 123(1) “document”; not in s123-records.json",
+          "limits": "defLinks; not charged as a defect"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-291-2",
+      "provision": "291(2)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "A prohibition and an affirmative duty are bundled under prohibition: “No person shall, physically or otherwise, do or attempt to do any of the following” and “every person shall, unless the person is unable to do so, do everything the person is required to do” (FR “Nul ne peut” / “doit le faire, sauf impossibilité”). The compliance duty needs its own rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“No person” and “every person”: every person."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated: statement carries repository commentary, not law ('encoded in child block eta-admin-privilege-confidentiality'; the Act says only “having the same meaning as in section 295”). Treated the same way across both blocks: the legal content is right, the note is editorial."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The bar is unconditional; the inability limit on the duty is in exceptions, tied to the right limb."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The exception, limited to the compliance duty, matches “unless the person is unable to do so” (FR “sauf impossibilité”)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“official (in this subsection having the same meaning as in section 295)” (FR “au sens de l’article 295”) is encoded in the sibling block as APC-295-1-OF and should be linked. “person” (ETA-123-PERSON) is also unlinked."
+        }
+      },
+      "patterns": [
+        18,
+        93,
+        95
+      ],
+      "bilingualPass": "agree: EN “unless the person is unable to do so” and FR “sauf impossibilité” mean the same; FR spells out the attempt for both limbs.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-292-1",
+      "provision": "292(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“foreign-based information or document means”: a definition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is the convention for definitions."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN: “any information or document that is available or located outside Canada”. FR: “d’un renseignement accessible, ou d’un document situé, en dehors du Canada”. Reading A (EN, as encoded): either word applies to either noun, so a document located in Canada but available abroad is covered. Reading B (FR, and EN read distributively): information must be accessible abroad and a document situated abroad. The rule encodes EN without noting the difference."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger; the scope “For the purposes of this section” is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“collection of any amount payable or remittable under this Part by any person” uses “amount” (ETA-123-AMOUNT) and “person” (ETA-123-PERSON), both encoded, not linked. Generic terms only."
+        }
+      },
+      "patterns": [
+        18,
+        25,
+        65
+      ],
+      "bilingualPass": "diverge-escalate: EN “available or located outside Canada” covers both nouns; FR “un renseignement accessible, ou d’un document situé, en dehors du Canada” assigns one test to each. A document kept in Canada but available abroad is caught only by the broad EN reading. The second difference, EN “may be relevant” and FR “peut être pris en compte”, has a shared meaning.",
+      "gapCalls": [
+        {
+          "what": "“document” is a s. 123(1) term (it includes money, a security and a record) but no record encodes it",
+          "where": "Excise Tax Act s. 123(1) “document”; not in s123-records.json",
+          "limits": "defLinks; not charged as a defect"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Is a document located in Canada but available outside Canada a foreign-based document?",
+          "readingA": "Yes: “any information or document that is available or located outside Canada”.",
+          "readingB": "No: “d’un document situé, en dehors du Canada”; FR is the narrower, clear version and EN can be read distributively.",
+          "turnsOn": "The reach of the s. 292(2) requirement and of the s. 292(8) evidence bar."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-292-2",
+      "provision": "292(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the Minister may, by a notice” (FR “le ministre peut, par avis”): a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The two classes of recipient, the s. 292(3.1) notice and the object are all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The recipient class (as alternatives) and the manner of notice are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "notwithstanding Part IX quotes “Despite any other provision of this Part”; a whole Part is not a rule in the block, so targetEncoded false is right. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The link to the s. 292(1) definition is right. “non-resident person that carries on business in Canada” uses “non-resident” (ETA-123-NON-RESIDENT) and “business” (ETA-123-BUSINESS), both encoded and material to who can be served; “Minister” (ETA-123-MINISTER) and “person” (ETA-123-PERSON) are also unlinked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR “mettre en demeure” is the same act as EN “require”.",
+      "gapCalls": [
+        {
+          "what": "When a person is resident in Canada",
+          "where": "Excise Tax Act s. 132, outside the packet",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-292-3",
+      "provision": "292(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall set out” (FR “L’avis doit”): a duty as to contents."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "“A notice referred to in subsection (2) shall set out”. Reading A: follow the grammatical subject, the notice. Reading B: the actor is who bears the norm (rule-shape.md), which is the Minister, who gives the notice under s. 292(2)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The three required contents are complete, including that the period must be both reasonable and at least 90 days."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition beyond its being a s. 292(2) notice, which the actor field states."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "“not less than ninety days” (FR “d’au moins 90 jours”) is not in amounts. The statement carries it, which rule-shape.md accepts for prose rules, so this is a recording gap, not a substantive error."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The s. 292(1) link is right (FR says “renseignements ou documents étrangers” here). “person” (ETA-123-PERSON) is used and encoded but not linked. Generic term only."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        114
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN (c) speaks of failing to provide the information “within the period of time set out in the notice”, FR of “non-respect de la mise en demeure”. The demand includes its period, so the content required is the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-292-3.1",
+      "provision": "292(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may be” (FR “peut être”) lists the allowed ways to give notice: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister gives the s. 292(2) notice."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three methods and the written-consent limit on the electronic one are right."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Empty, though method (c) has its own prerequisite: “a bank or credit union that has provided written consent to receive notices under subsection (2) electronically” (FR “qui a consenti par écrit”). It should be recorded for method (c) only."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“bank” is encoded as ETA-123-BANK (it includes an authorized foreign bank) and is not linked. “credit union” is also a s. 123(1) term but has no record, so it is a gap."
+        }
+      },
+      "patterns": [
+        18,
+        33,
+        50
+      ],
+      "bilingualPass": "agree: “served personally” and “signifié à personne” are equivalent.",
+      "gapCalls": [
+        {
+          "what": "“credit union” has no encoded record",
+          "where": "Excise Tax Act s. 123(1) “credit union”",
+          "limits": "defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-292-4",
+      "provision": "292(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the person may” (FR “peut contester”): permission to seek review."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person served or sent the notice."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The time limit, its starting day and the remedy match."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Service or sending and the 90-day limit are both recorded."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "“within 90 days after the day on which the notice is served or sent” (FR “dans les 90 jours suivant la date de signification ou d’envoi”) is not in amounts. The statement and conditions carry it, which rule-shape.md accepts for prose rules, so this is a recording gap, not a substantive error."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, saving or deeming words; no edges and no exceptions is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The judge link is right. “person” (ETA-123-PERSON) is used and encoded but not linked. Generic term only."
+        }
+      },
+      "patterns": [
+        18,
+        38
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “apply to a judge for a review of the requirement”, FR “peut contester, par requête à un juge, la mise en demeure”. Both are the same s. 292(5) application.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-292-5",
+      "provision": "292(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“a judge may” (FR “le juge peut”): a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge hearing the application."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The three outcomes are right, each with its own test."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the hearing is recorded. Two outcomes have their own thresholds: “if satisfied that it is appropriate in the circumstances” for varying and “if satisfied that it is unreasonable” for setting aside (FR “s’il est convaincu qu’elle est déraisonnable”). They appear only in the statement and should be recorded per branch."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This text has no override words; the limit in s. 292(6) belongs on that rule. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Judge is linked; no other encoded term is used."
+        }
+      },
+      "patterns": [
+        35,
+        50
+      ],
+      "bilingualPass": "diverge-shared-meaning: for varying, EN “if satisfied that it is appropriate in the circumstances”, FR “de la façon qu’il estime indiquée dans les circonstances”. EN tests whether to vary, FR how; both leave it to what the judge finds appropriate. “set aside” and “déclarer sans effet” match.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-292-6",
+      "provision": "292(6)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "“For the purposes of subsection (5), a requirement to provide information or a document shall not be considered to be unreasonable because”. Reading A: applicationGate, since it limits when the s. 292(5)(c) power can be used. Reading B: definition, since s. 292(5) still applies and this only fixes what counts as “unreasonable” there (FR marginal note: Précision)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge applying s. 292(5) is who must follow it."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN bars a finding of unreasonableness “because the information or document is under the control of or available to a non-resident person”; FR says the requirement “n’est pas de ce seul fait déraisonnable”. Reading A (EN, as encoded): that fact cannot ground unreasonableness. Reading B (FR): it is not enough alone but may count with others. The statement follows EN and does not record the FR limit to that fact alone."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: English: “under the control of or available to a non-resident person”. French: « accessibles ou situés chez une personne non résidante … ou qui sont sous la garde de cette personne non résidante ». Reading A: 'available to' covers items situated with or in the custody of the non-resident, so the condition is complete. Reading B: the French names location and custody separately and the condition should record them. Raised by the 16 December OpenAI run as wrong; contestable here because the shared meaning may already cover it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "“For the purposes of subsection (5)” (FR “Pour l’application du paragraphe (5)”) limits the set-aside power in s. 292(5), encoded here as ARI-292-5, but there is no edge. Expected: an edge to 292(5), targetEncoded true, whichever kind is kept. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The s. 292(1) link is right (FR “renseignements ou documents étrangers”). “non-resident person” uses “non-resident” (ETA-123-NON-RESIDENT), encoded and material here, and “person” (ETA-123-PERSON); neither is linked."
+        }
+      },
+      "patterns": [
+        18,
+        25,
+        40,
+        65
+      ],
+      "bilingualPass": "diverge-escalate: FR “de ce seul fait” (by that fact alone) fits within EN “because”, so the likely shared meaning is that the fact is not enough by itself; recorded as contestable because the statement is silent. Also EN “under the control of or available to”, FR “accessibles ou situés chez” and “sous la garde de”: control versus custody, same general reach.",
+      "gapCalls": [
+        {
+          "what": "When persons are related and when one controls another",
+          "where": "Excise Tax Act s. 126 and the Income Tax Act rules it adopts; outside the assigned link scope",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "May the non-resident's control of the information count together with other facts toward unreasonableness?",
+          "readingA": "No: EN “shall not be considered to be unreasonable because”.",
+          "readingB": "Yes: FR “n’est pas de ce seul fait déraisonnable”.",
+          "turnsOn": "What a judge may weigh under s. 292(5)(c)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-292-7",
+      "provision": "292(7)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "“shall not be counted in the computation of”. Reading A: applicationGate, because it suspends the notice period and the assessment period. Reading B: definition, because rule-shape.md puts computation provisions there. Same question as ARI-289.2."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "No norm-bearer is named; the field describes the two computations regulated."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The excluded period and both computations match. The text here says “an assessment may be made” without tying it to a person, and the statement rightly adds nothing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger, an application under s. 292(4), is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Classed as a gate but with no edges to what it adjusts: “the period of time set out in the notice of the requirement” (the s. 292(3) period, encoded here as ARI-292-3, so targetEncoded true) and “within which an assessment may be made under section 296 or 297” (outside the block, false). If the kind becomes definition this falls away. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“assessment” is encoded as RF-123-ASSESSMENT (it includes a reassessment) and is not linked."
+        }
+      },
+      "patterns": [
+        18,
+        40,
+        113
+      ],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "The limitation periods being computed",
+          "where": "Excise Tax Act s. 298",
+          "limits": "statement, overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "ARI-292-8",
+      "provision": "292(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The court “shall, on motion of the Minister, prohibit the introduction” (FR “doit, sur requête du ministre, refuser le dépôt en preuve”): a duty on the court."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Any court with jurisdiction in the civil proceeding."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Substantial non-compliance, no set-aside, the Minister's motion and the scope of the bar are all kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three prerequisites are recorded, including the civil-proceeding limit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount, day count or rate in the provision; empty is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision that calls for a typed formula; none recorded."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“if the notice is not set aside under subsection (5)” is a condition, not an override. No exceptions needed."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The s. 292(1) link is right. “Minister” (ETA-123-MINISTER) and “person” (ETA-123-PERSON) are used and encoded but not linked. Generic terms only."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN “fails to comply substantially with a notice”, FR “ne livre pas la totalité, ou presque, des renseignements et documents étrangers”. FR makes the measure explicit (all or nearly all), which fits EN substantial compliance; the rule uses the EN wording.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Late but complete delivery may be treated differently: EN tests compliance with the notice, which sets a period; FR tests delivery. Not charged as a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

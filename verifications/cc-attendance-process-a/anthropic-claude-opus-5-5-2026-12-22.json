@@ -1,0 +1,1319 @@
+{
+  "runHeader": {
+    "block": "cc-attendance-process-a",
+    "title": "Process to compel attendance (first part)",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its notes and verifications ('Separate independent second reading by OpenAI Codex gpt-6-luna, same family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.5 (claude-opus-5-5), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-bb984339",
+    "rulesExportSha256": "aba1db118fd69c8a15f3310b5b9f1f604fc7f721c062fbe9e9624b07296ed915",
+    "packet": "results/cc-attendance-process-a-rules.json; ss. 697-703.2 (including ss. 700.1 and 701.1) EN/FR from the pinned XML (full C-46 XML available); every encoded Criminal Code s. 2 definition record in the project; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry and the generator.",
+    "mechanicalLayers": {
+      "checker": "cc-attendance-process-a: 22 rules, 9 override edges; all quote, override-words and section checks pass",
+      "lean": "lake build CaLaw.Rules.AttendanceProcessA succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 22 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 132,
+    "missing": 32,
+    "contestable": 5,
+    "wrong": 7
+  },
+  "blockNotes": [
+    "Coverage: ss. 700.1 and 701.1 are in force on the pinned text and inside the registry scope (ss. 697 to 703.2), but no rule in this block or anywhere in results/ encodes them. s. 700.1(1) requires a subpoena for evidence given by video link under s. 714.1, s. 46(2) of the Canada Evidence Act or an order under s. 22.2 of the Mutual Legal Assistance in Criminal Matters Act; s. 700.1(2) applies ss. 699, 700 and 701 to 703.2 to it; s. 701.1 ('Despite section 701') allows service under provincial law for provincial offences and would carry a notwithstanding edge to CC-701-1. The registry note mentions only s. 701(3) as omitted.",
+    "Definition links: several s. 2 terms the registry note lists as gaps (person, justice, provincial court judge, superior court of criminal jurisdiction, court of appeal) now have encoded records (CC-2-PERSON, CC-2-JUSTICE, CC-2-PROVINCIAL-COURT-JUDGE, CC-2-SUPERIOR-CRIMINAL-COURT, CC-2-COURT-OF-APPEAL) in blocks that may have landed after this one was drafted. The missing-link verdicts judge the record against main today; they are not a criticism of the drafting at the time."
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-697",
+      "provision": "697",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes when Part XXII applies ('this Part applies where a person is required to attend to give evidence'): applicationGate, not an exemption (pattern 14 checked)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Gate rule; 'this Part' is an apt actor for an application provision."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Restates the trigger and the s. 527 exception faithfully; operative phrases 'Except where section 527 applies' and 'proceeding to which this Act applies' both carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites recorded: attendance to give evidence in a proceeding to which the Act applies, and s. 527 not applying (pattern 34 checked)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The exception edge to s. 527 is right (words 'Except where section 527 applies', external, targetEncoded false). But the gate carries no subjectTo edge to the provisions it gates: 'this Part applies where a person is required to attend to give evidence' governs every in-slice Part XXII rule (698(1) to 703.2, 21 rules here). Patterns 80, 113 and 40 require subjectTo edges from a gate to the encoded provisions in its scope (or at minimum a 'this Part' edge), so the gate is disconnected in the rule graph."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text uses 'a person is required to attend'; a record exists: CC-2-PERSON (s. 2: 'every one, person and owner, and similar expressions, include Her Majesty and an organization'). Contrary-intention check: none shown; s. 703.2 in the same Part contemplates 'other process' served on an organization, so the inclusive s. 2 sense is engaged. 'proceeding' has no s. 2 record (no gap)."
+        }
+      },
+      "patterns": [
+        18,
+        40,
+        80,
+        113
+      ],
+      "bilingualPass": "agree: 'Sauf dans les cas où l'article 527 s'applique, la présente partie s'applique lorsqu'une personne est tenue d'être présente afin de témoigner dans une procédure visée par la présente loi' matches the English trigger and exception.",
+      "gapCalls": [
+        {
+          "what": "Section 527 (procuring attendance of a prisoner) is outside the block",
+          "where": "Criminal Code s. 527",
+          "limits": "overrides (edge correctly external) and the second condition"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-698-1",
+      "provision": "698(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'a subpoena may be issued ... requiring that person to attend': authority to issue process, power is right (may / 'peut être lancée')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive voice in the text; the issuer is fixed by s. 699. 'the authority issuing a subpoena' is a fair actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the material-evidence trigger and the attendance requirement. It does not repeat 'in accordance with this Part' ('conformément à la présente partie'); that phrase points to the Part's issuing rules (s. 699), which are encoded as their own rules, so nothing operative is lost. Noted, not a defect."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'The person is likely to give material evidence in a proceeding to which this Act applies' matches 'Where a person is likely to give material evidence in a proceeding to which this Act applies'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 698(1); empty list right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text uses 'a person is likely to give material evidence'; record exists: CC-2-PERSON (s. 2: 'every one, person and owner, and similar expressions, include Her Majesty and an organization'). Contrary-intention check: none shown; s. 703.2 in the same Part contemplates 'other process' served on an organization, so the inclusive s. 2 sense is engaged."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'Lorsqu'une personne est susceptible de fournir quelque preuve substantielle dans une procédure visée par la présente loi, une assignation peut être lancée conformément à la présente partie lui enjoignant d'être présente afin de témoigner.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Optional clarity: the statement could keep 'issued in accordance with this Part' to tie the power to s. 699."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-698-2",
+      "provision": "698(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may issue a warrant in Form 17' / 'peut décerner un mandat': discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'a court, justice or provincial court judge having power to issue a subpoena to require the attendance of that person to give evidence' (pattern 47/114 checked: all three classes named)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both limbs ((a) will not attend if subpoenaed, (b) evading service), the 'made to appear' standard ('if it appears'), the material-witness qualifier and the purpose 'to cause that person to be arrested and to be brought to give evidence'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "One disjunctive condition carries the material-witness qualifier and both limbs joined by 'or' as the text does; the issuer's power to subpoena is in actor. No limb narrowed (pattern 67 checked)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 698(2); the prior-subpoena limit is s. 698(3)'s own rule."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text uses 'a person', 'justice' and 'provincial court judge'; records exist: CC-2-PERSON, CC-2-JUSTICE ('justice means a justice of the peace or a provincial court judge'), CC-2-PROVINCIAL-COURT-JUDGE. None linked. 'court' has no record (gap)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'Lorsqu'il paraît qu'une personne susceptible de fournir une preuve substantielle : a) ne se présentera pas ... b) se soustrait à la signification d'une assignation, un tribunal, un juge de paix ou un juge de la cour provinciale ayant le pouvoir de lancer une assignation ... peut décerner un mandat rédigé selon la formule 17'. 'juge de paix' is the French s. 2 term for 'justice'.",
+      "gapCalls": [
+        {
+          "what": "'court' and 'judge' carry no general s. 2 definition used here; registry gap stands",
+          "where": "Criminal Code (no general definition)",
+          "limits": "defLinks"
+        },
+        {
+          "what": "Forms 16, 16.1 and 17 (Part XXVIII) are not encoded",
+          "where": "Criminal Code Part XXVIII",
+          "limits": "statement only (form content not checked)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-698-3",
+      "provision": "698(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'a warrant in Form 17 shall not be issued unless a subpoena has first been issued' / 'ne peut être décerné que si': a bar, prohibition is right (pattern 110 checked)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The issuing authority is the one barred; fair."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the exception and the prior-subpoena requirement in the right direction ('may not issue unless a subpoena was first issued'; pattern 121 checked)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the outer exception ('Paragraph 698(2)(a) does not apply'); the 'unless' release is the content of the bar and sits correctly in the statement, not as a trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Edge kind exception on words 'Except where paragraph (2)(a) applies' sits on the right provision and points the right way. Target granularity is contestable: target 'paragraph 698(2)(a)' with targetEncoded false. Reading A: paragraph (2)(a) is not itself a rule's provision, so false is what the checker computes and is right. Reading B: the brief asks whether the target rule is in this block; CC-698-2 encodes 698(2) including limb (a), so the edge should target '698(2)' with targetEncoded true (note naming limb (a)) so the graph connects s. 698(3) to the warrant power it limits."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined term used ('warrant', 'subpoena', 'Form 17' have no records); empty list right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'Sauf lorsque l'alinéa (2)a) s'applique, un mandat rédigé selon la formule 17 ne peut être décerné que si une assignation a d'abord été lancée.'",
+      "gapCalls": [
+        {
+          "what": "Forms 16, 16.1 and 17 (Part XXVIII) are not encoded",
+          "where": "Criminal Code Part XXVIII",
+          "limits": "statement only (form content not checked)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-699-1",
+      "provision": "699(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be issued out of the court' / 'doit émaner du tribunal': mandatory, duty (pattern 111 checked)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the court before which attendance is required' matches 'out of the court before which the attendance of that person is required'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the issuing rule and records the bilingual divergence ('an appeal court' in English, absent from French), as pattern 25/65 require. It identifies the courts only as 'the listed courts' (the quote carries the list). See bilingualPass: a shared meaning is available, so 'unresolved' could be replaced."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The only condition is 'Attendance is required before one of the courts listed in subsection 699(1)'. The four court classes and the carve-out 'other than a provincial court judge acting under Part XIX' ('autre qu'un juge de la cour provinciale agissant sous le régime de la partie XIX') are not in the structured field, and the field does not record the English-only 'an appeal court' limb that pattern 25 asks the affected conditions to carry."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 699(1); the incoming notwithstanding edge belongs on s. 699(5.1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text uses 'a person', 'superior court of criminal jurisdiction', 'court of appeal' and 'provincial court judge'; records exist: CC-2-PERSON, CC-2-SUPERIOR-CRIMINAL-COURT, CC-2-COURT-OF-APPEAL, CC-2-PROVINCIAL-COURT-JUDGE. None linked. 'court of criminal jurisdiction' (s. 2) and 'appeal court' (ss. 812, 829) have no records: gaps."
+        }
+      },
+      "patterns": [
+        18,
+        25,
+        35,
+        46
+      ],
+      "bilingualPass": "diverge-shared-meaning: English lists 'a superior court of criminal jurisdiction, a court of appeal, an appeal court or a court of criminal jurisdiction'; French lists only 'une cour supérieure de juridiction criminelle, une cour d'appel ou une cour de juridiction criminelle' (French uses 'tribunal siégeant en appel' for 'appeal court' in s. 702(1), so the omission is real). Shared meaning is the narrower French list, but on the pinned text the result is the same: every s. 812 appeal court is a superior court named in the s. 2 'superior court of criminal jurisdiction' list (Superior Court of Justice, Superior Court, Supreme Court, Court of Queen's Bench, Nunavut Court of Justice) or, under s. 812(2), a judge of the Court of Appeal of Nunavut (a 'court of appeal'), and s. 829 makes the appeal court 'the superior court of criminal jurisdiction for the province'. The divergence does not change which court issues.",
+      "gapCalls": [
+        {
+          "what": "Definition of 'court of criminal jurisdiction' (s. 2) has no encoded record",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks; scope of the court classes in conditions"
+        },
+        {
+          "what": "'appeal court' is not a s. 2 term; it is defined for Part XXVII in ss. 812(1)-(2) and 829(1)-(2); no record exists",
+          "where": "Criminal Code ss. 812, 829",
+          "limits": "defLinks, conditions and the bilingual note of CC-699-1"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The statement's 'this bilingual divergence is unresolved' could record the shared meaning above (pattern 112 caution against asserting indeterminacy the text resolves). Whether 'in all provinces' in the s. 2 'court of appeal' definition reaches Nunavut depends on the Interpretation Act definition of 'province', which is outside the packet."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-699-2",
+      "provision": "699(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be issued' / 'doit être délivrée': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names the provincial court judge, justice and the superior court of the province, the three issuers in paragraphs (a) and (b)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "s. 699(2)(b): English 'by a provincial court judge or out of a superior court of criminal jurisdiction of the province in which the proceedings were instituted'; French 'par une cour supérieure de juridiction criminelle ou un juge de la cour provinciale de la province où elles ont été engagées'. The statement ties the province only to the superior court ('the specified superior court') and does not record the divergence or the shared meaning (both issuers of that province). It also adds 'authorized', which is not in the text. Adjudicated from the reader's escalation (patterns 65, 112)."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The only condition is 'Attendance is required in a proceeding described in subsection 699(2)'. The three proceeding classes ('before a provincial court judge acting under Part XIX or a summary conviction court under Part XXVII or in proceedings over which a justice has jurisdiction') and the branch triggers 'where the person whose attendance is required is within the province in which the proceedings were instituted' / 'is not within the province' live only in the statement; the structured field omits them."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 699(2). The s. 699(3) limit is that rule's own; the incoming notwithstanding edge belongs on s. 699(5.1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text uses 'a person', 'provincial court judge', 'justice' and 'superior court of criminal jurisdiction'; records exist: CC-2-PERSON, CC-2-PROVINCIAL-COURT-JUDGE, CC-2-JUSTICE, CC-2-SUPERIOR-CRIMINAL-COURT. None linked. 'summary conviction court' (s. 785) has no record: gap."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        46,
+        65,
+        112
+      ],
+      "bilingualPass": "diverge-escalate: the placement of 'of the province in which the proceedings were instituted' / 'de la province où elles ont été engagées' differs: English places it after the superior court, French after the provincial court judge ('un juge de la cour provinciale de la province'). Read together the shared meaning plausibly qualifies both issuers, which would narrow the statement's unqualified provincial court judge. Otherwise the versions agree ('juge de paix' is the French s. 2 term for 'justice'; 'délivrée' = 'issued').",
+      "gapCalls": [
+        {
+          "what": "'summary conviction court' is defined in s. 785 (Part XXVII); no record exists",
+          "where": "Criminal Code s. 785",
+          "limits": "defLinks and conditions of CC-699-2"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Adjudicated: the reader's escalation is withdrawn. s. 699(2)(b) places 'of the province in which the proceedings were instituted' after the superior court in English and after the provincial court judge in French ('un juge de la cour provinciale de la province où elles ont été engagées'). Each version attaches the qualifier to one issuer and neither excludes the other; the meaning the two share is that both issuers belong to the province where the proceedings were instituted. That settles the question, so the statement stays contestable (it records neither the divergence nor the shared meaning, pattern 65) and is not escalated."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-699-3",
+      "provision": "699(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall not be issued ... except pursuant to an order' / 'ne peut être émise ... sauf': a bar, prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The superior court of criminal jurisdiction is the body barred from issuing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'may issue out of a superior court only on a judge's order made on a party's application' carries 'an order of a judge of the court made on application by a party to the proceedings'; direction of the 'except' clause right (pattern 121 checked)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'The subpoena is issued under paragraph 699(2)(b)' matches 'pursuant to paragraph (2)(b)'; the order requirement is the content of the bar, carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'pursuant to paragraph (2)(b)' is a cross-reference, not override words (pattern 94); empty list right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text uses 'superior court of criminal jurisdiction'; record exists: CC-2-SUPERIOR-CRIMINAL-COURT. Not linked. 'judge' and 'party' have no s. 2 records."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: English 'pursuant to paragraph (2)(b)', French 'aux termes du paragraphe (2)' (the whole subsection). Shared meaning is the narrower English reference, and the result is the same because only paragraph (2)(b) lets a superior court issue under subsection (2). Otherwise agree ('une ordonnance d'un juge du tribunal, rendue à la demande d'une partie à la procédure').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-699-4",
+      "provision": "699(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be under the seal of the court and shall be signed' / 'porte le sceau ... et la signature': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the issuing court, judge or clerk' covers the court whose seal is required and the judge or clerk who signs."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both requirements (seal; signature by a judge of the court or the clerk) and the scope 'issued by a court under this Part'."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "conditions is []. The rule applies only to 'A subpoena or warrant that is issued by a court under this Part'; that scope is what separates it from s. 699(5) (issued 'by a justice or provincial court judge'). With both fields empty, read conjunctively the seal requirement would attach to justice-issued process too. The issuer-type condition belongs in the structured field."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 699(4); the incoming notwithstanding edge belongs on s. 699(5.1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text uses 'the clerk of the court'; record exists: CC-2-CLERK ('clerk of the court includes a person ... who from time to time performs the duties of a clerk of the court'). Not linked. 'court' and 'judge' have no records."
+        }
+      },
+      "patterns": [
+        18,
+        33,
+        35
+      ],
+      "bilingualPass": "agree: 'Une assignation ou un mandat décerné par un tribunal aux termes de la présente partie porte le sceau du tribunal et la signature d'un juge du tribunal ou du greffier du tribunal.'",
+      "gapCalls": [
+        {
+          "what": "'court' and 'judge' carry no general s. 2 definition used here; registry gap stands",
+          "where": "Criminal Code (no general definition)",
+          "limits": "defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-699-5",
+      "provision": "699(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'must be signed' / 'porte la signature': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names the issuing justice or provincial court judge and the clerk, the possible signatories."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'signed by that official or the court clerk' matches 'signed by the justice, provincial court judge or the clerk of the court'."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "conditions is []. The rule is scoped to 'A subpoena or warrant that is issued by a justice or provincial court judge under this Part'; that issuer condition, which separates it from s. 699(4), is not in the structured field."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 699(5)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text uses 'justice', 'provincial court judge' and 'the clerk of the court'; records exist: CC-2-JUSTICE, CC-2-PROVINCIAL-COURT-JUDGE, CC-2-CLERK. None linked."
+        }
+      },
+      "patterns": [
+        18,
+        33,
+        35
+      ],
+      "bilingualPass": "agree: 'Une assignation ou un mandat décerné par un juge de paix ou un juge de la cour provinciale en vertu de la présente partie porte la signature du juge de paix, du juge de la cour provinciale ou du greffier du tribunal.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-699-5.1",
+      "provision": "699(5.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'must be issued by a judge and signed' / 'doit être délivrée par un juge et porter sa signature': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a judge or the clerk of the court' names the issuing judge and the alternative signatory."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text requires the subpoena to be 'issued by a judge and signed by the judge or the clerk of the court' (French 'porter sa signature ou celle du greffier du tribunal'): the signing judge is the issuing judge. The statement says 'signed by a judge or court clerk', which lets a different judge sign. Small, but it broadens the signature requirement beyond both versions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the s. 278.11 offence limit and the record or therapeutic record governed by ss. 278.1 to 278.19."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "One notwithstanding edge targets the range 'subsections 699(1) to (5)' with targetEncoded false, but all five subsections in that range are encoded in this slice (CC-699-1, CC-699-2, CC-699-3, CC-699-4, CC-699-5). Pattern 53 requires an edge to each encoded provision in a ranged override (words 'Despite anything in subsections (1) to (5)', full note on the first, empty on the rest), each targetEncoded true."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Text uses 'the clerk of the court'; record exists: CC-2-CLERK. Not linked. 'record' (s. 278.1) and 'judge' have no s. 2 records: gaps."
+        }
+      },
+      "patterns": [
+        18,
+        53,
+        102
+      ],
+      "bilingualPass": "agree: 'Par dérogation aux paragraphes (1) à (5), dans le cas des infractions visées à l'article 278.11, l'assignation à comparaître requérant un témoin d'apporter un dossier ou un dossier thérapeutique dont la communication est régie par les articles 278.1 à 278.19 doit être délivrée par un juge et porter sa signature ou celle du greffier du tribunal.' French omits 'to the court' after 'apporter', same meaning; 'sa signature' confirms the issuing judge signs.",
+      "gapCalls": [
+        {
+          "what": "The list of offences in s. 278.11 and the 'record' definition in s. 278.1 are outside this block",
+          "where": "Criminal Code ss. 278.1, 278.11",
+          "limits": "conditions of CC-699-5.1 and CC-699-7"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Pattern 102 is cited by analogy (a definite referent, 'the judge', recast as an indefinite one)."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-699-6",
+      "provision": "699(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be in Form 16' / 'peut être rédigée selon la formule 16': permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the issuing authority' is fair for a form permission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 'Subject to subsection (7), a subpoena issued under this Part may be in Form 16'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger beyond the Part-wide scope; the subsection (7) limit is carried as an edge. Empty list right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge on words 'Subject to subsection (7)' sits on s. 699(6), points to 699(7), which CC-699-7 encodes in this slice: targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined term used; empty list right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'Sous réserve du paragraphe (7), une assignation lancée en vertu de la présente partie peut être rédigée selon la formule 16.'",
+      "gapCalls": [
+        {
+          "what": "Forms 16, 16.1 and 17 (Part XXVIII) are not encoded",
+          "where": "Criminal Code Part XXVIII",
+          "limits": "statement only (form content not checked)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-699-7",
+      "provision": "699(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be in Form 16.1' / 'doit être rédigée selon la formule 16.1': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the issuing authority' is fair."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 'In the case of an offence referred to in section 278.11, a subpoena requiring a witness to bring anything to the court shall be in Form 16.1'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both elements recorded: s. 278.11 offence and a subpoena requiring the witness to bring anything to court."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, fraction or time period in the provision text (form numbers are not amounts); empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 699(7); the subjectTo edge sits correctly on s. 699(6)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined term used; empty list right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'Dans le cas des infractions visées à l'article 278.11, l'assignation à comparaître requérant un témoin d'apporter quelque chose doit être rédigée selon la formule 16.1.'",
+      "gapCalls": [
+        {
+          "what": "The list of offences in s. 278.11 and the 'record' definition in s. 278.1 are outside this block",
+          "where": "Criminal Code ss. 278.1, 278.11",
+          "limits": "conditions of CC-699-5.1 and CC-699-7"
+        },
+        {
+          "what": "Forms 16, 16.1 and 17 (Part XXVIII) are not encoded",
+          "where": "Criminal Code Part XXVIII",
+          "limits": "statement only (form content not checked)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-700-1",
+      "provision": "700(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'A subpoena shall require ...' is mandatory ('requiert' in French, present indicative); duty is a fair reading of a mandatory content rule. A definition reading (fixing what a subpoena does) would also fit, but duty is not wrong."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "A duty needs a bearer, and a document cannot bear one (rule-shape: 'actor: who bears the norm'). The text, 'A subpoena shall require the person to whom it is directed to attend', binds whoever issues the subpoena (the court, justice or provincial court judge under s. 699), not 'the subpoena'. If the drafter meant a definition-type content rule, the kind and actor should be definition / 'the Act'."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The statute's operative content is that the subpoena 'shall require the person to whom it is directed to attend, at a time and place to be stated in the subpoena, to give evidence and, if required, to bring with him anything that he has in his possession or under his control'. The statement recasts this as a duty to 'state the time and place for attendance ... and, if required, to bring things', dropping the addressee and the command to attend, give evidence and bring things; as worded it reads as if only a time and place must be stated (also for bringing things). French agrees with the English: 'requiert la personne à qui elle est adressée d'être présente ..., de témoigner et ... d'apporter avec elle toute chose'."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The bring-things limb is conditional: 'and, if required, to bring with him anything' / 'si la chose est nécessaire, d'apporter'. The trigger sits only in the statement; conditions is empty (pattern 35/33). Suggested: 'Production of things is required only if the subpoena so requires'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 700(1); empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses 'person' ('the person to whom it is directed'), and a record exists: CC-2-PERSON (s. 2, person includes Her Majesty and an organization; it matters here because subpoenas go to organizations for records). defLinks is empty (pattern 18). 'subpoena' has no s. 2 definition."
+        }
+      },
+      "patterns": [
+        18,
+        30,
+        35
+      ],
+      "bilingualPass": "diverge-shared-meaning: French 'aux date, heure et lieu indiqués' spells out date and hour where English says 'at a time and place'; English 'time' covers the date, so the meaning is the same. 'si la chose est nécessaire' = 'if required'. No change to the result.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-700-2",
+      "provision": "700(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall attend and shall remain in attendance' / 'doit être et demeurer présente': mandatory, so duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'A person who is served with a subpoena issued under this Part' is the bearer of the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries attend, remain throughout the proceedings, and the 'unless he is excused by the presiding judge, justice or provincial court judge' exception, with 'presiding' qualifying all three as in French 'le juge, le juge de paix ou le juge de la cour provinciale qui préside'."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The service trigger is recorded, but the 'unless he is excused by the presiding judge, justice or provincial court judge' / 'à moins qu'elle n'en soit excusée' exception is only in the statement. Pattern 33 names 'unless' carve-outs as conditions. Suggested addition: 'The person has not been excused by the presiding judge, justice or provincial court judge'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 700(2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses three terms with records: 'justice' (CC-2-JUSTICE), 'provincial court judge' (CC-2-PROVINCIAL-COURT-JUDGE) and 'person' (CC-2-PERSON). None is linked (pattern 18). The justice and provincial court judge links decide who may excuse the witness."
+        }
+      },
+      "patterns": [
+        18,
+        33
+      ],
+      "bilingualPass": "agree: 'doit être et demeurer présente pendant toute la durée des procédures, à moins qu'elle n'en soit excusée par le juge, le juge de paix ou le juge de la cour provinciale qui préside' matches the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Outside this assignment: s. 700.1(2) applies ss. 699, 700 and 701 to 703.2 'with any modifications that the circumstances require' to a subpoena issued under s. 700.1. The block's 22 rules include no rule for s. 700.1 (or s. 701.1), so that extension is not recorded anywhere this reader can see."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-701-1",
+      "provision": "701(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'a subpoena shall be served ... by a peace officer or any other person who is qualified' / 'est signifiée ... par un agent de la paix': mandatory manner-of-service rule; duty is fair."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names both classes in the text: 'a peace officer or any other person who is qualified in that province to serve civil process'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries 'Subject to subsection (2)', 'in a province', both server classes, 'in accordance with subsection 509(2)' and 'with such modifications as the circumstances require'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger beyond the subjectTo limit, which is an edge. 'in a province' and the s. 509(2) manner are in the statement; no 'if/where/unless' clause is left out."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo edge on the provision holding 'Subject to subsection (2)', pointing to 701(2); CC-701-2 is in this block, so targetEncoded true is right. The reference to s. 509(2) borrows a manner of service and overrides nothing, so no edge is right (pattern 94)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "CC-2-PO (peace officer) is rightly linked. The provision also uses 'person' ('any other person who is qualified'), which has a record, CC-2-PERSON (includes an organization), and it is not linked (pattern 18). Low impact, but the brief's test is met."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'par un agent de la paix ou par toute personne habilitée par cette province à ce faire en matière civile, en conformité avec le paragraphe 509(2) et avec les adaptations nécessaires' matches.",
+      "gapCalls": [
+        {
+          "what": "Content of s. 509(2) (manner of service of a summons), which s. 701(1) imports",
+          "where": "Criminal Code s. 509(2), outside this block",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Outside this assignment: s. 701.1 ('Despite section 701, in any province, service of a document may be made in accordance with the laws of the province relating to offences created by the laws of that province' / 'Par dérogation à l'article 701') displaces s. 701. No rule for s. 701.1 appears among the block's 22 rules, so the notwithstanding edge to 701(1)/(2) that should sit on a CC-701.1 rule does not exist. If s. 701.1 is in the block's scope, the block is missing a rule."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-701-2",
+      "provision": "701(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be served personally' / 'est signifiée personnellement': mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person serving bears the personal-service requirement; the text names no one else."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 'A subpoena that is issued pursuant to paragraph 699(2)(b) shall be served personally on the person to whom it is directed'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, issue under paragraph 699(2)(b), is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 701(2); the subjectTo edge rightly sits on 701(1), whose text holds the words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Uses 'person' ('the person to whom it is directed'); CC-2-PERSON exists and is not linked (pattern 18). Low impact."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'Une assignation lancée d'après l'alinéa 699(2)b) est signifiée personnellement à la personne à qui elle est adressée.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-702-1",
+      "provision": "702(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'has effect anywhere in Canada according to its terms' fixes a subpoena's territorial effect; rule-shape puts scope provisions under definition."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Rule-shape: 'Definition rules carry \"the Act\"' (followed by about 3,500 of 3,800 definition rules in results/). 'a qualifying court-issued subpoena' is not a norm bearer. Convention only; the legal content is unaffected."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "'from one of the listed courts' points at a list the statement never gives. The text names them: 'out of a superior court of criminal jurisdiction, a court of appeal, an appeal court or a court of criminal jurisdiction'. The quote keeps them, the statement drops them (pattern 30). CC-703-1 lists its courts in full, so the drop is not a house style."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The rule applies only to a subpoena 'issued by a provincial court judge or out of a superior court of criminal jurisdiction, a court of appeal, an appeal court or a court of criminal jurisdiction'; that issuer test is the trigger, and conditions is empty (pattern 36, conditional definition rules leaving conditions empty)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 702(1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Terms used with records: 'provincial court judge' (CC-2-PROVINCIAL-COURT-JUDGE), 'superior court of criminal jurisdiction' (CC-2-SUPERIOR-CRIMINAL-COURT), 'court of appeal' (CC-2-COURT-OF-APPEAL). None linked (pattern 18). 'appeal court' and 'court of criminal jurisdiction' have no record: gap calls below."
+        }
+      },
+      "patterns": [
+        18,
+        30,
+        36
+      ],
+      "bilingualPass": "agree: 'L'assignation qui émane d'un juge de la cour provinciale, d'une cour supérieure de juridiction criminelle, d'une cour d'appel, d'un tribunal siégeant en appel ou d'une cour de juridiction criminelle est valable partout au Canada, selon ses termes.' 'tribunal siégeant en appel' renders 'appeal court'; 'est valable' renders 'has effect'. Same meaning.",
+      "gapCalls": [
+        {
+          "what": "'court of criminal jurisdiction' (s. 2) has no record",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks, statement"
+        },
+        {
+          "what": "'appeal court' is unqualified here; the only statutory definition is s. 812(1), 'for the purposes of sections 813 to 828', so its meaning in s. 702(1) is not fixed by a record",
+          "where": "Criminal Code s. 812 (and Part XXVII)",
+          "limits": "defLinks, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-702-2",
+      "provision": "702(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Territorial effect provision, carried as definition like CC-702-1."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Rule-shape: 'Definition rules carry \"the Act\"'. 'a justice-issued subpoena' is not a norm bearer. Convention only."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches 'A subpoena that is issued by a justice has effect anywhere in the province in which it is issued'."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Issuer trigger 'issued by a justice' / 'qui émane d'un juge de paix' lives only in the statement; conditions is empty (pattern 36)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'justice' is used and CC-2-JUSTICE exists (justice of the peace or provincial court judge); not linked (pattern 18). The link matters: through it a provincial court judge is also a 'justice', and s. 702(1) gives that judge's subpoena Canada-wide effect."
+        }
+      },
+      "patterns": [
+        18,
+        36
+      ],
+      "bilingualPass": "agree: French 'juge de paix' in s. 702(2) is the defined French term, which s. 2 defines as 'Juge de paix ou juge de la cour provinciale' (= English 'justice'), so the two versions match.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-703-1",
+      "provision": "703(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be executed anywhere in Canada' / 'peut être exécuté partout au Canada': permissive; permission fits. A scope (definition) reading would also fit, as the block uses for s. 702."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "'may be executed' is passive and names no executor. Reading A (record): the actor names the instrument whose territorial reach is fixed. Reading B: rule-shape's actor is 'who bears the norm', so a permission's actor is whoever may execute the warrant (the peace officer or other person to whom it is directed), not 'a qualifying court-issued warrant'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists all four issuing courts, the s. 812 qualifier and the 'other than a provincial court judge acting under Part XIX' carve-out."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Conditions is empty though the text attaches an issuer test and an 'other than' carve-out: 'issued out of a superior court of criminal jurisdiction, a court of appeal, an appeal court within the meaning of section 812 or a court of criminal jurisdiction other than a provincial court judge acting under Part XIX' (pattern 33 names 'other than' carve-outs; pattern 46)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "notwithstanding edge on the words 'Notwithstanding any other provision of this Act' ('Par dérogation aux autres dispositions de la présente loi'), target named in words, targetEncoded false. Right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Records exist for 'superior court of criminal jurisdiction' (CC-2-SUPERIOR-CRIMINAL-COURT), 'court of appeal' (CC-2-COURT-OF-APPEAL) and 'provincial court judge' (CC-2-PROVINCIAL-COURT-JUDGE, used in the carve-out); none linked (pattern 18)."
+        }
+      },
+      "patterns": [
+        18,
+        33,
+        46
+      ],
+      "bilingualPass": "agree: 'un mandat d'arrestation ou de dépôt qui émane d'une cour supérieure de juridiction criminelle, d'une cour d'appel, d'une cour d'appel au sens de l'article 812 ou d'une cour de juridiction criminelle autre qu'un juge de la cour provinciale agissant en vertu de la partie XIX, peut être exécuté partout au Canada'. French uses 'cour d'appel' for both 'court of appeal' and 'appeal court within the meaning of section 812'; the s. 812 qualifier keeps them apart, so the meaning is shared.",
+      "gapCalls": [
+        {
+          "what": "'appeal court within the meaning of section 812': s. 812 is not encoded here",
+          "where": "Criminal Code s. 812(1)",
+          "limits": "defLinks, statement"
+        },
+        {
+          "what": "'court of criminal jurisdiction' (s. 2) has no record",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks"
+        },
+        {
+          "what": "what a provincial court judge 'acting under Part XIX' is",
+          "where": "Criminal Code Part XIX (ss. 552 ff.)",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-703-2",
+      "provision": "703(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be executed anywhere in the province' / 'peut être exécuté en tout lieu dans la province': permissive."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Same as CC-703-1: 'may be executed' names no executor. Reading A: instrument as actor, as recorded. Reading B: the actor should be whoever may execute the warrant, per rule-shape 'who bears the norm'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries issuer, warrant types and provincial reach; 'Subject to the specified provisions' is vague but the three targets are carried in the edges. A plainer statement would name 487.0551(2), 490.03121(3) and 705(3) and add 'despite any other provision of this Act'; not a defect."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The issuer test 'issued by a justice or provincial court judge' / 'décerné par un juge de paix ou un juge de la cour provinciale' sits only in the statement; conditions is empty (pattern 33/46)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The notwithstanding edge ('Despite any other provision of this Act') is right. The subjectTo phrase 'subject to subsections 487.0551(2), 490.03121(3) and 705(3)' names three provisions, but the record carries one edge whose target is the combined string 'subsections 487.0551(2), 490.03121(3) and 705(3)'. Rule-shape wants the target to be 'the provision designation overridden'; a composite phrase needs one edge per target (pattern 54; the structural-layer analogue is pattern 7). Fix: three subjectTo edges, targets 487.0551(2), 490.03121(3), 705(3), each targetEncoded false (none is in this block), full note on the first and empty notes on the rest."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'justice' (CC-2-JUSTICE) and 'provincial court judge' (CC-2-PROVINCIAL-COURT-JUDGE) are used and have records; not linked (pattern 18)."
+        }
+      },
+      "patterns": [
+        7,
+        18,
+        33,
+        54
+      ],
+      "bilingualPass": "agree: 'Malgré toute autre disposition de la présente loi, mais sous réserve des paragraphes 487.0551(2), 490.03121(3) et 705(3), un mandat d'arrestation ou de dépôt décerné par un juge de paix ou un juge de la cour provinciale peut être exécuté en tout lieu dans la province où il est décerné.'",
+      "gapCalls": [
+        {
+          "what": "Content of ss. 487.0551(2), 490.03121(3) and 705(3) (the subject-to provisions; from their position they appear to widen execution beyond the province for particular warrants, which this reader cannot confirm from the packet)",
+          "where": "Criminal Code ss. 487.0551, 490.03121, 705",
+          "limits": "overrides notes, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-703-1-SUMMONS",
+      "provision": "703.1",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The section has two limbs: 'A summons may be served anywhere in Canada' (permission) and 'if served, is effective notwithstanding the territorial jurisdiction of the authority that issued the summons' (a legal-effect rule, which this block carries as definition for the matching 'has effect' wording in s. 702). Reading A: one permission rule is enough, with the effect limb in the statement. Reading B: two norms of different character are merged (pattern 43); the effect limb should be its own definition-kind rule, as s. 702 is."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "The issuing authority is not who 'may serve': the text names the authority only as the one whose 'territorial jurisdiction' is overridden ('notwithstanding the territorial jurisdiction of the authority that issued the summons' / 'la juridiction territoriale des autorités qui ont délivré la sommation n'importe pas'). The actor of the service permission is the person serving the summons (pattern 114, actor misattributed)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both limbs: service anywhere in Canada, and effect, if served, despite the issuer's territorial jurisdiction."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The effect limb is conditional on service: 'and, if served, is effective' / 'une fois signifiée'. Conditions is empty (pattern 33)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "notwithstanding edge on the words 'notwithstanding the territorial jurisdiction of the authority that issued the summons'; the target is a subject matter, not a provision, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'summons' is defined in s. 2 ('a summons in Form 6 issued by a judge or justice or by the chairperson of a Review Board', 'unless a contrary intention appears') but has no record in the linked list, so the empty list is a gap, not a defect."
+        }
+      },
+      "patterns": [
+        33,
+        43,
+        114
+      ],
+      "bilingualPass": "agree: 'Une sommation peut être signifiée n'importe où au Canada, et, une fois signifiée, la juridiction territoriale des autorités qui ont délivré la sommation n'importe pas.' 'une fois signifiée' = 'if served'.",
+      "gapCalls": [
+        {
+          "what": "'summons' (s. 2: Form 6 summons issued by a judge, justice or Review Board chairperson, unless a contrary intention appears) has no record",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks, statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-703-2-ORG",
+      "provision": "703.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'service may be effected by delivery' / 'cette signification peut être effectuée par remise': permissive."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a person serving process on an organization': the text names no server; this is the bearer of the permission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the trigger, the no-other-method residual, and both delivery lists: (a) 'mayor, warden, reeve or other chief officer ... or ... secretary, treasurer or clerk' and (b) 'manager, secretary or other senior officer of the organization or one of its branches'."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only 'No other method of service is provided' is recorded. The opening trigger 'Where any summons, notice or other process is required to be or may be served on an organization' / 'Lorsqu'une sommation, un avis ou autre acte judiciaire doit ou peut être signifié à une organisation' is a conjunctive condition carried only in the statement (pattern 35/46). The branch tests 'in the case of a municipality' and 'in the case of any other organization' could also be conditions, though carrying them in the statement is defensible."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount appears in the provision text; empty amounts list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; 'no other method of service is provided' is a residual condition, not an override, and is correctly a condition."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-2-ORG (organization) is linked and used. A duplicate record CC-2-ORGANIZATION exists in another block; either serves. 'municipality' and 'summons' are s. 2 terms with no record: gap calls. 'person' is not used in s. 703.2, so not linking it is right."
+        }
+      },
+      "patterns": [
+        35
+      ],
+      "bilingualPass": "diverge-shared-meaning: in (a) French lists 'au maire, au préfet ou autre fonctionnaire en chef de la municipalité' where English has 'mayor, warden, reeve or other chief officer'; 'préfet' covers warden and reeve, and the residual 'autre fonctionnaire en chef' / 'other chief officer' catches any office, so the class is the same. 'process' / 'acte judiciaire' and 'senior officer' / 'cadre supérieur' match. No change to the result.",
+      "gapCalls": [
+        {
+          "what": "'municipality' (s. 2) has no record",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks"
+        },
+        {
+          "what": "'summons' (s. 2) has no record",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

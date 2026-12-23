@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-cpp-retirement-cpp-45-2-gate-v1",
+  "provision": "C-8 45(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:45",
+      "language": "en",
+      "text": "Basic amount of benefit45(1)A reference in this Part to the basic amount of any benefit shall be construed as a reference to the amount thereof calculated as provided in this Part without regard to subsection (2).Annual adjustments(2)Where any benefit has become payable commencing with a month in any year, the basic monthly amount of the benefit shall be adjusted annually, in prescribed manner, so that the amount payable for a month in any following year is an amount equal to the product obtained by multiplying(a)the amount that would have been payable for that month if no adjustment had been made under this section with respect to that following year,by(b)the ratio that the Pension Index for that following year bears to the Pension Index for the year preceding that following year.R.S., 1985, c. C-8, s. 45; R.S., 1985, c. 30 (2nd Supp.), s. 14",
+      "sha256": "c481179c5e300deba3c2112c96335bd76e06101cb74a3061e97d0882c7470a69"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:45",
+      "language": "fr",
+      "text": "Montant de base de la pension45(1)La mention, dans la présente partie, du montant de base de toute prestation s’interprète comme la mention du montant de prestation calculé ainsi que le prévoit la présente partie, indépendamment des dispositions du paragraphe (2).Ajustements annuels(2)Lorsqu’une prestation est devenue payable à compter d’un mois dans une année quelconque, le montant mensuel de base d’une telle prestation est ajusté annuellement, de la manière prescrite, de telle sorte que le montant payable pour un mois d’une année suivante soit un montant égal au produit obtenu en multipliant :a)le montant qui aurait été payable pour ce mois si aucun ajustement n’avait été fait aux termes du présent article à l’égard de cette année suivante,parb)la proportion que l’indice de pension pour cette année suivante représente par rapport à l’indice de pension pour l’année qui précède cette année suivante.L.R. (1985), ch. C-8, art. 45; L.R. (1985), ch. 30 (2e suppl.), art. 14",
+      "sha256": "da6e35b9409a991661fde0707701968213f785b592454f1059ec21342ba826de"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Benefit has become payable commencing with a month in a prior year",
+    "The additional typed condition uses the existing BenefitClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Annual Pension Index adjustment: once a benefit becomes payable, its basic monthly amount shall be adjusted annually in prescribed manner (CPP Regulations, named gap) so that the monthly amount in a following year equals the prior unadjusted monthly amount multiplied by the ratio of the Pension Index (s. 43, named gap) for the following year to the preceding year. Typed formula computes priorMonthlyAmount x indexRatio (ratio supplied as exact amount because Expr lacks variable division; prose conditions marked debt).",
+    "formal_gate": "actor & p1 & omitted & typed",
+    "scope": "cpp-retirement 45(2) (CPP-45-2). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

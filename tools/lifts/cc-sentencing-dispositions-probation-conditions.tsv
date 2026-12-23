@@ -1,0 +1,53 @@
+# Shared cases for care and support, program recommendations and supervision. Timing under paragraph 7(b) evaluates the prohibition.
+CC-732.1-2	c.probationOrder
+CC-732.1-2-A	c.probationOrder
+CC-732.1-2-B	c.probationOrder
+CC-732.1-2-C	c.probationOrder
+CC-732.1-3	c.probationOrder
+CC-732.1-3-A	c.probationOrder && c.additionalCondition
+CC-732.1-3-A-I	c.probationOrder && c.additionalCondition && c.elapsedKnown && (decide (c.workingDays ≤ 2) || (c.longerPeriodOrdered && decide (c.workingDays ≤ c.allowedDays)))
+CC-732.1-3-A-II	c.probationOrder && c.additionalCondition && c.officerRequires && c.directedManner
+CC-732.1-3-A1	c.probationOrder && c.additionalCondition && (c.identifiedPerson || c.specifiedPlace || c.geographicArea) && (!c.exceptionInvoked || c.necessaryConditionsMet)
+CC-732.1-3-B	c.probationOrder && c.additionalCondition && c.courtJurisdiction && !c.writtenCourtPermission && !c.writtenOfficerPermission
+CC-732.1-3-C	c.probationOrder && c.additionalCondition && ((c.drugs && c.noPrescription) || c.alcohol || c.otherIntoxicants)
+CC-732.1-3-C1	c.probationOrder && c.additionalCondition && c.abstinence && c.reasonableBreachGrounds && c.prescribedSubstance && c.specifiedPlaceAndTime
+CC-732.1-3-C2	c.probationOrder && c.additionalCondition && c.abstinence && c.form51Served && c.officerSpecifiedIntervals && c.prescribedSubstance
+CC-732.1-3-D	c.probationOrder && c.additionalCondition
+CC-732.1-3-E	c.probationOrder && c.additionalCondition && c.dependantSupport && c.dependantCare
+CC-732.1-3-F	c.probationOrder && c.additionalCondition && c.limitsKnown && decide (c.serviceHours ≤ 240) && decide (c.serviceMonths ≤ 18)
+CC-732.1-3-G	c.probationOrder && c.additionalCondition && c.offenderAgrees && c.directorAccepts
+CC-732.1-3-G1	c.probationOrder && c.additionalCondition && c.provincialProgram && c.assessmentRecommended && c.treatmentRecommended
+CC-732.1-3-G2	c.probationOrder && c.additionalCondition && c.provincialProgram && c.offenderAgrees
+CC-732.1-3-H	c.probationOrder && c.additionalCondition && c.protectsSociety && c.facilitatesReintegration && c.reasonable && c.subjectToRegulations
+CC-732.1-3.1	c.probationOrder && c.organization
+CC-732.1-3.1-A	c.probationOrder && c.organization && (c.resultingLoss || c.resultingDamage)
+CC-732.1-3.1-B	c.probationOrder && c.organization && c.targetsRecidivism && c.priorSupervisionAssessment
+CC-732.1-3.1-C	c.probationOrder && c.organization && c.paragraphBMaterial
+CC-732.1-3.1-D	c.probationOrder && c.organization && c.paragraphBImplementation
+CC-732.1-3.1-E	c.probationOrder && c.organization && c.paragraphBCompliance
+CC-732.1-3.1-F	c.probationOrder && c.organization && c.courtSpecifiedManner && c.recidivismReductionMeasures
+CC-732.1-3.1-G	c.probationOrder && c.organization && c.reasonable && (c.purposeOne || c.purposeTwo)
+CC-732.1-3.2	c.proposesParagraphB && c.priorAssessmentOfDevelopment && c.priorAssessmentOfImplementation
+CC-732.1-4-B	c.probationOrder
+CC-732.1-5	c.probationOrder
+CC-732.1-5-A	c.probationOrder && (!c.victimCopy || c.request)
+CC-732.1-5-B	c.probationOrder
+CC-732.1-5-C	c.probationOrder
+CC-732.1-5-D	c.probationOrder
+CC-732.1-6	c.dutyUnderFive && c.omitted
+CC-732.1-7-A	c.form51 && c.sampleCTwo
+CC-732.1-7-B	c.sampleCTwo && c.firstSample && c.serviceIntervalKnown && decide (c.elapsedHours < 24)
+CC-732.1-7-C	c.sampleCTwo && c.subsequentSample && c.regularIntervals && c.intervalKnown && decide (c.intervalDays ≥ 7)
+CC-732.1-8	(c.sampleCOne || c.sampleCTwo) && c.officialJurisdiction && c.subjectToRegulations && (!c.partOneProposal || c.writtenCapabilityNotice)
+CC-732.1-8-A	(c.sampleCOne || c.sampleCTwo) && c.officialJurisdiction && c.subjectToRegulations
+CC-732.1-8-B	(c.sampleCOne || c.sampleCTwo) && c.officialJurisdiction && c.subjectToRegulations
+CC-732.1-8-C	(c.sampleCOne || c.sampleCTwo) && c.officialJurisdiction && c.subjectToRegulations
+CC-732.1-8-D	(c.sampleCOne || c.sampleCTwo) && c.officialJurisdiction && c.subjectToRegulations
+CC-732.1-8-E	(c.sampleCOne || c.sampleCTwo) && c.officialJurisdiction && c.subjectToRegulations
+CC-732.1-8-F	(c.sampleCOne || c.sampleCTwo) && c.officialJurisdiction && c.subjectToRegulations
+CC-732.1-8-G	(c.sampleCOne || c.sampleCTwo) && c.officialJurisdiction && c.subjectToRegulations
+CC-732.1-8-H	(c.sampleCOne || c.sampleCTwo) && c.officialJurisdiction && c.subjectToRegulations
+CC-732.1-9	c.sampleCOne && c.officialJurisdiction && c.subjectToRegulations
+CC-732.1-10-A	(c.sampleCOne || c.sampleCTwo) && c.outsideSpecifications
+CC-732.1-10-B	c.resultsRecords && (c.sampleCOne || c.sampleCTwo) && c.outsideSpecifications
+CC-732.1-11	c.probationSample && c.noExpectedEvidenceUse && (!c.regulatoryDeadlineInquiry || ((c.sampleCOne || c.sampleCTwo) && c.coveredByRegulation && c.sampleDatesKnown && decide (c.sampleDays ≤ c.destructionDays) && decide (c.destructionDays ≤ c.oneYearDeadlineDays)))

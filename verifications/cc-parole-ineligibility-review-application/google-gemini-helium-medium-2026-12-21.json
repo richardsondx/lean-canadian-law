@@ -1,0 +1,1679 @@
+{
+  "block": "cc-parole-ineligibility-review-application",
+  "title": "Parole ineligibility review applications",
+  "act": "Criminal Code (C-46)",
+  "scope": "Part XXIII: ss. 745.6 and 745.61",
+  "layer": "cross-family-judge",
+  "agentRole": "Independent cross-family lawyer agent",
+  "modelFamily": "Google Gemini",
+  "modelVersion": "google/gemini-helium-medium",
+  "drafterModelFamilyOnMain": "OpenAI Codex GPT-6 family (recorded in docs/rules-blocks.json on upstream/main inside verifications[0].who)",
+  "sameFamilyAsDrafter": false,
+  "date": "2026-12-21",
+  "statementHash": "stmt-eaea42af",
+  "childBriefStatementHash": "stmt-cd16e126",
+  "sourceVersion": {
+    "lawsLoisXmlCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+    "enPath": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "enSha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "frPath": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+    "frSha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "pitDate": "2026-07-18",
+    "currentDate": "2026-07-21",
+    "applicableInterval": "Criminal Code ss. 745.6-745.61 as consolidated at pit-date 2026-07-18, including s. 745.6(3)(c) repeal and s. 745.6(3)(e) amendment effective 2026-07-15 (S.C. 2026, c. 11, s. 44)."
+  },
+  "packetPath": "results/cc-parole-ineligibility-review-application-rules.json",
+  "mechanicalChecks": {
+    "check_golden": "GOLDEN CHECK PASSED (committed-only)",
+    "check_counts": "COUNTS CHECK PASSED",
+    "block_checker": "34 rules; 8 edges with 7 internal; 25 definition links; 57 prose conditions; zero typed formulas; four Lean golden checks; all bilingual designation, threshold, commencement, repeal, quote, override-words and section checks pass",
+    "lean_slice": "lake env lean CaLaw/Rules/CcParoleIneligibilityReviewApplication.lean exited 0",
+    "sorry_native_decide_grep": "none found in CaLaw/ or Rules/",
+    "accounting": "accounting: 34 rules, 0 unaccounted items",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items",
+    "boundary": "not-applicable (zero typed formulas)",
+    "properties": "not-applicable (zero typed formulas)"
+  },
+  "summary": {
+    "rulesJudged": 34,
+    "fieldsJudged": 272,
+    "verdictCounts": {
+      "ok": 272,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 0
+    },
+    "defectsByFieldAndClass": {},
+    "gapCallsCount": 22,
+    "escalationsCount": 0
+  },
+  "bilingualNotes": [
+    "All 34 rules were judged against both official English (C-46.xml, pit-date 2026-07-18) and French (C-46.xml, pit-date 2026-07-18) texts under R. v. Daoust.",
+    "CC-745.6-2.6: EN 'finally disposed of' is narrower than FR 'il a été statué' (no 'définitivement'); rule encodes the narrower EN wording.",
+    "CC-745.6-2.8: EN 'another relative of the victim' vs FR 'un autre membre de sa famille'; minor phrasing nuance.",
+    "CC-745.61-1-c: EN 'any other written evidence' vs FR 'tout autre document'; divergence already explicitly noted and reserved in rule.",
+    "CC-745.6-2.3-WINDOW & CC-745.6-2.5-a: EN cites paragraphs 745.61(3)(a) / 745.63(6)(a) while FR cites unlettered subsections 745.61(3) / 745.63(6) describing the set-time decision.",
+    "CC-745.6-2.2-a, CC-745.6-2.4, CC-745.6-2.5-b: FR explicitly states five-year periods begin 'le lendemain' (the day after); already noted in each rule.",
+    "CC-745.6-2.7: Official FR text contains grammatical typo 'des demandes visée', without changing operative meaning."
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "disagreementsWithPriorRuns": "none (0 disagreements with Steward final second reading on 34/34 rules; prior run resolved its 3 initial findings P1-P3 before finalizing). Added independent gap calls for unencoded s. 2 term 'superior court of criminal jurisdiction' in CC-745.61-1/5 and explicit bilingual notes for CC-745.6-2.6 ('finally disposed of' vs 'il a été statué'), CC-745.6-2.8 ('another relative' vs 'un autre membre de sa famille'), and CC-745.6-2.7 (FR typo 'des demandes visée').",
+  "rules": [
+    {
+      "rule": "CC-745.6-1",
+      "provision": "745.6(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'a person may apply, in writing' / FR 'une personne peut demander, par écrit' confers a permissive filing right, matching kind 'permission'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'a person' / FR 'une personne' matches actor 'the person applying for review of parole ineligibility'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures written application to the appropriate Chief Justice in the province of conviction for reduction of parole ineligibility, subject to (2)-(2.6) and reserving transitional law (S.C. 2011, c. 2, s. 7 outside C-46.xml packet)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves cumulative criteria (a), (a.1), (b), (c) and the subject-to limits in (2)-(2.6)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No standalone numeric threshold appears in the subsection (1) chapeau; 15-year thresholds are correctly placed on paragraphs (b) and (c)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed arithmetic formula; prose rule with formula=null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Seven subjectTo edges cover 'Subject to subsections (2) to (2.6)' verbatim, each pointing from 745.6(1) to the encoded targets 745.6(2) through 745.6(2.6) (all targetEncoded=true)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3 ('appropriate Chief Justice') and CC-2-PERSON ('person'); both resolve in this slice or declared dependsOn."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'may apply, in writing, to the appropriate Chief Justice in the province in which their conviction took place for a reduction in the number of years of imprisonment without eligibility for parole' matches FR 'peut demander, par écrit, au juge en chef compétent de la province où a eu lieu sa déclaration de culpabilité la réduction du délai préalable à sa libération conditionnelle'.",
+      "gapCalls": [
+        {
+          "what": "S.C. 2011, c. 2, s. 7(1)-(3) transitional text referenced in statement",
+          "where": "Amending Act outside consolidated C-46.xml",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-1-a",
+      "provision": "745.6(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'has been convicted of murder or high treason' is a conjunctive eligibility gate under (1), matching 'applicationGate'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits 'a person' from subsection (1) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states conviction for murder or high treason."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the disjunction 'murder or high treason' verbatim."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold in paragraph (a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula; prose gate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in paragraph (a); empty overrides list is correct."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Neither 'murder' nor 'high treason' is a s. 2 defined term in C-46; empty defLinks is correct."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'murder or high treason' matches FR 'haute trahison ou de meurtre' (order reversed, identical disjunction).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-1-a.1",
+      "provision": "745.6(1)(a.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'committed the murder or high treason before the day on which this paragraph comes into force' gates eligibility by offence date, matching 'applicationGate'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits 'a person' from subsection (1) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the pre-commencement offence-date cutoff and cites December 2, 2011 (S.C. 2011, c. 2, s. 8; SI/2011-108)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves strict 'before' boundary on the offence date."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Date cutoff is expressed in prose; no numeric duration/dollar amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in paragraph (a.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional s. 2 defined terms used beyond inherited chapeau."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'before the day on which this paragraph comes into force' matches FR 'avant la date d’entrée en vigueur du présent alinéa'.",
+      "gapCalls": [
+        {
+          "what": "S.C. 2011, c. 2, s. 8 and SI/2011-108 establishing December 2, 2011 commencement",
+          "where": "Amending Act / SI outside C-46.xml",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-1-b",
+      "provision": "745.6(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'has been sentenced to imprisonment for life without eligibility for parole until more than fifteen years...' is an eligibility gate, matching 'applicationGate'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits 'a person' from subsection (1) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states life imprisonment with parole ineligibility of 'more than 15 years'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves strict inequality ('more than 15 years', excluding exactly 15 years)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [exclusive parole-ineligibility threshold in years, 15, 1], distinguishing strict >15 from (1)(c)'s >=15."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in paragraph (b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms requiring a link here."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'until more than fifteen years of their sentence has been served' matches FR 'avec délai préalable à sa libération conditionnelle de plus de quinze ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-1-c",
+      "provision": "745.6(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'has served at least fifteen years of their sentence' is a time-served eligibility gate, matching 'applicationGate'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits 'a person' from subsection (1) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the 15-year minimum served requirement and appropriately flags s. 746 as a separate calculation rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves inclusive boundary ('15 years or more')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [minimum portion served in years, 15, 1], matching 'at least fifteen years' / 'au moins quinze ans'."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in paragraph (c)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms requiring a link here."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'at least fifteen years' matches FR 'au moins quinze ans'.",
+      "gapCalls": [
+        {
+          "what": "Section 746 custody-credit calculation rule referenced in statement",
+          "where": "C-46 s. 746 outside block scope",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2",
+      "provision": "745.6(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'may not make an application under subsection (1)' is a direct bar, matching 'prohibition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'A person who has been convicted of more than one murder' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the multiple-murder bar regardless of whether proceedings commenced before another murder was committed, and notes the S.C. 1996, c. 34, s. 6 transitional limit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the >1 murder conviction requirement and the post-commencement murder transitional scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "'more than one murder' is a count qualifier, not a numeric threshold needing an amounts entry."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Edge sits on 745.6(1) ('Subject to subsections (2) to (2.6)'); 745.6(2) itself contains no override words, consistent with rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON, resolving in cc-appeals-supreme-court."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'whether or not proceedings were commenced in respect of any of the murders before another murder was committed' matches FR 'que des procédures aient ou non été engagées à l’égard d’un des meurtres au moment de la commission d’un autre meurtre'.",
+      "gapCalls": [
+        {
+          "what": "S.C. 1996, c. 34, s. 6 transitional commencement (January 9, 1997)",
+          "where": "Amending Act outside consolidated C-46.xml",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.1",
+      "provision": "745.6(2.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'may, within 90 days... make an application under subsection (1)' is a permissive filing window, matching 'permission'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'A person who is convicted of murder or high treason' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the <15 years served cohort on December 2, 2011 and the 90-day filing window after reaching 15 years."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves strict '<15 years' cohort condition and 90-day filing window subject to extension."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [ordinary filing interval in days, 90, 1] and [served-years cohort cutoff, 15, 1]."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.1); referenced by 745.6(1)'s subjectTo edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'less than 15 years... within 90 days after the day on which they have served 15 years' matches FR 'moins de quinze ans... dans les quatre-vingt-dix jours suivant la date à laquelle elle a purgé quinze ans'.",
+      "gapCalls": [
+        {
+          "what": "S.C. 2011, c. 2 commencement date December 2, 2011",
+          "where": "Amending Act / SI outside C-46.xml",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.2",
+      "provision": "745.6(2.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'may make an application under subsection (1) within 90 days after' matches 'permission'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'A person who is convicted of murder or high treason' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the >=15 years served cohort on December 2, 2011, the 90-day window under (a) or (b), and references (2.3)'s saving."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves inclusive 'at least 15 years' cutoff and branch requirement (a) or (b)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [ordinary filing interval in days, 90, 1] and [served-years cohort cutoff, 15, 1]."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.2); saving edge sits on (2.3) where the words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'at least 15 years... within 90 days after' matches FR 'au moins quinze ans... dans les quatre-vingt-dix jours suivant'.",
+      "gapCalls": [
+        {
+          "what": "S.C. 2011, c. 2 commencement date December 2, 2011",
+          "where": "Amending Act / SI outside C-46.xml",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.2-a",
+      "provision": "745.6(2.2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Specifies one disjunctive trigger for the (2.2) filing window, matching 'applicationGate'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits the (2.2) cohort person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers both s. 745.61(4) determinations and determinations/conclusions to which s. 745.63(8) applies, and explicitly notes FR's 'commençant le lendemain' wording."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Retains both cohort membership and the named prior determination/conclusion."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [five-year interval in years, 5, 1]; parent (2.2) carries the 90-day interval."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.2)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms requiring a link here."
+        }
+      },
+      "bilingualPass": "Versions substantially agree; minor phrasing difference duly noted in rule: EN 'five years after the day on which...' vs FR 'une période de cinq ans commençant le lendemain de la date...'.",
+      "gapCalls": [
+        {
+          "what": "Cross-referenced subsection 745.63(8) hearing outcome",
+          "where": "C-46 s. 745.63 outside block scope",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.2-b",
+      "provision": "745.6(2.2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Specifies the alternative trigger for the (2.2) cohort with no prior (1) application, matching 'applicationGate'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits the (2.2) cohort person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the 90-day window following commencement on December 2, 2011 if no s. 745.6(1) application was made."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Retains cohort membership and absence of a prior subsection (1) application."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold in (2.2)(b); 90 days sits in parent (2.2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.2)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms requiring a link here."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'the day on which this subsection comes into force, if the person has not made an application under subsection (1)' matches FR 'si elle n’a pas présenté de demande en vertu du paragraphe (1), dans les quatre-vingt-dix jours suivant la date d’entrée en vigueur du présent paragraphe'.",
+      "gapCalls": [
+        {
+          "what": "S.C. 2011, c. 2 commencement date December 2, 2011",
+          "where": "Amending Act / SI outside C-46.xml",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.3-SAVING",
+      "provision": "745.6(2.3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'Subsection (2.2) has no effect on a determination or decision...' preserves prior decisions against (2.2), matching 'saving'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Statutory saving rule correctly uses actor 'the Act'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists all five saved former subsections: 745.61(3) or (5) and 745.63(3), (5) or (6) as they read immediately before December 2, 2011."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires a determination or decision made under one of those former provisions before commencement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold in the saving sentence."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Follows docs/rule-shape.md saving convention: exception edge verbatim 'Subsection (2.2) has no effect on a determination or decision', targeting the saved pre-commencement decisions (targetEncoded=false) with specific subsection citations in note."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms in this sentence."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'has no effect on a determination or decision made under subsection 745.61(3) or (5) or 745.63(3), (5) or (6)' matches FR 'est sans effet sur les décisions rendues en vertu des paragraphes 745.61(3) ou (5) ou 745.63(3), (5) or (6)' (note: FR uses 'décisions' for 'determination or decision').",
+      "gapCalls": [
+        {
+          "what": "Pre-December 2, 2011 text of ss. 745.61(3)/(5) and 745.63(3)/(5)/(6)",
+          "where": "Historical C-46 versions outside current XML",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.3-WINDOW",
+      "provision": "745.6(2.3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Second sentence 'may make an application under subsection (1) within 90 days after the end of that time' matches 'permission'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'A person in respect of whom a time is set' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correctly captures the 90-day post-set-time window under former 745.61(3)(a) or 745.63(6)(a) and notes FR cites the unlettered former subsections."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves both the prior set-time decision and the 90-day post-expiry window."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [ordinary filing interval in days, 90, 1]."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in this second sentence."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualPass": "Versions agree substantively; EN cites paragraphs '745.61(3)(a) or 745.63(6)(a)' while FR cites subsections '745.61(3) ou 745.63(6)' describing the set-time decision. Rule explicitly notes this.",
+      "gapCalls": [
+        {
+          "what": "Pre-December 2, 2011 text of 745.61(3)(a) and 745.63(6)(a)",
+          "where": "Historical C-46 versions outside current XML",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.4",
+      "provision": "745.6(2.4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'they may make an application within 90 days...' grants a subsequent filing window, matching 'permission'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'the person' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that missing the (2.1), (2.2) or (2.3) window yields a 90-day window after serving five further years of the sentence, and notes FR's 'commençant le lendemain' start."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all three conditions: missed applicable window, five further years served following that 90-day period, and filing within 90 days thereafter."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [ordinary filing interval in days, 90, 1] and [five-year interval in years, 5, 1]."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.4)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualPass": "Versions agree substantively; FR explicitly specifies 'commençant le lendemain de l’expiration du délai de quatre-vingt-dix jours' (duly noted in statement).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.5",
+      "provision": "745.6(2.5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'may make another application under subsection (1) within 90 days after' matches 'permission'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'A person who makes an application...' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the repeat-application right after applying under (2.1), (2.2) or (2.3), in the 90-day window under (a) or (b), and cross-references (2.6)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires prior filing under (2.1), (2.2) or (2.3) and compliance with applicable branch (a) or (b)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [ordinary filing interval in days, 90, 1]."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.5)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'may make another application under subsection (1) within 90 days after' matches FR 'peut en présenter une nouvelle... dans les quatre-vingt-dix jours suivant'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.5-a",
+      "provision": "745.6(2.5)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Specifies branch (a) trigger for the (2.5) repeat-application window, matching 'applicationGate'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits the (2.5) applicant."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers set times under 745.61(3)(a) or 745.63(6)(a) and notes FR's unlettered subsection references."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures direct (2.5) or incorporated (2.6) entry and the set-time decision requirement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No separate numeric threshold in (2.5)(a); 90 days is carried on parent (2.5), consistent with (2.2)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.5)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms requiring a link here."
+        }
+      },
+      "bilingualPass": "Versions agree substantively; EN cites paragraphs '745.61(3)(a) or 745.63(6)(a)' while FR cites subsections '745.61(3) ou 745.63(6)' describing the set-time decision.",
+      "gapCalls": [
+        {
+          "what": "Cross-referenced paragraph 745.63(6)(a) jury set-time power",
+          "where": "C-46 s. 745.63 outside block scope",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.5-b",
+      "provision": "745.6(2.5)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Specifies branch (b) trigger for the (2.5) repeat-application window, matching 'applicationGate'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Inherits the (2.5) applicant."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers 745.61(4) determinations and 745.63(8) determinations/conclusions, noting FR's 'commençant le lendemain' wording."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures direct (2.5) or incorporated (2.6) entry and the named prior outcome."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [five-year interval in years, 5, 1]; parent (2.5) carries the 90-day interval."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.5)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms requiring a link here."
+        }
+      },
+      "bilingualPass": "Versions agree substantively; FR explicitly specifies 'commençant le lendemain de la date de la décision ou de la conclusion' (duly noted in statement).",
+      "gapCalls": [
+        {
+          "what": "Cross-referenced subsection 745.63(8)",
+          "where": "C-46 s. 745.63 outside block scope",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.6",
+      "provision": "745.6(2.6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'may make a further application in accordance with subsection (2.5)' matches 'permission'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'A person who had made an application...' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all three historic preconditions plus applicability of (2.5)(a) or (b), and flags separate S.C. 2011, c. 2, s. 7 saved routes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Lists all four cumulative requirements matching the statutory text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold stated in (2.6) itself."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed calendar formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.6)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualPass": "Minor divergence noted (non-defect under R. v. Daoust): EN 'finally disposed of on or after that day' is narrower than FR 'sur laquelle il a été statué à cette date ou par la suite' (no 'définitivement'). Rule encodes the narrower EN wording.",
+      "gapCalls": [
+        {
+          "what": "S.C. 2011, c. 2, s. 7 saved historic routes",
+          "where": "Amending Act outside C-46.xml",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.7",
+      "provision": "745.6(2.7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'may be extended by the appropriate Chief Justice, or his or her designate' confers discretionary extension authority, matching 'power'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appropriate Chief Justice or their designate'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the 90-to-180-day cap, the beyond-control test, the printed (2.1)-(2.5) list, and properly reserves any contested (2.6) extension."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes both (2.1)-(2.5) scope and 'circumstances beyond the person's control'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [ordinary filing interval in days, 90, 1] and [outer extension limit in days, 180, 1]."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.7)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3 and CC-2-PERSON."
+        }
+      },
+      "bilingualPass": "Versions agree substantively (note official FR typo 'l’un ou l’autre des demandes visée aux paragraphes (2.1) à (2.5)', which does not alter meaning). EN 'designate' matches FR 'remplaçant'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-2.8",
+      "provision": "745.6(2.8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'shall immediately notify in writing' / FR 'en avise aussitôt par écrit' imposes a mandatory obligation, matching 'duty'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the Commissioner of Correctional Service Canada or the Commissioner's designate'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures immediate written notice of nonfiling, primary group (parent, child, spouse, common-law partner), fallback ('another relative'), next eligible date, and reserves the no-next-date edge case."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both conviction of murder and failure to apply within maximum allowed time."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold in (2.8)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (2.8)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON, CC-2-VICTIM, and CC-2-CLP ('common-law partner'). 'parent'/'child'/'spouse'/'relative' are ordinary terms not defined in C-46 s. 2."
+        }
+      },
+      "bilingualPass": "Minor phrasing nuance: EN 'another relative of the victim' vs FR 'un autre membre de sa famille'. Rule uses the EN phrasing without distorting the fallback family-member duty.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-3",
+      "provision": "745.6(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'For the purposes of this section and sections 745.61 to 745.64, the appropriate Chief Justice is' is a definition chapeau, matching 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Uses 'the Act' per docs/rule-shape.md convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correctly states the scope (ss. 745.6 and 745.61-745.64), lists live paragraphs (a), (b), (d), (e), (f), and records the July 15, 2026 repeal of (c) by S.C. 2026, c. 11, s. 44."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Empty conditions list is appropriate for a chapeau dispatching to regional paragraphs."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in (3) chapeau."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms in the chapeau."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'For the purposes of this section and sections 745.61 to 745.64, the appropriate Chief Justice is' matches FR 'Pour l’application du présent article et des articles 745.61 à 745.64, juge en chef compétent désigne :'. Both mark paragraph (c) repealed by 2026, c. 11, s. 44 effective 2026-07-15.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-3-a",
+      "provision": "745.6(3)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Regional definition entry, matching 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' per convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states Ontario -> Chief Justice of the Ontario Court (using enacted Code name)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Province = Ontario."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'Chief Justice of the Ontario Court' matches FR 'juge en chef de la Cour de l’Ontario'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-3-b",
+      "provision": "745.6(3)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Regional definition entry, matching 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' per convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states Quebec -> Chief Justice of the Superior Court."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Province = Quebec."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'Chief Justice of the Superior Court' matches FR 'juge en chef de la Cour supérieure'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-3-d",
+      "provision": "745.6(3)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Regional definition entry, matching 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' per convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately lists NB, MB, SK, AB -> Chief Justice of the Court of Queen's Bench as printed in the Code, and properly reserves renamed-office questions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Province in {NB, MB, SK, AB}."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'New Brunswick, Manitoba, Saskatchewan and Alberta, the Chief Justice of the Court of Queen’s Bench' matches FR 'Nouveau-Brunswick, du Manitoba, de la Saskatchewan et d’Alberta, le juge en chef de la Cour du Banc de la Reine'.",
+      "gapCalls": [
+        {
+          "what": "Renamed court office title (King's Bench) under provincial/constitutional law outside C-46.xml text",
+          "where": "Law outside consolidated C-46.xml",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-3-e",
+      "provision": "745.6(3)(e)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Regional definition entry, matching 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' per convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately reflects the July 15, 2026 amendment (2026, c. 11, s. 44) listing NS, BC, PEI, and NL -> Chief Justice of the Supreme Court, noting NL's prior placement in repealed (c)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Lists all four provinces and notes the applicable regional version."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined terms."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'Nova Scotia, British Columbia, Prince Edward Island and Newfoundland and Labrador, the Chief Justice of the Supreme Court' matches FR 'Nouvelle-Écosse, de la Colombie-Britannique, de l’Île-du-Prince-Édouard et de Terre-Neuve-et-Labrador, le juge en chef de la Cour suprême' (both inforce=2026-07-15).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.6-3-f",
+      "provision": "745.6(3)(f)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Regional definition entry, matching 'definition'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' per convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately lists Yukon, NWT, and Nunavut -> Chief Justice of the Court of Appeal."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Territory in {Yukon, NWT, Nunavut}."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-COURT-OF-APPEAL, resolving in cc-appeals-supreme-court."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'Yukon, the Northwest Territories and Nunavut, the Chief Justice of the Court of Appeal' matches FR 'au Yukon, dans les Territoires du Nord-Ouest et au Nunavut, le juge en chef de la Cour d’appel'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.61-1",
+      "provision": "745.61(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'shall determine, or shall designate a judge... to determine' imposes a mandatory screening duty, matching 'duty'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'the appropriate Chief Justice' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures screening on receipt, delegation to a superior court of criminal jurisdiction judge, balance-of-probabilities / substantial-likelihood standard, written material in (a)-(c), and flags s. 745.64(2), S.C. 2011, c. 2, s. 7, and Charter/case-law boundaries (Dell, Joseph outside XML packet)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires receipt of a s. 745.6(1) application and governance by the printed screening rule subject to saved/Charter limits."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold in 745.61(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in 745.61(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3 ('appropriate Chief Justice'); 'superior court of criminal jurisdiction' is defined in C-46 s. 2 but absent from declared dependsOn slices (recorded as gapCall)."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'shall determine, or shall designate a judge of the superior court of criminal jurisdiction to determine... on a balance of probabilities, that there is a substantial likelihood that the application will succeed' matches FR 'décide... selon la prépondérance des probabilités, qu’il existe une probabilité marquée que la demande soit accueillie'.",
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'superior court of criminal jurisdiction'",
+          "where": "Not encoded in declared dependsOn slices (pilot-cc, cc-foundations-general, cc-appeals-supreme-court)",
+          "limits": [
+            "defLinks"
+          ]
+        },
+        {
+          "what": "Case law (Dell, 2018 ONCA 674; Joseph, 2026 ONCA 317) and S.C. 2011, c. 2, s. 7 cited in statement",
+          "where": "Authorities outside consolidated C-46.xml packet",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        },
+        {
+          "what": "Territorial designation power under s. 745.64(2)",
+          "where": "C-46 s. 745.64 outside block scope",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.61-1-a",
+      "provision": "745.61(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory screening material element under (1)'s 'shall determine... on the basis of', matching 'duty'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appropriate Chief Justice or the designated screening judge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately directs consideration of the application as written material."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Application received and before the screening Chief Justice or judge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'the application' matches FR 'la demande'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.61-1-b",
+      "provision": "745.61(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory screening material element under (1)'s 'shall determine... on the basis of', matching 'duty'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appropriate Chief Justice or the designated screening judge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately covers any report provided by CSC or other correctional authorities."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Application received and correctional report provided."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'any report provided by the Correctional Service of Canada or other correctional authorities' matches FR 'tout rapport fourni par le Service correctionnel du Canada ou une autre autorité correctionnelle'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.61-1-c",
+      "provision": "745.61(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory screening material element under (1)'s 'shall determine... on the basis of', matching 'duty'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'the appropriate Chief Justice or the designated screening judge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures other written evidence presented by the applicant or Attorney General and explicitly preserves FR's 'tout autre document' nuance."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Application received and material presented by applicant or AG, noting bilingual wording."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3 and CC-2-AG ('Attorney General')."
+        }
+      },
+      "bilingualPass": "Versions diverge slightly (explicitly noted by rule): EN 'any other written evidence' vs FR 'tout autre document'. Common written-material route preserved; disputed classification reserved.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.61-2",
+      "provision": "745.61(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'shall consider the criteria set out in paragraphs 745.63(1)(a) to (e)' is mandatory, matching 'duty'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'the Chief Justice or judge' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures mandatory consideration of s. 745.63(1)(a)-(e) with necessary modifications, and reserves applicable historical/constitutional standards."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Determination of screening standard under governing criteria provision subject to saved law."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'shall consider the criteria set out in paragraphs 745.63(1)(a) to (e), with any modifications that the circumstances require' matches FR 'prend la décision visée au paragraphe (1) en fonction des critères énoncés aux alinéas 745.63(1)a) à e), compte tenu des adaptations nécessaires'.",
+      "gapCalls": [
+        {
+          "what": "Cross-referenced criteria paragraphs 745.63(1)(a)-(e)",
+          "where": "C-46 s. 745.63 outside block scope",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.61-3-a",
+      "provision": "745.61(3)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'may set a time, no earlier than five years...' confers discretionary authority, matching 'power'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'the Chief Justice or judge' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the minimum 5-year wait set after a negative screening decision and flags the earlier 2-year minimum regime (Joseph citation outside packet)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Negative determination under the printed substantial-likelihood screening route."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [five-year interval in years, 5, 1]."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3."
+        }
+      },
+      "bilingualPass": "Versions agree substantively: EN lettered paragraph (a) matches FR unlettered clause 'soit fixer un délai d’au moins cinq ans — suivant la date de la décision — à l’expiration duquel il sera loisible au requérant de présenter une nouvelle demande en vertu du paragraphe 745.6(1)'.",
+      "gapCalls": [
+        {
+          "what": "Historical 2-year minimum regime and Joseph, 2026 ONCA 317",
+          "where": "Historical C-46 / case law outside C-46.xml",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.61-3-b",
+      "provision": "745.61(3)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'may... decide that the applicant may not make another application' confers discretionary authority, matching 'power'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'the Chief Justice or judge' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures power to bar any further s. 745.6(1) application after a negative screening decision."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Negative determination under the printed substantial-likelihood screening route."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3."
+        }
+      },
+      "bilingualPass": "Versions agree substantively: EN lettered paragraph (b) matches FR unlettered clause 'soit décider que celui-ci ne pourra pas présenter une telle demande'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.61-4",
+      "provision": "745.61(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'the applicant may make another application no earlier than five years...' confers a default reapplication permission, matching 'permission'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'the applicant' matches actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the 5-year default after a negative determination with neither a set time nor a bar, and notes the earlier 2-year default and S.C. 2011, c. 2, s. 7(2) 180-day route."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures all three conditions: negative determination, neither (3)(a) nor (3)(b) order made, and at least 5 years elapsed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Carries [five-year interval in years, 5, 1]."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'no earlier than five years after the date of the determination' matches FR 'au plus tôt cinq ans après la date de la décision'.",
+      "gapCalls": [
+        {
+          "what": "S.C. 2011, c. 2, s. 7(2) 180-day route and historical 2-year default",
+          "where": "Amending Act / historical C-46 outside XML",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-745.61-5",
+      "provision": "745.61(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "EN 'the Chief Justice shall designate a judge... to empanel a jury' imposes a mandatory duty, matching 'duty'."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'the Chief Justice' matches actor 'the appropriate Chief Justice'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures mandatory designation of a superior court of criminal jurisdiction judge to empanel a jury after a positive screening finding, flags s. 745.64(2), and clarifies designation does not decide the reduction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Positive screening finding by the Chief Justice or screening judge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric threshold."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-745.6-3 ('appropriate Chief Justice'); 'superior court of criminal jurisdiction' is defined in C-46 s. 2 but absent from declared dependsOn slices (recorded as gapCall)."
+        }
+      },
+      "bilingualPass": "Versions agree: EN 'shall designate a judge of the superior court of criminal jurisdiction to empanel a jury to hear the application' matches FR 'charge un juge de la cour supérieure de juridiction criminelle de constituer un jury pour entendre la demande'.",
+      "gapCalls": [
+        {
+          "what": "C-46 s. 2 definition of 'superior court of criminal jurisdiction'",
+          "where": "Not encoded in declared dependsOn slices (pilot-cc, cc-foundations-general, cc-appeals-supreme-court)",
+          "limits": [
+            "defLinks"
+          ]
+        },
+        {
+          "what": "Territorial designation power under s. 745.64(2)",
+          "where": "C-46 s. 745.64 outside block scope",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ]
+}

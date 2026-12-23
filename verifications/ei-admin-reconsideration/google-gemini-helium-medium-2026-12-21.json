@@ -1,0 +1,680 @@
+{
+  "runHeader": {
+    "block": "ei-admin-reconsideration",
+    "title": "Administration: rescission, reconsideration and appeals",
+    "act": "Employment Insurance Act (E-5.6)",
+    "role": "independent lawyer agent",
+    "layer": "second-reading",
+    "sameFamilyAsDrafter": "unknown (drafter model family is not recorded in docs/rules-blocks.json on main; therefore filed as second-reading)",
+    "modelFamilyAndVersion": "Google Gemini (Gemini Helium, Medium)",
+    "date": "2026-12-21",
+    "sourceVersion": "Employment Insurance Act (E-5.6), Justice Canada bilingual XML snapshot 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); lims:pit-date 2026-06-18; lims:current-date 2026-06-21; English (SHA-256 21335cfa7e2ffbbced2e84a092d59b59dd4b78bd80c0a8c831caaf81091f15e0) and French (SHA-256 3e725dea0a2f5a36a2cf49c593fe63372c12089ff9884fa13009ddd64ee0e3f6)",
+    "statementHash": "stmt-4718e36e",
+    "packetPath": "results/ei-admin-reconsideration-rules.json; src-data/laws-lois-xml/eng/acts/E-5.6.xml; src-data/laws-lois-xml/fra/lois/E-5.6.xml",
+    "applicableInterval": "[2018-08-12, open) at consolidated root level (lims:inforce-start-date 2018-08-12; s. 112/112.1 ReadAsText COVID-19 adaptations at 2020-07-22/2020-08-10 excluded as block sections); ss. 116-123 and s. 125(15) repealed (2012, c. 19, ss. 247-248)",
+    "mechanicalLayers": {
+      "checker": "python3 tools/rules_ei-admin-reconsideration.py --check: E-5.6 ei-admin-reconsideration: 32 rules (3 definitions), 9 override edges (4 resolved inside the block, 5 marked unencoded), 0 defLinks, 3 combination theorems; all quote, override-words and section checks pass",
+      "lean": "lake env lean CaLaw/Rules/EiAdminReconsideration.lean exited 0",
+      "sorryNativeDecide": "grep for sorry and native_decide in CaLaw/ and Rules/ returned 0 matches",
+      "golden": "python3 tools/check_golden.py --committed-only: GOLDEN CHECK PASSED (committed-only)",
+      "counts": "python3 tools/check_counts.py: COUNTS CHECK PASSED",
+      "accounting": "python3 tools/accounting.py --rules results/ei-admin-reconsideration-rules.json --xml src-data/laws-lois-xml/eng/acts/E-5.6.xml: 32 rules, 1 unaccounted items (documented false positive: EIA-125-1-AUTH [overrides/T1] trigger 'deemed' carried on sibling rule EIA-125-1-DEEM)",
+      "comparators": "python3 tools/comparators.py: 0 formula rules, 0 unaccounted items (not-applicable)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "EIA-111",
+      "provision": "111",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary statutory authority ('may rescind or amend') matches rule kind power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Commission' / 'La Commission'." },
+        "statement": { "verdict": "ok", "reason": "Accurately covers rescinding or amending a decision on 'any particular claim for benefits' on new facts, lack of knowledge, or mistake as to a material fact." },
+        "conditions": { "verdict": "ok", "reason": "Captures the three disjunctive grounds from 'if new facts are presented or if it is satisfied that the decision was given without knowledge of, or was based on a mistake as to, some material fact'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts or deadlines appear in s. 111." },
+        "formula": { "verdict": "ok", "reason": "No mathematical formula appears in s. 111." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases appear in s. 111." },
+        "defLinks": { "verdict": "missing", "reason": "Section 111 uses defined terms 'Commission' and 'benefits' from s. 2(1), but defLinks is empty (no EIA-2-* definitions are encoded in ei-regular-benefits or this slice)." }
+      },
+      "bilingualPass": "Versions agree (FR 'avant que soit connu un fait essentiel' aligns with EN 'without knowledge of ... some material fact').",
+      "gapCalls": [{ "what": "s. 2(1) definitions for Commission and benefits", "where": "E-5.6 s. 2(1) (missing from ei-regular-benefits dependency)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-112-1",
+      "provision": "112(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive request right ('may make a request') matches permission." },
+        "actor": { "verdict": "ok", "reason": "Covers 'A claimant or other person who is the subject of a decision of the Commission, or the employer of the claimant'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures 'in the prescribed form and manner', the 30-day window, and further time the Commission may allow." },
+        "conditions": { "verdict": "ok", "reason": "Prose conditions accurately reflect 'in the prescribed form and manner' and the ordinary/extended deadlines. Note: typed eiReviewCond requestEligible in CaLaw/Rules.lean enforces communicationDay < requestDay, which rejects a same-day request." },
+        "amounts": { "verdict": "ok", "reason": "Captures ['ordinary request deadline, days', 30, 1] matching '30 days after the day on which a decision is communicated to them'." },
+        "formula": { "verdict": "ok", "reason": "No formula appears in s. 112(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 112(1); the write-off bar lives on s. 112.1 and points to 112(1)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined terms 'claimant', 'Commission', 'employer', and 'prescribed', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree (FR 'Quiconque fait l’objet d’une décision de la Commission, de même que tout employeur d’un prestataire' covers the same class as EN).",
+      "gapCalls": [
+        { "what": "s. 2(1) definitions for claimant, Commission, employer, and prescribed", "where": "E-5.6 s. 2(1)", "limits": "defLinks" },
+        { "what": "Prescribed form and manner details", "where": "Employment Insurance Regulations", "limits": "conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": ["Boundary note on typed EiReviewCond.requestEligible: CaLaw/Rules.lean line 11279 enforces communicationDay < requestDay, excluding a request made on the day of communication itself (requestDay = 100 for communicationDay = 100)."],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-112-2",
+      "provision": "112(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory obligation ('must reconsider' / 'est tenue d’examiner de nouveau') matches duty." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Commission'." },
+        "statement": { "verdict": "ok", "reason": "Matches 'The Commission must reconsider its decision if a request is made under subsection (1)'." },
+        "conditions": { "verdict": "ok", "reason": "Accurately states 'A request is made under s. 112(1)'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 112(2)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 112(2)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 112(2)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-112-3",
+      "provision": "112(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Regulation-making authority ('may make regulations') matches power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Governor in Council'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures 'setting out the circumstances in which the Commission may allow a longer period to make a request under subsection (1)'." },
+        "conditions": { "verdict": "ok", "reason": "Empty conditions list is appropriate for an unconditional regulation-making power." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 112(3)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 112(3)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 112(3)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-112.1-WRITE-OFF",
+      "provision": "112.1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Bars the application of s. 112 review ('is not subject to review under section 112'); applicationGate fits." },
+        "actor": { "verdict": "ok", "reason": "Structural gate; actor 'the Act' is standard." },
+        "statement": { "verdict": "ok", "reason": "Captures write-off of 'any penalty owing, amount payable or interest accrued on any penalty owing or amount payable'." },
+        "conditions": { "verdict": "ok", "reason": "Reflects Commission decision under the Employment Insurance Regulations respecting a write-off within s. 112.1." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 112.1." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 112.1." },
+        "overrides": { "verdict": "ok", "reason": "Both exception edges correctly sit on 112.1 and target encoded 112(1) and 112(2) with verbatim words 'is not subject to review under section 112'." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree ('défalcation de pénalités à payer, de sommes dues ou d’intérêts courus sur ces pénalités ou sommes').",
+      "gapCalls": [
+        { "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" },
+        { "what": "Write-off criteria under Employment Insurance Regulations", "where": "SOR/96-332", "limits": "conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-113",
+      "provision": "113",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Appeal right ('may appeal the decision') matches permission." },
+        "actor": { "verdict": "ok", "reason": "Matches 'A party who is dissatisfied' / 'Quiconque se croit lésé'." },
+        "statement": { "verdict": "ok", "reason": "Captures s. 112 decisions including 'a decision in relation to further time to make a request', and DESDA s. 43.01." },
+        "conditions": { "verdict": "ok", "reason": "Captures dissatisfaction with a Commission decision under s. 112." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 113." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 113." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 113." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        { "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" },
+        { "what": "DESDA s. 43.01 appeal tribunal establishment and procedure", "where": "Department of Employment and Social Development Act", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-114-1-PAY",
+      "provision": "114(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Operative trigger making benefits payable upon allowance ('If a claim for benefits is allowed ... benefits are payable') fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Act' is appropriate for a payability rule." },
+        "statement": { "verdict": "ok", "reason": "Covers both the SST General Division (DESDA s. 44) and EI Board of Appeal (DESDA s. 43.01) while an appeal is pending." },
+        "conditions": { "verdict": "ok", "reason": "Reflects allowance by General Division or Board of Appeal and notes subsection (2) exceptions." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 114(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 114(1)." },
+        "overrides": { "verdict": "ok", "reason": "Exceptions sit on s. 114(2)(a) and (b) pointing back to 114(1)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'benefits', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree (FR 'doivent être payées' and EN 'are payable' carry the same mandatory payability rule pending appeal).",
+      "gapCalls": [{ "what": "s. 2(1) definition for benefits", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-114-1-PROTECT",
+      "provision": "114(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Preserves benefits paid from recovery ('treated as having been duly paid and are not recoverable from the claimant') — classic saving rule." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Act' fits." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures non-recoverability 'even if the final determination of the question is adverse to the claimant'." },
+        "conditions": { "verdict": "ok", "reason": "Captures payment under s. 114 after the decision and notes s. 114(2) exceptions." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 114(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 114(1)." },
+        "overrides": { "verdict": "ok", "reason": "No separate override clause on this saving limb." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined terms 'benefits' and 'claimant', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree ('est considérée comme acquise et ne peut être recouvrée du prestataire').",
+      "gapCalls": [{ "what": "s. 2(1) definitions for benefits and claimant", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-114-2A",
+      "provision": "114(2)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Disapplies s. 114(1) ('Subsection (1) does not apply'); fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Act' fits." },
+        "statement": { "verdict": "ok", "reason": "Captures Appeal Division destination, 21-day window, and s. 36 disentitlement ground." },
+        "conditions": { "verdict": "ok", "reason": "Lists all three conjunctive elements." },
+        "amounts": { "verdict": "ok", "reason": "Records ['appeal interval, days', 21, 1] matching 'within 21 days'." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 114(2)(a)." },
+        "overrides": { "verdict": "ok", "reason": "Carries exception edge targeting encoded '114(1)' with verbatim words 'Subsection (1) does not apply'." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'claimant', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree (FR semicolon confirms EN 'and' between (a) and (b) is disjunctive).",
+      "gapCalls": [
+        { "what": "s. 2(1) definition for claimant", "where": "E-5.6 s. 2(1)", "limits": "defLinks" },
+        { "what": "s. 36 labour-dispute disentitlement rules", "where": "E-5.6 s. 36 (outside this block)", "limits": "conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-114-2B",
+      "provision": "114(2)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Disapplies s. 114(1) in regulation-prescribed cases; fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Act' fits." },
+        "statement": { "verdict": "ok", "reason": "Matches 'in any other case that the Commission may, with the approval of the Governor in Council, prescribe by regulation'." },
+        "conditions": { "verdict": "ok", "reason": "Reflects Commission prescription with Governor in Council approval." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 114(2)(b)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 114(2)(b)." },
+        "overrides": { "verdict": "ok", "reason": "Carries exception edge targeting encoded '114(1)' with verbatim words 'Subsection (1) does not apply'." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        { "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" },
+        { "what": "Prescribed exception cases", "where": "Employment Insurance Regulations", "limits": "conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-115",
+      "provision": "115",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Regulation-making authority ('may ... make regulations') matches power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Commission'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures Governor in Council approval and s. 112 reconsideration procedure." },
+        "conditions": { "verdict": "ok", "reason": "Reflects 'with the approval of the Governor in Council'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 115." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 115." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 115." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        { "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" },
+        { "what": "Reconsideration procedure regulations", "where": "Employment Insurance Regulations", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-124-1",
+      "provision": "124(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary direction authority ('may direct') matches power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Governor in Council'." },
+        "statement": { "verdict": "ok", "reason": "Matches 'investigate and report on all matters that the Governor in Council deems advisable or necessary'." },
+        "conditions": { "verdict": "ok", "reason": "Empty conditions list fits an unconditional discretionary power." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 124(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 124(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 124(1)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree (FR 'estime utile' vs EN 'deems advisable or necessary').",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-124-2",
+      "provision": "124(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Confers Inquiries Act Part I commissioner powers; matches power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Commission'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures 'all the powers of a commissioner under Part I of the Inquiries Act'." },
+        "conditions": { "verdict": "ok", "reason": "Reflects 'for the purpose of conducting an investigation under this Act'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 124(2)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 124(2)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 124(2)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        { "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" },
+        { "what": "Part I commissioner powers", "where": "Inquiries Act", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-124-3",
+      "provision": "124(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory obligation ('shall give' / 'shall receive') matches duty." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Commission'." },
+        "statement": { "verdict": "ok", "reason": "Covers both public notice and receiving representations from interested persons or associations." },
+        "conditions": { "verdict": "ok", "reason": "Captures intention to investigate an authorized matter." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 124(3)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 124(3)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 124(3)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-124-4",
+      "provision": "124(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory tabling obligation ('shall lay every report ... before Parliament') matches duty." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Minister'." },
+        "statement": { "verdict": "ok", "reason": "Covers both sitting (30 days) and non-sitting (first 30 sitting days of either House) branches." },
+        "conditions": { "verdict": "ok", "reason": "Reflects submission of a report under s. 124 and whether Parliament is sitting." },
+        "amounts": { "verdict": "ok", "reason": "Records both 30-day tabling deadlines accurately." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 124(4)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 124(4)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Minister', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definition for Minister", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-1-AUTH",
+      "provision": "125(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive authorization ('may be laid or made') matches permission." },
+        "actor": { "verdict": "ok", "reason": "Covers 'a member of the Royal Canadian Mounted Police or by a person acting for the Commission'." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves the 'other than Part IV' exclusion." },
+        "conditions": { "verdict": "ok", "reason": "Reflects 'under this Act, other than Part IV'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(1)." },
+        "overrides": { "verdict": "ok", "reason": "Deeming and exception edges for the shared s. 125(1) text are properly carried on sibling rule EIA-125-1-DEEM (documented accounting false positive)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-1-DEEM",
+      "provision": "125(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deeming rules are encoded as definition under docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Act' is standard for definition/deeming rules." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both the deeming and the restriction on challenging authority." },
+        "conditions": { "verdict": "ok", "reason": "Reflects 'if an information or complaint appears to have been laid or made under this Act, other than Part IV'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(1)." },
+        "overrides": { "verdict": "ok", "reason": "Carries both the deeming edge and the exception edge ('except by the Commission or by a person acting for it or for Her Majesty') with verbatim words." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-2",
+      "provision": "125(2)",
+      "fields": {
+        "kind": { "verdict": "contestable", "reason": "Section 125(2) combines a permissive rule ('may be for one or more offences') with a saving rule ('no information, complaint, warrant, conviction or other proceeding ... is objectionable or insufficient because it relates to two or more offences'); labeling the single combined rule purely saving omits the permission limb (Pattern 43)." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Act' fits." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both the multi-offence charging permission and the anti-duplicity saving, including 'other than Part IV'." },
+        "conditions": { "verdict": "ok", "reason": "Reflects non-Part-IV offence prosecution." },
+        "amounts": { "verdict": "ok", "reason": "No threshold amounts requiring separate entries ('one or more' / 'two or more' are ordinary counts)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(2)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(2)." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2(1) defined terms appear in s. 125(2)." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [{ "question": "Should s. 125(2) remain a single saving rule or be split into permission + saving?", "readingA": "Single saving rule prioritizing the operative non-objectionability bar ('no information ... is objectionable or insufficient').", "readingB": "Split into a permission rule ('may be for one or more offences') and a saving rule (Pattern 43).", "whatTurnsOnIt": "Rule-kind classification fidelity and downstream querying by norm type." }],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-3",
+      "provision": "125(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Jurisdictional grant ('may be heard, tried or determined') matches power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'any provincial court judge, as defined in section 2 of the Criminal Code'." },
+        "statement": { "verdict": "ok", "reason": "Captures all five nexus grounds (resident, carrying on business, found, apprehended, in custody) and extra-territorial origin." },
+        "conditions": { "verdict": "ok", "reason": "Reflects non-Part-IV offence and listed connections to territorial jurisdiction." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(3)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(3)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(3)." },
+        "defLinks": { "verdict": "ok", "reason": "No E-5.6 s. 2(1) defined terms appear in s. 125(3) ('provincial court judge' is cross-referenced externally to Criminal Code s. 2)." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "Definition of provincial court judge", "where": "Criminal Code (C-46) s. 2", "limits": "actor" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-4",
+      "provision": "125(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Limitation period gating commencement of prosecution ('within five years') fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Act' fits." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures 'other than Part IV' and 'within five years after the Commission became aware of its subject-matter'." },
+        "conditions": { "verdict": "ok", "reason": "Reflects non-Part-IV offence and 5-year window from awareness." },
+        "amounts": { "verdict": "ok", "reason": "Records ['prosecution limitation, years', 5, 1] matching 'five years'." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(4)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(4)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree (FR 'se prescrivent par cinq ans' expresses the same 5-year limitation period as EN 'within five years').",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-5",
+      "provision": "125(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Admissibility and conclusive-proof rule fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the court' fits an evidentiary rule." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures admissibility, conclusive proof of awareness date, and dispensing with proof of signature, official character, or other proof." },
+        "conditions": { "verdict": "ok", "reason": "Reflects apparent issuance by Commission and certification of awareness date." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(5)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(5)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(5)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Minor divergence noted: EN ends with 'and without any other proof', which is absent from FR ('sans qu’il soit nécessaire de prouver l’authenticité de la signature qui y est apposée ou la qualité officielle du signataire').",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-6",
+      "provision": "125(6)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Evidentiary admissibility rule fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the court' fits." },
+        "statement": { "verdict": "ok", "reason": "Covers paragraphs (a)-(c) for proof of personal service and request, notice, or demand." },
+        "conditions": { "verdict": "ok", "reason": "Reflects statutory/regulatory personal service provision and paragraphs (a) to (c)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(6)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(6)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(6)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined terms 'affidavit' and 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definitions for affidavit and Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-7",
+      "provision": "125(7)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Evidentiary proof-of-noncompliance rule fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the court' fits." },
+        "statement": { "verdict": "ok", "reason": "Captures charge of records, careful examination and search, and missing required return/statement/answer/certificate." },
+        "conditions": { "verdict": "ok", "reason": "Reflects non-Part-IV/regulatory filing requirement and both paragraphs (a) and (b)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(7)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(7)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(7)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined terms 'affidavit' and 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definitions for affidavit and Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-8",
+      "provision": "125(8)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Evidentiary proof-of-filing-date rule fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the court' fits." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures 'filed or made on that day and not before'." },
+        "conditions": { "verdict": "ok", "reason": "Reflects non-Part-IV/regulatory requirement and both paragraphs (a) and (b)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(8)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(8)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(8)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined terms 'affidavit' and 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definitions for affidavit and Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-9",
+      "provision": "125(9)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Evidentiary admissibility and probative-force rule fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the court' fits." },
+        "statement": { "verdict": "ok", "reason": "Covers employer, Commission, or representative documents and probative force equivalent to an original proved ordinarily." },
+        "conditions": { "verdict": "ok", "reason": "Reflects paragraphs (a) and (b)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(9)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(9)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(9)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined terms 'affidavit', 'Commission', and 'employer', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree (note FR 'copie' vs EN 'true copy').",
+      "gapCalls": [{ "what": "s. 2(1) definitions for affidavit, Commission, and employer", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-10",
+      "provision": "125(10)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Dispenses with formal proof of signatures and authority ('it is not necessary to prove'); fits saving." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the court' fits." },
+        "statement": { "verdict": "ok", "reason": "Covers all three items (a)-(c): affiant signature, authority, and jurat officer signature/official character." },
+        "conditions": { "verdict": "ok", "reason": "Reflects affidavit offered under s. 125 appearing to be from a person acting for the Commission." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(10)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(10)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(10)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined terms 'affidavit' and 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definitions for affidavit and Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-11",
+      "provision": "125(11)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory judicial notice ('Judicial notice shall be taken') matches duty." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the court' fits." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures non-Part-IV orders without special pleading or proof." },
+        "conditions": { "verdict": "ok", "reason": "Reflects order made under the Act outside Part IV." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(11)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(11)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(11)." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2(1) defined terms appear in s. 125(11)." }
+      },
+      "bilingualPass": "Versions agree ('décrets ou arrêtés').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-12",
+      "provision": "125(12)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deeming rule encoded as definition per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Act' fits." },
+        "statement": { "verdict": "ok", "reason": "Captures the deeming and the authorized-person challenge exception." },
+        "conditions": { "verdict": "ok", "reason": "Reflects statutory class and absence of challenge." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(12)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(12)." },
+        "overrides": { "verdict": "missing", "reason": "Carries the deeming edge but omits an exception edge for 'unless it has been called into question by the Commission or by a person acting for it or for Her Majesty' (inconsistent with sibling EIA-125-1-DEEM, which encodes its parallel exception edge)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-13",
+      "provision": "125(13)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deeming rule encoded as definition per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the Act' fits." },
+        "statement": { "verdict": "ok", "reason": "Captures deeming of form authorization outside Part IV and challenge restriction." },
+        "conditions": { "verdict": "ok", "reason": "Reflects apparent Commission authorization and no authorized challenge." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(13)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(13)." },
+        "overrides": { "verdict": "missing", "reason": "Carries the deeming edge but omits an exception edge for 'unless called into question by the Commission or a person acting for it or for Her Majesty' (inconsistent with sibling EIA-125-1-DEEM)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined term 'Commission', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [{ "what": "s. 2(1) definition for Commission", "where": "E-5.6 s. 2(1)", "limits": "defLinks" }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-14",
+      "provision": "125(14)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Rebuttable-proof rule fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the court' fits." },
+        "statement": { "verdict": "ok", "reason": "Accurately encodes the coherent EN/shared non-Part-IV reading ('required by or under this Act, other than Part IV, or the regulations')." },
+        "conditions": { "verdict": "ok", "reason": "Reflects non-Part-IV prosecution, required document, apparent act by/for accused, and no contrary evidence." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(14)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(14)." },
+        "overrides": { "verdict": "ok", "reason": "Carries exception edge targeting 'contrary evidence' with verbatim words 'in the absence of evidence to the contrary'." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2(1) defined terms appear in s. 125(14)." }
+      },
+      "bilingualPass": "Divergence noted: FR 'requis en vertu de cette partie ou d’un règlement' literally points back to 'la partie IV' just excluded at the start of the sentence, whereas EN says 'required by or under this Act, other than Part IV, or the regulations'. Under R. v. Daoust, context supports the coherent EN non-Part-IV reading.",
+      "gapCalls": [],
+      "escalations": [{ "question": "Bilingual drafting defect in s. 125(14): FR 'en vertu de cette partie' vs EN 'under this Act, other than Part IV'", "readingA": "Follow EN ('under this Act, other than Part IV') consistent with the opening exclusion of Part IV offences.", "readingB": "Literal FR referent ('cette partie' = Part IV), which would contradict the opening clause.", "whatTurnsOnIt": "Scope of documents admissible as rebuttable proof in non-Part-IV prosecutions." }],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-16",
+      "provision": "125(16)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Evidentiary affidavit rule fits applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Actor 'the court' fits." },
+        "statement": { "verdict": "ok", "reason": "Properly records BOTH the EN categories ('fines, penalties, interest and repayment of overpayments of benefits') and the FR wording ('au titre des cotisations') and marks the divergence unresolved (avoids Pattern 25)." },
+        "conditions": { "verdict": "ok", "reason": "Reflects prosecution for an offence under this Act and affidavit meeting paragraphs (a) and (b)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(16)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(16)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(16)." },
+        "defLinks": { "verdict": "missing", "reason": "Uses s. 2(1) defined terms 'affidavit', 'Commission', 'benefits', and 'overpayment of benefits', but defLinks is empty." }
+      },
+      "bilingualPass": "Versions diverge irreconcilably: EN lists 'fines, penalties, interest and repayment of overpayments of benefits'; FR specifies 'au titre des cotisations' (contributions) and omits the EN categories. No shared meaning reconciles them.",
+      "gapCalls": [
+        { "what": "s. 2(1) definitions for affidavit, Commission, benefits, and overpayment of benefits", "where": "E-5.6 s. 2(1)", "limits": "defLinks" },
+        { "what": "Judicial or legislative resolution of EN/FR remittance-category divergence in s. 125(16)", "where": "E-5.6 s. 125(16) / amending Act / case law", "limits": "statement" }
+      ],
+      "escalations": [{ "question": "Irreconcilable bilingual divergence in s. 125(16)", "readingA": "EN: 'on account of fines, penalties, interest and repayment of overpayments of benefits'.", "readingB": "FR: 'au titre des cotisations' (for contributions).", "whatTurnsOnIt": "Which categories of non-remittance may be proved by Commission-representative affidavit in a prosecution." }],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "EIA-125-17",
+      "provision": "125(17)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Imposes party-to-offence criminal guilt and conviction punishment ('is a party to and guilty of the offence and is liable on conviction to the punishment provided for the offence'); penalty fits." },
+        "actor": { "verdict": "ok", "reason": "Matches 'any officer, director or agent of the corporation' (relevant to corporate/business compliance)." },
+        "statement": { "verdict": "ok", "reason": "Captures all five EN forms of participation, party liability, punishment, and independence from corporate prosecution/conviction." },
+        "conditions": { "verdict": "ok", "reason": "Reflects non-Part-IV corporate offence and any listed participation form." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 125(17)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 125(17)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 125(17)." },
+        "defLinks": { "verdict": "ok", "reason": "No E-5.6 s. 2(1) defined terms appear in s. 125(17)." }
+      },
+      "bilingualPass": "Minor divergence noted: EN lists five verbs ('directed, authorized, assented to, acquiesced in or participated in') while FR lists four ('ordonnée ou autorisée, ou qui y ont consenti ou participé', omitting a separate term for 'acquiesced in').",
+      "gapCalls": [{ "what": "Substantive punishment prescribed for each underlying offence", "where": "E-5.6 offence provisions outside Part VI", "limits": "statement" }],
+      "escalations": [],
+      "guidanceNotes": ["Corporate compliance note: s. 125(17) parallels officer/director/agent liability rules in ITA s. 242, ETA s. 330, and CBCA/provincial Securities Acts."],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ],
+  "aggregate": {
+    "rulesJudged": 32,
+    "fieldsJudged": 256,
+    "counts": {
+      "ok": 226,
+      "wrong": 0,
+      "missing": 29,
+      "contestable": 1
+    },
+    "defectsByFieldAndClass": {
+      "defLinks": { "missing": 27 },
+      "overrides": { "missing": 2 },
+      "kind": { "contestable": 1 }
+    },
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ]
+  }
+}

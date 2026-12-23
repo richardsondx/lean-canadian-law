@@ -1,0 +1,38 @@
+{
+  "interpretation_bundle_id": "interp-bia-property-exemptions-bia-97-1-gate-v1",
+  "provision": "B-3 97(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:97",
+      "language": "en",
+      "text": "Protected transactions97(1)No payment, contract, dealing or transaction to, by or with a bankrupt made between the date of the initial bankruptcy event and the date of the bankruptcy is valid, except the following, which are valid if made in good faith, subject to the provisions of this Act with respect to the effect of bankruptcy on an execution, attachment or other process against property, and subject to the provisions of this Act respecting preferences and transfers at undervalue:(a)a payment by the bankrupt to any of the bankrupt’s creditors;(b)a payment or delivery to the bankrupt;(c)a transfer by the bankrupt for adequate valuable consideration; and(d)a contract, dealing or transaction, including any giving of security, by or with the bankrupt for adequate valuable consideration.Definition of adequate valuable consideration(2)The expression adequate valuable consideration in paragraph (1)(c) means a consideration of fair and reasonable money value with relation to that of the property assigned or transferred, and in paragraph (1)(d) means a consideration of fair and reasonable money value with relation to the known or reasonably to be anticipated benefits of the contract, dealing or transaction.Law of set-off or compensation(3)The law of set-off or compensation applies to all claims made against the estate of the bankrupt and also to all actions instituted by the trustee for the recovery of debts due to the bankrupt in the same manner and to the same extent as if the bankrupt were plaintiff or defendant, as the case may be, except in so far as any claim for set-off or compensation is affected by the provisions of this Act respecting frauds or fraudulent preferences.R.S., 1985, c. B-3, s. 97; 1992, c. 27, s. 41; 1997, c. 12, s. 80; 2004, c. 25, s. 58; 2005, c. 47, s. 74",
+      "sha256": "b8c3a000828615bddb8ef4fba35282c609f21d185b93f02fa27b5b391241bda8"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:97",
+      "language": "fr",
+      "text": "Transactions protégées97(1)Les paiements, remises, transports ou transferts, contrats, marchés et transactions auxquels le failli est partie et qui sont effectués entre l’ouverture de la faillite et la date de la faillite ne sont pas valides; sous réserve, d’une part, des autres dispositions de la présente loi quant à l’effet d’une faillite sur une procédure d’exécution, une saisie ou autre procédure contre des biens et, d’autre part, des dispositions de la présente loi relatives aux préférences et aux opérations sous-évaluées, les opérations ci-après sont toutefois valides si elles sont effectuées de bonne foi :a)les paiements du failli à l’un de ses créanciers;b)les paiements ou remises au failli;c)les transferts par le failli pour contrepartie valable et suffisante;d)les contrats, marchés ou transactions — garanties comprises — du failli, ou avec le failli, pour contrepartie valable et suffisante.Définition de contrepartie valable et suffisante(2)L’expression contrepartie valable et suffisante à l’alinéa (1)c) signifie une contre-prestation ayant une valeur en argent juste et raisonnable par rapport à celle des biens transmis ou cédés, et, à l’alinéa (1)d), signifie une contre-prestation ayant une valeur en argent juste et raisonnable par rapport aux bénéfices connus ou raisonnablement présumés du contrat, du marché ou de la transaction.Compensation(3)Les règles de la compensation s’appliquent à toutes les réclamations produites contre l’actif du failli, et aussi à toutes les actions intentées par le syndic pour le recouvrement des créances dues au failli, de la même manière et dans la même mesure que si le failli était demandeur ou défendeur, selon le cas, sauf en tant que toute réclamation pour compensation est atteinte par les dispositions de la présente loi concernant les fraudes ou préférences frauduleuses.L.R. (1985), ch. B-3, art. 97; 1992, ch. 27, art. 41; 1997, ch. 12, art. 80; 2004, ch. 25, art. 58; 2005, ch. 47, art. 74",
+      "sha256": "a06d66cc26a0111ea673e87e44417c9a92b45dc845945df28d4a0e8115c27a35"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Between the date of the initial bankruptcy event and the date of the bankruptcy",
+    "p2 = Valid only if within (a) to (d) and made in good faith",
+    "clear1 excludes defeat by 70(1)",
+    "clear2 excludes defeat by 95(1)(a)",
+    "clear3 excludes defeat by 95(1)(b)",
+    "clear4 excludes defeat by 96(1)"
+  ],
+  "readings": {
+    "encoded_statement": "No payment, contract, dealing or transaction to, by or with a bankrupt between the date of the initial bankruptcy event and the date of the bankruptcy is valid, except (a) a payment by the bankrupt to a creditor, (b) a payment or delivery to the bankrupt, (c) a transfer by the bankrupt for adequate valuable consideration, and (d) a contract, dealing or transaction (including giving security) by or with the bankrupt for adequate valuable consideration, which are valid if made in good faith, subject to the Act's rules on executions and other process and on preferences and transfers at undervalue. The date of the initial bankruptcy event (s. 2) is not encoded.",
+    "formal_gate": "actor & p1 & p2 & clear1 & clear2 & clear3 & clear4 & candidate",
+    "scope": "bia-property-exemptions 97(1) (BIA-97-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & clear2 & clear3 & clear4 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

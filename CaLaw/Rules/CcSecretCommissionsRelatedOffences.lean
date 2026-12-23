@@ -21,6 +21,7 @@ def rule_CC_424_PROTECTED : Rule :=
     amounts := [],
     overrides := [],
     quote := "Every person who threatens to commit an offence under section 235, 236, 266, 267, 268, 269, 269.1, 271, 272, 273, 279 or 279.1 against an internationally protected person or who threatens to commit an offence under section 431 is guilty of",
+    commissionCond := some .protectedThreat,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_424_431 : Rule :=
@@ -34,6 +35,7 @@ def rule_CC_424_431 : Rule :=
     amounts := [],
     overrides := [],
     quote := "Every person who threatens to commit an offence under section 235, 236, 266, 267, 268, 269, 269.1, 271, 272, 273, 279 or 279.1 against an internationally protected person or who threatens to commit an offence under section 431 is guilty of",
+    commissionCond := some .threat431,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_424_A : Rule :=
@@ -47,6 +49,7 @@ def rule_CC_424_A : Rule :=
     amounts := [("maximum imprisonment on indictment, years", Amount.ofInt 5)],
     overrides := [],
     quote := "an indictable offence and liable to imprisonment for a term of not more than five years; or",
+    commissionCond := some .offence424,
     defLinks := [] }
 
 def rule_CC_424_B : Rule :=
@@ -60,6 +63,7 @@ def rule_CC_424_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "an offence punishable on summary conviction.",
+    commissionCond := some .offence424,
     defLinks := [] }
 
 def rule_CC_424p1_UN : Rule :=
@@ -73,6 +77,7 @@ def rule_CC_424p1_UN : Rule :=
     amounts := [],
     overrides := [],
     quote := "Every person who, with intent to compel any person, group of persons, state or any international or intergovernmental organization to do or refrain from doing any act, threatens to commit an offence under section 235, 236, 266, 267, 268, 269, 269.1, 271, 272, 273, 279 or 279.1 against a member of United Nations personnel or associated personnel or threatens to commit an offence under section 431.1 is guilty of",
+    commissionCond := some .unThreat,
     defLinks := ["CC-2-PERSON", "CC-2-ORGANIZATION"] }
 
 def rule_CC_424p1_431p1 : Rule :=
@@ -86,6 +91,7 @@ def rule_CC_424p1_431p1 : Rule :=
     amounts := [],
     overrides := [],
     quote := "Every person who, with intent to compel any person, group of persons, state or any international or intergovernmental organization to do or refrain from doing any act, threatens to commit an offence under section 235, 236, 266, 267, 268, 269, 269.1, 271, 272, 273, 279 or 279.1 against a member of United Nations personnel or associated personnel or threatens to commit an offence under section 431.1 is guilty of",
+    commissionCond := some .threat4311,
     defLinks := ["CC-2-PERSON", "CC-2-ORGANIZATION"] }
 
 def rule_CC_424p1_A : Rule :=
@@ -99,6 +105,7 @@ def rule_CC_424p1_A : Rule :=
     amounts := [("maximum imprisonment on indictment, years", Amount.ofInt 10)],
     overrides := [],
     quote := "an indictable offence and liable to imprisonment for a term of not more than 10 years; or",
+    commissionCond := some .offence4241,
     defLinks := [] }
 
 def rule_CC_424p1_B : Rule :=
@@ -112,6 +119,7 @@ def rule_CC_424p1_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "an offence punishable on summary conviction.",
+    commissionCond := some .offence4241,
     defLinks := [] }
 
 def rule_CC_425_A : Rule :=
@@ -125,6 +133,7 @@ def rule_CC_425_A : Rule :=
     amounts := [],
     overrides := [],
     quote := "refuses to employ or dismisses from his employment any person for the reason only that the person is a member of a lawful trade union or of a lawful association or combination of workmen or employees formed for the purpose of advancing, in a lawful manner, their interests and organized for their protection in the regulation of wages and conditions of work,",
+    commissionCond := some .unionMembership,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_425_B : Rule :=
@@ -138,6 +147,7 @@ def rule_CC_425_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "seeks by intimidation, threat of loss of position or employment, or by causing actual loss of position or employment, or by threatening or imposing any pecuniary penalty, to compel workmen or employees to abstain from belonging to any trade union, association or combination to which they have a lawful right to belong, or",
+    commissionCond := some .unionCoercion,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_425_C : Rule :=
@@ -151,6 +161,7 @@ def rule_CC_425_C : Rule :=
     amounts := [],
     overrides := [],
     quote := "conspires, combines, agrees or arranges with any other employer or his agent to do anything mentioned in paragraph (a) or (b),",
+    commissionCond := some .unionAgreement,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_425_PENALTY : Rule :=
@@ -164,6 +175,7 @@ def rule_CC_425_PENALTY : Rule :=
     amounts := [],
     overrides := [],
     quote := "is guilty of an offence punishable on summary conviction.",
+    commissionCond := some .offence425,
     defLinks := [] }
 
 def rule_CC_425p1_1_A : Rule :=
@@ -177,6 +189,7 @@ def rule_CC_425p1_1_A : Rule :=
     amounts := [],
     overrides := [],
     quote := "with the intent to compel the employee to abstain from providing information to a person whose duties include the enforcement of federal or provincial law, respecting an offence that the employee believes has been or is being committed contrary to this or any other federal or provincial Act or regulation by the employer or an officer or employee of the employer or, if the employer is a corporation, by one or more of its directors; or",
+    commissionCond := some .withholding,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_425p1_1_B : Rule :=
@@ -190,6 +203,7 @@ def rule_CC_425p1_1_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "with the intent to retaliate against the employee because the employee has provided information referred to in paragraph (a) to a person whose duties include the enforcement of federal or provincial law.",
+    commissionCond := some .retaliation,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_425p1_2_A : Rule :=
@@ -203,6 +217,7 @@ def rule_CC_425p1_2_A : Rule :=
     amounts := [("maximum imprisonment on indictment, years", Amount.ofInt 5)],
     overrides := [],
     quote := "an indictable offence and liable to imprisonment for a term not exceeding five years; or",
+    commissionCond := some .offence4251,
     defLinks := [] }
 
 def rule_CC_425p1_2_B : Rule :=
@@ -216,6 +231,7 @@ def rule_CC_425p1_2_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "an offence punishable on summary conviction.",
+    commissionCond := some .offence4251,
     defLinks := [] }
 
 def rule_CC_426_1_A_GIVER : Rule :=
@@ -229,6 +245,7 @@ def rule_CC_426_1_A_GIVER : Rule :=
     amounts := [],
     overrides := [],
     quote := "directly or indirectly, corruptly gives, offers or agrees to give or offer to an agent or to anyone for the benefit of the agent — or, being an agent, directly or indirectly, corruptly demands, accepts or offers or agrees to accept from any person, for themselves or another person — any reward, advantage or benefit of any kind as consideration for doing or not doing, or for having done or not done, any act relating to the affairs or business of the agent’s principal, or for showing or not showing favour or disfavour to any person with relation to the affairs or business of the agent’s principal; or",
+    commissionCond := some .giveBenefit,
     defLinks := ["CC-2-PERSON", "CC-426-4-AGENT", "CC-426-4-PRINCIPAL"] }
 
 def rule_CC_426_1_A_AGENT : Rule :=
@@ -242,6 +259,7 @@ def rule_CC_426_1_A_AGENT : Rule :=
     amounts := [],
     overrides := [],
     quote := "directly or indirectly, corruptly gives, offers or agrees to give or offer to an agent or to anyone for the benefit of the agent — or, being an agent, directly or indirectly, corruptly demands, accepts or offers or agrees to accept from any person, for themselves or another person — any reward, advantage or benefit of any kind as consideration for doing or not doing, or for having done or not done, any act relating to the affairs or business of the agent’s principal, or for showing or not showing favour or disfavour to any person with relation to the affairs or business of the agent’s principal; or",
+    commissionCond := some .receiveBenefit,
     defLinks := ["CC-2-PERSON", "CC-426-4-AGENT", "CC-426-4-PRINCIPAL"] }
 
 def rule_CC_426_1_B_GIVER : Rule :=
@@ -255,6 +273,7 @@ def rule_CC_426_1_B_GIVER : Rule :=
     amounts := [],
     overrides := [],
     quote := "with intent to deceive a principal, gives to an agent of that principal, or, being an agent, uses with intent to deceive his principal, a receipt, an account or other writing(i)in which the principal has an interest,(ii)that contains any statement that is false or erroneous or defective in any material particular, and(iii)that is intended to mislead the principal.",
+    commissionCond := some .giveWriting,
     defLinks := ["CC-2-PERSON", "CC-426-4-AGENT", "CC-426-4-PRINCIPAL"] }
 
 def rule_CC_426_1_B_AGENT : Rule :=
@@ -268,6 +287,7 @@ def rule_CC_426_1_B_AGENT : Rule :=
     amounts := [],
     overrides := [],
     quote := "with intent to deceive a principal, gives to an agent of that principal, or, being an agent, uses with intent to deceive his principal, a receipt, an account or other writing(i)in which the principal has an interest,(ii)that contains any statement that is false or erroneous or defective in any material particular, and(iii)that is intended to mislead the principal.",
+    commissionCond := some .useWriting,
     defLinks := ["CC-2-PERSON", "CC-426-4-AGENT", "CC-426-4-PRINCIPAL"] }
 
 def rule_CC_426_2 : Rule :=
@@ -281,6 +301,7 @@ def rule_CC_426_2 : Rule :=
     amounts := [],
     overrides := [],
     quote := "Every one commits an offence who is knowingly privy to the commission of an offence under subsection (1).",
+    commissionCond := some .privy,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_426_3_A : Rule :=
@@ -294,6 +315,7 @@ def rule_CC_426_3_A : Rule :=
     amounts := [("maximum imprisonment on indictment, years", Amount.ofInt 5)],
     overrides := [],
     quote := "an indictable offence and liable to imprisonment for a term of not more than five years; or",
+    commissionCond := some .offence426,
     defLinks := [] }
 
 def rule_CC_426_3_B : Rule :=
@@ -307,6 +329,7 @@ def rule_CC_426_3_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "an offence punishable on summary conviction.",
+    commissionCond := some .offence426,
     defLinks := [] }
 
 def rule_CC_426_4_AGENT : Rule :=
@@ -320,6 +343,7 @@ def rule_CC_426_4_AGENT : Rule :=
     amounts := [],
     overrides := [],
     quote := "In this section, agent includes an employee, and principal includes an employer.",
+    commissionCond := some .section426,
     defLinks := [] }
 
 def rule_CC_426_4_PRINCIPAL : Rule :=
@@ -333,6 +357,7 @@ def rule_CC_426_4_PRINCIPAL : Rule :=
     amounts := [],
     overrides := [],
     quote := "In this section, agent includes an employee, and principal includes an employer.",
+    commissionCond := some .section426,
     defLinks := [] }
 
 def sectionLabels : List String := ["424", "424.1", "425", "425.1", "426"]
@@ -349,4 +374,373 @@ theorem def_links_resolve : defLinksResolve definitionIds rules = true := by dec
 theorem local_commission_definitions_linked :
   rule_CC_426_1_A_GIVER.defLinks.contains rule_CC_426_4_AGENT.id = true ∧
   rule_CC_426_1_B_AGENT.defLinks.contains rule_CC_426_4_PRINCIPAL.id = true := by decide
+/-- Established facts about a single incident. Offence findings are independent
+    inputs for penalties. Compulsion and knowing privity follow the English reading. -/
+inductive CommissionFact where
+  | threat235
+  | threat236
+  | threat266
+  | threat267
+  | threat268
+  | threat269
+  | threat269p1
+  | threat271
+  | threat272
+  | threat273
+  | threat279
+  | threat279p1
+  | internationallyProtectedPerson
+  | threat431
+  | committed424
+  | unPersonnel
+  | associatedPersonnel
+  | intendCompelListedPartyToAct
+  | intendCompelListedPartyToRefrain
+  | threat431p1
+  | committed424p1
+  | employer
+  | employerAgent
+  | wrongfully
+  | withoutLawfulAuthority
+  | refuseEmployment
+  | dismiss
+  | solelyForMembership
+  | lawfulUnion
+  | qualifyingLawfulAssociation
+  | qualifyingLawfulCombination
+  | seekCompelWorkerNonmembership
+  | lawfulRightToBelong
+  | intimidation
+  | threatenedPositionOrJobLoss
+  | actualPositionOrJobLoss
+  | threatenedPecuniaryPenalty
+  | imposedPecuniaryPenalty
+  | conspire
+  | combine
+  | agree
+  | arrange
+  | withOtherEmployer
+  | withOtherEmployerAgent
+  | object425a
+  | object425b
+  | committed425
+  | actingForEmployer
+  | authorityOverEmployee
+  | discipline
+  | demote
+  | terminate
+  | otherAdverseEmployment
+  | threatenAdverseEmployment
+  | employeeBelievesPastOffence
+  | employeeBelievesOngoingOffence
+  | federalAct
+  | federalRegulation
+  | provincialAct
+  | provincialRegulation
+  | byEmployer
+  | byOfficer
+  | byEmployee
+  | byCorporateEmployerDirector
+  | recipientEnforcesFederalLaw
+  | recipientEnforcesProvincialLaw
+  | intendCompelNondisclosure
+  | employeeProvidedInformation
+  | intendRetaliateForReport
+  | committed425p1sub1
+  | corruptly
+  | direct
+  | indirect
+  | reward
+  | advantage
+  | benefit
+  | principalBusinessOrAffairs
+  | asConsiderationForConduct
+  | futureAct
+  | pastAct
+  | futureOmission
+  | pastOmission
+  | showFavour
+  | withholdFavour
+  | showDisfavour
+  | withholdDisfavour
+  | give
+  | offer
+  | agreeGive
+  | agreeOffer
+  | toAgent
+  | forAgentBenefit
+  | actorAgent
+  | demand
+  | accept
+  | offerToAccept
+  | agreeAccept
+  | forSelf
+  | forAnother
+  | intentDeceivePrincipal
+  | receipt
+  | account
+  | otherWriting
+  | principalInterested
+  | falseStatement
+  | erroneousStatement
+  | defectiveStatement
+  | materialParticular
+  | intendedMisleadPrincipal
+  | giveToPrincipalAgent
+  | useWriting
+  | committed426sub1
+  | knowinglyPrivy
+  | committed426
+  | within426
+  deriving BEq, DecidableEq, Repr
+
+def matchesCommission (facts : List CommissionFact) : CommissionCond → Bool
+  | .protectedThreat =>
+      (facts.contains .threat235 || facts.contains .threat236 || facts.contains .threat266 || facts.contains .threat267 || facts.contains .threat268 || facts.contains .threat269 || facts.contains .threat269p1 || facts.contains .threat271 || facts.contains .threat272 || facts.contains .threat273 || facts.contains .threat279 || facts.contains .threat279p1) &&
+      (facts.contains .internationallyProtectedPerson)
+  | .threat431 =>
+      (facts.contains .threat431)
+  | .offence424 =>
+      (facts.contains .committed424)
+  | .unThreat =>
+      (facts.contains .threat235 || facts.contains .threat236 || facts.contains .threat266 || facts.contains .threat267 || facts.contains .threat268 || facts.contains .threat269 || facts.contains .threat269p1 || facts.contains .threat271 || facts.contains .threat272 || facts.contains .threat273 || facts.contains .threat279 || facts.contains .threat279p1) &&
+      (facts.contains .unPersonnel || facts.contains .associatedPersonnel) &&
+      (facts.contains .intendCompelListedPartyToAct || facts.contains .intendCompelListedPartyToRefrain)
+  | .threat4311 =>
+      (facts.contains .threat431p1) &&
+      (facts.contains .intendCompelListedPartyToAct || facts.contains .intendCompelListedPartyToRefrain)
+  | .offence4241 =>
+      (facts.contains .committed424p1)
+  | .unionMembership =>
+      (facts.contains .employer || facts.contains .employerAgent) &&
+      (facts.contains .wrongfully) &&
+      (facts.contains .withoutLawfulAuthority) &&
+      (facts.contains .refuseEmployment || facts.contains .dismiss) &&
+      (facts.contains .solelyForMembership) &&
+      (facts.contains .lawfulUnion || facts.contains .qualifyingLawfulAssociation || facts.contains .qualifyingLawfulCombination)
+  | .unionCoercion =>
+      (facts.contains .employer || facts.contains .employerAgent) &&
+      (facts.contains .wrongfully) &&
+      (facts.contains .withoutLawfulAuthority) &&
+      (facts.contains .seekCompelWorkerNonmembership) &&
+      (facts.contains .lawfulRightToBelong) &&
+      (facts.contains .intimidation || facts.contains .threatenedPositionOrJobLoss || facts.contains .actualPositionOrJobLoss || facts.contains .threatenedPecuniaryPenalty || facts.contains .imposedPecuniaryPenalty)
+  | .unionAgreement =>
+      (facts.contains .employer || facts.contains .employerAgent) &&
+      (facts.contains .wrongfully) &&
+      (facts.contains .withoutLawfulAuthority) &&
+      (facts.contains .conspire || facts.contains .combine || facts.contains .agree || facts.contains .arrange) &&
+      (facts.contains .withOtherEmployer || facts.contains .withOtherEmployerAgent) &&
+      (facts.contains .object425a || facts.contains .object425b)
+  | .offence425 =>
+      (facts.contains .committed425)
+  | .withholding =>
+      (facts.contains .employer || facts.contains .actingForEmployer || facts.contains .authorityOverEmployee) &&
+      (facts.contains .discipline || facts.contains .demote || facts.contains .terminate || facts.contains .otherAdverseEmployment || facts.contains .threatenAdverseEmployment) &&
+      (facts.contains .employeeBelievesPastOffence || facts.contains .employeeBelievesOngoingOffence) &&
+      (facts.contains .federalAct || facts.contains .federalRegulation || facts.contains .provincialAct || facts.contains .provincialRegulation) &&
+      (facts.contains .byEmployer || facts.contains .byOfficer || facts.contains .byEmployee || facts.contains .byCorporateEmployerDirector) &&
+      (facts.contains .recipientEnforcesFederalLaw || facts.contains .recipientEnforcesProvincialLaw) &&
+      (facts.contains .intendCompelNondisclosure)
+  | .retaliation =>
+      (facts.contains .employer || facts.contains .actingForEmployer || facts.contains .authorityOverEmployee) &&
+      (facts.contains .discipline || facts.contains .demote || facts.contains .terminate || facts.contains .otherAdverseEmployment || facts.contains .threatenAdverseEmployment) &&
+      (facts.contains .employeeBelievesPastOffence || facts.contains .employeeBelievesOngoingOffence) &&
+      (facts.contains .federalAct || facts.contains .federalRegulation || facts.contains .provincialAct || facts.contains .provincialRegulation) &&
+      (facts.contains .byEmployer || facts.contains .byOfficer || facts.contains .byEmployee || facts.contains .byCorporateEmployerDirector) &&
+      (facts.contains .recipientEnforcesFederalLaw || facts.contains .recipientEnforcesProvincialLaw) &&
+      (facts.contains .employeeProvidedInformation) &&
+      (facts.contains .intendRetaliateForReport)
+  | .offence4251 =>
+      (facts.contains .committed425p1sub1)
+  | .giveBenefit =>
+      (facts.contains .corruptly) &&
+      (facts.contains .direct || facts.contains .indirect) &&
+      (facts.contains .reward || facts.contains .advantage || facts.contains .benefit) &&
+      (facts.contains .principalBusinessOrAffairs) &&
+      (facts.contains .asConsiderationForConduct) &&
+      (facts.contains .futureAct || facts.contains .pastAct || facts.contains .futureOmission || facts.contains .pastOmission || facts.contains .showFavour || facts.contains .withholdFavour || facts.contains .showDisfavour || facts.contains .withholdDisfavour) &&
+      (facts.contains .give || facts.contains .offer || facts.contains .agreeGive || facts.contains .agreeOffer) &&
+      (facts.contains .toAgent || facts.contains .forAgentBenefit)
+  | .receiveBenefit =>
+      (facts.contains .corruptly) &&
+      (facts.contains .direct || facts.contains .indirect) &&
+      (facts.contains .reward || facts.contains .advantage || facts.contains .benefit) &&
+      (facts.contains .principalBusinessOrAffairs) &&
+      (facts.contains .asConsiderationForConduct) &&
+      (facts.contains .futureAct || facts.contains .pastAct || facts.contains .futureOmission || facts.contains .pastOmission || facts.contains .showFavour || facts.contains .withholdFavour || facts.contains .showDisfavour || facts.contains .withholdDisfavour) &&
+      (facts.contains .actorAgent) &&
+      (facts.contains .demand || facts.contains .accept || facts.contains .offerToAccept || facts.contains .agreeAccept) &&
+      (facts.contains .forSelf || facts.contains .forAnother)
+  | .giveWriting =>
+      (facts.contains .intentDeceivePrincipal) &&
+      (facts.contains .receipt || facts.contains .account || facts.contains .otherWriting) &&
+      (facts.contains .principalInterested) &&
+      (facts.contains .falseStatement || facts.contains .erroneousStatement || facts.contains .defectiveStatement) &&
+      (facts.contains .materialParticular) &&
+      (facts.contains .intendedMisleadPrincipal) &&
+      (facts.contains .giveToPrincipalAgent)
+  | .useWriting =>
+      (facts.contains .intentDeceivePrincipal) &&
+      (facts.contains .receipt || facts.contains .account || facts.contains .otherWriting) &&
+      (facts.contains .principalInterested) &&
+      (facts.contains .falseStatement || facts.contains .erroneousStatement || facts.contains .defectiveStatement) &&
+      (facts.contains .materialParticular) &&
+      (facts.contains .intendedMisleadPrincipal) &&
+      (facts.contains .actorAgent) &&
+      (facts.contains .useWriting)
+  | .privy =>
+      (facts.contains .committed426sub1) &&
+      (facts.contains .knowinglyPrivy)
+  | .offence426 =>
+      (facts.contains .committed426)
+  | .section426 =>
+      (facts.contains .within426)
+
+def evalCommission (r : Rule) (facts : List CommissionFact) : Bool :=
+  r.commissionCond.any (matchesCommission facts)
+
+theorem all_conditions_lifted : rules.all (fun r => r.commissionCond.isSome) = true := by decide
+
+theorem rule_CC_424_PROTECTED_applies :
+    evalCommission rule_CC_424_PROTECTED [.threat235, .internationallyProtectedPerson] = true := by decide
+theorem rule_CC_424_PROTECTED_missing_element :
+    evalCommission rule_CC_424_PROTECTED [.threat235] = false := by decide
+
+theorem rule_CC_424_431_applies :
+    evalCommission rule_CC_424_431 [.threat431] = true := by decide
+theorem rule_CC_424_431_missing_element :
+    evalCommission rule_CC_424_431 [] = false := by decide
+
+theorem rule_CC_424_A_applies :
+    evalCommission rule_CC_424_A [.committed424] = true := by decide
+theorem rule_CC_424_A_missing_element :
+    evalCommission rule_CC_424_A [] = false := by decide
+
+theorem rule_CC_424_B_applies :
+    evalCommission rule_CC_424_B [.committed424] = true := by decide
+theorem rule_CC_424_B_missing_element :
+    evalCommission rule_CC_424_B [] = false := by decide
+
+theorem rule_CC_424p1_UN_applies :
+    evalCommission rule_CC_424p1_UN [.threat235, .unPersonnel, .intendCompelListedPartyToAct] = true := by decide
+theorem rule_CC_424p1_UN_missing_element :
+    evalCommission rule_CC_424p1_UN [.threat235, .unPersonnel] = false := by decide
+
+theorem rule_CC_424p1_431p1_applies :
+    evalCommission rule_CC_424p1_431p1 [.threat431p1, .intendCompelListedPartyToAct] = true := by decide
+theorem rule_CC_424p1_431p1_missing_element :
+    evalCommission rule_CC_424p1_431p1 [.threat431p1] = false := by decide
+
+theorem rule_CC_424p1_A_applies :
+    evalCommission rule_CC_424p1_A [.committed424p1] = true := by decide
+theorem rule_CC_424p1_A_missing_element :
+    evalCommission rule_CC_424p1_A [] = false := by decide
+
+theorem rule_CC_424p1_B_applies :
+    evalCommission rule_CC_424p1_B [.committed424p1] = true := by decide
+theorem rule_CC_424p1_B_missing_element :
+    evalCommission rule_CC_424p1_B [] = false := by decide
+
+theorem rule_CC_425_A_applies :
+    evalCommission rule_CC_425_A [.employer, .wrongfully, .withoutLawfulAuthority, .refuseEmployment, .solelyForMembership, .lawfulUnion] = true := by decide
+theorem rule_CC_425_A_missing_element :
+    evalCommission rule_CC_425_A [.employer, .wrongfully, .withoutLawfulAuthority, .refuseEmployment, .solelyForMembership] = false := by decide
+
+theorem rule_CC_425_B_applies :
+    evalCommission rule_CC_425_B [.employer, .wrongfully, .withoutLawfulAuthority, .seekCompelWorkerNonmembership, .lawfulRightToBelong, .intimidation] = true := by decide
+theorem rule_CC_425_B_missing_element :
+    evalCommission rule_CC_425_B [.employer, .wrongfully, .withoutLawfulAuthority, .seekCompelWorkerNonmembership, .lawfulRightToBelong] = false := by decide
+
+theorem rule_CC_425_C_applies :
+    evalCommission rule_CC_425_C [.employer, .wrongfully, .withoutLawfulAuthority, .conspire, .withOtherEmployer, .object425a] = true := by decide
+theorem rule_CC_425_C_missing_element :
+    evalCommission rule_CC_425_C [.employer, .wrongfully, .withoutLawfulAuthority, .conspire, .withOtherEmployer] = false := by decide
+
+theorem rule_CC_425_PENALTY_applies :
+    evalCommission rule_CC_425_PENALTY [.committed425] = true := by decide
+theorem rule_CC_425_PENALTY_missing_element :
+    evalCommission rule_CC_425_PENALTY [] = false := by decide
+
+theorem rule_CC_425p1_1_A_applies :
+    evalCommission rule_CC_425p1_1_A [.employer, .discipline, .employeeBelievesPastOffence, .federalAct, .byEmployer, .recipientEnforcesFederalLaw, .intendCompelNondisclosure] = true := by decide
+theorem rule_CC_425p1_1_A_missing_element :
+    evalCommission rule_CC_425p1_1_A [.employer, .discipline, .employeeBelievesPastOffence, .federalAct, .byEmployer, .recipientEnforcesFederalLaw] = false := by decide
+
+theorem rule_CC_425p1_1_B_applies :
+    evalCommission rule_CC_425p1_1_B [.employer, .discipline, .employeeBelievesPastOffence, .federalAct, .byEmployer, .recipientEnforcesFederalLaw, .employeeProvidedInformation, .intendRetaliateForReport] = true := by decide
+theorem rule_CC_425p1_1_B_missing_element :
+    evalCommission rule_CC_425p1_1_B [.employer, .discipline, .employeeBelievesPastOffence, .federalAct, .byEmployer, .recipientEnforcesFederalLaw, .employeeProvidedInformation] = false := by decide
+
+theorem rule_CC_425p1_2_A_applies :
+    evalCommission rule_CC_425p1_2_A [.committed425p1sub1] = true := by decide
+theorem rule_CC_425p1_2_A_missing_element :
+    evalCommission rule_CC_425p1_2_A [] = false := by decide
+
+theorem rule_CC_425p1_2_B_applies :
+    evalCommission rule_CC_425p1_2_B [.committed425p1sub1] = true := by decide
+theorem rule_CC_425p1_2_B_missing_element :
+    evalCommission rule_CC_425p1_2_B [] = false := by decide
+
+theorem rule_CC_426_1_A_GIVER_applies :
+    evalCommission rule_CC_426_1_A_GIVER [.corruptly, .direct, .reward, .principalBusinessOrAffairs, .asConsiderationForConduct, .futureAct, .give, .toAgent] = true := by decide
+theorem rule_CC_426_1_A_GIVER_missing_element :
+    evalCommission rule_CC_426_1_A_GIVER [.corruptly, .direct, .reward, .principalBusinessOrAffairs, .asConsiderationForConduct, .futureAct, .give] = false := by decide
+
+theorem rule_CC_426_1_A_AGENT_applies :
+    evalCommission rule_CC_426_1_A_AGENT [.corruptly, .direct, .reward, .principalBusinessOrAffairs, .asConsiderationForConduct, .futureAct, .actorAgent, .demand, .forSelf] = true := by decide
+theorem rule_CC_426_1_A_AGENT_missing_element :
+    evalCommission rule_CC_426_1_A_AGENT [.corruptly, .direct, .reward, .principalBusinessOrAffairs, .asConsiderationForConduct, .futureAct, .actorAgent, .demand] = false := by decide
+
+theorem rule_CC_426_1_B_GIVER_applies :
+    evalCommission rule_CC_426_1_B_GIVER [.intentDeceivePrincipal, .receipt, .principalInterested, .falseStatement, .materialParticular, .intendedMisleadPrincipal, .giveToPrincipalAgent] = true := by decide
+theorem rule_CC_426_1_B_GIVER_missing_element :
+    evalCommission rule_CC_426_1_B_GIVER [.intentDeceivePrincipal, .receipt, .principalInterested, .falseStatement, .materialParticular, .intendedMisleadPrincipal] = false := by decide
+
+theorem rule_CC_426_1_B_AGENT_applies :
+    evalCommission rule_CC_426_1_B_AGENT [.intentDeceivePrincipal, .receipt, .principalInterested, .falseStatement, .materialParticular, .intendedMisleadPrincipal, .actorAgent, .useWriting] = true := by decide
+theorem rule_CC_426_1_B_AGENT_missing_element :
+    evalCommission rule_CC_426_1_B_AGENT [.intentDeceivePrincipal, .receipt, .principalInterested, .falseStatement, .materialParticular, .intendedMisleadPrincipal, .actorAgent] = false := by decide
+
+theorem rule_CC_426_2_applies :
+    evalCommission rule_CC_426_2 [.committed426sub1, .knowinglyPrivy] = true := by decide
+theorem rule_CC_426_2_missing_element :
+    evalCommission rule_CC_426_2 [.committed426sub1] = false := by decide
+
+theorem rule_CC_426_3_A_applies :
+    evalCommission rule_CC_426_3_A [.committed426] = true := by decide
+theorem rule_CC_426_3_A_missing_element :
+    evalCommission rule_CC_426_3_A [] = false := by decide
+
+theorem rule_CC_426_3_B_applies :
+    evalCommission rule_CC_426_3_B [.committed426] = true := by decide
+theorem rule_CC_426_3_B_missing_element :
+    evalCommission rule_CC_426_3_B [] = false := by decide
+
+theorem rule_CC_426_4_AGENT_applies :
+    evalCommission rule_CC_426_4_AGENT [.within426] = true := by decide
+theorem rule_CC_426_4_AGENT_missing_element :
+    evalCommission rule_CC_426_4_AGENT [] = false := by decide
+
+theorem rule_CC_426_4_PRINCIPAL_applies :
+    evalCommission rule_CC_426_4_PRINCIPAL [.within426] = true := by decide
+theorem rule_CC_426_4_PRINCIPAL_missing_element :
+    evalCommission rule_CC_426_4_PRINCIPAL [] = false := by decide
+
+
+theorem associated_personnel_require_compulsion :
+    evalCommission rule_CC_424p1_UN [.threat279p1, .associatedPersonnel] = false ∧
+    evalCommission rule_CC_424p1_UN [.threat279p1, .associatedPersonnel,
+      .intendCompelListedPartyToRefrain] = true := by decide
+
+theorem union_membership_requires_no_authority :
+    evalCommission rule_CC_425_A [.employerAgent, .wrongfully, .dismiss,
+      .solelyForMembership, .qualifyingLawfulCombination] = false := by decide
+
+theorem indirect_offer_requires_exchange :
+    evalCommission rule_CC_426_1_A_GIVER [.corruptly, .indirect, .advantage,
+      .principalBusinessOrAffairs, .withholdDisfavour, .offer, .forAgentBenefit] = false ∧
+    evalCommission rule_CC_426_1_A_GIVER [.corruptly, .indirect, .advantage,
+      .principalBusinessOrAffairs, .withholdDisfavour, .offer, .forAgentBenefit,
+      .asConsiderationForConduct] = true := by decide
 end CaLaw.Rules.CcSecretCommissionsRelatedOffences

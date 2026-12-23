@@ -1,0 +1,33 @@
+{
+  "interpretation_bundle_id": "interp-bia-proposals-bia-50.2-excluded-gate-v1",
+  "provision": "B-3 50.2",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:50.2",
+      "language": "en",
+      "text": "Excluded secured creditor50.2A secured creditor to whom a proposal has not been made in respect of a particular secured claim may not file a proof of secured claim in respect of that claim.1992, c. 27, s. 19",
+      "sha256": "7cfe195954a21509f7b75c92050273e8e48bcd5d11514633239c5eb0375c5fc1"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:50.2",
+      "language": "fr",
+      "text": "Le cas des autres créanciers garantis50.2Le créancier garanti à qui aucune proposition n’a été faite relativement à une réclamation garantie en particulier n’est pas admis à produire une preuve de réclamation garantie à cet égard.1992, ch. 27, art. 19",
+      "sha256": "0bc90e4a64062f2ed2e7bb302dd701feaf1e1b42be3504642b8d505b85f7eac7"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a secured creditor. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The proposal was not made to the creditor for that secured claim"
+  ],
+  "readings": {
+    "encoded_statement": "A secured creditor to whom a proposal has not been made for a particular secured claim may not file a proof of secured claim for that claim.",
+    "formal_gate": "actor & p1 & performed",
+    "scope": "bia-proposals 50.2 (BIA-50.2-excluded). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

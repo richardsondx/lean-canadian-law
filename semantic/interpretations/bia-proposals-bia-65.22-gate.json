@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-bia-proposals-bia-65.22-gate-v1",
+  "provision": "B-3 65.22",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:65.22",
+      "language": "en",
+      "text": "Bankruptcy after court approval65.22If an insolvent person who has disclaimed or resiliated a lease under subsection 65.2(1) becomes bankrupt after the court approval of the proposal and before the proposal is fully performed, any claim of the lessor in respect of losses resulting from the disclaimer or resiliation, including any claim for accelerated rent, shall be reduced by the amount of compensation paid under the proposal for losses resulting from the disclaimer or resiliation.1997, c. 12, s. 43; 2004, c. 25, s. 39(E)",
+      "sha256": "0091c2516c4f055cc254ed7bc1e12bb8e73e145b3b3ea827d7350493beeb68ce"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:65.22",
+      "language": "fr",
+      "text": "Faillite postérieure à l’approbation de la proposition65.22Si la personne insolvable qui résilie son bail devient un failli après l’approbation par le tribunal de la proposition la visant, mais avant son exécution intégrale, la réclamation du locateur pour le préjudice subi du fait de la résiliation, y compris la réclamation pour le loyer exigible par anticipation, est réduite du montant de l’indemnité de résiliation payée aux termes de la proposition.1997, ch. 12, art. 43; 2004, ch. 25, art. 39(A)",
+      "sha256": "490b37d888de9f78ff993aad443d13fe7a1a4f2508ec997b9777cd4658581011"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The lease was disclaimed or resiliated under 65.2(1)",
+    "p2 = Bankruptcy follows court approval and precedes full performance"
+  ],
+  "readings": {
+    "encoded_statement": "If an insolvent person who disclaimed or resiliated a lease under 65.2(1) becomes bankrupt after court approval of the proposal and before it is fully performed, the lessor's claim for losses from the disclaimer (including accelerated rent) is reduced by the compensation paid under the proposal for those losses. The formula floors the reduced claim at zero.",
+    "formal_gate": "actor & p1 & p2 & candidate",
+    "scope": "bia-proposals 65.22 (BIA-65.22). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

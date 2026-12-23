@@ -1,0 +1,558 @@
+{
+  "runHeader": {
+    "block": "cc-remediation-agreements-b",
+    "title": "Remediation agreements B",
+    "act": "Criminal Code (C-46)",
+    "agentRole": "cross-family lawyer agent (independent judge)",
+    "layer": "cross-family-judge",
+    "modelFamily": "Google Gemini",
+    "modelVersion": "Gemini Helium (Medium)",
+    "sameFamilyAsDrafter": false,
+    "drafterRecordedOnMain": "OpenAI Codex, gpt-6-luna (docs/rules-blocks.json, cc-remediation-agreements-b.notes)",
+    "date": "2026-12-21",
+    "sourceVersion": "Justice Canada Criminal Code (C-46), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, pit-date 2026-07-18 (EN sha256: acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR sha256: b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHashBlockJson": "stmt-bb984339",
+    "statementHashAgentBrief": "stmt-adbcbecc",
+    "packetPath": "results/cc-remediation-agreements-b-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml (ss. 715.3, 715.38-715.43)",
+    "scope": "26 rules, 208 fields (26 x 8); Part XXII.1 ss. 715.3(1) closure definitions and ss. 715.38-715.43"
+  },
+  "mechanicalChecks": {
+    "blockChecker": "cc-remediation-agreements-b: 26 rules (9 definitions), 9 override edges; quotes, edges, sections and defLinks checked",
+    "leanSlice": "lake env lean CaLaw/Rules/CcRemediationAgreementsB.lean exited 0",
+    "sorryOrNativeDecide": "none found in CaLaw/Rules/",
+    "goldenCheck": "GOLDEN CHECK PASSED (committed-only)",
+    "countsCheck": "COUNTS CHECK PASSED",
+    "accounting": "accounting: 26 rules, 1 unaccounted items — CC-715.42-4 T1 flag for 'subject to any conditions' confirmed as checker false positive (describes conditions on the court's own discretionary decision, not an override of another rule)"
+  },
+  "summaryCounts": {
+    "rulesJudged": 26,
+    "fieldsJudged": 208,
+    "verdicts": {
+      "ok": 206,
+      "missing": 2,
+      "wrong": 0,
+      "contestable": 0
+    },
+    "defectsByFieldAndClass": {
+      "conditions:missing": 1,
+      "defLinks:missing": 1
+    }
+  },
+  "rules": [
+    {
+      "rule": "CC-715.3-COURT",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory term definition; 'court means a superior court of criminal jurisdiction but does not include a court of appeal.'" },
+        "actor": { "verdict": "ok", "reason": "Definitions carry 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Preserves Part XXII.1 scope, 'superior court of criminal jurisdiction', and exclusion of 'court of appeal'; matches FR 'cour supérieure de juridiction criminelle, à l’exception de toute cour d’appel'." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional statutory definition." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Internal exclusion inside the definition, not an override edge." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms referenced; s. 2 terms noted as gaps." }
+      },
+      "gapCalls": [
+        { "what": "s. 2 definitions of 'superior court of criminal jurisdiction' and 'court of appeal'", "where": "Criminal Code s. 2 (outside slice)", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.3-OFFENCE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition rule for 'offence'." },
+        "actor": { "verdict": "ok", "reason": "Definitions carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Matches 'offence means any offence listed in the schedule to this Part.' and FR 'Toute infraction mentionnée à l’annexe de la présente partie.'" },
+        "conditions": { "verdict": "ok", "reason": "Unconditional definition." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms used." }
+      },
+      "gapCalls": [
+        { "what": "Schedule to Part XXII.1 listing eligible offences", "where": "Criminal Code, Schedule to Part XXII.1", "limits": "statement, defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.3-ORG",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition rule for 'organization'." },
+        "actor": { "verdict": "ok", "reason": "Definitions carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Preserves s. 2 cross-reference and all three exclusions: 'public body, trade union or municipality' (FR 'corps constitués, des syndicats professionnels et des municipalités')." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional definition." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Cross-reference definitions use statement and defLinks, not override edges." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-ORG for the s. 2 base definition." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.3-REMEDIATION",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition rule for 'remediation agreement'." },
+        "actor": { "verdict": "ok", "reason": "Definitions carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Captures parties (accused organization and prosecutor), stay of proceedings related to that offence, and compliance condition ('if the organization complies with the terms of the agreement' / 'pourvu que l’organisation se conforme aux conditions de l’accord')." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional definition; the compliance clause defines the agreement's nature." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-ORG and CC-715.3-OFFENCE." }
+      },
+      "gapCalls": [
+        { "what": "Statutory definition of 'prosecutor'", "where": "Criminal Code s. 2", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.3-VICTIM",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition rule for 'victim'." },
+        "actor": { "verdict": "ok", "reason": "Definitions carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Preserves s. 2 cross-reference and extension for ss. 3 or 4 of the Corruption of Foreign Public Officials Act to 'any person outside Canada' (FR 'une personne qui se trouve à l’étranger')." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional definition." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Cross-reference definition; no override edge needed." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-VICTIM for the s. 2 base definition." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.38-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the court must, by order, approve' (FR 'le tribunal approuve par ordonnance') imposes a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' bears the duty to approve by order." },
+        "statement": { "verdict": "ok", "reason": "Captures prosecutor application, mandatory approval by order, modification to a remediation agreement, and continued satisfaction of s. 715.37(6) conditions." },
+        "conditions": { "verdict": "ok", "reason": "Lists both prosecutor application and court satisfaction with s. 715.37(6)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge for the section's second sentence with note referencing CC-715.38-2." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT and CC-715.3-REMEDIATION." }
+      },
+      "gapCalls": [
+        { "what": "Conditions referenced in subsection 715.37(6)", "where": "Criminal Code s. 715.37(6) (outside slice)", "limits": "conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.38-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deeming rule; encoded as 'definition' per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Deeming rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states 'On approval, the modification is deemed to form part of the remediation agreement.' (FR 'Ces modifications sont, dès leur approbation, réputées faire partie de l’accord.')." },
+        "conditions": { "verdict": "missing", "reason": "Error pattern 36: structured conditions is empty [] despite the explicit statutory trigger 'On approval, the modification is deemed to form part of the agreement.' (FR 'dès leur approbation'). Compare sibling deeming rule CC-715.4-2B, which records its predicate order in conditions." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge quoting 'the modification is deemed to form part of the agreement'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-REMEDIATION and CC-715.3-COURT." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.39-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the court must, by order, terminate' (FR 'le tribunal ordonne la résiliation') is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' bears the duty." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'On application by the prosecutor, the court must, by order, terminate the agreement if it is satisfied that the organization has breached a term of the agreement.'" },
+        "conditions": { "verdict": "ok", "reason": "Includes both prosecutor application and court satisfaction of breach." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT, CC-715.3-ORG, and CC-715.3-REMEDIATION." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Bilingual nuance: EN states 'breached a term of the agreement' (singular) while FR states 'a fait défaut de respecter les conditions de l’accord' (plural). Encoding follows the EN singular phrasing."
+      ],
+      "bilingual": "minor phrasing divergence (EN singular 'a term' vs FR plural 'les conditions')",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.39-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may be recommenced ... by the prosecutor giving notice' is a permission." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor' exercises the permission to recommence by giving notice." },
+        "statement": { "verdict": "ok", "reason": "Preserves timing ('As soon as the termination order is made'), s. 715.37(7) stay reference, no new information or indictment, and notice to the clerk of the court where the stay was entered." },
+        "conditions": { "verdict": "ok", "reason": "Captures termination order under s. 715.39(1)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT." }
+      },
+      "gapCalls": [
+        { "what": "Reference to proceedings stayed under subsection 715.37(7)", "where": "Criminal Code s. 715.37(7) (outside slice)", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.39-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deeming rule; encoded as 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Deeming rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "States 'The proceedings are deemed never to have been commenced.' with trigger in conditions." },
+        "conditions": { "verdict": "ok", "reason": "Accurately captures 'whichever is earlier' between one year after the s. 715.39(1) order and expiry of the limitation period for commencing proceedings (FR 'si ce délai expire le premier')." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; one-year period is carried in conditions." },
+        "formula": { "verdict": "ok", "reason": "No typed formula." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge quoting 'the proceedings are deemed never to have been commenced'." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms required." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.4-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the court must, by order, declare' is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' bears the duty." },
+        "statement": { "verdict": "ok", "reason": "Captures prosecutor application, mandatory declaration order, and satisfaction that the organization complied with the agreement." },
+        "conditions": { "verdict": "ok", "reason": "Lists both prosecutor application and court satisfaction." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT, CC-715.3-ORG, and CC-715.3-REMEDIATION." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.4-2A",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'applicationGate' is the closest available kind in CaLaw.Rules for an order triggering a stay of proceedings." },
+        "actor": { "verdict": "ok", "reason": "'the order' effects the stay ('The order stays the proceedings' / 'L’ordonnance entraîne l’arrêt immédiat des poursuites')." },
+        "statement": { "verdict": "ok", "reason": "Captures stay of proceedings against the organization for any offence to which the agreement applies." },
+        "conditions": { "verdict": "ok", "reason": "Captures predicate order under s. 715.4(1)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge for the sibling clause encoded in CC-715.4-2B." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-ORG, CC-715.3-OFFENCE, and CC-715.3-REMEDIATION." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Bilingual nuance: FR adds 'immédiat' ('l’arrêt immédiat des poursuites') where EN reads 'stays the proceedings'."
+      ],
+      "bilingual": "minor phrasing nuance (FR 'immédiat' not explicit in EN)",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.4-2B",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deeming rule; encoded as 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Deeming rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Matches 'the proceedings are deemed never to have been commenced'." },
+        "conditions": { "verdict": "ok", "reason": "Captures predicate order under s. 715.4(1)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge quoting 'the proceedings are deemed never to have been commenced'." },
+        "defLinks": { "verdict": "missing", "reason": "Error pattern 18: omits CC-715.3-REMEDIATION even though conditions relies on 'the agreement’s terms' and the quoted subsection applies to 'any offence to which the agreement applies' (compare siblings CC-715.4-2A and CC-715.4-2C, which both link CC-715.3-REMEDIATION)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.4-2C",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'no other proceedings may be initiated' is a prohibition." },
+        "actor": { "verdict": "ok", "reason": "'the Act' states the bar against initiation of other proceedings." },
+        "statement": { "verdict": "ok", "reason": "Matches 'no other proceedings may be initiated against the organization for the same offence.'" },
+        "conditions": { "verdict": "ok", "reason": "Captures both predicate s. 715.4(1) order and same-offence scope." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge noting sibling CC-715.4-2B." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-ORG, CC-715.3-OFFENCE, and CC-715.3-REMEDIATION." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree (EN singular 'for the same offence' vs FR plural 'relativement à ces infractions' referring back to 'aux infractions visées à l’accord')",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.41-1A",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'The prosecutor must ... apply to the court in writing' is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor' bears the duty." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'as soon as practicable', 'paragraph 715.34(1)(p)', 'in writing', and all three alternative orders (ss. 715.38 including deadline extension, 715.39, 715.4)." },
+        "conditions": { "verdict": "ok", "reason": "Captures timing trigger after the s. 715.34(1)(p) deadline." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-REMEDIATION and CC-715.3-COURT." }
+      },
+      "gapCalls": [
+        { "what": "Deadline referenced in paragraph 715.34(1)(p)", "where": "Criminal Code s. 715.34(1)(p) (outside slice)", "limits": "conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.41-1B",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the court may issue any of these orders as it deems appropriate' is a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "'the court' exercises the power." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'the court may issue any of these orders as it deems appropriate.'" },
+        "conditions": { "verdict": "ok", "reason": "Captures prosecutor application under subsection (1)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Bilingual nuance: EN states 'any of these orders' while FR states 'l’une de ces ordonnances' (one of these orders)."
+      ],
+      "bilingual": "minor phrasing divergence (EN 'any' vs FR 'l’une de ces ordonnances')",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.41-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deeming rule; encoded as 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Deeming rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Matches 'The agreement is deemed to remain in force until a court issues an order terminating it or declaring that its terms were met.'" },
+        "conditions": { "verdict": "ok", "reason": "Duration bound ('until a court issues...') is part of the deeming statement itself." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Carries deeming edge quoting 'The agreement is deemed to remain in force'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-REMEDIATION and CC-715.3-COURT." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.42-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'must be published by the court as soon as practicable' (FR 'le tribunal est tenu de publier dans les meilleurs délais') is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' bears the publication duty." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'Subject to subsection (2)', 'as soon as practicable', and all three paragraphs (a), (b) (including reasons for not making an order), and (c) (subsection (2) or (5) decisions and reasons)." },
+        "conditions": { "verdict": "ok", "reason": "Exception is carried as a subjectTo override edge to 715.42(2)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "subjectTo edge targets 715.42(2) (targetEncoded: true) with verbatim words 'Subject to subsection (2)'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-REMEDIATION and CC-715.3-COURT." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.42-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'The court may decide not to publish' is a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "'the court' exercises the power." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves scope limited to the agreement and paragraph (1)(b) orders/reasons (excluding paragraph (1)(c)), 'in whole or in part', and 'proper administration of justice' threshold." },
+        "conditions": { "verdict": "ok", "reason": "Captures court satisfaction that non-publication is necessary for the proper administration of justice." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in subsection (2) itself (the subjectTo edge sits on subsection (1))." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT and CC-715.3-REMEDIATION." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.42-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the court must consider' (FR 'le tribunal prend en considération') is a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' bears the duty to consider factors." },
+        "statement": { "verdict": "ok", "reason": "Covers all six paragraphs (a) through (f) faithfully." },
+        "conditions": { "verdict": "ok", "reason": "Captures the decision context (whether the proper administration of justice requires non-publication)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT, CC-715.3-OFFENCE, and CC-715.3-VICTIM." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.42-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'The court may make its decision subject to any conditions' is a power." },
+        "actor": { "verdict": "ok", "reason": "'the court' exercises the power." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'The court may make its decision subject to any conditions that it considers appropriate, including a condition related to the duration of non-publication.'" },
+        "conditions": { "verdict": "ok", "reason": "Captures predicate non-publication decision." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Confirmed accounting T1 false positive: 'subject to any conditions' attaches discretionary conditions to the court's own decision rather than subordinating it to another statutory rule." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.42-5A",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the court must review' (FR 'le tribunal révise') is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' bears the review duty." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'any person’s application', review of the s. 715.42(2) decision, and 'proper administration of justice' standard." },
+        "conditions": { "verdict": "ok", "reason": "Captures application by any person." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.42-5B",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'it must publish ... as soon as practicable' is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the court' bears the publication duty (FR uses passive 'sont publiés', same actor in context)." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'in whole or in part' and 'as soon as practicable'." },
+        "conditions": { "verdict": "ok", "reason": "Captures both review on application and satisfaction that non-publication is no longer necessary." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-COURT and CC-715.3-REMEDIATION." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree (EN active 'it must publish' vs FR passive 'sont publiés')",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.43-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the Governor in Council may make regulations' is a regulation-making power." },
+        "actor": { "verdict": "ok", "reason": "'the Governor in Council' exercises the power." },
+        "statement": { "verdict": "ok", "reason": "Covers Minister of Justice recommendation, general Part XXII.1 regulation power, and paragraphs (a) and (b)(i)-(iv)." },
+        "conditions": { "verdict": "ok", "reason": "Captures Minister of Justice recommendation." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-REMEDIATION." }
+      },
+      "gapCalls": [
+        { "what": "Statutory definitions of 'Minister of Justice' and 'Governor in Council'", "where": "Interpretation Act s. 35(1)", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.43-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the Governor in Council may, by order, amend the schedule' is a power." },
+        "actor": { "verdict": "ok", "reason": "'the Governor in Council' exercises the power." },
+        "statement": { "verdict": "ok", "reason": "Covers adding or deleting any offence to which a remediation agreement may apply, by order on Minister of Justice recommendation." },
+        "conditions": { "verdict": "ok", "reason": "Captures Minister of Justice recommendation." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-OFFENCE and CC-715.3-REMEDIATION." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "bilingual": "versions agree",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-715.43-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Transitional saving preserving Part XXII.1 application after deletion of a scheduled offence." },
+        "actor": { "verdict": "ok", "reason": "Saving rule carries 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures deletion from Schedule, continued application of Part XXII.1, alleged offence, and s. 715.33 notice sent before order takes effect." },
+        "conditions": { "verdict": "ok", "reason": "Lists both deletion by order and s. 715.33 notice sent before effective date." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in text." },
+        "formula": { "verdict": "ok", "reason": "No formula in text." },
+        "overrides": { "verdict": "ok", "reason": "Carries exception edge quoting 'this Part continues to apply'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-715.3-ORG and CC-715.3-OFFENCE." }
+      },
+      "gapCalls": [
+        { "what": "Notice requirement under section 715.33", "where": "Criminal Code s. 715.33 (outside slice)", "limits": "conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Bilingual nuance: EN states 'was sent to the organization' (dispatch) while FR states 'lui ait été donné' (was given/delivered)."
+      ],
+      "bilingual": "minor phrasing divergence (EN 'was sent' vs FR 'lui ait été donné')",
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ],
+  "disagreementsWithPriorRuns": [
+    {
+      "rule": "CC-715.38-2",
+      "field": "conditions",
+      "thisRun": "missing (Error pattern 36: 'On approval' trigger missing from conditions: [])",
+      "priorRun": "ok (final re-judgment passed 26/26 rules)"
+    },
+    {
+      "rule": "CC-715.4-2B",
+      "field": "defLinks",
+      "thisRun": "missing (Error pattern 18: omits CC-715.3-REMEDIATION despite referencing 'the agreement’s terms' and sibling consistency)",
+      "priorRun": "ok (final re-judgment passed 26/26 rules)"
+    }
+  ],
+  "earlierNotCheckedCovered": [
+    "French version (bilingual EN/FR comparison across all 26 rules against C-46.xml)"
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ]
+}

@@ -1,0 +1,561 @@
+{
+  "block": "cc-parole-ineligibility-orders",
+  "title": "Parole ineligibility orders",
+  "act": "Criminal Code (C-46)",
+  "claimIssue": 1604,
+  "statementHash": "stmt-ac0610ae",
+  "layer": "cross-family-judge",
+  "agentRole": "independent cross-family lawyer agent",
+  "modelFamily": "Google Gemini",
+  "modelVersion": "Google Gemini (Gemini Helium, Medium)",
+  "sameFamilyAsDrafter": false,
+  "drafterModelFamily": "OpenAI Codex (GPT-6 Luna)",
+  "drafterRecordedIn": "docs/rules-blocks.json (main) -> cc-parole-ineligibility-orders.notes",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada Criminal Code XML commit 855cdfc65207a6906c414e09a77d7f93267c5356; point-in-time 2026-07-18; XML current-date 2026-07-21; bilingual EN/FR; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "packetPath": "src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml; results/cc-parole-ineligibility-orders-rules.json; verifications/cc-parole-ineligibility-orders/{source-packet.md,definition-closure.md,pre-draft-golden.md}; docs/{lawyer-agent.md,rule-shape.md,error-patterns.md}",
+  "blindToPriorReasoning": true,
+  "mechanicalChecks": {
+    "checkGolden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "checkCounts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+    "blockScript": "C-46 cc-parole-ineligibility-orders: 27 rules; 65 prose conditions; 5 override edges; 12 golden theorems; all quote, override-words, bilingual section and scope checks pass",
+    "leanSlice": "lake env lean CaLaw/Rules/ParoleIneligibilityOrders.lean exited 0",
+    "sorryNativeDecide": "No sorry/native_decide found in CaLaw/Rules/ParoleIneligibilityOrders.lean",
+    "accounting": "not-applicable (no tools/accounting-vars-cc-parole-ineligibility-orders.json file exists)",
+    "comparators": "not-applicable (no typed formulas)",
+    "boundary": "not-applicable (no typed formulas)",
+    "properties": "not-applicable (no typed formulas)"
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedNote": "The official French version (fra/lois/C-46.xml, SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679) WAS checked for every rule. Case law (including R. v. Bissonnette's current validity effect on s. 745.51), guidance divergence, provisions outside the closure (e.g., s. 745.6(2), s. 236(2)(a)-(d), CCRA, YCJA, NDA, CAHWCA), and versions after 2026-07-18 were not checked from the XML packet.",
+  "summary": {
+    "rulesJudged": 27,
+    "fieldsPerRule": 8,
+    "totalFieldsJudged": 216,
+    "verdictCounts": {
+      "ok": 211,
+      "wrong": 2,
+      "missing": 0,
+      "contestable": 3
+    },
+    "defectsByFieldAndClass": {
+      "statement": { "wrong": 1, "contestable": 1 },
+      "conditions": { "wrong": 1 },
+      "overrides": { "contestable": 2 }
+    }
+  },
+  "rules": [
+    {
+      "rule": "CC-745",
+      "provision": "745",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Chapeau 'Subject to section 745.1, the sentence to be pronounced against a person who is to be sentenced to imprisonment for life shall be' routes life-sentence parole eligibility to paragraphs (a)–(d) subject to s. 745.1; applicationGate matches the routing function." },
+        "actor": { "verdict": "ok", "reason": "EN passive 'the sentence to be pronounced' implies the sentencing court; FR 'le bénéfice de la libération conditionnelle est subordonné' names no actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both EN ('the sentence to be pronounced ... shall be') and FR ('le bénéfice de la libération conditionnelle est subordonné') framing." },
+        "conditions": { "verdict": "ok", "reason": "Captures the sole chapeau prerequisite 'a person who is to be sentenced to imprisonment for life'." },
+        "amounts": { "verdict": "ok", "reason": "Chapeau contains no amounts." },
+        "formula": { "verdict": "ok", "reason": "No calculation formula in the chapeau." },
+        "overrides": { "verdict": "ok", "reason": "Single subjectTo edge targets encoded '745.1' with verbatim words 'Subject to section 745.1'." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms; pilot CC-2-IND ('indictable offence') is unused." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-a",
+      "provision": "745(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the 25-year parole-ineligibility consequence for high treason or first-degree murder; penalty is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits the sentencing court from the s. 745 chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches EN ('without eligibility for parole until the person has served twenty-five years of the sentence') and FR ('à l’accomplissement d’au moins vingt-cinq ans de la peine')." },
+        "conditions": { "verdict": "ok", "reason": "Preserves both life-sentence chapeau condition and conviction for high treason or first-degree murder." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule under rule-shape.md; '25 years' is carried in statement." },
+        "formula": { "verdict": "ok", "reason": "Fixed statutory period, no computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside paragraph (a); subjectTo 745.1 sits on chapeau CC-745." },
+        "defLinks": { "verdict": "ok", "reason": "High treason and first-degree murder are documented gaps outside the slice." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-b",
+      "provision": "745(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the 25-year parole-ineligibility consequence for repeat murder; penalty is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits the sentencing court from the s. 745 chapeau." },
+        "statement": { "verdict": "wrong", "reason": "Misreads the French clause structure by collapsing the current-offence phrase into the prior conviction: FR reads 'dans le cas d’une personne qui a été reconnue coupable d’avoir causé la mort et qui a déjà été condamnée pour homicide coupable équivalant à meurtre'. 'Reconnue coupable d’avoir causé la mort' modifies 'personne' alongside the separate prior-conviction clause 'et qui a déjà été condamnée pour homicide coupable équivalant à meurtre'; it does not mean 'a prior conviction for causing death and culpable homicide equivalent to murder'." },
+        "conditions": { "verdict": "wrong", "reason": "Conditions[1] repeats the same French syntax error: 'French: the person was previously convicted of causing death and culpable homicide equivalent to murder', whereas the French text reads 'd’une personne qui a été reconnue coupable d’avoir causé la mort et qui a déjà été condamnée pour homicide coupable équivalant à meurtre'." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule under rule-shape.md; '25 years' is carried in statement." },
+        "formula": { "verdict": "ok", "reason": "Fixed statutory period, no computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside paragraph (b)." },
+        "defLinks": { "verdict": "ok", "reason": "Culpable homicide (s. 222) and murder definitions are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-b-1",
+      "provision": "745(b.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the 25-year parole-ineligibility consequence for second-degree murder with a qualifying prior CAHWCA conviction; penalty is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits the sentencing court from the s. 745 chapeau." },
+        "statement": { "verdict": "ok", "reason": "Accurately records both EN ('intentional killing, whether or not it was planned and deliberate') and FR ('le meurtre intentionnel, prémédité ou non')." },
+        "conditions": { "verdict": "ok", "reason": "Preserves second-degree murder, CAHWCA s. 4 or 6 prior conviction, and both EN/FR mental-element phrasings." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; '25 years' is carried in statement." },
+        "formula": { "verdict": "ok", "reason": "Fixed statutory period, no computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside paragraph (b.1)." },
+        "defLinks": { "verdict": "ok", "reason": "CAHWCA ss. 4 and 6 and 'intentional killing' are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-c",
+      "provision": "745(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the default 10-year (up to 25 years under s. 745.4) parole-ineligibility period for second-degree murder; penalty is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits the sentencing court from the s. 745 chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches EN ('at least ten years ... or such greater number of years, not being more than twenty-five years, as has been substituted therefor pursuant to section 745.4') and FR ('au moins dix ans de la peine, délai que le juge peut porter à au plus vingt-cinq ans en vertu de l’article 745.4')." },
+        "conditions": { "verdict": "ok", "reason": "Captures second-degree murder conviction, 10-year baseline, and s. 745.4 substitution bounds (>10 and <=25)." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 10 and 25 years are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "Reference 'pursuant to section 745.4' is a cross-reference to the substitution power, not one of the five override edge kinds." },
+        "defLinks": { "verdict": "ok", "reason": "Second-degree murder is a documented external gap." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-c-1",
+      "provision": "745(c.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the 10-to-25-year parole-ineligibility period for qualifying manslaughter under s. 236(2)(a)–(d); penalty is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits the sentencing court from the s. 745 chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches EN ('manslaughter in the circumstances set out in any of paragraphs 236(2)(a) to (d)') and FR ('homicide involontaire coupable, dans l’un des cas prévus aux alinéas 236(2)a) à d)') including reference to s. 745.52(1)(a)." },
+        "conditions": { "verdict": "ok", "reason": "Preserves life sentence, s. 236(2)(a)–(d) manslaughter circumstance, and >10 to <=25 substitution range." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 10 and 25 years are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "Cross-reference 'under paragraph 745.52(1)(a)' is not an override edge." },
+        "defLinks": { "verdict": "ok", "reason": "Manslaughter and s. 236(2)(a)–(d) are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-d",
+      "provision": "745(d)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the parole-eligibility consequence for any other life-sentence offence; penalty is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits the sentencing court from the s. 745 chapeau." },
+        "statement": { "verdict": "ok", "reason": "Accurately records EN ('with normal eligibility for parole') and FR ('à l’application des conditions normalement prévues', noting FR chapeau already supplies parole-eligibility context)." },
+        "conditions": { "verdict": "ok", "reason": "Covers life sentence and exclusion of paragraphs 745(a)–(c.1)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in paragraph (d)." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside paragraph (d)." },
+        "defLinks": { "verdict": "ok", "reason": "Normal eligibility for parole (CCRA) is a documented external gap." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-01-1",
+      "provision": "745.01(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall state the following, for the record' / 'est tenu ... de faire la déclaration suivante' imposes a mandatory duty on the trial judge." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the judge who presided at the trial of the offender' and FR 'le juge qui préside le procès'." },
+        "statement": { "verdict": "ok", "reason": "Summarizes all parts of the prescribed declaration (offence, life sentence, eligibility date, 15-year s. 745.6 application, CCRA parole application after reduced period). Minor compression: 'If the jury hearing the application reduces the period' is compressed to 'at the end of a reduced period'." },
+        "conditions": { "verdict": "ok", "reason": "Captures sentencing under 745(a), (b), or (c) and non-application of s. 745.6(2). Temporal exception in s. 745.01(2) is properly modelled as an exception edge on CC-745-01-2." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; '15 years' is carried in statement." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge targets external '745.6(2)' with verbatim words 'Except where subsection 745.6(2) applies'." },
+        "defLinks": { "verdict": "ok", "reason": "CCRA and s. 745.6(2) are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-01-2",
+      "provision": "745.01(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes when s. 745.01(1) does not apply based on offence commission date; applicationGate matches." },
+        "actor": { "verdict": "ok", "reason": "Names the gated rule ('the section 745.01(1) record duty')." },
+        "statement": { "verdict": "ok", "reason": "Matches EN ('does not apply if the offender is convicted of an offence committed on or after the day on which this subsection comes into force') and FR ('ne s’applique pas si le contrevenant est déclaré coupable d’une infraction commise à la date d’entrée en vigueur du présent paragraphe ou par la suite')." },
+        "conditions": { "verdict": "ok", "reason": "Captures conviction for an offence committed on or after coming-into-force day." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge targets encoded '745.01(1)' with verbatim words 'does not apply'." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-1-a",
+      "provision": "745.1(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Sets the parole-ineligibility period for under-16 offenders receiving life sentences; penalty is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge presiding at the trial' / 'le juge qui préside le procès'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully captures the EN/FR divergence: EN sets 5–7 years specified by the judge or 5 years default; FR sets 5 years which the judge may increase to at most 7 years." },
+        "conditions": { "verdict": "ok", "reason": "Preserves under-18 chapeau, listed offences, under-16 threshold, and both EN/FR range phrasings. Minor note: 'qualifying manslaughter' abbreviates 'paragraphs 236(2)(a) to (d)' (cross-referenced in definition-closure.md item 9)." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 5, 7, 16, and 18 are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.1(a)." },
+        "defLinks": { "verdict": "ok", "reason": "Age and YCJA context and s. 236(2)(a)–(d) are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-1-b",
+      "provision": "745.1(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Sets 10-year parole-ineligibility period for 16- or 17-year-olds convicted of first-degree murder; penalty is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits sentencing court from s. 745.1 chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches EN and FR cleanly." },
+        "conditions": { "verdict": "ok", "reason": "Preserves under-18 chapeau, 16-or-17 age band, and first-degree murder conviction." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 10, 16, 17, and 18 are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.1(b)." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-1-c",
+      "provision": "745.1(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Sets 7-year parole-ineligibility period for 16- or 17-year-olds convicted of second-degree murder or qualifying manslaughter; penalty is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits sentencing court from s. 745.1 chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches EN and FR cleanly." },
+        "conditions": { "verdict": "ok", "reason": "Preserves under-18 chapeau, 16-or-17 age band, and second-degree murder or qualifying manslaughter. Minor note: 'qualifying manslaughter' abbreviates s. 236(2)(a)–(d)." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 7, 16, 17, and 18 are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.1(c)." },
+        "defLinks": { "verdict": "ok", "reason": "Manslaughter and s. 236(2)(a)–(d) are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-2",
+      "provision": "745.2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall, before discharging the jury, put to them the following question' / 'doit, avant de dissoudre le jury ... lui poser la question suivante' imposes a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge presiding at the trial' / 'le juge qui préside le procès'." },
+        "statement": { "verdict": "ok", "reason": "Accurately reflects the question timing and both EN ('substitute for the ten year period ... more than ten but not more than twenty-five') and FR ('porter à au plus vingt-cinq ans ce délai qui ... s’élève normalement à dix ans')." },
+        "conditions": { "verdict": "ok", "reason": "Captures jury finding of guilt of second-degree murder." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 10 and 25 years are carried in statement." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "subjectTo edge targets encoded '745.3' with verbatim words 'Subject to section 745.3'." },
+        "defLinks": { "verdict": "ok", "reason": "Jury and discharge of jury are documented gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-2-rec",
+      "provision": "745.2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Separately models the jury's optional recommendation ('You are not required to make any recommendation' / 'comme vous avez la faculté de le faire') as permission." },
+        "actor": { "verdict": "ok", "reason": "Correctly identifies 'the jury'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures optionality and judicial consideration in both EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Requires the jury to have been asked the s. 745.2 question." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 10 and 25 years are carried in statement." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in the recommendation sentence." },
+        "defLinks": { "verdict": "ok", "reason": "Jury recommendation is a documented prose gap." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-21-1",
+      "provision": "745.21(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall, before discharging the jury, put to them the following question' imposes a mandatory duty on the trial judge." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge presiding at the trial' / 'le juge qui préside le procès'." },
+        "statement": { "verdict": "contestable", "reason": "Asymmetry with s. 745.2 and s. 745.3: unlike those provisions, s. 745.21(1) has no separate '-rec' permission rule for the jury, and this statement omits the explicit optionality phrase EN 'You are not required to make any recommendation, but if you do, your recommendation will be considered by me when I make my determination' / FR 'comme vous avez la faculté de le faire'." },
+        "conditions": { "verdict": "ok", "reason": "Captures jury guilt finding of murder and previous murder conviction." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.21(1)." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms." }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should s. 745.21(1) emit a separate '-rec' permission rule (mirroring CC-745-2-rec and CC-745-3-rec) or state the jury's non-mandatory recommendation expressly in CC-745-21-1.statement?",
+          "readingA": "Emit CC-745-21-1-rec (permission, actor: the jury) for consistency with ss. 745.2 and 745.3, anchored to EN 'You are not required to make any recommendation, but if you do, your recommendation will be considered by me when I make my determination' and FR 'comme vous avez la faculté de le faire'.",
+          "readingB": "Keep a single duty rule where 'whether it recommends' and 'considers any recommendation' implicitly reflect optionality.",
+          "whatTurnsOnIt": "Completeness and consistency of the encoded jury-permission norms across ss. 745.2, 745.21(1), and 745.3."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-21-2",
+      "provision": "745.21(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the temporal and sentencing-statute scope of s. 745.21(1); applicationGate matches." },
+        "actor": { "verdict": "ok", "reason": "Names the gated rule ('the section 745.21(1) recommendation procedure')." },
+        "statement": { "verdict": "ok", "reason": "Accurately records EN ('a day after the day on which this section comes into force') and FR ('au plus tôt le lendemain de l’entrée en vigueur du présent paragraphe')." },
+        "conditions": { "verdict": "ok", "reason": "Preserves both EN/FR commencement boundaries and all three sentencing statutes (Criminal Code, NDA, CAHWCA)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "contestable", "reason": "Empty overrides list despite operative words EN 'Subsection (1) applies to an offender who is convicted of murders...' / FR 'Le paragraphe (1) s’applique aux meurtres...' targeting encoded '745.21(1)'. Compare Error Pattern 40 (application gate omits edge to gated rule), while noting OverrideKind has no positiveApplication kind (only subjectTo, notwithstanding, forGreaterCertainty, exception, deeming)." },
+        "defLinks": { "verdict": "ok", "reason": "NDA and CAHWCA are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should a positive applicationGate ('Subsection (1) applies to...') carry an override edge to encoded '745.21(1)' even though OverrideKind lacks a positiveApplication kind?",
+          "readingA": "Error Pattern 40 favors linking an applicationGate to the encoded provision it names ('Subsection (1) applies to...'), using an existing edge kind with an explanatory note so the rule graph is not disconnected.",
+          "readingB": "docs/rule-shape.md says 'Choose the edge from the operative words'; 'applies to' is not one of subjectTo, notwithstanding, forGreaterCertainty, exception, or deeming, so leaving overrides empty avoids mislabelling a positive gate as an exception.",
+          "whatTurnsOnIt": "Graph connectivity of CC-745-21-2 -> CC-745-21-1 and whether positive application gates require a new OverrideKind."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-3",
+      "provision": "745.3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall, before discharging the jury, put to them the following question' imposes a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge presiding at the trial' / 'le juge qui préside le procès'." },
+        "statement": { "verdict": "ok", "reason": "Matches EN and FR cleanly, including under-16 threshold and 5-to-7-year range." },
+        "conditions": { "verdict": "ok", "reason": "Captures first- or second-degree murder jury guilt finding and under-16 age at offence." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 5, 7, and 16 are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.3 (subjectTo 745.3 sits on s. 745.2)." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-3-rec",
+      "provision": "745.3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional jury recommendation is properly modelled as permission." },
+        "actor": { "verdict": "ok", "reason": "Correctly identifies 'the jury'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures optionality, consideration, and FR 'au moins cinq ans et à au plus sept ans'." },
+        "conditions": { "verdict": "ok", "reason": "Requires the jury to have been asked the s. 745.3 question." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 5 and 7 years are carried in statement." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in the recommendation sentence." },
+        "defLinks": { "verdict": "ok", "reason": "Jury recommendation is a documented prose gap." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-4",
+      "provision": "745.4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may ... by order, substitute' / 'peut ... porter, par ordonnance' grants a discretionary judicial power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge who presided at the trial ... or, if that judge is unable to do so, any judge of the same court' / 'en cas d’empêchement, tout juge du même tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the sentencing power, listed factors, and >10 to <=25 range. Under R. v. Daoust, FR 'porter ... compris entre dix et vingt-cinq' aligns with EN 'substitute for ten years ... (being more than ten but not more than twenty-five)'." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 745 second-degree murder sentencing, factors/s. 745.2 recommendation, and >10 to <=25 bounds." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 10 and 25 years are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "subjectTo edge targets encoded '745.5' with verbatim words 'Subject to section 745.5'." },
+        "defLinks": { "verdict": "ok", "reason": "Evaluative factors (character, nature, circumstances, fitness) are documented prose debt." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-5",
+      "provision": "745.5",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may ... by order, decide' / 'peut ... fixer, par ordonnance' grants a discretionary judicial power." },
+        "actor": { "verdict": "ok", "reason": "Matches trial judge or, if unable, any judge of the same court." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures age, character, offence/circumstances, s. 745.3 recommendation, and 5-to-7-year range." },
+        "conditions": { "verdict": "ok", "reason": "Preserves s. 745.1 sentencing, first- or second-degree murder, under-16 age, 5–7 range, factors, and 'as the judge considers fit'." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 5, 7, and 16 are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.5 (subjectTo 745.5 sits on s. 745.4)." },
+        "defLinks": { "verdict": "ok", "reason": "Evaluative factors are documented prose debt." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-51-1",
+      "provision": "745.51(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may ... by order, decide' grants a discretionary power in the printed historical text." },
+        "actor": { "verdict": "ok", "reason": "Matches trial judge or, if unable, any judge of the same court, properly marked '(historical statutory text)'." },
+        "statement": { "verdict": "ok", "reason": "Accurately records the printed consecutive-ineligibility text while expressly disclaiming current legal status." },
+        "conditions": { "verdict": "ok", "reason": "Captures historical flag, s. 745 sentencing, murder with prior murder conviction(s), listed factors/s. 745.21 recommendation, and external legal-status disclaimer." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.51(1)." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-51-2",
+      "provision": "745.51(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall give, either orally or in writing, reasons' / 'est tenu de motiver' imposes a duty in the printed historical text." },
+        "actor": { "verdict": "ok", "reason": "Matches the judge deciding under s. 745.51(1), properly marked '(historical statutory text)'." },
+        "statement": { "verdict": "ok", "reason": "Accurately reflects the reasons requirement for making or not making a s. 745.51(1) order and marks current legal status external." },
+        "conditions": { "verdict": "ok", "reason": "Captures historical flag, decision under s. 745.51(1), and legal-status disclaimer." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.51(2)." },
+        "defLinks": { "verdict": "ok", "reason": "No in-slice defined terms." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-51-3",
+      "provision": "745.51(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes temporal and sentencing-statute scope of historical ss. 745.51(1)–(2); applicationGate matches." },
+        "actor": { "verdict": "ok", "reason": "Names 'the historical subsections 745.51(1) and (2)'." },
+        "statement": { "verdict": "ok", "reason": "Matches EN printed text and marks commencement and current status external. Minor bilingual note: unlike CC-745-21-2, this rule does not note FR 'présent paragraphe' (subsection) vs EN 'this section'." },
+        "conditions": { "verdict": "ok", "reason": "Preserves historical flag, post-commencement murders, all three sentencing statutes, and external status disclaimer." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "contestable", "reason": "Empty overrides list despite operative words EN 'Subsections (1) and (2) apply to an offender who is convicted of murders...' / FR 'Les paragraphes (1) et (2) s’appliquent aux meurtres...' targeting encoded '745.51(1)' and '745.51(2)'. Same Error Pattern 40 vs OverrideKind tension as CC-745-21-2." },
+        "defLinks": { "verdict": "ok", "reason": "NDA and CAHWCA are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should historical positive applicationGate CC-745-51-3 carry override edges to encoded '745.51(1)' and '745.51(2)'?",
+          "readingA": "Error Pattern 40 favors linking an applicationGate to the encoded subsections named in its operative text ('Subsections (1) and (2) apply to...').",
+          "readingB": "OverrideKind has no positiveApplication kind, so leaving overrides empty avoids mislabelling a positive application gate as an exception.",
+          "whatTurnsOnIt": "Graph connectivity of CC-745-51-3 -> CC-745-51-1 / CC-745-51-2."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-52-1",
+      "provision": "745.52(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may, by order and as the judge considers fit' / 'peut, par ordonnance' grants a discretionary judicial power." },
+        "actor": { "verdict": "ok", "reason": "Matches trial judge or, if unable, any judge of the same court." },
+        "statement": { "verdict": "ok", "reason": "Accurately covers both sentencing routes (745(c.1) and 745.1(a)), qualifying manslaughter under s. 236(2)(a)–(d), and s. 745.52(2) factors." },
+        "conditions": { "verdict": "ok", "reason": "Preserves both sentencing routes, s. 236(2)(a)–(d) circumstance, and s. 745.52(2) factors including age for (1)(b)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in chapeau." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.52(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Manslaughter and s. 236(2)(a)–(d) are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-52-1-a",
+      "provision": "745.52(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Specifies the discretionary substitution order under route 745(c.1); power is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits trial judge or, if unavailable, a judge of the same court from chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches EN ('substitute for 10 years a greater number of years, of up to 25') and FR ('porter le délai ... compris entre dix et vingt-cinq')." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 745(c.1) route, s. 236(2)(a)–(d) manslaughter, and >10 to <=25 bounds. Minor note: 'fit in the circumstances' and s. 745.52(2) factors sit on parent CC-745-52-1 / CC-745-52-2 (Error Pattern 31 awareness)." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 10 and 25 years are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside paragraph (a)." },
+        "defLinks": { "verdict": "ok", "reason": "Manslaughter and s. 236(2)(a)–(d) are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-52-1-b",
+      "provision": "745.52(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Specifies the discretionary 5-to-7-year order under route 745.1(a); power is accurate." },
+        "actor": { "verdict": "ok", "reason": "Inherits trial judge or, if unavailable, a judge of the same court from chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches EN ('between five and seven years') and FR ('comprise entre cinq et sept ans')." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 745.1(a) route, s. 236(2)(a)–(d) manslaughter, and 5-to-7-year range. Minor note: 'fit in the circumstances' and s. 745.52(2) factors (including age) sit on parent CC-745-52-1 / CC-745-52-2." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 5 and 7 years are carried in statement and conditions." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside paragraph (b)." },
+        "defLinks": { "verdict": "ok", "reason": "Manslaughter and s. 236(2)(a)–(d) are documented external gaps." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-745-52-2",
+      "provision": "745.52(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the judge shall have regard to' / 'le juge tient compte' imposes a mandatory consideration duty." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the judge' / 'le juge' exercising s. 745.52(1)." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures character, nature, circumstances, and age specifically for paragraph (1)(b)." },
+        "conditions": { "verdict": "ok", "reason": "Preserves trigger (exercising s. 745.52(1)) and age factor scoped to paragraph (1)(b)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 745.52(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Evaluative factors are documented prose debt." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

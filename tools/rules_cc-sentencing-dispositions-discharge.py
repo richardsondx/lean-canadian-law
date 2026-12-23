@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Drafter: OpenAI Codex GPT-6 (condition lift only)
+# Reader: OpenAI Codex GPT-6 (same-family second reading of the lift)
 # Drafter: OpenAI GPT-6
 # Reader: OpenAI GPT-6, separate blind bilingual second reading (same family).
 """Encode Criminal Code ss. 730–732, including s. 731.1.
@@ -308,6 +310,146 @@ GOLDEN = [
 ]
 
 
+GATES = {
+    "730-1": "discharge", "730-2": "continuation", "730-3": "discharged",
+    "730-3A": "discharged", "730-3B": "prosecutionAppeal", "730-3C": "sameOffence",
+    "730-4A": "revocation", "730-4B": "priorAppeal",
+    "731-1A": "suspendedSentence", "731-1B": "combinedSentence", "731-2": "discharged",
+    "731.1-1": "beforeOrder", "731.1-2": "orderCondition",
+    "732-1A": "intermittent", "732-1B": "compliance", "732-2": "application",
+    "732-3": "continuousService",
+}
+
+LOGIC = """
+inductive ServicePhase where
+  | beforeStart | inCustody | betweenPeriods | releasedOnCompletion
+  deriving DecidableEq, BEq
+
+def ServicePhase.serving (p : ServicePhase) : Bool :=
+  p == .inCustody || p == .betweenPeriods
+
+/-- Local findings for one offender. Times are ordered instants in a shared
+    chronology. Sentence lengths use their statutory units, with months for
+    the two-year limit. No conversion from calendar years to days is assumed.
+    False means that the common reading has not been established, including
+    the bilingual gaps recorded in the underlying rule statements. -/
+structure CaseFacts where
+  naturalPerson : Bool := false
+  guiltyPlea : Bool := false
+  foundGuilty : Bool := false
+  noMinimum : Bool := false
+  neitherFourteenYearsNorLife : Bool := false
+  bestInterests : Bool := false
+  notContraryToPublicInterest : Bool := false
+  neverInCustody : Bool := false
+  releasedUnderPartXVI : Bool := false
+  notConvicted : Bool := false
+  validInstrumentUnderPartXVIAndTerms : Bool := false
+  dispositionPending : Bool := false
+  noCustodyOrderAtPleaOrFinding : Bool := false
+  discharged730 : Bool := false
+  attorneyGeneral : Bool := false
+  informantOrAgent : Bool := false
+  summaryProceeding : Bool := false
+  laterChargeSameOffence : Bool := false
+  originalProbationCourt : Bool := false
+  boundByDischargeProbation : Bool := false
+  subsequentConviction : Bool := false
+  appealPeriodExpired : Bool := false
+  noAppeal : Bool := false
+  convictionAppealDismissed : Bool := false
+  writtenElectionOrAbandonmentNotifiedToCourt : Bool := false
+  convictedUnder730Four : Bool := false
+  dischargeAppealed : Bool := false
+  convicted : Bool := false
+  consideredAgeAndCharacter : Bool := false
+  consideredNatureAndCircumstances : Bool := false
+  fine : Bool := false
+  prisonMonths : Option Nat := none
+  now : Nat := 0
+  probationOrderAt : Option Nat := none
+  condition732OneThreeD : Bool := false
+  prisonDays : Option Nat := none
+  convictingCourtSentences : Bool := false
+  consideredAccommodation : Bool := false
+  phase : ServicePhase := .beforeStart
+  postReleaseComplianceOrdered : Bool := false
+  intermittentOrder : Bool := false
+  prosecutorNotified : Bool := false
+  applicationToSentencingCourt : Bool := false
+  newImprisonmentForDifferentOffence : Bool := false
+  noContraryOrder : Bool := false
+
+def gateHolds (c : CaseFacts) (g : DischargeCond) : Bool :=
+  let guilt := c.guiltyPlea || c.foundGuilty
+  let assessed := c.convicted && c.consideredAgeAndCharacter && c.consideredNatureAndCircumstances
+  let shortTerm := assessed && c.convictingCourtSentences && c.consideredAccommodation &&
+    c.prisonDays.any (fun d => decide (0 < d ∧ d ≤ 90))
+  let serving := c.intermittentOrder && c.phase.serving
+  match g with
+  | .discharge => c.naturalPerson && guilt && c.noMinimum && c.neitherFourteenYearsNorLife &&
+      c.bestInterests && c.notContraryToPublicInterest
+  | .continuation => (c.neverInCustody || c.releasedUnderPartXVI) && guilt && c.notConvicted &&
+      c.validInstrumentUnderPartXVIAndTerms && c.dispositionPending && c.noCustodyOrderAtPleaOrFinding
+  | .discharged => c.discharged730
+  | .prosecutionAppeal => c.discharged730 &&
+      (c.attorneyGeneral || (c.informantOrAgent && c.summaryProceeding))
+  | .sameOffence => c.discharged730 && c.laterChargeSameOffence
+  | .revocation => c.originalProbationCourt && c.boundByDischargeProbation && c.subsequentConviction &&
+      ((c.appealPeriodExpired && c.noAppeal) || c.convictionAppealDismissed ||
+        c.writtenElectionOrAbandonmentNotifiedToCourt)
+  | .priorAppeal => c.convictedUnder730Four && c.dischargeAppealed
+  | .suspendedSentence => assessed && c.noMinimum
+  | .combinedSentence => assessed && (c.fine || c.prisonMonths.any (fun m => decide (0 < m ∧ m ≤ 24)))
+  | .beforeOrder => c.probationOrderAt.any (fun t => decide (c.now < t))
+  | .orderCondition => c.condition732OneThreeD
+  | .intermittent => shortTerm
+  | .compliance => shortTerm && (c.phase == .betweenPeriods ||
+      (c.phase == .releasedOnCompletion && c.postReleaseComplianceOrdered))
+  | .application => serving && c.prosecutorNotified && c.applicationToSentencingCourt
+  | .continuousService => serving && c.newImprisonmentForDifferentOffence && c.noContraryOrder
+
+def applies (r : Rule) (c : CaseFacts) : Bool := r.dischargeCond.any (gateHolds c)
+
+theorem coverage : rules.all (fun r => r.dischargeCond.isSome) = true := by decide
+
+private def assessedCase : CaseFacts :=
+  { convicted := true, consideredAgeAndCharacter := true, consideredNatureAndCircumstances := true,
+    convictingCourtSentences := true, consideredAccommodation := true, prisonDays := some 90 }
+
+theorem duration_limits :
+    applies r_CC_731_1B { assessedCase with prisonMonths := some 24 } = true ∧
+    applies r_CC_731_1B { assessedCase with prisonMonths := some 25 } = false ∧
+    applies r_CC_732_1A assessedCase = true ∧
+    applies r_CC_732_1A { assessedCase with prisonDays := some 91 } = false := by decide
+
+theorem before_order_strict :
+    applies r_CC_731_1_1 { now := 9, probationOrderAt := some 10 } = true ∧
+    applies r_CC_731_1_1 { now := 10, probationOrderAt := some 10 } = false := by decide
+
+theorem timing_limb :
+    applies r_CC_732_1B { assessedCase with phase := .betweenPeriods } = true ∧
+    applies r_CC_732_1B { assessedCase with phase := .releasedOnCompletion } = false ∧
+    applies r_CC_732_1B { assessedCase with phase := .releasedOnCompletion, postReleaseComplianceOrdered := true } = true := by decide
+
+private def servingCase : CaseFacts :=
+  { intermittentOrder := true, phase := .betweenPeriods, prosecutorNotified := true,
+    applicationToSentencingCourt := true, newImprisonmentForDifferentOffence := true,
+    noContraryOrder := true }
+
+theorem service_boundaries :
+    applies r_CC_732_2 servingCase = true ∧
+    applies r_CC_732_2 { servingCase with phase := .beforeStart } = false ∧
+    applies r_CC_732_3 servingCase = true ∧
+    applies r_CC_732_3 { servingCase with noContraryOrder := false } = false := by decide
+
+theorem appeal_window :
+    applies r_CC_730_4A { boundByDischargeProbation := true, subsequentConviction := true, appealPeriodExpired := true, noAppeal := true } = false ∧
+    applies r_CC_730_4A { originalProbationCourt := true, boundByDischargeProbation := true, subsequentConviction := true, appealPeriodExpired := true, noAppeal := true } = true ∧
+    applies r_CC_730_4A { originalProbationCourt := true, boundByDischargeProbation := true, subsequentConviction := true, noAppeal := true } = false := by decide
+"""
+
+
 def render(rules, labels, combos, path):
     lines = [
         f"-- Generated by tools/rules_{BLOCK}.py from its encoded rule data. Do not edit by hand.",
@@ -361,7 +503,8 @@ def render(rules, labels, combos, path):
             f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        lines.append(f"    defLinks := [{links}],")
+        lines.append(f"    dischargeCond := some .{r['dischargeCond']} }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -380,7 +523,7 @@ def render(rules, labels, combos, path):
             f"{lean_str(target)} .{kind} = true := by decide")
     for name, statement in GOLDEN:
         lines.append(f"theorem {name} : {statement} := by decide")
-    lines += ["", f"end {NAMESPACE}", ""]
+    lines += [LOGIC, f"end {NAMESPACE}", ""]
     with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
@@ -393,6 +536,10 @@ def main():
         sys.exit("A section in the approved scope is missing from the structural cache.")
     texts = section_texts(xml_path)
     rules = DATA
+    if {"CC-" + k for k in GATES} != {r["id"] for r in rules if r["conditions"]}:
+        raise ValueError("Discharge gate coverage has changed")
+    for r in rules:
+        r["dischargeCond"] = GATES[r["id"][3:]]
     failures = []
     ids = [r["id"] for r in rules]
     if len(ids) != len(set(ids)):

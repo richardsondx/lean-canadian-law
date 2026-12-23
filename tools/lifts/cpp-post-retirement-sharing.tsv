@@ -1,0 +1,61 @@
+# Date counts use YYYYMMDD. Month indices are consecutive across years. For filing limits use exact calendar anniversaries, without rounding a partial month down.
+# For s. 48, select the applicable floor. The payable month starts on its first day. For s. 59.1, supply the applicable earnings adjustment and age cap before evaluating the component.
+# The percentage gates check the selector. Variable-denominator benefit amounts and rounding remain formula debt.
+CPP-48-2	c.benefitStartKnown && decide (c.benefitStartCount ≥ 19780101) && c.familyAllowanceInDeductedMonthsConfirmed && c.allDeductedEarningsBelowUnadjustedAverage && c.remainingKnown && ((c.ordinaryFloor && c.basicKnown && decide (c.remainingMonths ≥ c.basicMonths)) || (c.post1997Disability && decide (c.remainingMonths ≥ 48)) || (c.disability1997 && decide (c.remainingMonths ≥ 24)) || ((c.deathBenefit || c.survivorPension) && decide (c.remainingMonths ≥ 36)))
+CPP-48-3	c.endsInOrAfterAge65Month && c.remainingKnown && c.basicKnown && decide (c.remainingMonths > c.basicMonths)
+CPP-48-4	c.remainingAfterBothKnown && decide (c.afterBothMonths > 120) && c.benefitStartKnown && c.percentageKnown && (c.adjustedBy48sub5 || ((decide (c.benefitStartCount < 20120101) && decide (c.percentCount = 15)) || (decide (c.benefitStartCount ≥ 20120101) && decide (c.benefitStartCount < 20140101) && decide (c.percentCount = 16)) || (decide (c.benefitStartCount ≥ 20140101) && decide (c.percentCount = 17))))
+CPP-53p3-1	c.annualFamilyAllowance && decide (c.childCount = 1) && c.amountsKnown && decide (c.attributedCents > c.firstAdditionalCents) && decide (c.attributedCents > c.basicExemptionCents)
+CPP-53p3-2	c.annualFamilyAllowance && decide (c.childCount > 1)
+CPP-53p3-3	c.retirementPensionCommencementYear
+CPP-53p3-4	(c.firstAdditionalStartYear || c.firstAdditionalEndYear)
+CPP-53p3-5	c.firstIntervalKnown && decide (c.firstStartYearCount < c.allowanceYearCount) && decide (c.allowanceYearCount ≤ c.firstStartYearCount + 5)
+CPP-53p4-1	c.annualFamilyAllowance && decide (c.childCount = 1) && c.amountsKnown && decide (c.attributedCents > c.secondAdditionalCents)
+CPP-53p4-2	c.annualFamilyAllowance && decide (c.childCount > 1)
+CPP-53p4-3	(c.secondAdditionalStartYear || c.secondAdditionalEndYear)
+CPP-53p4-4	c.secondIntervalKnown && decide (c.secondStartYearCount < c.allowanceYearCount) && decide (c.allowanceYearCount ≤ c.secondStartYearCount + 5)
+CPP-53p5	c.attribution533ForYear
+CPP-53p6	c.attribution534ForYear
+CPP-54	(c.baseDivision55 || c.baseDivision551) && c.provincialBaseDivisionSameYear
+CPP-54p1	c.firstAdditionalDivision551 && c.provincialFirstDivisionSameYear
+CPP-54p2	c.secondAdditionalDivision551 && c.provincialSecondDivisionSameYear
+CPP-55-1	(c.divorce || c.nullity) && c.judgmentDateKnown && decide (c.judgmentDateCount ≥ 19780101) && decide (c.judgmentDateCount < 19870101) && c.writtenApplicationToMinisterAfterJudgment && (c.bothAgreeInWriting || (c.elapsedKnown && decide (c.elapsedMonths ≤ 36)))
+CPP-55-2	c.formerSpouses && c.maritalCohabitationKnown && decide (c.consecutiveMonths ≥ 36)
+CPP-55-4	c.application55sub1Approved
+CPP-55-5	c.division55sub4 && c.provincialDivision
+CPP-55-7	c.application55sub1Approved && c.benefitForEither && c.datesKnown && decide (c.benefitStartCount ≤ c.applicationReceiptCount)
+CPP-55-8	c.ministerApprovedEarningsDivision
+CPP-55p1-1	((c.divorce || c.nullity) && c.ministerInformed && c.prescribedInformationReceived) || (c.spouses && c.separationKnown && decide (c.separationMonths ≥ 12) && (c.applicationBeforeDeath || (c.postDeathApplication && c.afterDeathIntervalKnown && decide (c.afterDeathMonths ≤ 36)))) || (c.formerCommonLaw && c.separationKnown && decide (c.separationMonths ≥ 12) && (decide (c.separationMonths ≤ 48) || c.bothAgreeInWriting))
+CPP-55p1-3	c.continuousCohabitationKnown && decide (c.consecutiveMonths ≥ 12)
+CPP-55p1-5	c.bothBenefitsPayable && (c.bothDecreasedAtDivision || c.bothWouldDecreaseAtProposedDivision)
+CPP-55p2-2	(c.writtenAgreement || c.courtOrder) && c.instrumentDateKnown && decide (c.instrumentDateCount ≥ 19860604)
+CPP-55p2-3	c.expressActReference && c.noDivisionIntended && c.expresslyPermittedProvincially && c.beforeApplicableApplicationOrJudgment && c.notInvalidated
+CPP-55p2-5	c.division551
+CPP-55p2-5p1	c.division551
+CPP-55p2-5p2	c.division551
+CPP-55p2-6	c.baseDivision551 && c.provincialBaseDivision
+CPP-55p2-6p1	c.firstAdditionalDivision551 && c.provincialFirstDivision
+CPP-55p2-6p2	c.secondAdditionalDivision551 && c.provincialSecondDivision
+CPP-55p2-9	c.division551 && c.benefitForEither && c.monthIndicesKnown && decide (c.payableMonthCount ≤ c.divisionMonthCount + 1)
+CPP-55p2-10	c.division551
+CPP-55p3-1	(c.application55sub1 || c.application551b || c.application551c || c.information551a) && c.ministerSatisfiedIncapableOnActualDate
+CPP-55p3-2	c.ministerSatisfiedPriorIncapacity && c.ceasedBeforeActualDate && c.intervalsKnown && ((decide (c.sinceCessationDays < c.incapacityDays) && c.withinTwelveCalendarMonthsConfirmed) || (decide (c.incapacityDays < 30) && c.byEndOfFollowingMonth))
+CPP-55p3-4	c.incapacityDateKnown && decide (c.incapacityDateCount ≥ 19910101)
+CPP-44-1G	c.partIIRequirements && c.approvedApplication60 && (c.cppRetirementBeneficiary || c.provincialRetirementBeneficiary) && c.postRetirementContribution
+CPP-59p1-1p1	c.baseAdjustmentResolved592 && c.ageCapResolved597
+CPP-59p1-2	c.baseEarningsIn49biiiEndYear
+CPP-59p1-3	c.firstAdjustmentResolved594 && c.ageCapResolved597 && c.commencementKnown && ((decide (c.yearCount = 2020) && decide (c.phasePercentCount = 15)) || (decide (c.yearCount = 2021) && decide (c.phasePercentCount = 30)) || (decide (c.yearCount = 2022) && decide (c.phasePercentCount = 50)) || (decide (c.yearCount = 2023) && decide (c.phasePercentCount = 75)) || (decide (c.yearCount > 2023) && decide (c.phasePercentCount = 100)))
+CPP-59p1-4	c.firstEarningsIn491cEndYear
+CPP-59p1-5	c.secondAdjustmentResolved596 && c.ageCapResolved597
+CPP-59p1-6	c.secondEarningsIn492cEndYear
+CPP-59p1-7	c.ageKnown && decide (c.contributorAge ≥ 70)
+CPP-65p1-1	c.prescribedFormAndManner && (c.contributorApplies || c.spouseApplies || c.partnerApplies) && ((c.spousesOrPartners && (c.bothCppPensionsPayable || (c.oneCppPensionPayable && c.otherProvincialPensionPayable && c.assignmentAgreement80))) || (c.spousesOrPartners && c.oneCppContributor && c.otherNotContributorEitherPlan && c.contributorPensionPayable && c.otherAgeKnown && decide (c.otherAge ≥ 60)))
+CPP-65p1-3	(c.writtenAgreement || c.courtOrder) && c.instrumentDateKnown && decide (c.instrumentDateCount ≥ 19860604)
+CPP-65p1-4	c.expressActReference && c.noAssignmentIntended && c.expresslyPermittedProvincially && c.beforeAssignmentApplication && c.notInvalidated
+CPP-65p1-6	c.spousesOrPartners && (c.bothCppPensionsPayable || (c.oneCppPensionPayable && c.otherProvincialPensionPayable && c.assignmentAgreement80))
+CPP-65p1-7	c.spousesOrPartners && c.oneCppContributor && c.otherNotContributorEitherPlan && c.contributorPensionPayable && c.otherAgeKnown && decide (c.otherAge ≥ 60)
+CPP-65p1-11p1	c.assignmentCeased651sub11e
+CPP-65p1-12	c.ministerApprovedAssignment651
+#test	CPP-48-4	true	remainingAfterBothKnown=true,afterBothMonths=121,benefitStartKnown=true,benefitStartCount=20140101,percentageKnown=true,percentCount=17
+#test	CPP-48-4	false	remainingAfterBothKnown=true,afterBothMonths=120,benefitStartKnown=true,benefitStartCount=20140101,percentageKnown=true,percentCount=17
+#test	CPP-59p1-7	true	ageKnown=true,contributorAge=70
+#test	CPP-59p1-7	false	ageKnown=true,contributorAge=69

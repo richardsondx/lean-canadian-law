@@ -1,0 +1,34 @@
+# Cutoff is December 2 2011. Filing days run from the applicable trigger. Savings, Charter and extension determinations supplied separately. Ineligibility months must be exact.
+CC-745.6-1	(c.murderConviction || c.highTreasonConviction) && c.committedBeforeCutoff && c.lifeSentence && c.ineligibilityKnown && decide (c.ineligibilityMonths > 180) && c.serviceKnown && decide (c.servedYears ≥ 15) && c.murderNumberKnown && !(decide (c.murderCount > 1) && c.murderAfterCommencement) && c.filingWindowPermits
+CC-745.6-1-a	(c.murderConviction || c.highTreasonConviction)
+CC-745.6-1-a.1	(c.murderConviction || c.highTreasonConviction) && c.committedBeforeCutoff
+CC-745.6-1-b	c.lifeSentence && c.ineligibilityKnown && decide (c.ineligibilityMonths > 180)
+CC-745.6-1-c	c.serviceKnown && decide (c.servedYears ≥ 15)
+CC-745.6-2	decide (c.murderCount > 1) && c.murderAfterCommencement
+CC-745.6-2.1	(c.murderConviction || c.highTreasonConviction) && c.serviceAtCutoffKnown && decide (c.servedAtCutoffYears < 15) && c.fifteenYearTrigger && ((c.afterTrigger && c.daysKnown && decide (c.filingDays > 0) && decide (c.filingDays ≤ 90)) || c.withinAuthorizedExtension)
+CC-745.6-2.2	(c.murderConviction || c.highTreasonConviction) && c.serviceAtCutoffKnown && decide (c.servedAtCutoffYears ≥ 15) && (c.windowTwoTwoA || c.windowTwoTwoB)
+CC-745.6-2.2-a	(c.murderConviction || c.highTreasonConviction) && c.serviceAtCutoffKnown && decide (c.servedAtCutoffYears ≥ 15) && (c.determination74561Four || c.conclusion74563Eight)
+CC-745.6-2.2-b	(c.murderConviction || c.highTreasonConviction) && c.serviceAtCutoffKnown && decide (c.servedAtCutoffYears ≥ 15) && c.noPreviousApplication
+CC-745.6-2.3-SAVING	c.formerProvision && (c.determination || c.decision)
+CC-745.6-2.3-WINDOW	(c.formerJudgeTimeSet || c.formerJuryTimeSet) && (((c.afterTrigger && c.daysKnown && decide (c.filingDays > 0) && decide (c.filingDays ≤ 90)) || c.withinAuthorizedExtension) || c.savedWindow)
+CC-745.6-2.4	c.missedInitialWindow && c.furtherServiceKnown && decide (c.furtherYears ≥ 5) && c.fiveYearTrigger && ((c.afterTrigger && c.daysKnown && decide (c.filingDays > 0) && decide (c.filingDays ≤ 90)) || c.withinAuthorizedExtension)
+CC-745.6-2.5	(c.appliedTwoOne || c.appliedTwoTwo || c.appliedTwoThree) && (c.windowTwoFiveA || c.windowTwoFiveB)
+CC-745.6-2.5-a	(c.initialFiling || c.incorporatedTwoSix) && (c.judicialTimeSet || c.juryTimeSet)
+CC-745.6-2.5-b	(c.initialFiling || c.incorporatedTwoSix) && (c.determination74561Four || c.conclusion74563Eight)
+CC-745.6-2.6	c.filedBeforeCutoff && c.disposedOnOrAfterCutoff && c.reapplied && (c.windowTwoFiveA || c.windowTwoFiveB)
+CC-745.6-2.7	c.applicationTwoOneToTwoFive && c.beyondControl && c.preventsTimelyFiling
+CC-745.6-2.8	c.murderConviction && c.missedMaximumWindow
+CC-745.6-3-a	c.ontario
+CC-745.6-3-b	c.quebec
+CC-745.6-3-d	c.newBrunswick || c.manitoba || c.saskatchewan || c.alberta
+CC-745.6-3-e	c.regionalVersionApplies && (c.novaScotia || c.britishColumbia || c.princeEdwardIsland || c.newfoundlandAndLabrador)
+CC-745.6-3-f	c.yukon || c.northwestTerritories || c.nunavut
+CC-745.61-1	c.applicationReceived && c.printedScreeningGoverns
+CC-745.61-1-a	c.applicationReceived && (c.chiefJustice || c.designatedJudge)
+CC-745.61-1-b	c.applicationReceived && (c.correctionalServiceReport || c.otherCorrectionalReport)
+CC-745.61-1-c	c.applicationReceived && (c.applicant || c.attorneyGeneral) && c.writtenEvidenceToScreeningJudge
+CC-745.61-2	c.determiningStandard && c.currentCriteriaGovern
+CC-745.61-3-a	c.printedScreeningGoverns && c.judgeFindsSubstantialLikelihoodNotShown
+CC-745.61-3-b	c.printedScreeningGoverns && c.judgeFindsSubstantialLikelihoodNotShown
+CC-745.61-4	c.printedScreeningGoverns && c.judgeFindsSubstantialLikelihoodNotShown && c.noTimeSet && c.noFutureBar && c.intervalKnown && decide (c.elapsedYears ≥ 5)
+CC-745.61-5	c.judgeDetermination && c.applicableStandardMet

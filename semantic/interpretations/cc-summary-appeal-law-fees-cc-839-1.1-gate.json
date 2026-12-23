@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-summary-appeal-law-fees-cc-839-1.1-gate-v1",
+  "provision": "C-46 839(1.1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:839",
+      "language": "en",
+      "text": "Appeal on question of law839(1)Subject to subsection (1.1), an appeal to the court of appeal as defined in section 673 may, with leave of that court or a judge thereof, be taken on any ground that involves a question of law alone, against(a)a decision of a court in respect of an appeal under section 822; or(b)a decision of an appeal court under section 834, except where that court is the court of appeal.Nunavut(1.1)An appeal to the Court of Appeal of Nunavut may, with leave of that court or a judge of that court, be taken on any ground that involves a question of law alone, against a decision of a judge of the Court of Appeal of Nunavut acting as an appeal court under subsection 812(2) or 829(2).Sections applicable(2)Sections 673 to 689 apply with such modifications as the circumstances require to an appeal under this section.Costs(3)Notwithstanding subsection (2), the court of appeal may make any order with respect to costs that it considers proper in relation to an appeal under this section.Enforcement of decision(4)The decision of the court of appeal may be enforced in the same manner as if it had been made by the summary conviction court before which the proceedings were originally heard and determined.Right of Attorney General of Canada to appeal(5)The Attorney General of Canada has the same rights of appeal in proceedings instituted at the instance of the Government of Canada and conducted by or on behalf of that Government as the Attorney General of a province has under this Part.R.S., 1985, c. C-46, s. 839; R.S., 1985, c. 27 (1st Supp.), s. 183; 1999, c. 3, s. 57",
+      "sha256": "1e0c85f4a34b62d557f4325a50526f6b5e456ec8e7d88bae36da1a75f1066873"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:839",
+      "language": "fr",
+      "text": "Appel sur une question de droit839(1)Sous réserve du paragraphe (1.1), un appel à la cour d’appel, au sens de l’article 673, peut, avec l’autorisation de celle-ci ou d’un de ses juges, être interjeté, pour tout motif qui comporte une question de droit seulement :a)de toute décision d’un tribunal relativement à un appel prévu par l’article 822;b)d’une décision d’une cour d’appel rendue en vertu de l’article 834, sauf lorsque ce tribunal est la cour d’appel.Nunavut(1.1)Un appel à la Cour d’appel du Nunavut peut, avec l’autorisation de celle-ci ou d’un de ses juges, être interjeté, pour tout motif qui comporte une question de droit seulement, de toute décision d’un juge de la Cour d’appel du Nunavut en sa qualité de cour d’appel au sens des paragraphes 812(2) ou 829(2).Articles applicables(2)Les articles 673 à 689 s’appliquent, compte tenu des adaptations de circonstance, à un appel prévu par le présent article.Frais(3)Nonobstant le paragraphe (2), la cour d’appel peut rendre toute ordonnance, quant aux frais, qu’elle estime appropriée relativement à un appel prévu par le présent article.Exécution de la décision(4)La décision de la cour d’appel peut être exécutée de la même manière que si elle avait été rendue par la cour des poursuites sommaires devant laquelle les procédures ont, en premier lieu, été entendues et jugées.Droit, pour le procureur général du Canada, d’interjeter appel(5)Le procureur général du Canada a les mêmes droits d’appel, dans les procédures intentées sur l’instance du gouvernement du Canada et dirigées par ou pour ce gouvernement, que ceux dont est investi le procureur général d’une province aux termes de la présente partie.L.R. (1985), ch. C-46, art. 839; L.R. (1985), ch. 27 (1er suppl.), art. 183; 1999, ch. 3, art. 57",
+      "sha256": "a0e7c14aaa5fc68985a9630eb1378ee4ffa1288c8dcbc8f190fc3ccf0796fccc"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "An appeal may be taken to the Court of Appeal of Nunavut from a decision by one of its judges acting as an appeal court under subsection 812(2) or 829(2).",
+    "formal_gate": "((x.decision == some .nunavutJudgeUnder812) = true ∨ (x.decision == some .nunavutJudgeUnder829) = true) ∧ x.groundIsLawAlone = true ∧ (x.leave == some .nunavutCourtOrJudge) = true",
+    "scope": "Criminal Code 839(1.1) (CC-839-1.1). Typed condition before overrides. Test ((x.decision == some .nunavutJudgeUnder812) = true ∨ (x.decision == some .nunavutJudgeUnder829) = true) ∧ x.groundIsLawAlone = true ∧ (x.leave == some .nunavutCourtOrJudge) = true."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

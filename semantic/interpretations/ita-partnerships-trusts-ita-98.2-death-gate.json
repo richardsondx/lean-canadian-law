@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ita-partnerships-trusts-ita-98.2-death-gate-v1",
+  "provision": "I-3.3 98.2",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:98.2",
+      "language": "en",
+      "text": "Transfer of interest on death98.2Where by virtue of the death of an individual a taxpayer has acquired a property that was an interest in a partnership to which, immediately before the individual’s death, section 98.1 applied,(a)the taxpayer shall be deemed to have acquired a right to receive partnership property and not to have acquired an interest in a partnership;(b)the taxpayer shall be deemed to have acquired the right referred to in paragraph 98.2(a) at a cost equal to the amount determined to be the proceeds of disposition of the interest in the partnership to the deceased individual by virtue of paragraph 70(5)(a) or (6)(d), as the case may be; and(c)section 43 is not applicable to the right.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1974-75-76, c. 26, s. 63",
+      "sha256": "ab7775a234f1720e41f7b7f992adc1010604a6dbf1d449156e6f84366e1af3ae"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:98.2",
+      "language": "fr",
+      "text": "Transfert d’une participation en cas de décès98.2Lorsque, par suite du décès d’un particulier, un contribuable a acquis un bien constituant une participation dans une société de personnes à laquelle, immédiatement avant le décès du particulier, l’article 98.1 s’appliquait :a)le contribuable est réputé avoir acquis un droit de recevoir un bien de la société de personnes et non avoir acquis une participation dans la société de personnes;b)le contribuable est réputé avoir acquis le droit visé à l’alinéa a) à un coût égal au montant réputé, en vertu de l’alinéa 70(5)a) ou (6)d), être le produit de disposition de la participation dans la société de personnes en faveur du particulier décédé;c)l’article 43 ne s’applique pas à ce droit.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1974-75-76, ch. 26, art. 63",
+      "sha256": "1a31c8b509fd993bdcb584b8e83817d86d0b73ae8cbd0fe3e124448fd4694937"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Acquisition occurs by virtue of the death of an individual",
+    "p2 = Section 98.1 applied to the partnership interest immediately before death",
+    "clear3 excludes defeat by 43",
+    "The additional typed condition uses the existing ItaPtCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Where by virtue of an individual's death a taxpayer acquires a partnership interest to which s. 98.1 applied immediately before death, (a) the taxpayer is deemed to have acquired a right to receive partnership property and not a partnership interest, (b) at a cost equal to the deceased's proceeds of disposition under para. 70(5)(a) or (6)(d), and (c) section 43 does not apply to the right.",
+    "formal_gate": "actor & p1 & p2 & clear3 & candidate & typed",
+    "scope": "ita-partnerships-trusts 98.2 (ITA-98.2-DEATH). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear3 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-trademarks-wreck-cc-408-b-gate-v1",
+  "provision": "C-46 408(b)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:408",
+      "language": "en",
+      "text": "Passing off408Every one commits an offence who, with intent to deceive or defraud the public or any person, whether ascertained or not,(a)passes off other wares or services as and for those ordered or required; or(b)makes use, in association with wares or services, of any description that is false in a material respect regarding(i)the kind, quality, quantity or composition,(ii)the geographical origin, or(iii)the mode of the manufacture, production or performanceof those wares or services.R.S., 1985, c. C-46, s. 408; 1992, c. 1, s. 60(F)",
+      "sha256": "c7aa938767c3879eec0287b15d293f0cfdec9baa21059d543052dda6971303f1"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:408",
+      "language": "fr",
+      "text": "Substitution408Commet une infraction quiconque, avec l’intention de tromper ou de frauder le public ou toute personne, déterminée ou non, selon le cas :a)passe d’autres marchandises ou services pour et contre les marchandises et services qui ont été commandés ou requis;b)utilise, à l’égard de marchandises ou services, une désignation qui est fausse sous un rapport essentiel en ce qui concerne :(i)soit la nature, la qualité, la quantité ou la composition,(ii)soit l’origine géographique,(iii)soit le mode de fabrication, de production ou de réalisation,de ces marchandises ou services.L.R. (1985), ch. C-46, art. 408; 1992, ch. 1, art. 60(F)",
+      "sha256": "0e0f844db7ebc81cb4aab98c464663908310a29a9499692af03b9d8cc3efef8e"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "A person commits an offence by using in association with wares or services a description materially false as to kind, quality, quantity, composition, geographical origin, or mode of manufacture, production or performance, with intent to deceive or defraud the public or any person, ascertained or not.",
+    "formal_gate": "(x.contains .descriptionWithWares = true ∨ x.contains .descriptionWithServices = true) ∧ x.contains .materiallyFalse = true ∧ (x.contains .kind = true ∨ x.contains .quality = true ∨ x.contains .quantity = true ∨ x.contains .composition = true ∨ x.contains .geographicalOrigin = true ∨ x.contains .manufactureMode = true ∨ x.contains .productionMode = true ∨ x.contains .performanceMode = true) ∧ (x.contains .intendDeceivePublicOrPerson = true ∨ x.contains .intendDefraudPublicOrPerson = true)",
+    "scope": "Criminal Code 408(b) (CC-408-B). Typed condition before overrides. Test (x.contains .descriptionWithWares = true ∨ x.contains .descriptionWithServices = true) ∧ x.contains .materiallyFalse = true ∧ (x.contains .kind = true ∨ x.contains .quality = true ∨ x.contains .quantity = true ∨ x.contains .composition = true ∨ x.contains .geographicalOrigin = true ∨ x.contains .manufactureMode = true ∨ x.contains .productionMode = true ∨ x.contains .performanceMode = true) ∧ (x.contains .intendDeceivePublicOrPerson = true ∨ x.contains .intendDefraudPublicOrPerson = true)."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

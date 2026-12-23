@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ei-premiums-earnings-ei-67-gate-v1",
+  "provision": "E-5.6 67",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:67",
+      "language": "en",
+      "text": "Employee’s premium67Subject to section 70, a person employed in insurable employment shall pay, by deduction as provided in subsection 82(1), a premium equal to their insurable earnings multiplied by the premium rate set under section 66 or 66.32, as the case may be.1996, c. 23, s. 67; 2001, c. 5, s. 10; 2003, c. 15, s. 21; 2004, c. 22, s. 26; 2005, c. 30, s. 126; 2013, c. 40, ss. 131, 133",
+      "sha256": "cdacfa121ff3c1448188b980f9f991bc418f0583ea48ed088fada4b5d3870c95"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:67",
+      "language": "fr",
+      "text": "Cotisation ouvrière67Sous réserve de l’article 70, toute personne exerçant un emploi assurable verse, par voie de retenue effectuée au titre du paragraphe 82(1), une cotisation correspondant au produit de sa rémunération assurable par le taux fixé en vertu des articles 66 ou 66.32, selon le cas.1996, ch. 23, art. 67; 2001, ch. 5, art. 10; 2003, ch. 15, art. 21; 2004, ch. 22, art. 26; 2005, ch. 30, art. 126; 2013, ch. 40, art. 131 et 133",
+      "sha256": "78f33cf39e66caa67e3858564d9a1d60ce2ada663c4232de7337159bc36beff7"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a person in insurable employment. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = subject to section 70",
+    "p2 = use the rate set by section 66 or 66.32 as applicable",
+    "clear1 excludes defeat by 70",
+    "The additional typed condition uses the existing EiPremCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Pay by deduction under subsection 82(1) a premium equal to insurable earnings multiplied by the applicable premium rate set under section 66 or 66.32. Section 70 governs earnings paid after the year of employment.",
+    "formal_gate": "actor & p1 & p2 & clear1 & omitted & typed",
+    "scope": "ei-premiums-earnings 67 (EI-67). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

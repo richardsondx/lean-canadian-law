@@ -1,0 +1,493 @@
+{
+  "runHeader": {
+    "block": "cc-homicide-causation",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (second-reading; same family as drafter Google Gemini 4 Hydrogen High)",
+    "layer": "second-reading",
+    "modelFamily": "Google Gemini",
+    "modelVersion": "Gemini Helium (Medium)",
+    "date": "2026-12-21",
+    "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, EN src-data/laws-lois-xml/eng/acts/C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and FR src-data/laws-lois-xml/fra/lois/C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:current-date 2026-07-21",
+    "statementHashRegistryMain": "stmt-fc509f1b",
+    "statementHashBrief": "stmt-704d9622",
+    "packetPath": "results/cc-homicide-causation-rules.json + src-data/laws-lois-xml/eng/acts/C-46.xml + src-data/laws-lois-xml/fra/lois/C-46.xml",
+    "applicableInterval": "Pinned consolidation current to 2026-07-21 (pit-date 2026-07-18); ss. 222-228 in force in both EN and FR XML. Historical amendments noted in XML HistoricalNote tags (s. 227: 2016, c. 3, s. 2; s. 14: 2016, c. 3, s. 1; s. 214 'child' repealed 2002, c. 13, s. 9)."
+  },
+  "summary": {
+    "rulesJudged": 19,
+    "fieldsJudged": 152,
+    "ok": 150,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 2,
+    "rulesAllOk": 18,
+    "bilingualPass": {
+      "agree": 18,
+      "divergeSharedMeaning": 0,
+      "divergeEscalate": 1
+    },
+    "defectsByField": {
+      "kind": { "wrong": 0, "missing": 0, "contestable": 0 },
+      "actor": { "wrong": 0, "missing": 0, "contestable": 0 },
+      "statement": { "wrong": 0, "missing": 0, "contestable": 1 },
+      "conditions": { "wrong": 0, "missing": 0, "contestable": 1 },
+      "amounts": { "wrong": 0, "missing": 0, "contestable": 0 },
+      "formula": { "wrong": 0, "missing": 0, "contestable": 0 },
+      "overrides": { "wrong": 0, "missing": 0, "contestable": 0 },
+      "defLinks": { "wrong": 0, "missing": 0, "contestable": 0 }
+    }
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedNotes": {
+    "French version": "Checked for all 19 rules against src-data/laws-lois-xml/fra/lois/C-46.xml (lims:pit-date 2026-07-18)."
+  },
+  "steeringNote": "Criminal Code Part VIII (ss. 222-228) homicide and causation has no direct intersection with CBCA or provincial Securities Acts.",
+  "disagreementsWithPriorRuns": [
+    {
+      "rule": "CC-227-4",
+      "field": "overrides",
+      "thisRun": "ok",
+      "priorRun": "openai-codex-2026-12-12: contestable (subjectTo vs exception edge convention)",
+      "note": "docs/rule-shape.md expressly maps 'does not apply' to exception edges and cites DIV-83-2.2 as an applicationGate using an exception edge."
+    },
+    {
+      "rule": "CC-222-1",
+      "field": "defLinks",
+      "thisRun": "ok",
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-13: contestable (causation rules CC-224/225/226 not linked)",
+      "note": "defLinks tracks defined noun terms ('human being' -> CC-223-1); ss. 224-226 are standalone causation provisions rather than defined terms used directly in s. 222(1)."
+    },
+    {
+      "rule": "CC-222-6",
+      "field": "kind",
+      "thisRun": "ok",
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-13: contestable (definition vs exemption consistency with s. 228)",
+      "note": "s. 222(6) expressly uses 'within the meaning of this Act' / 'au sens de la présente loi', supporting kind=definition."
+    },
+    {
+      "rule": "CC-227-2",
+      "field": "actor",
+      "thisRun": "ok",
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-13: contestable ('a person aiding' narrows 'for the purpose of aiding')",
+      "note": "Actor is a shorthand label; statement and conditions faithfully preserve 'does anything for the purpose of aiding'."
+    },
+    {
+      "rule": "CC-228",
+      "field": "overrides",
+      "thisRun": "ok",
+      "priorRun": "anthropic-claude-fable-5-2-2026-12-13: contestable (self-edge targeting '228')",
+      "note": "The shared proviso carries both the internal carve-out (target '228') and the saving edge (target '222(5)'), documented on the first edge per docs/rule-shape.md."
+    }
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-222-1",
+      "provision": "222(1)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes when a person commits homicide, fitting definition under docs/rule-shape.md; quote: \"A person commits homicide when, directly or indirectly, by any means, he causes the death of a human being.\"" },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\" per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Preserves \"directly or indirectly, by any means\" and gender-neutral \"the person\" matching EN \"he\" and FR \"quiconque\"; names external gaps for 'person' and causation thresholds." },
+        "conditions": { "verdict": "ok", "reason": "Records \"directly or indirectly, by any means, causes the death of a human being\" with Design Plan v2 prose-conditions debt noted in statement." },
+        "amounts": { "verdict": "ok", "reason": "Empty; s. 222(1) contains no numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no computation formula in s. 222(1)." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override or deeming phrases appear in EN or FR text." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'human being' to CC-223-1; 'person' is named as an external gap (s. 2). No contrary intention appears." }
+      },
+      "gapCalls": [
+        { "what": "'person' definition (s. 2)", "where": "cc-foundations", "limits": "actor/statement" },
+        { "what": "Case-law causation thresholds for 'directly or indirectly'", "where": "case law", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-222-2",
+      "provision": "222(2)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Classifies homicide as culpable or not culpable, fitting definition; quote: \"Homicide is culpable or not culpable.\"" },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects EN \"Homicide is culpable or not culpable.\" and FR \"L’homicide est coupable ou non coupable.\"" },
+        "conditions": { "verdict": "ok", "reason": "Empty; s. 222(2) is an unconditional classification." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links 'homicide' to CC-222-1." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-222-3",
+      "provision": "222(3)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "States a scope boundary excluding non-culpable homicide from offence status, fitting definition; quote: \"Homicide that is not culpable is not an offence.\"" },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Matches EN \"Homicide that is not culpable is not an offence.\" and FR \"L’homicide non coupable ne constitue pas une infraction.\"" },
+        "conditions": { "verdict": "ok", "reason": "Captures \"the homicide is not culpable\"." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links homicide classification rules CC-222-1, CC-222-2, CC-222-4, and CC-222-5." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-222-4",
+      "provision": "222(4)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Classifies culpable homicide, fitting definition; quote: \"Culpable homicide is murder or manslaughter or infanticide.\"" },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Matches EN and FR (\"meurtre, l’homicide involontaire coupable ou l’infanticide\") and names external gaps ss. 229, 233, 234." },
+        "conditions": { "verdict": "ok", "reason": "Empty; unconditional classification." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-222-1 and CC-222-5." }
+      },
+      "gapCalls": [
+        { "what": "murder, manslaughter, infanticide (ss. 229, 233, 234)", "where": "proposed cc-murder-manslaughter", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-222-5",
+      "provision": "222(5)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines when a person commits culpable homicide; quote: \"A person commits culpable homicide when he causes the death of a human being\"." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Preserves all four disjunctive limbs (a)-(d) matching EN \"or\" and FR \"soit ... soit ... soit ... soit\", and names external gaps." },
+        "conditions": { "verdict": "ok", "reason": "Preserves all four limbs with disjunction and the qualifier \"in the case of a child or sick person\" on limb (d)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-222-1 and CC-223-1." }
+      },
+      "gapCalls": [
+        { "what": "'criminal negligence' (s. 219)", "where": "proposed cc-duties-negligence", "limits": "statement/conditions" },
+        { "what": "'child' (s. 214 definition repealed 2002, c. 13, s. 9)", "where": "external / repealed", "limits": "statement/conditions" },
+        { "what": "Objective dangerousness of 'unlawful act'", "where": "case law", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-222-6",
+      "provision": "222(6)",
+      "bilingual": "diverge-escalate",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Explicit carve-out from \"homicide within the meaning of this Act\" / \"homicide au sens de la présente loi\", fitting definition." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "contestable", "reason": "EN reads \"by false evidence\" whereas FR reads \"par de faux témoignages\" (false testimony only, narrower). Under R. v. Daoust Step 1 the narrower FR text is the shared meaning unless Step 2 context supports EN breadth; provisionally encoding EN while marking it contestable pending Layer 6 adjudication leaves the conflict unresolved." },
+        "conditions": { "verdict": "contestable", "reason": "Carries the same bilingual divergence between EN \"by false evidence\" and FR \"par de faux témoignages\" pending Layer 6 adjudication." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Two notwithstanding edges target 222(1) and 222(5) with verbatim words \"Notwithstanding anything in this section\"; note explains ss. 222(2)-(4) are classification rules." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-222-1 and CC-223-1." }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under R. v. Daoust, does s. 222(6) exclude procuring execution by any false evidence (EN) or only by false testimony (FR)?",
+          "readingA": "EN \"by false evidence\": excludes procuring conviction and execution by any fabricated evidence (testimonial, documentary, or physical).",
+          "readingB": "FR \"par de faux témoignages\": narrower ordinary meaning limited to false testimony (Step 1 shared meaning), unless 'témoignages' carries an archaic broader sense equivalent to 'evidence'.",
+          "whatTurnsOnIt": "Whether procuring a death sentence via fabricated non-testimonial evidence falls outside homicide under s. 222(6)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-223-1",
+      "provision": "223(1)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines when a child becomes a human being; quote: \"A child becomes a human being within the meaning of this Act\"." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Faithfully matches EN and FR (\"complètement sorti, vivant, du sein de sa mère\") including all three \"whether or not\" clauses; notes repealed s. 214 'child' gap." },
+        "conditions": { "verdict": "ok", "reason": "Preserves \"completely proceeded, in a living state, from the body of its mother\" and clauses (a)-(c)." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override words." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; 'child' definition in s. 214 is repealed." }
+      },
+      "gapCalls": [
+        { "what": "'child' (s. 214 definition repealed 2002, c. 13, s. 9)", "where": "external / repealed", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-223-2",
+      "provision": "223(2)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes pre-birth/birth-injury homicide scope; quote: \"A person commits homicide when he causes injury to a child before or during its birth as a result of which the child dies after becoming a human being.\"" },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Faithful to EN and FR (minor EN singular 'injury' vs FR plural 'des blessures' is non-material)." },
+        "conditions": { "verdict": "ok", "reason": "Captures both conjunctive requirements: injury before or during birth, and death after becoming a human being as a result." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-222-1 and CC-223-1." }
+      },
+      "gapCalls": [
+        { "what": "'child' (s. 214 definition repealed 2002, c. 13, s. 9)", "where": "external / repealed", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-224",
+      "provision": "224",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Causation rule defining legal causation where death might have been prevented." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Matches EN \"notwithstanding that death from that cause might have been prevented by resorting to proper means\" and FR \"bien que la mort produite par cette cause eût pu être empêchée en recourant à des moyens appropriés\"." },
+        "conditions": { "verdict": "ok", "reason": "Captures act or omission resulting in death of a human being." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Fact-based notwithstanding edge (targetEncoded=false) with verbatim words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-223-1." }
+      },
+      "gapCalls": [
+        { "what": "'act or omission' not defined in s. 2", "where": "cc-foundations / ordinary meaning", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-225",
+      "provision": "225",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Causation rule for dangerous bodily injury followed by good-faith treatment." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Preserves \"of itself of a dangerous nature\" and \"proper or improper treatment applied in good faith\" matching FR \"en elle-même de nature dangereuse\" and \"traitement convenable ou impropre, appliqué de bonne foi\"." },
+        "conditions": { "verdict": "ok", "reason": "Captures both dangerous nature of the bodily injury and resulting death." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Fact-based notwithstanding edge (targetEncoded=false) with verbatim words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-223-1." }
+      },
+      "gapCalls": [
+        { "what": "'bodily injury' (distinct from s. 2 'bodily harm') and case-law standards for 'dangerous nature' and 'good faith'", "where": "case law / external", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-226",
+      "provision": "226",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Causation rule for accelerating death from another disease or disorder." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Matches EN \"only to accelerate his death from a disease or disorder arising from some other cause\" and FR \"n’a pour effet que de hâter sa mort par suite d’une maladie ou d’un désordre provenant de quelque autre cause\"." },
+        "conditions": { "verdict": "ok", "reason": "Captures bodily injury resulting in death." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Fact-based notwithstanding edge (targetEncoded=false) with verbatim words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-223-1." }
+      },
+      "gapCalls": [
+        { "what": "'bodily injury' and case-law causation threshold", "where": "case law", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-227-1",
+      "provision": "227(1)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Exempts medical practitioners and nurse practitioners from culpable homicide for compliant MAID; quote: \"No medical practitioner or nurse practitioner commits culpable homicide\"." },
+        "actor": { "verdict": "ok", "reason": "Matches EN \"medical practitioner or nurse practitioner\" and FR \"le médecin ou l’infirmier praticien\"." },
+        "statement": { "verdict": "ok", "reason": "Faithful and names external gap s. 241.2." },
+        "conditions": { "verdict": "ok", "reason": "Captures providing MAID in accordance with section 241.2." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty; s. 227(1) has no override trigger words (s. 227(3) points to it)." },
+        "defLinks": { "verdict": "ok", "reason": "Links culpable homicide (CC-222-4, CC-222-5) and all three s. 227(5) definitions." }
+      },
+      "gapCalls": [
+        { "what": "s. 241.2 MAID eligibility and safeguards", "where": "proposed cc-maid-suicide-organs", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-227-2",
+      "provision": "227(2)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Exempts persons aiding practitioners from party liability for culpable homicide; quote: \"No person is a party to culpable homicide\"." },
+        "actor": { "verdict": "ok", "reason": "Shorthand actor label; paired statement and conditions preserve the purpose test (\"for the purpose of aiding\")." },
+        "statement": { "verdict": "ok", "reason": "Preserves \"does anything for the purpose of aiding\" (FR \"en vue d’aider\") and notes s. 21 'party to' and s. 241.2 gap." },
+        "conditions": { "verdict": "ok", "reason": "Faithfully preserves the purpose test and s. 241.2 compliance." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty; no override trigger words in s. 227(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-222-4, CC-222-5, and all three s. 227(5) definitions." }
+      },
+      "gapCalls": [
+        { "what": "s. 241.2 MAID eligibility and safeguards", "where": "proposed cc-maid-suicide-organs", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-227-3",
+      "provision": "227(3)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Clarificatory 'For greater certainty' / 'Il est entendu que' rule, fitting definition." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects EN and FR and names case-law gap for 'reasonable but mistaken belief'." },
+        "conditions": { "verdict": "ok", "reason": "Preserves invocation of s. 227(1)/(2) and reasonable but mistaken belief about any fact that is an element of the exemption." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Two forGreaterCertainty edges target 227(1) and 227(2) with verbatim words \"For greater certainty, the exemption set out in subsection (1) or (2) applies\"." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; references ss. 227(1)-(2) via overrides." }
+      },
+      "gapCalls": [
+        { "what": "Case-law standard for 'reasonable but mistaken belief'", "where": "case law", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-227-4",
+      "provision": "227(4)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Textbook applicationGate determining when s. 14 does not apply; quote: \"Section 14 does not apply\"." },
+        "actor": { "verdict": "ok", "reason": "Application gates carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects EN and FR and names external gaps s. 14 and s. 241.2." },
+        "conditions": { "verdict": "ok", "reason": "Captures consent to death inflicted by means of MAID provided in accordance with s. 241.2." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "One exception edge targeting \"14\" (targetEncoded=false) with verbatim words \"Section 14 does not apply\"; matches docs/rule-shape.md mapping of 'does not apply' to exception edges." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-227-5-MAID." }
+      },
+      "gapCalls": [
+        { "what": "s. 14 consent to death rule", "where": "cc-foundations", "limits": "statement/overrides" },
+        { "what": "s. 241.2 MAID eligibility and safeguards", "where": "proposed cc-maid-suicide-organs", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-227-5-MAID",
+      "provision": "227(5)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Cross-reference definition rule per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Records cross-reference to s. 241.1 in statement (not as override edge) per docs/rule-shape.md." },
+        "conditions": { "verdict": "ok", "reason": "Empty; unconditional cross-reference." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty; cross-reference does not override anything." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; s. 241.1 is external." }
+      },
+      "gapCalls": [
+        { "what": "s. 241.1 definition of 'medical assistance in dying'", "where": "proposed cc-maid-suicide-organs", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-227-5-MP",
+      "provision": "227(5)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Cross-reference definition rule per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Records cross-reference to s. 241.1 for 'medical practitioner' / 'médecin'." },
+        "conditions": { "verdict": "ok", "reason": "Empty; unconditional cross-reference." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; s. 241.1 is external." }
+      },
+      "gapCalls": [
+        { "what": "s. 241.1 definition of 'medical practitioner'", "where": "proposed cc-maid-suicide-organs", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-227-5-NP",
+      "provision": "227(5)",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Cross-reference definition rule per docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry \"the Act\"." },
+        "statement": { "verdict": "ok", "reason": "Records cross-reference to s. 241.1 for 'nurse practitioner' / 'infirmier praticien'." },
+        "conditions": { "verdict": "ok", "reason": "Empty; unconditional cross-reference." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty." },
+        "defLinks": { "verdict": "ok", "reason": "Empty; s. 241.1 is external." }
+      },
+      "gapCalls": [
+        { "what": "s. 241.1 definition of 'nurse practitioner'", "where": "proposed cc-maid-suicide-organs", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-228",
+      "provision": "228",
+      "bilingual": "agree",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Exempts killing by influence on the mind alone from culpable homicide; quote: \"No person commits culpable homicide where he causes the death of a human being\"." },
+        "actor": { "verdict": "ok", "reason": "Faithfully describes the exempted actor." },
+        "statement": { "verdict": "ok", "reason": "Preserves limbs (a) and (b) and the proviso preserving s. 222(5)(d), matching FR \"Toutefois, le présent article ne s’applique pas lorsqu’une personne cause la mort d’un enfant ou d’une personne malade en l’effrayant volontairement.\"" },
+        "conditions": { "verdict": "ok", "reason": "Preserves both (a)/(b) disjunction and the \"unless\" carve-out." },
+        "amounts": { "verdict": "ok", "reason": "Empty; no amounts." },
+        "formula": { "verdict": "ok", "reason": "Null; no formula." },
+        "overrides": { "verdict": "ok", "reason": "Two exception edges share the verbatim proviso: internal carve-out targeting \"228\" and saving targeting \"222(5)\"; full note on the first edge follows docs/rule-shape.md." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-222-4, CC-222-5, and CC-223-1." }
+      },
+      "gapCalls": [
+        { "what": "'child' (s. 214 definition repealed 2002, c. 13, s. 9)", "where": "external / repealed", "limits": "statement/conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-oas-gis-oas-17-gate-v1",
+  "provision": "O-9 17",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:17",
+      "language": "en",
+      "text": "Payment of supplement to be made in arrears17Payment of a supplement for any month shall be made in arrears at the end of the month, except that where payment of a supplement in respect of months in any payment period is approved after the end of the month for which the first payment of the supplement may be made, payments of the supplement for the month in which payment of the supplement is approved and for months before that month may be made at the end of that month or at the end of the month immediately after that month.R.S., 1985, c. O-9, s. 17; 1998, c. 21, s. 112(E)",
+      "sha256": "21e22bb1e57d31d932e5ed80702bd32f5175deabc71482a90c3783aeb33d5742"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:17",
+      "language": "fr",
+      "text": "Paiement à terme échu17Le versement du supplément se fait mensuellement à terme échu; si l’agrément de la demande de supplément intervient après la fin du mois pour lequel pourrait être effectué le premier versement, les paiements pour le mois d’agrément et pour ceux qui le précèdent peuvent être faits à la fin de ce mois ou du mois suivant.L.R. (1985), ch. O-9, art. 17; 1998, ch. 21, art. 112(A)",
+      "sha256": "a803a3862be1f9ee41a735934544120770b462da0eae9ef1529b99c0b99e97d3"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Crown. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = default timing: in arrears at the end of the month for which the supplement is payable",
+    "p2 = retroactive-approval carve-out: applies where payment of a supplement in respect of months in any payment period is approved after the end of the month for which the first payment of the supplement may be made (payments for the approval month and prior months may be made at the end of the approval month or the immediately following month)",
+    "clear1 excludes defeat by end-of-month arrears timing for retroactively approved supplement months",
+    "The additional typed condition uses the existing OasGisCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Payment of a supplement for any month shall be made in arrears at the end of the month, except that retroactively approved payments for the approval month and prior months may be paid at the end of the approval month or the immediately following month. Bilingual wording note: EN (amended English-only by 1998, c. 21, s. 112(E)) triggers the retroactive payment grace period \"where payment of a supplement in respect of months in any payment period is approved\", whereas official FR refers to \"si l’agrément de la demande de supplément intervient\" (read alongside FR s. 16(1) \"approuver un tel versement\"; FR s. 2 \"demandeur\", which includes a person exempted from applying; and s. 26.1, which deems the application to have been made on the day the requirement is waived); EN is provisionally encoded pending Layer 6 adjudication.",
+    "formal_gate": "actor & p1 & p2 & clear1 & omitted & typed",
+    "scope": "oas-gis 17 (OAS-17). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

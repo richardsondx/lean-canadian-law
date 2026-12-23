@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-eta-input-tax-credits-itc-180.01-gate-v1",
+  "provision": "E-15 180.01",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:180.01",
+      "language": "en",
+      "text": "Restriction on recovery180.01If, under paragraph 180(d), a particular person is deemed to have paid tax equal to the tax paid by a non-resident person, the following rules apply:(a)subsection 232(3) does not apply in respect of the tax paid by the non-resident person; and(b)no portion of the tax paid by the non-resident person shall be rebated, refunded or remitted to the non-resident person, or shall otherwise be recovered by the non-resident person, under this or any other Act of Parliament.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 2014, c. 20, s. 43",
+      "sha256": "01433aac73824e277cc72784889b20122c7c00704f1b389111cbfffd41fbcad5"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:180.01",
+      "language": "fr",
+      "text": "Restriction touchant le recouvrement180.01Les règles ci-après s’appliquent dans le cas où une personne donnée est réputée, en vertu de l’alinéa 180d), avoir payé une taxe égale à celle payée par une personne non-résidente :a)le paragraphe 232(3) ne s’applique pas relativement à la taxe payée par la personne non-résidente;b)aucune partie de la taxe payée par la personne non-résidente ne peut lui être remboursée ou remise, ou être autrement recouvrée par elle, sous le régime de la présente loi ou d’une autre loi fédérale.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 2014, ch. 20, art. 43",
+      "sha256": "24baf5f7f4ad1de353025b7e117decffa5a792f3554e75e952c0ed38175c5b5a"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = non-resident person. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = a particular person is deemed under paragraph 180(d) to have paid tax equal to tax paid by a non-resident person",
+    "clear1 excludes defeat by 232(3)",
+    "The additional typed condition uses the existing EtaItcEnv evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "If a particular person is deemed under paragraph 180(d) to have paid tax equal to tax paid by a non-resident person, then (a) subsection 232(3) (tax adjustment/credit notes, outside this block) does not apply to the tax paid by the non-resident, and (b) no portion of that tax may be rebated, refunded, remitted, or otherwise recovered by the non-resident under the ETA or any other Act of Parliament.",
+    "formal_gate": "actor & p1 & clear1 & performed & typed",
+    "scope": "eta-input-tax-credits 180.01 (ITC-180.01). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

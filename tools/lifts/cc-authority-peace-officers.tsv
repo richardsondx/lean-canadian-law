@@ -1,0 +1,34 @@
+CC-25-2	(c.authorizedExecution || c.authorizedSentenceImplementation || c.assistsAuthorizedPerson) && c.goodFaith
+CC-25.1-3.1	c.noReviewAuthorityComposedOfNonPeaceOfficers
+CC-25.1-4	c.competentAuthorityDesignatingSub3
+CC-25.1-6	c.seniorFindsExigencyPrecludesNormalDesignation && c.seniorFindsOtherwiseCriminalConductJustified && c.durationKnown && decide (c.durationMinutes ≤ 2880)
+CC-25.1-6-NOTIFY	c.seniorDesignatedSub6
+CC-25.1-8	(c.federalInvestigation || c.federalEnforcement || c.criminalInvestigation) && (c.designatedSub3 || c.designatedSub6) && c.reasonableBeliefReasonableAndProportional
+CC-25.1-9	((c.commitsOffence && c.likelyPropertyLossOrSeriousDamage) || c.directsSub10) && !((c.federalInvestigation || c.federalEnforcement || c.criminalInvestigation) && (c.designatedSub3 || c.designatedSub6) && c.reasonableBeliefReasonableAndProportional && ((c.personalWrittenAuthorization && c.seniorReasonablyBelievesReasonableAndProportional) || (c.reasonableBeliefAuthorizationGrounds && c.reasonableBeliefAuthorizationInfeasible && (c.reasonableBeliefNecessaryForSafety || c.reasonableBeliefNecessaryForProtectedIdentity || c.reasonableBeliefNecessaryForImminentEvidenceLossIndictable))))
+CC-25.1-10	c.publicOfficerDirection && c.reasonableBeliefOfficerAuthorized && c.reasonableBeliefAssistsEnforcement
+CC-25.1-11	((c.intentional || c.criminalNegligence) && (c.causesDeath || c.causesBodilyHarm)) || c.wilfulAttemptObstructJustice || c.violatesSexualIntegrity
+CC-25.1-14	(c.cdsaPartIOffence || c.cdsaRegulationOffence || c.cannabisPartOneDivisionOneOffence)
+CC-25.2-REPORT	(c.committed || c.directed) && (c.under25p1sub9a || c.under25p1sub9b)
+CC-25.3-2	(c.impairsInvestigation || c.compromisesIdentity || c.endangersPerson || c.prejudicesProceeding || c.contraryToPublicInterest)
+CC-25.4-1	(c.committed || c.directed) && (c.under25p1sub9a || c.under25p1sub9b) && (c.resultingPropertyLoss || c.resultingSeriousDamage)
+CC-25.4-2	c.authorityNotYetSatisfiedNoListedDisclosureEffects
+CC-26	c.forceAuthorized && c.exceedsAuthorizedForce
+CC-27-a	c.warrantlessArrestAvailable && c.likelyImmediateSeriousInjuryToPersonOrProperty && c.forceReasonablyNecessaryToPrevent
+CC-27-b	c.reasonableBeliefOffence27a && c.forceReasonablyNecessaryToPrevent
+CC-27.1-1	c.onAircraftInFlight && c.coveredAircraft && c.reasonableBeliefLikelyImmediateSeriousInjuryAboard && c.forceReasonablyNecessaryToPrevent
+CC-27.1-2	c.inFlight && (c.inCanadianAirspace || (c.registeredInCanada && c.outsideCanadianAirspace))
+CC-28-1	c.goodFaith && c.reasonableBeliefArresteeNamedInWarrant
+CC-28-2-a	c.calledToAssistAuthorizedArrest && c.believesArresteeNamedInWarrant
+CC-28-2-b	c.keeperRequiredToReceiveAndDetain && c.believesArrestUnderWarrant
+CC-29-1	(c.carryDuty && c.feasibleToCarry) || (c.productionDuty && c.requestedToProduce)
+CC-29-2	c.feasibleToGiveNotice
+CC-29-3	(c.breach29sub1 || c.breach29sub2)
+CC-30	c.witnessedBreach && (c.commitsBreach || c.aboutToJoin || c.aboutToRenew) && c.purposeHandOverToOfficer && (c.forceReasonablyNecessaryToPrevent || c.forceProportionedToDanger)
+CC-31-1	c.officerWitnessedBreach && (c.foundCommitting || c.reasonableBeliefAboutToJoinOrRenew)
+CC-31-2	c.deliveredAsPartyToBreach && (c.giverWitnessed || c.officerReasonablyBelievesGiverWitnessed)
+CC-32-1	c.goodFaith && c.reasonableBeliefNecessaryToSuppressRiot && c.reasonableBeliefNotExcessiveGivenDanger
+CC-32-2	c.superiorOfficerCommand && c.suppressRiot && c.notManifestlyUnlawful
+CC-32-3	c.peaceOfficerOrderToUseForce && c.suppressRiot && c.goodFaith && c.notManifestlyUnlawful
+CC-32-4	c.goodFaith && c.reasonableBeliefNecessaryToSuppressRiot && c.reasonableBeliefNotExcessiveGivenDanger && c.reasonableBeliefSeriousMischiefBeforeOfficerAttendance
+CC-33-1	(c.proclamation67 || c.offence68a || c.offence68b) && c.noncomplianceWithProclamation
+CC-33-2	(c.death || c.injury) && c.causedByResistance && c.performanceOfDuty33

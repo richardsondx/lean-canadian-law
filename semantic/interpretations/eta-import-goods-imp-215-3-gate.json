@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-eta-import-goods-imp-215-3-gate-v1",
+  "provision": "E-15 215(3)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:215",
+      "language": "en",
+      "text": "Value of goods215(1)For the purposes of this Division, the value of goods shall be deemed to be equal to the total of(a)the value of the goods, as it would be determined under the Customs Act for the purpose of calculating duties imposed on the goods at a percentage rate, whether the goods are in fact subject to duty, and(b)the amount of all duties and taxes, if any, payable on the goods under the Customs Tariff, the Excise Act, 2001, the Special Import Measures Act, this Act (other than this Part) or any other law relating to customs.Idem(2)Notwithstanding subsection (1), for the purposes of this Division, the value of goods imported in prescribed circumstances shall be determined in prescribed manner.Value of goods re-imported after processing(3)The value of goods that are being imported for the first time after having been processed (as defined in subsection 2(1) of the Value of Imported Goods (GST/HST) Regulations) outside Canada shall be determined for the purposes of this Division without regard to section 13 of those Regulations if(a)the value of the goods would, but for this subsection, be determined for the purposes of this Division under that section; and(b)they are the same goods, in their processed state, as other goods, or incorporate, as a result of their processing, other goods, that were last imported in circumstances in which no tax was payable under this Division because of section 8.1 or 11 of Schedule VII.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 1993, c. 27, s. 80; 2001, c. 15, s. 6; 2007, c. 18, s. 143",
+      "sha256": "efde7b813e4aaf08c2e8ab0ae40c4b07a07e92818c90a12ae08cf1d1b493f51e"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:215",
+      "language": "fr",
+      "text": "Valeur des produits215(1)Pour l’application de la présente section, la valeur des produits est réputée égale au total des montants suivants :a)la valeur des produits, déterminée aux termes de la Loi sur les douanes aux fins du calcul des droits imposés sur les produits selon un certain pourcentage, que les produits soient ou non frappés de droits;b)le total des droits et taxes payables sur les marchandises aux termes du Tarif des douanes, de la Loi de 2001 sur l’accise, de la Loi sur les mesures spéciales d’importation, de la présente loi (sauf la présente partie) et de tout autre texte législatif concernant les douanes.Idem(2)Par dérogation au paragraphe (1) et pour l’application de la présente section, la valeur des produits importés dans les circonstances prévues par règlement est établie selon les modalités réglementaires.Valeur de produits réimportés après traitement(3)La valeur, pour l’application de la présente section, de produits qui sont importés pour la première fois après avoir été traités (au sens du paragraphe 2(1) du Règlement sur la valeur des importations (TPS/TVH)) à l’étranger est déterminée sans égard à l’article 13 de ce règlement si, à la fois :a)la valeur des produits pour l’application de la présente section serait déterminée en vertu de cet article si ce n’était le présent paragraphe;b)il s’agit des mêmes produits, une fois traités, que d’autres produits importés pour la dernière fois dans des circonstances où aucune taxe n’était payable en vertu de la présente section par l’effet des articles 8.1 ou 11 de l’annexe VII, ou de tels autres produits y ont été incorporés lors du traitement.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 1993, ch. 27, art. 80; 2001, ch. 15, art. 6; 2007, ch. 18, art. 143",
+      "sha256": "f0127565c60ff738a9dc57332b076fe894169c2682640f5b6daf6b5a8e6a20be"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = (a) the value of the goods would, but for this subsection, be determined for the purposes of this Division under section 13 of those Regulations",
+    "p2 = (b) the goods are the same goods, in their processed state, as other goods, or incorporate, as a result of their processing, other goods, that were last imported in circumstances in which no tax was payable under this Division because of section 8.1 or 11 of Schedule VII",
+    "clear1 excludes defeat by section 13 of the Value of Imported Goods (GST/HST) Regulations",
+    "The additional typed condition uses the existing EtaImpCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "The value of goods that are being imported for the first time after having been processed (as defined in subsection 2(1) of the Value of Imported Goods (GST/HST) Regulations) outside Canada shall be determined for the purposes of this Division without regard to section 13 of those Regulations, where the conditions in paragraphs (a) and (b) hold.",
+    "formal_gate": "actor & p1 & p2 & clear1 & candidate & typed",
+    "scope": "eta-import-goods 215(3) (IMP-215-3). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-eta-rebates-eta-252.5-c-gate-v1",
+  "provision": "E-15 252.5(c)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:252.5",
+      "language": "en",
+      "text": "Liability for amount paid or credited252.5If, under section 252 or 252.4, a registrant at a particular time pays to, or credits in favour of, a person an amount on account of a rebate and(a)the person does not satisfy the condition (in this section referred to as the “eligibility condition”) that the person would have been entitled to the rebate if the person had paid the tax to which the amount relates and had satisfied the conditions of section 252.2 or, in the case of a rebate under subsection 252.4(1), had applied for the rebate within the time limited by that subsection for filing an application for the rebate, or(b)the amount paid or credited exceeds the rebate to which the person would have been so entitled, which excess is referred to in this section as the “excess amount”,the following rules apply:(c)if, at the particular time, the registrant knows or ought to know that the person does not satisfy the eligibility condition or that the amount paid or credited exceeds the rebate to which the person is entitled, the registrant and the person are jointly and severally, or solidarily, liable to pay to the Receiver General under section 264 the amount or excess amount, as the case may be, as if it had been paid at the particular time as a rebate under this Division to the registrant and the person, and(d)in any other case, the person is liable to pay to the Receiver General under section 264 the amount or excess amount, as the case may be, as if it had been paid at the particular time to the person as a rebate under this Division.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1993, c. 27, s. 107; 2017, c. 20, s. 40, c. 33, s. 136(E)",
+      "sha256": "0dd748a563235fe4904d02a4cd60fe3c3d6e5c2e812bd929149693d1813b08bc"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:252.5",
+      "language": "fr",
+      "text": "Obligation solidaire252.5Lorsque, en vertu des articles 252 ou 252.4, un inscrit verse à un moment donné à une personne, ou porte à son crédit, un montant au titre du remboursement et que, selon le cas :a)la personne ne remplit pas la condition (appelée « condition d’admissibilité » au présent article) selon laquelle elle pourrait obtenir le remboursement en payant la taxe à laquelle le montant se rapporte et en remplissant les conditions énoncées à l’article 252.2 ou, dans le cas du remboursement prévu au paragraphe 252.4(1), en demandant le remboursement dans le délai imparti,b)le montant versé à la personne, ou porté à son crédit, excède le montant remboursable qu’elle pourrait ainsi obtenir,les règles suivantes s’appliquent :c)dans le cas où, au moment donné, l’inscrit sait ou devrait savoir que la personne ne remplit pas la condition d’admissibilité ou que le montant versé à la personne, ou porté à son crédit, excède le montant remboursable auquel elle a droit, l’inscrit et la personne sont solidairement tenus de payer au receveur général en application de l’article 264 le montant ou l’excédent, selon le cas, comme s’ils leur avaient été versés au moment donné, à titre de remboursement en vertu de la présente section;d)dans les autres cas, la personne est tenue de payer au receveur général en application de l’article 264 le montant ou l’excédent, selon le cas, comme s’ils avaient été versés, au moment donné, à titre de remboursement en vertu de la présente section.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1993, ch. 27, art. 107; 2017, ch. 20, art. 40, ch. 33, art. 136(A)",
+      "sha256": "42b367f9979185f7c83fc0eba3f7dec61e2b2e684e943fb7d6eeeb1c1a44e201"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the registrant and recipient. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = A registrant pays or credits a rebate amount under 252 or 252.4.",
+    "p2 = Either the recipient would not qualify even upon paying the tax and meeting 252.2 (or timely filing for 252.4(1)), or the credit exceeds the rebate it would receive under that hypothesis.",
+    "p3 = At that time the registrant knew or ought to have known of the ineligibility or excess."
+  ],
+  "readings": {
+    "encoded_statement": "Both owe the Receiver General under 264 jointly and severally, or solidarily, the full payment for ineligibility or the excess for overpayment, treated as a Division VI rebate paid then to both.",
+    "formal_gate": "actor & p1 & p2 & p3 & omitted",
+    "scope": "eta-rebates 252.5(c) (ETA-252.5-C). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & omitted."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

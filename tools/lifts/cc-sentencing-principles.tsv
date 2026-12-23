@@ -1,0 +1,27 @@
+CC-718.01	c.abuse && c.victimAgeKnown && decide (c.victimAge < 18)
+CC-718.02	(c.offence270sub1 || c.offence27001 || c.offence27002 || c.offence4231b)
+CC-718.03	c.offence44501sub1
+CC-718.04	c.abuse && c.vulnerableDueToPersonalCircumstances
+CC-718.05	c.offence3331sub3 && c.priorOffence3331sub3
+CC-718.06	c.offence348 && c.priorOffence348
+CC-718.07	(c.benefitOfCriminalOrganization || c.directionOfCriminalOrganization || c.associationWithCriminalOrganization)
+CC-718.2-C	c.consecutiveSentences
+CC-718.2-D	c.lessRestrictiveSanctionPotentiallyAppropriate
+CC-718.2-E	c.available && c.nonCustodial && c.reasonable && (c.consistentWithVictimHarm || c.consistentWithCommunityHarm)
+CC-718.201	c.abuse && c.intimatePartner
+CC-718.21	c.organizationSentenced
+CC-718.21-A	c.organizationSentenced
+CC-718.21-B	c.organizationSentenced
+CC-718.21-C	c.organizationSentenced
+CC-718.21-D	c.organizationSentenced
+CC-718.21-E	c.organizationSentenced
+CC-718.21-F	c.organizationSentenced
+CC-718.21-G	c.organizationSentenced
+CC-718.21-H	c.organizationSentenced
+CC-718.21-I	c.organizationSentenced
+CC-718.21-J	c.organizationSentenced
+CC-718.3-1	(c.differentStatutoryDegrees || c.differentStatutoryKinds)
+CC-718.3-2	c.statutoryPunishment
+CC-718.3-3	c.convicted && c.fineAvailable && c.imprisonmentAvailable && c.noStatutoryDefaultTerm
+CC-718.3-4	(c.imprisonmentImposed && c.alreadySubjectToImprisonment) || (c.simultaneousSentencing && decide (c.imprisonmentOffenceCount > 1))
+CC-718.3-7	c.simultaneousSentencing && decide (c.childSexualOffenceCount > 1)

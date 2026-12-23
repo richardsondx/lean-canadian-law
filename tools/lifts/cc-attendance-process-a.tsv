@@ -1,0 +1,13 @@
+# English court categories in 699(1). The separate appeal court category remains under bilingual review.
+CC-697	c.evidenceAttendanceRequired && c.codeProceeding && c.outside527
+CC-698-1	c.likelyMaterialEvidence && c.codeProceeding
+CC-698-2	c.likelyMaterialEvidence && (c.nonattendanceShown || c.serviceEvasionShown)
+CC-698-3	c.outside698TwoA
+CC-699-1	c.evidenceAttendanceRequired && (c.superiorCriminalCourt || c.courtOfAppeal || c.appealCourt || (c.criminalCourt && c.outsideProvincialJudgePartXIX))
+CC-699-2	c.evidenceAttendanceRequired && (c.provincialJudgePartXIX || c.summaryCourtPartXXVII || c.justiceHasJurisdiction)
+CC-699-3	c.subpoenaIssued && c.under699TwoB
+CC-699-5.1	c.offence27811 && c.bringToCourt && (c.record || c.therapeuticRecord) && c.governedByRecordProductionSections
+CC-699-7	c.offence27811 && c.bringToCourt
+CC-700-2	c.servedSubpoena && c.issuedUnderThisPart
+CC-701-2	c.subpoenaIssued && c.under699TwoB
+CC-703-2-ORG	c.noOtherServiceMethod

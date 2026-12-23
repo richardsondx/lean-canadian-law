@@ -1,0 +1,18 @@
+# Evidence findings use a completed record. Childbirth and mental state findings refer to the causative act or omission.
+CC-660	c.chargedOffenceNotProved && c.attemptProved
+CC-661-1-ACQUIT	c.attemptCharged && c.completedOffenceProved
+CC-661-1-VERDICT	c.attemptCharged && c.completedOffenceProved && !(c.juryDischarged && c.indictmentDirected)
+CC-661-1-DIRECT	c.attemptCharged && c.completedOffenceProved
+CC-661-2	c.convictedUnder661
+CC-662-1-a	(c.includedByEnactment || c.includedAsCharged) && c.includedOffenceProved
+CC-662-1-b	(c.includedByEnactment || c.includedAsCharged) && c.includedAttemptProved
+CC-662-2	c.chargedFirstDegree && c.firstDegreeNotProved && (c.secondDegreeProved || c.attemptedSecondDegreeProved)
+CC-662-3-VERDICT	c.chargedMurder && c.murderNotProved && (c.manslaughterProved || c.infanticideProved)
+CC-662-3-BAR	c.chargedMurder && c.murderNotProved && (c.manslaughterProved || c.infanticideProved)
+CC-662-4	(c.chargedChildMurder || c.chargedInfanticide) && c.proved243 && c.murderNotProved && c.infanticideNotProved
+CC-662-5	(c.charged220 || c.charged221 || c.charged236) && c.conveyanceOperation && c.chargedOffenceNotProved && c.proved32013
+CC-662-5.1	c.charged263OneOne && c.chargedOffenceNotProved && c.includedOffenceProved
+CC-662-6-98	c.charged98OneB && c.chargedOffenceNotProved && c.proved98OneA
+CC-662-6-348	c.charged348OneB && c.chargedOffenceNotProved && c.proved348OneA
+CC-662-7	c.charged3201001One && c.chargedOffenceNotProved && c.includedOffenceProved
+CC-663	c.causedOwnChildDeathProved && !((c.incompleteRecoveryProved || c.consequentLactationProved) && c.resultingDisturbedMindProved) && !c.nonWilfulnessProved

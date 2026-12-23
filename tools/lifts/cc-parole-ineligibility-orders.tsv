@@ -1,0 +1,28 @@
+# English wording. Section 745.51 only for historical text. Commencement dates supplied externally as YYYYMMDD.
+CC-745	c.lifeSentence
+CC-745-a	c.lifeSentence && (c.highTreason || c.firstDegree)
+CC-745-b	c.lifeSentence && c.secondDegree && c.priorMurder
+CC-745-b-1	c.lifeSentence && c.secondDegree && (c.warCrimes4 || c.warCrimes6) && c.intentionalKilling
+CC-745-c	c.lifeSentence && c.secondDegree && ((c.noSubstitution && c.periodKnown && decide (c.periodYears ≥ 10)) || (c.substitution745p4 && c.periodKnown && decide (c.periodYears > 10) && decide (c.periodYears ≤ 25)))
+CC-745-c-1	c.lifeSentence && (c.manslaughter && (c.circumstance236a || c.circumstance236b || c.circumstance236c || c.circumstance236d)) && (c.noSubstitution || (c.substitution745p52a && c.periodKnown && decide (c.periodYears > 10) && decide (c.periodYears ≤ 25)))
+CC-745-d	c.lifeSentence && c.outside745aThroughC1
+CC-745-01-1	(c.sentence745a || c.sentence745b || c.sentence745c) && c.outside745p6sub2
+CC-745-01-2	c.convicted && c.datesKnown && decide (c.offenceDateCount ≥ c.commencement745p01Count)
+CC-745-1-a	c.lifeSentence && c.ageKnown && decide (c.offenceAge < 16) && (c.firstDegree || c.secondDegree || (c.manslaughter && (c.circumstance236a || c.circumstance236b || c.circumstance236c || c.circumstance236d))) && (c.noSpecifiedPeriod || (c.periodKnown && decide (c.periodYears ≥ 5) && decide (c.periodYears ≤ 7)))
+CC-745-1-b	c.lifeSentence && c.ageKnown && (decide (c.offenceAge = 16) || decide (c.offenceAge = 17)) && c.firstDegree
+CC-745-1-c	c.lifeSentence && c.ageKnown && (decide (c.offenceAge = 16) || decide (c.offenceAge = 17)) && (c.secondDegree || (c.manslaughter && (c.circumstance236a || c.circumstance236b || c.circumstance236c || c.circumstance236d)))
+CC-745-2	c.juryConviction && c.secondDegree
+CC-745-2-rec	c.juryAsked745p2
+CC-745-21-1	c.juryConviction && c.murder && c.priorMurder
+CC-745-21-2	c.datesKnown && decide (c.earliestMurderDateCount > c.commencement745p21Count) && c.murderConvictions && (c.codeSentence || c.defenceActSentence || c.warCrimesActSentence)
+CC-745-3	c.juryConviction && (c.firstDegree || c.secondDegree) && c.ageKnown && decide (c.offenceAge < 16)
+CC-745-3-rec	c.juryAsked745p3
+CC-745-4	c.sentence745 && c.secondDegree && c.characterConsidered && c.natureConsidered && c.circumstancesConsidered && c.consideredAny745p2Recommendation && c.periodKnown && decide (c.periodYears > 10) && decide (c.periodYears ≤ 25)
+CC-745-5	c.sentence745p1 && (c.firstDegree || c.secondDegree) && c.ageKnown && decide (c.offenceAge < 16) && c.periodKnown && decide (c.periodYears ≥ 5) && decide (c.periodYears ≤ 7) && c.consideredAgeFact && c.characterConsidered && c.natureConsidered && c.circumstancesConsidered && c.consideredAny745p3Recommendation && c.periodDeemedFit
+CC-745-51-1	c.historicalOnly && c.sentence745 && c.murder && c.priorMurder && c.characterConsidered && c.natureConsidered && c.circumstancesConsidered && c.consideredAny745p21Recommendation
+CC-745-51-2	c.historicalOnly && c.decided745p51sub1
+CC-745-51-3	c.historicalOnly && c.datesKnown && decide (c.earliestMurderDateCount > c.commencement745p51Count) && c.murderConvictions && (c.codeSentence || c.defenceActSentence || c.warCrimesActSentence)
+CC-745-52-1	(c.sentence745c1 || (c.sentence745p1a && c.consideredAgeFact)) && (c.manslaughter && (c.circumstance236a || c.circumstance236b || c.circumstance236c || c.circumstance236d)) && c.characterConsidered && c.natureConsidered && c.circumstancesConsidered
+CC-745-52-1-a	c.sentence745c1 && (c.manslaughter && (c.circumstance236a || c.circumstance236b || c.circumstance236c || c.circumstance236d)) && c.periodKnown && decide (c.periodYears > 10) && decide (c.periodYears ≤ 25)
+CC-745-52-1-b	c.sentence745p1a && (c.manslaughter && (c.circumstance236a || c.circumstance236b || c.circumstance236c || c.circumstance236d)) && c.periodKnown && decide (c.periodYears ≥ 5) && decide (c.periodYears ≤ 7)
+CC-745-52-2	c.deciding745p52sub1 && (c.orderA || (c.orderB && c.consideredAgeFact))

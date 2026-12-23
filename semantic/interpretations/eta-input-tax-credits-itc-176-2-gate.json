@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-eta-input-tax-credits-itc-176-2-gate-v1",
+  "provision": "E-15 176(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:176",
+      "language": "en",
+      "text": "Acquisition of used returnable containers176(1)Subject to this Division, if(a)a registrant is the recipient of a supply made in Canada by way of sale of used tangible personal property (other than a returnable container as defined in subsection 226(1)) that is a usual covering or container of a class of coverings or containers in which property (other than property the supply of which is a zero-rated supply) is delivered,(b)tax is not payable by the registrant in respect of the supply,(c)the property is acquired for the purpose of consumption, use or supply in the course of commercial activities of the registrant, and(d)the registrant pays consideration for the supply that is not less than the total of(i)the consideration that the registrant charges for supplies by the registrant of used coverings or containers of that class, and(ii)all tax calculated on that consideration,for the purposes of this Part, the registrant is deemed (except where section 167 applies to the supply) to have paid, at the time any amount is paid as consideration for the supply, tax in respect of the supply equal to the amount determined by the formula(A/B) × CwhereAis(a)if the supply is made in a participating province, the total of the rate set out in subsection 165(1) and the tax rate for that province, and(b)in any other case, the rate set out in subsection 165(1),Bis the total of 100% and the percentage determined for A, andCis the amount paid as consideration for the supply.Consideration exceeding fair market value(2)For the purposes of subsection (1), where a person makes a supply of used tangible personal property to a registrant with whom the person is not dealing at arm’s length for consideration that exceeds the fair market value of the property at the time ownership of the property is transferred to the registrant, the value of the consideration for the supply shall be deemed to be equal to the fair market value of the property at that time.(3) to (7)[Repealed, 1997, c. 10, s. 25][NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 1993, c. 27, s. 41; 1997, c. 10, ss. 25, 169; 2006, c. 4, s. 6; 2007, c. 18, s. 10",
+      "sha256": "ff9cf4b8aabc7a25f6181015614a72dc3d1de316545f2d268ba0a4272420dd62"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:176",
+      "language": "fr",
+      "text": "Acquisition de contenants consignés d’occasion176(1)Pour l’application de la présente partie mais sous réserve de la présente section, un inscrit est réputé avoir payé, dès qu’un montant est versé en contrepartie d’une fourniture de biens meubles corporels d’occasion, sauf des contenants consignés au sens du paragraphe 226(1), la taxe relative à la fourniture (sauf si l’article 167 s’applique à la fourniture) si les conditions suivantes sont réunies :a)les biens sont des enveloppes ou des contenants d’une catégorie donnée dans lesquels un bien, autre qu’un bien dont la fourniture constitue une fourniture détaxée, est habituellement livré et lui sont fournis par vente au Canada;b)la taxe n’est pas payable par lui relativement à la fourniture;c)les biens sont acquis pour consommation, utilisation ou fourniture dans le cadre de ses activités commerciales;d)il paie une contrepartie au moins égale au total des montants suivants :(i)la contrepartie qu’il demande pour ses fournitures d’enveloppes ou de contenants d’occasion de cette catégorie,(ii)les taxes calculées sur la contrepartie visée au sous-alinéa (i).Cette taxe correspond au résultat du calcul suivant :(A/B) × Coù :Areprésente :a)si la fourniture est effectuée dans une province participante, la somme du taux fixé au paragraphe 165(1) et du taux de taxe applicable à la province,b)dans les autres cas, le taux fixé au paragraphe 165(1);Bla somme de 100 % et du pourcentage déterminé selon l’élément A;Cle montant payé à titre de contrepartie de la fourniture.Contrepartie supérieure à la juste valeur marchande(2)Pour l’application du paragraphe (1), la valeur de la contrepartie de la fourniture d’un bien meuble corporel d’occasion qu’effectue une personne au profit d’un inscrit avec lequel elle a un lien de dépendance pour une contrepartie supérieure à la juste valeur marchande du bien au moment du transfert de la propriété du bien à l’inscrit est réputée égale à la juste valeur marchande du bien à ce moment.(3) à (7)[Abrogés, 1997, ch. 10, art. 25][NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 1993, ch. 27, art. 41; 1997, ch. 10, art. 25 et 169; 2006, ch. 4, art. 6; 2007, ch. 18, art. 10",
+      "sha256": "b1f85595eb5c91f0e7fd2fdd7f868df50a2bcce9f02dbaee582d31abe1d3a276"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = supplier and registrant do not deal at arm's length",
+    "p2 = consideration exceeds FMV at time ownership transfers",
+    "The additional typed condition uses the existing EtaItcEnv evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "For subsection 176(1), where a non-arm's-length person supplies used tangible personal property to a registrant for consideration exceeding FMV at transfer of ownership, the consideration value is deemed equal to FMV (i.e., capped at lesser(considerationPaid, fairMarketValue)).",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "eta-input-tax-credits 176(2) (ITC-176-2). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

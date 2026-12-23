@@ -1,0 +1,581 @@
+{
+  "runHeader": {
+    "block": "cc-summary-appeal-law-fees",
+    "title": "Summary appeals on a question of law and fees",
+    "act": "Criminal Code (C-46)",
+    "scope": "Part XXVII, ss. 839–840; 10 rules (80 fields)",
+    "statementHash": "stmt-f152eca8",
+    "claimIssue": 1610,
+    "layer": "cross-family-judge",
+    "agentRole": "Independent cross-family lawyer agent (blind bilingual judge)",
+    "modelFamilyAndVersion": "Google Gemini (Gemini Helium (Medium))",
+    "drafterModelFamily": "OpenAI Codex GPT-6 (recorded in docs/rules-blocks.json on main at verifications[0].who: 'Separate Steward reviewer, OpenAI Codex GPT-6, same model family')",
+    "sameFamilyAsDrafter": false,
+    "date": "2026-12-21",
+    "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, paired Criminal Code C-46 July 18, 2026 point in time (current-date 2026-07-21)",
+    "sourceDigests": {
+      "eng/acts/C-46.xml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+      "fra/lois/C-46.xml": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+    },
+    "packetPath": "results/cc-summary-appeal-law-fees-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml + dependency definitions (CC-673-1-A, CC-785-SUMMARY-CONVICTION-COURT, CC-2-AG) + docs/error-patterns.md",
+    "blindToPriorReasoning": true,
+    "escalationUsed": "Isolated fresh second-reading subagent (research, inherited Gemini Helium (Medium)) consulted on four borderline questions (CC-839-1-b statement, CC-840-* CC-2-JUSTICE defLink, CC-840-1 EN/FR exclusivity, CC-840-2-REPLACE EN/FR 'instead')."
+  },
+  "mechanicalChecks": {
+    "goldenCommittedOnly": "PASS (tools/check_golden.py --committed-only)",
+    "countsCheck": "PASS (tools/check_counts.py)",
+    "blockChecker": "PASS (tools/rules_cc-summary-appeal-law-fees.py): 10 rules {'permission': 6, 'applicationGate': 1, 'power': 3}; 4 edges (4 resolved); 9 definition links; 24 prose conditions; 4 combinations; 9 golden theorems",
+    "accountingEn": "PASS (tools/accounting.py on eng/acts/C-46.xml): 10 rules, 0 unaccounted items",
+    "accountingFr": "PASS (tools/accounting.py on fra/lois/C-46.xml): 10 rules, 0 unaccounted items",
+    "comparators": "not-applicable (no typed formulas)",
+    "boundary": "not-applicable (no typed formulas)",
+    "properties": "not-applicable (no typed formulas)",
+    "leanSlice": "PASS (lake env lean CaLaw/Rules/CcSummaryAppealLawFees.lean exit 0)",
+    "sorryAndNativeDecide": "CLEAN (no sorry or native_decide in CaLaw/ or Rules/)"
+  },
+  "applicabilityPreflight": {
+    "instrument": "Criminal Code, R.S.C., 1985, c. C-46, ss. 839–840",
+    "xmlPitDate": "2026-07-18",
+    "xmlCurrentDate": "2026-07-21",
+    "section839InForceStartDate": "2003-01-01",
+    "section839LastAmendedDate": "2003-01-01",
+    "section840InForceStartDate": "2003-01-01",
+    "section840LastAmendedDate": "2003-01-01",
+    "repealOrTransitionFound": false,
+    "historicalNotesMatchEnFr": true,
+    "note": "Both EN and FR HistoricalNotes match exactly: s. 839 (R.S., 1985, c. C-46, s. 839; R.S., 1985, c. 27 (1st Supp.), s. 183; 1999, c. 3, s. 57) and s. 840 (R.S., 1985, c. C-46, s. 840; 1994, c. 44, s. 83; 1997, c. 18, s. 114). Sections are live operative text at the pinned point in time."
+  },
+  "aggregateSummary": {
+    "rulesJudged": 10,
+    "fieldsJudged": 80,
+    "defectsByFieldAndClass": {
+      "defLinks:missing": 3
+    },
+    "patternCounts": {
+      "pattern-18 (dropped definition link)": 3
+    },
+    "gapCallsTotal": 4,
+    "escalationsTotal": 0,
+    "disagreementsWithPriorRuns": [
+      {
+        "rules": ["CC-840-1", "CC-840-2-EXCLUDE", "CC-840-2-REPLACE"],
+        "field": "defLinks",
+        "ourVerdict": "missing (CC-2-JUSTICE)",
+        "priorVerdict": "ok (fees-check-final.md treated s. 2 'justice' as an unencoded definition noted in the source note)",
+        "basis": "CC-2-JUSTICE is already encoded in results/cc-jury-prior-convictions-jurisdiction-rules.json on main (provision '2', kind 'definition'), though cc-jury-prior-convictions-jurisdiction is not listed in this block's dependsOn."
+      }
+    ]
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-839-1-a",
+      "provision": "839(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"may, with leave of that court or a judge thereof, be taken\" / FR \"peut, avec l’autorisation de celle-ci ou d’un de ses juges, être interjeté\", which confers a permissive right of appeal."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The statute uses passive voice (\"an appeal ... may ... be taken\" / \"un appel ... peut ... être interjeté\"); \"Appellant\" accurately names the party exercising the permission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures \"Subject to subsection (1.1), an appeal to the court of appeal as defined in section 673 ... against (a) a decision of a court in respect of an appeal under section 822\", deferring leave and law-alone prerequisites to conditions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three conjunctive prerequisites match EN/FR: leave (\"with leave of that court or a judge thereof\"), question of law alone (\"on any ground that involves a question of law alone\"), and s. 822 appeal decision (\"a decision of a court in respect of an appeal under section 822\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amounts, percentages, or numeric thresholds appear in s. 839(1)(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 839(1)(a); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge to 839(1.1) anchored verbatim to \"Subject to subsection (1.1)\" / \"Sous réserve du paragraphe (1.1)\", sitting on the provision containing those words and pointing in the correct direction."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-673-1-A for \"court of appeal as defined in section 673\". Cross-reference to section 822 is an appeal provision (not a definition) in another block."
+        }
+      },
+      "bilingualPass": "Versions agree. EN \"a decision of a court\" and FR \"toute décision d’un tribunal\" carry the same meaning for an appeal in respect of a section 822 appeal.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-839-1-b",
+      "provision": "839(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"may ... be taken\" / FR \"peut ... être interjeté\", properly encoded as permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive voice in s. 839(1)(b); \"Appellant\" accurately names the party taking the appeal."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the core operative rule against \"a decision of an appeal court under section 834\" subject to subsection 839(1.1). Although statement omits the internal carve-out \"except where that court is the court of appeal\" / \"sauf lorsque ce tribunal est la cour d’appel\", both quote and conditions[3] explicitly preserve it (confirmed by independent second reading; optional readability polish only)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All four conditions match EN/FR verbatim in substance: leave, question of law alone, decision by an appeal court under section 834, and \"The court issuing the decision is not the court of appeal\" matching \"except where that court is the court of appeal\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric thresholds appear in s. 839(1)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 839(1)(b); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge to 839(1.1) anchored to \"Subject to subsection (1.1)\", pointing in the right direction."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-673-1-A for \"court of appeal as defined in section 673\". Part XXVII \"appeal court\" (s. 812(1) / s. 829(1)) lives outside this block's dependsOn and is recorded as a gapCall."
+        }
+      },
+      "bilingualPass": "Versions agree. FR \"sauf lorsque ce tribunal est la cour d’appel\" matches EN \"except where that court is the court of appeal\".",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Link to Part XXVII \"appeal court\" definition (CC-829-1-APPEAL-COURT / s. 812(1))",
+          "whereItLives": "results/cc-summary-appeal-transcript-rules.json and results/cc-summary-appeal-initiation-release-rules.json (outside this block's dependsOn)",
+          "limitsFields": ["defLinks"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-839-1.1",
+      "provision": "839(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"may ... be taken\" / FR \"peut ... être interjeté\", properly encoded as permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive voice in statute; \"Appellant\" accurately names the party taking the appeal."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures appeal to the Court of Appeal of Nunavut from \"a decision of a judge of the Court of Appeal of Nunavut acting as an appeal court under subsection 812(2) or 829(2)\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three conditions match EN/FR: leave of the Court of Appeal of Nunavut or one of its judges, question of law alone, and decision of a judge of that court acting as an appeal court under subsection 812(2) or 829(2) (disjunction preserved)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric thresholds appear in s. 839(1.1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 839(1.1); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly empty: subsection 839(1) points to 839(1.1) via subjectTo; subsection 839(1.1) contains no override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"Court of Appeal of Nunavut\" is named directly without invoking s. 673; subsections 812(2) and 829(2) live in dependency blocks outside this block's dependsOn (noted in gapCalls)."
+        }
+      },
+      "bilingualPass": "Versions agree. EN \"acting as an appeal court under subsection 812(2) or 829(2)\" matches FR \"en sa qualité de cour d’appel au sens des paragraphes 812(2) ou 829(2)\".",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Cross-referenced definitions of Nunavut appeal court in subsections 812(2) and 829(2)",
+          "whereItLives": "results/cc-summary-appeal-initiation-release-rules.json (CC-812-2) and results/cc-summary-appeal-transcript-rules.json (CC-829-2-APPEAL-COURT-NUNAVUT)",
+          "limitsFields": ["defLinks"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-839-2",
+      "provision": "839(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"Sections 673 to 689 apply with such modifications as the circumstances require to an appeal under this section\"; correctly classified as applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"Court hearing a section 839 appeal\" reasonably identifies the institution applying the incorporated appeal provisions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches both EN \"with such modifications as the circumstances require\" and FR \"compte tenu des adaptations de circonstance\" for ss. 673–689."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"The appeal is under section 839.\" matches \"to an appeal under this section\" / \"à un appel prévu par le présent article\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric thresholds appear in s. 839(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 839(2); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly empty: s. 839(3) points to 839(2) via notwithstanding; s. 839(2) states no override phrase."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term requires linking in s. 839(2) itself; incorporated ss. 673–689 lie outside this block's scope."
+        }
+      },
+      "bilingualPass": "Versions agree completely.",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Substantive incorporated provisions (sections 673 to 689, mutatis mutandis)",
+          "whereItLives": "Criminal Code Part XXI (outside this block's ss. 839–840 scope)",
+          "limitsFields": ["statement"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-839-3",
+      "provision": "839(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"the court of appeal may make any order with respect to costs\" / FR \"la cour d’appel peut rendre toute ordonnance, quant aux frais\", a discretionary judicial power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"Court of appeal\" matches the subject of both EN and FR texts."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures discretionary power to make any costs order considered proper in relation to a section 839 appeal."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions match EN/FR: appeal is under section 839, and the court of appeal considers the costs order proper (\"qu’elle estime appropriée\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric thresholds appear in s. 839(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 839(3); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries notwithstanding edge to 839(2) anchored verbatim to \"Notwithstanding subsection (2)\" / \"Nonobstant le paragraphe (2)\", sitting on 839(3) and pointing to 839(2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-673-1-A for \"court of appeal\"."
+        }
+      },
+      "bilingualPass": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-839-4",
+      "provision": "839(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"may be enforced\" / FR \"peut être exécutée\", properly encoded as permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive voice in statute; \"Person enforcing the decision\" appropriately reflects the neutral enforcing party."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the full statutory counterfactual including \"originally heard and determined\" / \"en premier lieu, été entendues et jugées\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"The court of appeal decided the section 839 appeal.\" matches \"The decision of the court of appeal\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric thresholds appear in s. 839(4)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 839(4); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"as if it had been made by the summary conviction court\" states an enforcement-manner equivalence, not an override of another rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both CC-673-1-A (\"court of appeal\") and CC-785-SUMMARY-CONVICTION-COURT (\"summary conviction court\")."
+        }
+      },
+      "bilingualPass": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-839-5",
+      "provision": "839(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"has the same rights of appeal\" / FR \"a les mêmes droits d’appel\", conferring permission/appeal rights."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"Attorney General of Canada\" matches both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states parity with the Attorney General of a province under Part XXVII for the specified federal proceedings."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conjunctive conditions match EN \"instituted at the instance of the Government of Canada and conducted by or on behalf of that Government\" / FR \"intentées sur l’instance du gouvernement du Canada et dirigées par ou pour ce gouvernement\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric thresholds appear in s. 839(5)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 839(5); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase appears in s. 839(5)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG for \"Attorney General\"."
+        }
+      },
+      "bilingualPass": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-840-1",
+      "provision": "840(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"may be taken or allowed\" / FR \"peuvent être prélevés ou admis\", properly encoded as permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive voice in statute; \"Person taking or allowing fees or allowances\" accurately describes the neutral actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately expresses the R. v. Daoust shared meaning of exclusivity: EN \"are the fees and allowances that may be taken or allowed\" read with FR \"et nuls autres\". Minor non-blocking note: \"under this subsection\" is slightly looser than the text's \"in proceedings before summary conviction courts and justices under this Part\", which conditions[0] preserves."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three conditions match EN/FR: Part XXVII proceeding before a summary conviction court or justice, listed schedule fee whose conditions apply, and no applicable provincial disallowance order under s. 840(2)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Dollar amounts reside in the Part XXVII schedule outside ss. 839–840 scope (tracked in gapCalls)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 840(1); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge to 840(2) anchored verbatim to \"Subject to subsection (2)\" / \"Sous réserve du paragraphe (2)\", sitting on 840(1) and pointing to 840(2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Anchored to EN \"in proceedings before summary conviction courts and justices under this Part\" / FR \"dans les procédures devant les cours des poursuites sommaires et devant les juges de paix aux termes de la présente partie\". Links CC-785-SUMMARY-CONVICTION-COURT, but omits CC-2-JUSTICE (Pattern 18: dropped definition link), which is already encoded in results/cc-jury-prior-convictions-jurisdiction-rules.json on main (outside this block's dependsOn)."
+        }
+      },
+      "bilingualPass": "Versions agree on shared meaning (R. v. Daoust): FR expressly adds \"et nuls autres\" (\"and no others\"), confirming the exclusive reading of EN \"are the fees and allowances that may be taken or allowed\". Statement captures \"Only fees and allowances\".",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Schedule to Part XXVII tariff amounts, including the EN/FR wording difference at item 4",
+          "whereItLives": "Criminal Code Schedule to Part XXVII (outside ss. 839–840 scope)",
+          "limitsFields": ["amounts", "conditions"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-840-2-EXCLUDE",
+      "provision": "840(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"may order\" / FR \"peut décréter\", an executive regulation-making power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"Lieutenant governor in council of a province\" matches both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the power to order that all or any scheduled fees and allowances shall not be taken or allowed in the specified proceedings in that province."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions match EN/FR: proceeding under Part XXVII before a summary conviction court or justice, and proceeding in that province."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric thresholds appear in s. 840(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 840(2); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly empty: s. 840(1) carries the \"Subject to subsection (2)\" edge pointing here; s. 840(2) contains no separate notwithstanding/except phrase."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Anchored to EN \"in proceedings before summary conviction courts and justices under this Part in that province\" / FR \"dans les procédures devant les cours des poursuites sommaires et devant les juges de paix en vertu de la présente partie dans cette province\". Links CC-785-SUMMARY-CONVICTION-COURT, but omits CC-2-JUSTICE (Pattern 18: dropped definition link), which is already encoded in results/cc-jury-prior-convictions-jurisdiction-rules.json on main (outside this block's dependsOn)."
+        }
+      },
+      "bilingualPass": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-840-2-REPLACE",
+      "provision": "840(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN \"he or she may fix\" / FR \"Il peut alors décréter\", a provincial fee-fixing power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"Lieutenant governor in council of a province\" matches both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the conditional power upon ordering an exclusion to fix substitute fees and allowances for items similar to those in the schedule or for other items."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three conditions match EN/FR: exclusion ordered under s. 840(2) (\"when the lieutenant governor in council so orders\" / \"alors\"), Part XXVII proceeding before a summary conviction court or justice, and proceeding in that province."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric thresholds appear in s. 840(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula appears in s. 840(2); null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Correctly empty: s. 840(1) carries the \"Subject to subsection (2)\" edge pointing here."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Anchored to EN \"in proceedings before summary conviction courts and justices under this Part in that province\" / FR \"dans les procédures devant les cours des poursuites sommaires et devant les juges de paix en vertu de la présente partie dans cette province\". Links CC-785-SUMMARY-CONVICTION-COURT, but omits CC-2-JUSTICE (Pattern 18: dropped definition link), which is already encoded in results/cc-jury-prior-convictions-jurisdiction-rules.json on main (outside this block's dependsOn)."
+        }
+      },
+      "bilingualPass": "Versions agree on shared meaning: EN ends with \"to be taken or allowed instead\" while FR writes \"Il peut alors décréter que d’autres honoraires et allocations ... seront prélevés ou admis\" without an explicit \"à la place\". In context following the exclusion sentence, \"alors\" + \"d’autres\" conveys the same substitution meaning (confirmed by independent second reading).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

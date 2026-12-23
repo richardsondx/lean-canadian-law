@@ -1,0 +1,40 @@
+{
+  "interpretation_bundle_id": "interp-bia-property-exemptions-bia-69.5-gate-v1",
+  "provision": "B-3 69.5",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:69.5",
+      "language": "en",
+      "text": "Provincial legislation69.5Except for paragraphs 69(1)(c) and (d) and 69.1(1)(c) and (d), sections 69 to 69.3 do not affect the operation of any provision of provincial legislation that has a similar purpose to subsection 224(1.2) of the Income Tax Act, or that refers to that subsection, to the extent that it provides for the collection of a sum, and of any related interest, penalties or other amounts, where the sum(a)has been withheld or deducted by a person from a payment to another person and is in respect of a tax similar in nature to the income tax imposed on individuals under the Income Tax Act, or(b)is of the same nature as a contribution under the Canada Pension Plan if the province is a province providing a comprehensive pension plan as defined in subsection 3(1) of the Canada Pension Plan and the provincial legislation establishes a provincial pension plan as defined in that subsection,and for the purpose of this section, the provision is, despite any Act of Canada or of a province or any other law, deemed to have the same effect and scope against any creditor, however secured, as subsection 224(1.2) of the Income Tax Act in respect of a sum referred to in paragraph (a), or as subsection 23(2) of the Canada Pension Plan in respect of a sum referred to in paragraph (b), and in respect of any related interest, penalties or other amounts.1992, c. 27, s. 36; 2000, c. 30, s. 147",
+      "sha256": "2cb5f45c49b65165c6056319731aa3c633c34ca9002ab4b28b0762dc01a8595d"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:69.5",
+      "language": "fr",
+      "text": "Effet sur les lois provinciales69.5À l’exception des alinéas 69(1)c) et d) et 69.1(1)c) et d), les articles 69 à 69.3 n’ont pas pour effet de porter atteinte à l’application de toute disposition législative provinciale dont l’objet est semblable à celui du paragraphe 224(1.2) de la Loi de l’impôt sur le revenu, ou qui renvoie à ce paragraphe, dans la mesure où elle prévoit la perception d’une somme, ou des intérêts, pénalités ou autres montants y afférents, qui :a)soit a été retenue par une personne sur un paiement effectué à une autre personne, ou déduite d’un tel paiement, et se rapporte à un impôt semblable, de par sa nature, à l’impôt sur le revenu auquel les particuliers sont assujettis en vertu de la Loi de l’impôt sur le revenu;b)soit est de même nature qu’une cotisation prévue par le Régime de pensions du Canada, si la province est une province instituant un régime général de pensions au sens du paragraphe 3(1) de cette loi et si la loi provinciale institue un régime provincial de pensions au sens de ce paragraphe.Pour l’application du présent article, la disposition en question est réputée avoir, à l’encontre de tout créancier et malgré tout texte législatif fédéral ou provincial et toute règle de droit, la même portée et le même effet que le paragraphe 224(1.2) de la Loi de l’impôt sur le revenu quant à la somme visée à l’alinéa a), ou que le paragraphe 23(2) du Régime de pensions du Canada quant à la somme visée à l’alinéa b), et quant aux intérêts, pénalités ou autres montants y afférents, quelle que soit la garantie dont bénéficie le créancier.1992, ch. 27, art. 36; 2000, ch. 30, art. 147",
+      "sha256": "aba9780ffaefd5779c2e742bc4b24348f497e9a572da9ae9582b7efa39ca7b6b"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the matter is submitted for preservation. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The provincial provision has a similar purpose to ITA 224(1.2) or refers to it",
+    "p2 = The sum is a withheld income-tax-like amount, or is of the same nature as a CPP contribution under a provincial pension plan (either)",
+    "p3 = The stay in question is not one under 69(1)(c) or (d) or 69.1(1)(c) or (d)",
+    "clear1 excludes defeat by provincial garnishment provisions similar to ITA 224(1.2)",
+    "clear2 excludes defeat by 69(1)(c)",
+    "clear3 excludes defeat by 69(1)(d)",
+    "clear4 excludes defeat by 69.1(1)(c)",
+    "clear5 excludes defeat by 69.1(1)(d)"
+  ],
+  "readings": {
+    "encoded_statement": "Apart from the Crown stays in 69(1)(c) and (d) and 69.1(1)(c) and (d), sections 69 to 69.3 do not affect a provincial provision similar to or referring to ITA 224(1.2) that collects withheld income-tax-like sums or CPP-like contributions, and such a provision is deemed to have the same effect and scope against any creditor, however secured, as ITA 224(1.2) or CPP 23(2). ITA 224(1.2) and the CPP and EI Act collection provisions are outside the Act and not encoded.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & clear2 & clear3 & clear4 & clear5 & candidate",
+    "scope": "bia-property-exemptions 69.5 (BIA-69.5). Local saving disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & clear2 & clear3 & clear4 & clear5 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

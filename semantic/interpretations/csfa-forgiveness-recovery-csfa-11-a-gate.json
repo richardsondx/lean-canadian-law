@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-csfa-forgiveness-recovery-csfa-11-a-gate-v1",
+  "provision": "S-22.7 11",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:11",
+      "language": "en",
+      "text": "Severe permanent disability11All rights of the lender against a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower’s severe permanent disability, is unable to repay the student loan and will never be able to repay it, and in that event the Minister shall pay to the lender the amounts referred to in subparagraph 5(a)(iii).1994, c. 28, s. 11; 2008, c. 28, s. 106",
+      "sha256": "6bc38bb06d779f716bbb71aa9a0bae9cf489c6c4b932acf9bd856b0bd52fc239"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:11",
+      "language": "fr",
+      "text": "Invalidité grave et permanente11Dans le cas d’un prêt d’études visé par les règlements pris en vertu de l’alinéa 15(1)j), les droits du prêteur à l’égard de l’emprunteur s’éteignent lorsque, sur communication par celui-ci — ou en son nom — des renseignements qu’il détermine, le ministre est convaincu que ce dernier, en raison d’une invalidité grave et permanente, ne peut et ne pourra jamais rembourser son prêt; le ministre effectue alors le paiement visé au sous-alinéa 5a)(iii).1994, ch. 28, art. 11; 2008, ch. 28, art. 106",
+      "sha256": "d1f4468d1ba78dad85542aceec74b0afe5c2a340a45e2e602c05cceb0b70430e"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a borrower of a student loan prescribed by regulations made under paragraph 15(1)(j). Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the loan is a student loan prescribed by regulations made under paragraph 15(1)(j)",
+    "p2 = the Minister is satisfied, on the basis of information specified by the Minister and provided by or on behalf of the borrower, that the borrower, by reason of the borrower's severe permanent disability, is unable to repay the student loan and will never be able to repay it",
+    "The additional typed condition uses the existing StudentLoanCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "All of the lender's rights against a borrower in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) terminate if the Minister is satisfied, on information the Minister specifies and the borrower or someone on the borrower's behalf provides, that because of a severe permanent disability the borrower is unable to repay the loan and will never be able to repay it. The section terminates the lender's rights against the borrower; it does not itself state that the borrower's other obligations terminate. Paragraph 15(1)(j) and the regulations made under it are outside this block and not encoded.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "csfa-forgiveness-recovery 11 (CSFA-11-A). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,899 @@
+{
+  "runHeader": {
+    "block": "cc-summary-peace-bond-general",
+    "act": "Criminal Code (C-46)",
+    "scope": "Part XXVII, ss. 810 and 810.01 (42 rules, 336 fields)",
+    "claimIssue": 1591,
+    "statementHash": "stmt-1c42026e",
+    "layer": "second-reading",
+    "layerReason": "docs/rules-blocks.json on main does not record the drafter's model family (it records only the OpenAI Codex GPT-6 Steward second readers); per project policy, this run is filed as second-reading rather than cross-family-judge.",
+    "agentRole": "independent lawyer agent (blind to prior raw verdicts during judging)",
+    "modelFamily": "Google Gemini",
+    "modelVersion": "Google Gemini (Gemini Helium Medium runner with isolated subagent second reading)",
+    "sameFamilyAsDrafter": "unknown (drafter model family not recorded on main)",
+    "date": "2026-12-21",
+    "sourceVersion": "Justice Canada C-46 EN/FR, commit 855cdfc65207a6906c414e09a77d7f93267c5356, lims:pit-date 2026-07-18 (EN sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "packetPaths": [
+      "results/cc-summary-peace-bond-general-rules.json",
+      "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "docs/rule-shape.md",
+      "docs/lawyer-agent.md",
+      "docs/error-patterns.md"
+    ],
+    "mechanicalChecks": {
+      "checkGolden": "PASS (committed-only)",
+      "checkCounts": "PASS",
+      "blockChecker": "PASS (42 rules, 1 internal edge, 70 definition links, 55 prose conditions, 1 combination, 11 Lean golden checks)",
+      "leanSlice": "PASS (lake env lean CaLaw/Rules/CcSummaryPeaceBondGeneral.lean exit 0)",
+      "sorryOrNativeDecide": "none",
+      "accounting": "not-applicable (no accounting-vars file; prose-only slice)",
+      "comparators": "not-applicable (0 typed formulas)",
+      "boundary": "not-applicable (0 typed formulas)"
+    },
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "note": "French version was checked directly against fra/lois/C-46.xml (lims:pit-date 2026-07-18) for every rule; therefore 'French version' is omitted from the run-level notChecked list."
+  },
+  "aggregate": {
+    "rulesJudged": 42,
+    "fieldsJudged": 336,
+    "verdictCounts": {
+      "ok": 335,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 1
+    },
+    "defectsByFieldAndClass": {
+      "defLinks": {
+        "contestable": 1,
+        "class": "possible surplus definition link on chapeau rule (Error Pattern #20)"
+      }
+    }
+  },
+  "rules": [
+    {
+      "rule": "CC-810-1",
+      "provision": "810(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Matches EN 'An information may be laid' and FR 'Peut déposer une dénonciation', which confer permission." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'by or on behalf of any person who fears' and FR 'la personne qui craint ... ou la faire déposer par une autre personne'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states laying an information personally or through another person for a s. 810(1)(a) or (b) fear and flags the external s. 2 definition of justice." },
+        "conditions": { "verdict": "ok", "reason": "Preserves the disjunctive reasonable-grounds requirement for paragraph (a) or (b)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in s. 810(1)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words appear in s. 810(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMATION and CC-2-PERSON, both used directly in s. 810(1)." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Definition of 'justice'", "where": "Criminal Code s. 2", "limits": "actor, statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-1-a",
+      "provision": "810(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Paragraph (a) specifies one alternative triggering fear for s. 810(1), matching applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Refers to 'the person who fears harm', matching EN 'who fears' and FR 'la personne qui craint'." },
+        "statement": { "verdict": "ok", "reason": "Covers personal injury to the person, intimate partner, or child, or damage to property, and notes s. 2 intimate partner is external." },
+        "conditions": { "verdict": "ok", "reason": "Retains reasonable grounds for at least one listed outcome." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in s. 810(1)(a)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in paragraph (a)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMATION (inherited from 810(1) chapeau) and CC-2-PERSON." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Definition of 'intimate partner'", "where": "Criminal Code s. 2", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-1-b",
+      "provision": "810(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Paragraph (b) sets an alternative qualifying fear gate for s. 810(1), fitting applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Matches the fearing person in s. 810(1)." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures fear of an offence under s. 162.1 and notes the external elements and the 2026 French replacement (2026, c. 19, s. 80(F))." },
+        "conditions": { "verdict": "ok", "reason": "Preserves the reasonable-grounds threshold for the s. 162.1 fear." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in s. 810(1)(b)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in paragraph (b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMATION (from chapeau) and CC-2-PERSON." }
+      },
+      "bilingualCheck": "versions agree (FR 'soit ne commette une infraction prévue à l’article 162.1')",
+      "gapCalls": [
+        { "what": "Elements of offence under s. 162.1", "where": "Criminal Code s. 162.1", "limits": "statement, conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-2",
+      "provision": "810(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall cause the parties to appear' and FR 'fait comparaître' impose a duty." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'A justice who receives an information under subsection (1)'." },
+        "statement": { "verdict": "ok", "reason": "Preserves both appearance venues (that justice or a summary conviction court in the same territorial division) and notes external s. 2 'territorial division'." },
+        "conditions": { "verdict": "ok", "reason": "Properly conditions the duty on receipt of a s. 810(1) information." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in s. 810(2)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 810(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMATION and CC-785-SUMMARY-CONVICTION-COURT, both directly used." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Definition of 'territorial division'", "where": "Criminal Code s. 2", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3",
+      "provision": "810(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may order' and FR 'peut ... ordonner' grant a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the justice or summary conviction court before which the parties appear'." },
+        "statement": { "verdict": "ok", "reason": "Accurately includes 'with or without sureties', 'keep the peace and be of good behaviour', 'up to 12 months', Form 32 note, and YCJA ss. 14(2) and 20(2) dependencies." },
+        "conditions": { "verdict": "ok", "reason": "Retains the evidentiary satisfaction standard for reasonable grounds of the person on whose behalf the information was laid." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; the 12-month ceiling is carried in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear inside s. 810(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMATION, CC-785-SUMMARY-CONVICTION-COURT, and CC-785-ORDER, all used in s. 810(3)." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Definition of 'recognizance' (Form 32) and YCJA forum/referral rules", "where": "Criminal Code s. 2 / Form 32; YCJA ss. 14(2), 20(2)", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.01",
+      "provision": "810(3.01)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may commit the defendant to prison' and FR 'peut infliger ... une peine de prison' confer a power." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'The justice or summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "States the 12-month maximum committal and notes external s. 2 'prison' and YCJA ss. 14(2), 20(2)." },
+        "conditions": { "verdict": "ok", "reason": "Captures failure or refusal to enter the recognizance and flags the external YCJA interaction." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; '12 months' is stated in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words inside s. 810(3.01)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT, used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Definition of 'prison' and YCJA youth sanctions/referral", "where": "Criminal Code s. 2; YCJA ss. 14(2), 20(2)", "limits": "statement, conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.02",
+      "provision": "810(3.02)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may add any reasonable conditions' and FR 'peut assortir l’engagement des conditions raisonnables' grant a power." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'The justice or summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the open-ended 'including' list of conditions desirable to secure the defendant's good conduct." },
+        "conditions": { "verdict": "ok", "reason": "Preserves the desirability test to secure good conduct." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in s. 810(3.02)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in the chapeau." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT, used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.02-a",
+      "provision": "810(3.02)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "One optional condition under the s. 810(3.02) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the justice or the summary conviction court' from s. 810(3.02)." },
+        "statement": { "verdict": "ok", "reason": "Preserves drugs (medical prescription carve-out), alcohol, and any other intoxicating substance." },
+        "conditions": { "verdict": "ok", "reason": "Incorporates the s. 810(3.02) parent condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in paragraph (a)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Internal carve-out 'except in accordance with a medical prescription' is captured in statement and quote; not a cross-provision override." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT from parent chapeau." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.02-b",
+      "provision": "810(3.02)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional condition under the s. 810(3.02) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the justice or the summary conviction court' from s. 810(3.02)." },
+        "statement": { "verdict": "ok", "reason": "Captures all three demanders (peace officer, probation officer, s. 810.3(2)(a) designee), place/time/day, and names s. 810.3 and SOR/2014-304 dependencies." },
+        "conditions": { "verdict": "ok", "reason": "Lists parent s. 810(3.02), underlying abstinence condition, and reasonable-grounds belief of breach." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in paragraph (b)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in paragraph (b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT from parent chapeau." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Designations and prescribed bodily substances", "where": "Criminal Code s. 810.3(2)(a); SOR/2014-304", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.02-c",
+      "provision": "810(3.02)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional condition under the s. 810(3.02) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the justice or the summary conviction court' from s. 810(3.02)." },
+        "statement": { "verdict": "ok", "reason": "Captures regular intervals, probation officer or s. 810.3(2)(b) designee, Form 51 notice served, and external dependencies." },
+        "conditions": { "verdict": "ok", "reason": "Captures parent s. 810(3.02), abstinence condition, and Form 51 notice service." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in paragraph (c)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in paragraph (c)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT from parent chapeau." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Designations, prescribed substances, and Form 51", "where": "Criminal Code s. 810.3(2)(b), Form 51; SOR/2014-304", "limits": "statement, conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.1",
+      "provision": "810(3.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall consider' and FR 'doit' establish a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the justice or the summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Lists all 9 prohibited items including 'firearm part' (since Sept. 1, 2024) and accurately distinguishes EN 'Before making' vs FR 'qui rend'." },
+        "conditions": { "verdict": "ok", "reason": "Conditioned on making a s. 810(3) order." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear in s. 810(3.1)." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 810(3.1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-ORDER, both used." }
+      },
+      "bilingualCheck": "versions diverge slightly on timing (EN 'Before making an order' vs FR 'qui rend une ordonnance'); divergence explicitly noted in statement",
+      "gapCalls": [
+        { "what": "Firearms and weapons definitions", "where": "Criminal Code ss. 2 and 84(1)", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.1-ADD-CONDITION",
+      "provision": "810(3.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall add such a condition' imposes a mandatory duty once desirability is found." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the justice or summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Captures the duty to add the prohibition for the specified period and flags external ss. 2 and 84(1) definitions." },
+        "conditions": { "verdict": "ok", "reason": "Properly triggered on deciding the condition is desirable for safety of the defendant or another person." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-ORDER, both used." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Firearms/weapons definitions", "where": "Criminal Code ss. 2 and 84(1)", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.11",
+      "provision": "810(3.11)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall specify in the order' imposes a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the justice or summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Covers the chapeau duty and notes that FR combines both requirements in a single sentence without (a)/(b) labels." },
+        "conditions": { "verdict": "ok", "reason": "Properly conditioned on adding the s. 810(3.1) condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-ORDER, both used." }
+      },
+      "bilingualCheck": "versions agree substantively (structural difference: FR has no separate paragraph labels, noted in statement)",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.11-a",
+      "provision": "810(3.11)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Duty inherited from s. 810(3.11) chapeau." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the justice or summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Preserves surrendered/disposed of/detained/stored and explicitly notes EN 'dealt with' and 'accused' vs FR 'défendeur'." },
+        "conditions": { "verdict": "ok", "reason": "Triggered by adding the s. 810(3.1) condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-ORDER from chapeau." }
+      },
+      "bilingualCheck": "versions diverge slightly (EN adds 'or dealt with' and uses 'accused'; FR uses 'défendeur'); both noted in statement",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.11-b",
+      "provision": "810(3.11)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Duty inherited from s. 810(3.11) chapeau." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the justice or summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'authorizations, licences and registration certificates held by the person shall be surrendered' and FR equivalent." },
+        "conditions": { "verdict": "ok", "reason": "Triggered by adding the s. 810(3.1) condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-ORDER from chapeau." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.12",
+      "provision": "810(3.12)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall include in the record' and FR 'est tenu de donner ses motifs' impose a duty." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the justice or summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the obligation to give reasons and include them in the record when omitting the s. 810(3.1) condition." },
+        "conditions": { "verdict": "ok", "reason": "Triggered when a recognizance order omits the s. 810(3.1) condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-ORDER, both used." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.2",
+      "provision": "810(3.2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall consider' and FR 'doit considérer' impose a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the justice or the summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Includes informant, represented person, and intimate partner or child; explicitly notes EN 'Before making' vs FR 'qui ... rend' and external s. 2 intimate partner." },
+        "conditions": { "verdict": "ok", "reason": "Properly triggered when making a s. 810(3) order." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT, CC-785-ORDER, CC-785-INFORMANT, and CC-785-INFORMATION, all used." }
+      },
+      "bilingualCheck": "versions diverge slightly on timing (EN 'Before making an order' vs FR 'qui ... rend une ordonnance'); noted in statement",
+      "gapCalls": [
+        { "what": "Definition of 'intimate partner'", "where": "Criminal Code s. 2", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.2-a",
+      "provision": "810(3.2)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Supplementary condition option, fitting power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the justice or the summary conviction court' from s. 810(3.2)." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures 'being at, or within a specified distance of, a specified place regularly frequented' by the represented person, intimate partner, or child." },
+        "conditions": { "verdict": "ok", "reason": "Tied to consideration under s. 810(3.2)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-INFORMATION, both referenced." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-3.2-b",
+      "provision": "810(3.2)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Supplementary condition option, fitting power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the justice or the summary conviction court' from s. 810(3.2)." },
+        "statement": { "verdict": "ok", "reason": "Captures direct or indirect communication with the represented person, intimate partner, or child, and explicitly flags EN 'in whole or in part' omitted in FR." },
+        "conditions": { "verdict": "ok", "reason": "Tied to consideration under s. 810(3.2)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-INFORMATION, both referenced." }
+      },
+      "bilingualCheck": "versions diverge slightly (EN adds 'in whole or in part', omitted in FR); noted in statement",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-4",
+      "provision": "810(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may be in Form 23' and FR 'peut être rédigé selon la formule 23' express permission." },
+        "actor": { "verdict": "ok", "reason": "Accurately names 'the authority issuing the warrant of committal'." },
+        "statement": { "verdict": "ok", "reason": "Matches EN/FR and notes Form 23 is outside the slice." },
+        "conditions": { "verdict": "ok", "reason": "Limited to failure or refusal to enter the s. 810(3) recognizance." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Empty defLinks is accurate; no defined Part XXVII term encoded here is needed." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Form 23 template", "where": "Criminal Code Part XXVIII, Form 23", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-4.1",
+      "provision": "810(4.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may ... vary' and FR 'peut ... modifier' grant a power." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'The justice or the summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Properly restricts applicants to the informant or defendant (unlike s. 810.01(6), which adds the AG)." },
+        "conditions": { "verdict": "ok", "reason": "Requires an application by the informant or defendant." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-INFORMANT, both used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810-5",
+      "provision": "810(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'The provisions of this Part apply' fixes the application of Part XXVII, matching applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Accurately names 'the authority conducting the proceeding'." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'with any modifications the circumstances require' (FR 'compte tenu des adaptations de circonstance')." },
+        "conditions": { "verdict": "ok", "reason": "Limited to proceedings under s. 810." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Incorporation of Part XXVII rather than an override; empty list is appropriate." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS, used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-1",
+      "provision": "810.01(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may, with the Attorney General’s consent, lay an information' and FR 'peut ... déposer une dénonciation' confer permission." },
+        "actor": { "verdict": "ok", "reason": "Matches 'A person who fears on reasonable grounds'." },
+        "statement": { "verdict": "ok", "reason": "Captures AG consent (as defined in (8)), provincial court judge, s. 423.1, and criminal organization offence external references." },
+        "conditions": { "verdict": "ok", "reason": "Both the reasonable-grounds fear and AG consent are listed explicitly." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMATION, CC-2-PERSON, CC-2-PROVINCIAL-COURT-JUDGE, and CC-810.01-8-AG, all used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Offence elements and definition of 'criminal organization offence'", "where": "Criminal Code s. 423.1 and s. 2", "limits": "statement, conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-2",
+      "provision": "810.01(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may cause the parties to appear' and FR 'peut faire comparaître' confer a power (unlike mandatory s. 810(2))." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'A provincial court judge who receives an information under subsection (1)'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures discretionary summoning before a provincial court judge." },
+        "conditions": { "verdict": "ok", "reason": "Conditioned on receiving a s. 810.01(1) information." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMATION and CC-2-PROVINCIAL-COURT-JUDGE, both used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-3",
+      "provision": "810.01(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may order' and FR 'peut ... ordonner' grant a power." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the provincial court judge before whom the parties appear'." },
+        "statement": { "verdict": "ok", "reason": "Properly omits sureties (absent in s. 810.01(3) unlike s. 810(3)), states 12-month cap, Form 32 note, and YCJA ss. 14(2)/20(2) distinction." },
+        "conditions": { "verdict": "ok", "reason": "Retains evidentiary satisfaction that the informant has reasonable grounds for the s. 810.01(1) fear." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 12-month cap is recorded in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear inside s. 810.01(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMANT, CC-2-PROVINCIAL-COURT-JUDGE, and CC-785-ORDER, all used." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Definition of 'recognizance' (Form 32) and YCJA youth justice court jurisdiction", "where": "Criminal Code s. 2 / Form 32; YCJA ss. 14(2), 20(2)", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-3.1",
+      "provision": "810.01(3.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may order' and FR 'peut lui ordonner' grant a power." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the provincial court judge'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the extended two-year maximum upon prior conviction for a s. 810.01(1) offence." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the informant's reasonable-grounds fear and the additional prior conviction finding." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; 'two years' is stated in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge sits on s. 810.01(3.1), points to encoded target 810.01(3), and quotes verbatim 'However, if the provincial court judge is also satisfied'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-785-ORDER, both used." }
+      },
+      "bilingualCheck": "versions agree (FR 'Toutefois, s’il est convaincu en outre')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-4",
+      "provision": "810.01(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may commit the defendant to prison' and FR 'peut infliger ... une peine de prison' confer a power." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'The provincial court judge'." },
+        "statement": { "verdict": "ok", "reason": "States 12-month cap and flags external s. 2 'prison' and YCJA s. 14(2)." },
+        "conditions": { "verdict": "ok", "reason": "Captures failure or refusal to enter the recognizance and YCJA s. 14(2) caveat." },
+        "amounts": { "verdict": "ok", "reason": "Prose rule; twelve months is stated in statement and quote." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Definition of 'prison' and YCJA s. 14(2) disposition", "where": "Criminal Code s. 2; YCJA s. 14(2)", "limits": "statement, conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-4.1",
+      "provision": "810.01(4.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may add any reasonable conditions' and FR 'peut assortir l’engagement des conditions raisonnables' confer a power." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'The provincial court judge'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states reasonable conditions desirable to prevent a s. 810.01(1) offence, including paragraphs (a)–(g)." },
+        "conditions": { "verdict": "ok", "reason": "Preserves the prevention desirability test." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CC-810.01-8-AG even though the chapeau text 'may add any reasonable conditions to the recognizance' does not mention 'Attorney General' (FR 'procureur général'). That term appears only in paragraph (b) ('if the Attorney General makes the request'), whose own rule CC-810.01-4.1-b already links CC-810.01-8-AG; this looks like a minor surplus link (Error Pattern #20), though weakly defensible as a subsection-level roll-up covering paragraphs (a)–(g)."
+        }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-4.1-a",
+      "provision": "810.01(4.1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional condition under s. 810.01(4.1) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the provincial court judge' from s. 810.01(4.1)." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'to participate in a treatment program' and FR 'de participer à un programme de traitement'." },
+        "conditions": { "verdict": "ok", "reason": "Incorporates parent s. 810.01(4.1)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE from parent chapeau." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-4.1-b",
+      "provision": "810.01(4.1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional condition under s. 810.01(4.1) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the provincial court judge' from s. 810.01(4.1)." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'to wear an electronic monitoring device, if the Attorney General makes the request' and FR equivalent." },
+        "conditions": { "verdict": "ok", "reason": "Includes both s. 810.01(4.1) and the AG request prerequisite." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-810.01-8-AG, both directly used." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-4.1-c",
+      "provision": "810.01(4.1)(c)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional condition under s. 810.01(4.1) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the provincial court judge' from s. 810.01(4.1)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states remaining in a specified geographic area unless the judge grants written permission to leave." },
+        "conditions": { "verdict": "ok", "reason": "Incorporates parent s. 810.01(4.1)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Internal 'unless' exception is retained in statement and quote." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE from parent chapeau." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-4.1-d",
+      "provision": "810.01(4.1)(d)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional condition under s. 810.01(4.1) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the provincial court judge' from s. 810.01(4.1)." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'to return to and remain at their place of residence at specified times' (FR adds 'dans l’engagement')." },
+        "conditions": { "verdict": "ok", "reason": "Incorporates parent s. 810.01(4.1)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE from parent chapeau." }
+      },
+      "bilingualCheck": "versions agree (FR explicitly adds 'dans l’engagement')",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-4.1-e",
+      "provision": "810.01(4.1)(e)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional condition under s. 810.01(4.1) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the provincial court judge' from s. 810.01(4.1)." },
+        "statement": { "verdict": "ok", "reason": "Preserves drugs (medical prescription carve-out), alcohol, and any other intoxicating substance." },
+        "conditions": { "verdict": "ok", "reason": "Incorporates parent s. 810.01(4.1)." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Internal medical prescription carve-out is captured in statement and quote." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE from parent chapeau." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-4.1-f",
+      "provision": "810.01(4.1)(f)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional condition under s. 810.01(4.1) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the provincial court judge' from s. 810.01(4.1)." },
+        "statement": { "verdict": "ok", "reason": "Captures all demanders, place/time/day, prescribed substance, and names s. 810.3 and SOR/2014-304 dependencies." },
+        "conditions": { "verdict": "ok", "reason": "Lists parent s. 810.01(4.1), abstinence condition, and reasonable-grounds belief of breach." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE from parent chapeau." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Designations and prescribed bodily substances", "where": "Criminal Code s. 810.3(2)(a); SOR/2014-304", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-4.1-g",
+      "provision": "810.01(4.1)(g)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Optional condition under s. 810.01(4.1) power." },
+        "actor": { "verdict": "ok", "reason": "Inherits 'the provincial court judge' from s. 810.01(4.1)." },
+        "statement": { "verdict": "ok", "reason": "Captures regular intervals, probation officer or s. 810.3(2)(b) designee, Form 51 served, and external dependencies." },
+        "conditions": { "verdict": "ok", "reason": "Lists parent s. 810.01(4.1), abstinence condition, and Form 51 service." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE from parent chapeau." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Designations, prescribed substances, and Form 51", "where": "Criminal Code s. 810.3(2)(b), Form 51; SOR/2014-304", "limits": "statement, conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-5",
+      "provision": "810.01(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall consider' and FR 'doit décider' impose a duty." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'The provincial court judge'." },
+        "statement": { "verdict": "ok", "reason": "Lists all 9 prohibited items including 'firearm part' (Sept. 1, 2024) and explicitly notes EN 'consider' vs FR 'décider'." },
+        "conditions": { "verdict": "ok", "reason": "Triggered when making a s. 810.01 recognizance." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, used directly." }
+      },
+      "bilingualCheck": "versions diverge slightly (EN 'shall consider' vs FR 'doit décider'); explicitly noted in statement",
+      "gapCalls": [
+        { "what": "Firearms and weapons definitions", "where": "Criminal Code ss. 2 and 84(1)", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-5-ADD-CONDITION",
+      "provision": "810.01(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall add that condition' imposes a duty." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the judge'." },
+        "statement": { "verdict": "ok", "reason": "Captures both adding the condition and specifying its duration, plus ss. 2 and 84(1) dependencies." },
+        "conditions": { "verdict": "ok", "reason": "Triggered when the judge decides the prohibition is desirable for safety." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [
+        { "what": "Firearms and weapons definitions", "where": "Criminal Code ss. 2 and 84(1)", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-5.1",
+      "provision": "810.01(5.1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall specify in the recognizance' imposes a duty." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the judge' (provincial court judge)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states surrendered, disposed of, detained, or stored, notes EN residual 'otherwise dealt with' (matching 'or dealt with' and absent in FR), and separately covers surrendering authorizations, licences, and registration certificates." },
+        "conditions": { "verdict": "ok", "reason": "Triggered when adding the s. 810.01(5) condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, used directly." }
+      },
+      "bilingualCheck": "versions diverge slightly (EN adds 'or dealt with', omitted in FR); noted in statement",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-5.2",
+      "provision": "810.01(5.2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'shall include in the record' and FR 'est tenu de donner ses motifs' impose a duty." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'the judge'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures giving reasons for omitting the s. 810.01(5) condition and including them in the record." },
+        "conditions": { "verdict": "ok", "reason": "Triggered when making a recognizance without the s. 810.01(5) condition." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-6",
+      "provision": "810.01(6)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "EN 'may ... vary' and FR 'peut ... modifier' confer a power." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'A provincial court judge' (FR 'Tout juge de la cour provinciale')." },
+        "statement": { "verdict": "ok", "reason": "Properly names all three eligible applicants: informant, AG as defined in (8), and defendant." },
+        "conditions": { "verdict": "ok", "reason": "Requires application by an eligible applicant." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMANT, CC-2-PROVINCIAL-COURT-JUDGE, and CC-810.01-8-AG, all used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-7",
+      "provision": "810.01(7)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Expressly incorporates ss. 810(4) and (5), fitting applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Accurately names 'the authority administering the recognizance'." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'Subsections 810(4) and (5) apply, with any modifications that the circumstances require'." },
+        "conditions": { "verdict": "ok", "reason": "Limited to recognizances made under s. 810.01." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "Incorporation by reference rather than override; empty list is appropriate." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-810.01-8-AG",
+      "provision": "810.01(8)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory definition of 'Attorney General' for s. 810.01 proceedings." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act' for definition rules." },
+        "statement": { "verdict": "ok", "reason": "Captures AG of Canada or AG of the province where proceedings are taken, including the lawful deputy of either." },
+        "conditions": { "verdict": "ok", "reason": "Preserves the scope limit 'With respect to proceedings under this section'." },
+        "amounts": { "verdict": "ok", "reason": "No statutory amounts appear." },
+        "formula": { "verdict": "ok", "reason": "Non-computational rule; null formula is appropriate." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS, used directly." }
+      },
+      "bilingualCheck": "versions agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

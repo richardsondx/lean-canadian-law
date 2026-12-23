@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-48-1-gate-v1",
+  "provision": "E-5.6 48(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:48",
+      "language": "en",
+      "text": "Claim required48(1)No benefit period shall be established for a person unless the person makes an initial claim for benefits in accordance with section 50 and the regulations and proves that the person is qualified to receive benefits.Information required(2)No benefit period shall be established unless the claimant supplies information in the form and manner directed by the Commission, giving the claimant’s employment circumstances and the circumstances pertaining to any interruption of earnings, and such other information as the Commission may require.Notification(3)On receiving an initial claim for benefits, the Commission shall decide whether the claimant is qualified to receive benefits and notify the claimant of its decision.",
+      "sha256": "7eb610f4126cacea291212e33fd01fb3d6fd7982709e1fb06f1d1f8acbbea250"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:48",
+      "language": "fr",
+      "text": "Nécessité de formuler une demande48(1)Une personne ne peut faire établir une période de prestations à son profit à moins qu’elle n’ait présenté une demande initiale de prestations conformément à l’article 50 et aux règlements et qu’elle n’ait prouvé qu’elle remplit les conditions requises pour recevoir des prestations.Renseignements requis(2)Aucune période de prestations ne peut être établie à moins que le prestataire n’ait fourni, sous la forme et de la manière fixées par la Commission, des précisions sur son emploi et sur la raison de tout arrêt de rémunération, ainsi que tout autre renseignement que peut exiger la Commission.Notification(3)Sur réception d’une demande initiale de prestations, la Commission décide si le prestataire remplit ou non les conditions requises pour recevoir des prestations et lui notifie sa décision.",
+      "sha256": "9b73b51485e98f089cf70c89ed28f2585cc53a514a50972af8698a37dfe0ba3b"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a person seeking to establish a benefit period. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Person makes an initial claim in accordance with section 50 and the regulations",
+    "p2 = Person proves qualification to receive benefits",
+    "clear1 excludes defeat by 9",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Initial claim required: no benefit period shall be established unless the person makes an initial claim for benefits in accordance with section 50 (ss. 50(2)-(10) named gaps) and the regulations and proves qualification (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & clear1 & candidate & typed",
+    "scope": "ei-regular-benefits 48(1) (EIA-48-1). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

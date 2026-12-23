@@ -1,0 +1,23 @@
+# Commencement means July 18 2026. English territorial and administration standards. Timing of cessation is reserved.
+CC-536.3	c.inquiryRequested && (((c.rules482 || c.rules482One) && c.withinRulesPeriod) || (c.neitherRuleApplies && c.withinJusticePeriod))
+CC-536.4-1	(c.prosecutorApplies || c.accusedApplies || c.justiceMotion) && (((c.rules482 || c.rules482One) && c.withinRulesPeriod) || (c.neitherRuleApplies && c.withinJusticePeriod))
+CC-536.4-2	c.hearing536Four && c.hearingFinished
+CC-536.5-FILE	c.prosecutorAgrees && c.accusedAgrees && c.specificIssues
+CC-537-1-a	c.justiceFindsDesirable && (c.witnessAbsent || (c.witnessIll && c.unableToAttendUsualPlace) || c.otherSufficientReason)
+CC-537-1-c	c.partXVIReleaseNotAuthorized
+CC-537-1-d	c.prosecutorConsents && (c.accusedConsents || c.counselConsents)
+CC-537-1-e	c.appearance && c.beforeRemandExpires
+CC-537-1-h	c.justiceFindsBestForJustice
+CC-537-1-i	c.consistentWithCode && (c.noApplicableAgreementsOrAdmissions || c.conformsToAgreementsAndAdmissions || c.justiceFindsAdherenceContraryToAdministration)
+CC-537-1-j	c.prosecutorConsents && c.accusedConsents && c.noWitnessEvidence
+CC-537-1-j.1	c.accusedRequestsAbsence
+CC-537-1.001	c.decidingAdjournment537OneA && c.decisionOnOrAfterCommencement && (c.ongoingAtCommencement || c.startedAfterCommencement)
+CC-537-1.01	c.justiceExercisesPower && c.under537OneI
+CC-537-1.02	c.justiceGrantsRequest && c.under537OneJOne
+CC-537-1.1	c.justiceFindsAbusive || c.justiceFindsTooRepetitive || c.justiceFindsOtherwiseInappropriate
+CC-537-2	c.originalJusticeChangesVenue && c.sameProvince && c.outsideJurisdictionDivision
+CC-538	c.accused && c.organization
+CC-539-1-PROSECUTOR	c.beforeEvidence && c.prosecutorApplies
+CC-539-1-ACCUSED	c.beforeEvidence && c.accusedApplies
+CC-539-2	c.beforeEvidence && c.unrepresented
+CC-539-3	c.orderMade && c.under539One

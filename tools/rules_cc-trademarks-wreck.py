@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Drafter: OpenAI Codex GPT-6 (condition lift only)
+# Reader: OpenAI Codex GPT-6 (same-family second reading of the lift)
 """Generate the Criminal Code Part X trademark and wreck block from pinned text.
 Claim #1789, retained parent #1671, Ref #976, statement stmt-464bad8c.
 """
@@ -117,6 +119,107 @@ for letter, statement, amounts in [
     add("415-"+letter,"415("+letter.lower()+")","penalty","the Act",statement,
         ["An offence under paragraph 415(a), (b), (c), (d) or (e) is committed."], amounts=amounts)
 
+# One group per required element, with spaces separating alternative facts.
+intent = ["intendDeceivePublicOrPerson intendDefraudPublicOrPerson"]
+marked = ["anotherTrademark anotherName", "withoutOtherConsent", "intendDeceive intendDefraud"]
+GATES = {
+    "reproduceMark": ["withoutProprietorConsent", "makeMark reproduceMark", "sameMark deceptivelySimilar"],
+    "falsifyMark": ["falsifyGenuineMark"],
+    "forgeMark": ["forgedUnder406"] + intent,
+    "passOff": ["passOffOtherWaresAsRequested passOffOtherServicesAsRequested"] + intent,
+    "falseDescription": [
+        "descriptionWithWares descriptionWithServices", "materiallyFalse",
+        "kind quality quantity composition geographicalOrigin manufactureMode productionMode performanceMode",
+    ] + intent,
+    "instrument": ["makeInstrument possessInstrument disposeInstrument", "designedForForgery intendedForForgery"],
+    "goodFaith": ["provedGoodFaith", "provedOrdinaryBusiness provedOrdinaryEmployment"],
+    "removeMark": marked + ["deface conceal removeMark"],
+    "fillBottle": marked + [
+        "manufacturer dealer trader bottler", "fillBottle fillSiphon",
+        "beverage milk milkByProduct otherLiquidCommodity", "forSale forTraffic"],
+    "usedGoods": ["used reconditioned remade", "anotherTrademark anotherTradeName",
+                  "sell exposeForSale possessForSale advertiseForSale",
+                  "incompleteDisclosureOfWork incompleteDisclosureOfChange"],
+    "trademarkOffence": ["committed407 committed408 committed409 committed410 committed411"],
+    "forfeiture": ["convicted407 convicted408 convicted409 convicted410 convicted411",
+                   "usedForOffence relatedToOffence"],
+    "importedGoods": ["partXProceeding", "allegationRelatesToImportedGoods",
+                      "evidenceShippedToCanadaFromAbroad", "noContraryEvidence"],
+    "conceal": ["secretWreck defaceMarks obliterateMarks disguiseCharacter concealCharacter otherConcealment",
+                "concealedFromEntitledInquirer"],
+    "receive": ["receivedWreck", "knowsWreck", "sourceNotOwner", "sourceNotReceiver", "lateNotice"],
+    "deal": ["offerWreckForSale otherwiseDeal", "knowsWreck", "withoutAuthorityToDeal"],
+    "retain": ["possessWreck", "knowsWreck", "withoutAuthorityToKeep", "beyondReasonableDeliveryTime"],
+    "board": ["wrecked stranded inDistress", "boardAgainstMastersWill", "notReceiver", "notUnderReceiverOrders"],
+    "wreckOffence": ["committed415a committed415b committed415c committed415d committed415e"],
+}
+BINDINGS = {
+    "406-A": "reproduceMark", "406-B": "falsifyMark", "407": "forgeMark",
+    "408-A": "passOff", "408-B": "falseDescription", "409-1": "instrument",
+    "409-2": "goodFaith", "410-A": "removeMark", "410-B": "fillBottle",
+    "411": "usedGoods", "412-1-A": "trademarkOffence", "412-1-B": "trademarkOffence",
+    "412-2": "forfeiture", "414": "importedGoods", "415-A": "conceal",
+    "415-B": "receive", "415-C": "deal", "415-D": "retain", "415-E": "board",
+    "415-F": "wreckOffence", "415-G": "wreckOffence",
+}
+if {"CC-" + k for k in BINDINGS} != {r["id"] for r in RULES if r["conditions"]}:
+    raise ValueError("Update trademarkWreck gates for changed rule ids")
+for rule in RULES:
+    rule["trademarkWreckCond"] = BINDINGS[rule["id"][3:]]
+
+
+def typed_logic():
+    lines = [
+        "/-- Established facts about a single incident. Offence findings are independent",
+        "    inputs for penalties. Section 409(2) is a saving from conviction. -/",
+        "inductive TrademarkWreckFact where",
+    ]
+    facts = dict.fromkeys(f for groups in GATES.values() for g in groups for f in g.split())
+    lines.extend("  | " + f for f in facts if f != "lateNotice")
+    lines += ["  | unreportedFor (seconds : Nat)"]
+    lines += ["  deriving BEq, Repr", "",
+        "/-- Duration up to the first report, or elapsed time if still unreported. -/",
+        "def missedDeadline (facts : List TrademarkWreckFact) : Bool :=",
+        "  facts.any fun f => match f with",
+        "    | .unreportedFor seconds => decide (seconds > 48 * 3600)",
+        "    | _ => false", "",
+        "def matchesTrademarkWreck (facts : List TrademarkWreckFact) : TrademarkWreckCond → Bool"]
+    for name, groups in GATES.items():
+        lines.append(f"  | .{name} =>")
+        lines.append("      " + " &&\n      ".join(
+            "(" + " || ".join(("missedDeadline facts" if f == "lateNotice" else "facts.contains ." + f) for f in g.split()) + ")" for g in groups))
+    lines += ["", "def evalTrademarkWreck (r : Rule) (facts : List TrademarkWreckFact) : Bool :=",
+              "  r.trademarkWreckCond.any (matchesTrademarkWreck facts)", "",
+              "theorem all_conditions_lifted : rules.all (fun r => r.trademarkWreckCond.isSome) = true := by decide", ""]
+    for r in RULES:
+        name = lean_name(r["id"])
+        groups = GATES[r["trademarkWreckCond"]]
+        witness = [".unreportedFor 172801" if group == "lateNotice" else "." + group.split()[0] for group in groups]
+        lines += [f"theorem {name}_applies :",
+                  f"    evalTrademarkWreck {name} [{', '.join(witness)}] = true := by decide",
+                  f"theorem {name}_missing_element :",
+                  f"    evalTrademarkWreck {name} [{', '.join(witness[:-1])}] = false := by decide", ""]
+    lines.extend("""
+theorem timely_at_48_hours :
+    evalTrademarkWreck rule_CC_415_B [.receivedWreck, .knowsWreck, .sourceNotOwner,
+      .sourceNotReceiver, .unreportedFor 172800] = false := by decide
+
+def instrumentWithoutSaving (facts : List TrademarkWreckFact) : Bool :=
+  evalTrademarkWreck rule_CC_409_1 facts && !evalTrademarkWreck rule_CC_409_2 facts
+
+theorem ordinary_business_saving :
+    instrumentWithoutSaving [.possessInstrument, .intendedForForgery, .provedGoodFaith,
+      .provedOrdinaryBusiness] = false := by decide
+
+def defaultForfeiture (facts : List TrademarkWreckFact) (courtOrdersOtherwise : Bool) : Bool :=
+  evalTrademarkWreck rule_CC_412_2 facts && !courtOrdersOtherwise
+
+theorem court_can_displace_forfeiture :
+    defaultForfeiture [.convicted411, .relatedToOffence] true = false := by decide
+""".splitlines())
+    return lines
+
+
 EXPECTED_EN_SHA256 = "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518"
 EXPECTED_FR_SHA256 = "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
 
@@ -209,6 +312,7 @@ def build_lean() -> str:
         lines.append(f"    amounts := {lean_amounts(r['amounts'])},")
         lines.append(f"    overrides := {lean_overrides(r['overrides'])},")
         lines.append(f"    quote := {lean_str(r['quote'])},")
+        lines.append(f"    trademarkWreckCond := some .{r['trademarkWreckCond']},")
         lines.append(f"    defLinks := {lean_str_list(r['defLinks'])} }}")
         lines.append("")
 
@@ -230,6 +334,7 @@ def build_lean() -> str:
     lines.append('  edgeExists rules "CC-415-E" "boarding under 415(e)" .exception = true := by decide')
     lines.append("theorem trademark_definition_linked :")
     lines.append('  rule_CC_407.defLinks.contains rule_CC_406_A.id = true := by decide')
+    lines.extend(typed_logic())
     lines.append("end CaLaw.Rules.CcTrademarksWreck")
     lines.append("")
     return "\n".join(lines)
@@ -238,7 +343,7 @@ def main():
     verify_source_pins()
     out = ROOT / "CaLaw/Rules/CcTrademarksWreck.lean"
     out.write_text(build_lean(), encoding="utf-8", newline="\n")
-    keys = ["id","provision","section","kind","actor","statement","conditions","overrides","quote","defLinks","amounts","formula"]
+    keys = ["id","provision","section","kind","actor","statement","conditions","overrides","quote","defLinks","amounts","formula","trademarkWreckCond"]
     dest = ROOT / "results/cc-trademarks-wreck-rules.json"
     dest.write_text(json.dumps([{k:r[k] for k in keys} for r in RULES],indent=2,ensure_ascii=False)+"\n",encoding="utf-8",newline="\n")
     print(f"cc-trademarks-wreck: {len(RULES)} rules; pinned sources and quotes verified")

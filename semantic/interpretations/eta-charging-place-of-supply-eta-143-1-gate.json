@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-143-1-gate-v1",
+  "provision": "E-15 143(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:143",
+      "language": "en",
+      "text": "Supply by non-resident143(1)For the purposes of this Part, a supply of personal property or a service made in Canada by a non-resident person shall be deemed to be made outside Canada, unless(a)the supply is made in the course of a business carried on in Canada;(b)at the time the supply is made, the person is registered under Subdivision D of Division V;(b.1)the supply is a qualifying tangible personal property supply (as defined in subsection 211.1(1)) and the person is required under section 211.22 to be registered under Subdivision D of Division V at the time the supply is made; or(c)the supply is the supply of an admission in respect of a place of amusement, a seminar, an activity or an event where the non-resident person did not acquire the admission from another person.(2)[Repealed, 1993, c. 27, s. 20][NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 1993, c. 27, s. 202021, c. 23, s. 102",
+      "sha256": "c0f87602a49fff1e1cc65481107e3806d1298c40bd131fa337553471cd04f2f1"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:143",
+      "language": "fr",
+      "text": "Personne non résidante — fourniture à l’étranger143(1)Pour l’application de la présente partie, un bien meuble ou un service fourni au Canada par une personne non résidante est réputé fourni à l’étranger, sauf dans les cas suivants :a)la fourniture est effectuée dans le cadre d’une entreprise exploitée au Canada;b)la personne est inscrite aux termes de la sous-section D de la section V au moment où la fourniture est effectuée;b.1)la fourniture est une fourniture admissible d’un bien meuble corporel, au sens du paragraphe 211.1(1), et la personne est tenue en application de l’article 211.22 d’être inscrite aux termes de la sous-section D de la section V au moment où la fourniture est effectuée;c)il s’agit de la fourniture d’un droit d’entrée relativement à un lieu de divertissement, un colloque, une activité ou un événement, que la personne n’a pas acquis d’une autre personne.(2)[Abrogé, 1993, ch. 27, art. 20][NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 1993, ch. 27, art. 202021, ch. 23, art. 102",
+      "sha256": "9727c0e331713c5470e3fb8cbc824ef2e5b6c10536d1e365d5d531789d2f7532"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = supply of personal property or a service made in Canada by a non-resident person",
+    "p2 = does not apply if (a) made in course of business carried on in Canada, (b) registered under Subdiv. D of Div. V at the time of supply, (b.1) qualifying TPP supply under s. 211.1(1) where supplier is required under s. 211.22 to be registered under Subdiv. D of Div. V at the time of supply, or (c) admission to a place of amusement, seminar, activity, or event where the non-resident did not acquire the admission from another person",
+    "clear2 excludes defeat by 142(1)",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "For the purposes of Part IX, supply by a non-resident person: a supply of personal property or a service made in Canada by a non-resident person is deemed made outside Canada, unless (a) made in the course of a business carried on in Canada, (b) the supplier is registered under Subdivision D of Division V at the time the supply is made, (b.1) it is a s. 211.1(1) qualifying TPP supply and the supplier is required under s. 211.22 to be registered under Subdivision D of Division V at the time the supply is made, or (c) it is an admission to a place of amusement, seminar, activity, or event where the non-resident person did not acquire the admission from another person. Inbound override outside this block: s. 143.1; ss. 211.1(1) and 211.22 are also outside this block.",
+    "formal_gate": "actor & p1 & p2 & clear2 & candidate & typed",
+    "scope": "eta-charging-place-of-supply 143(1) (ETA-143-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,45 @@
+# English first trial date and written consent rules. French-specific rows use justice of peace.
+CC-560-1	(c.election536 || c.election536p1) && c.judgeAlone && c.chargeNatureGiven && (((c.sheriff || c.custodian) && c.writtenNotice && c.inCustody) || (c.clerkNotice && c.outOfCustody))
+CC-560-2	c.orderedAfterJudgeAloneElection && (c.custodyByOrder || c.otherCustodyAtOrder) && c.timeKnown && decide (c.elapsedMinutes ≤ 1440)
+CC-560-3-a	c.trialFixed560 && c.inCustody
+CC-560-3-b	c.trialFixed560 && c.inCustody
+CC-560-4	c.trialFixed560 && c.outOfCustody
+CC-561-1-a-i	(c.electedNonProvincial || c.deemedNonProvincial) && c.request536sub4 && c.prosecutorWrittenConsent
+CC-561-1-a-ii	(c.electedNonProvincial || c.deemedNonProvincial) && c.request536sub4 && (c.beforeCompletion || (c.afterCompletion && c.completionIntervalKnown && decide (c.sinceCompletionDays < 60))) && c.newNonProvincial
+CC-561-1-a-iii	(c.electedNonProvincial || c.deemedNonProvincial) && c.request536sub4 && c.afterCompletion && c.completionIntervalKnown && decide (c.sinceCompletionDays ≥ 60) && c.prosecutorWrittenConsent
+CC-561-1-b-i	(c.electedNonProvincial || c.deemedNonProvincial) && (c.notEntitled536 || c.noRequest536) && c.trialIntervalKnown && decide (c.untilFirstTrialDays ≥ 60) && c.newNonProvincial
+CC-561-1-b-ii	(c.electedNonProvincial || c.deemedNonProvincial) && (c.notEntitled536 || c.noRequest536) && c.prosecutorWrittenConsent
+CC-561-2-right	c.electedProvincial && c.trialIntervalKnown && decide (c.untilFirstTrialDays ≥ 60)
+CC-561-2-consent	c.electedProvincial && c.trialIntervalKnown && decide (c.untilFirstTrialDays < 60) && c.prosecutorWrittenConsent
+CC-561-3	c.intends561a && c.beforeCompletion && (c.noConsentRequired || c.writtenConsentAttached)
+CC-561-3-a	c.intends561a && c.beforeCompletion && (c.noConsentRequired || c.writtenConsentAttached) && c.presidingJusticeReceivedWrittenNotice && c.intendsAii
+CC-561-3-b	c.intends561a && c.beforeCompletion && (c.noConsentRequired || c.writtenConsentAttached) && c.presidingJusticeReceivedWrittenNotice && c.intendsAi && c.notProvincialJudge
+CC-561-4	(c.intends561b || c.intends561sub2) && (c.noConsentRequired || c.writtenConsentAttached)
+CC-561-5	c.intends561a && c.afterCompletion && (c.noConsentRequired || c.writtenConsentAttached)
+CC-561-5-a	c.originalCourt && (c.judgeReceived || c.clerkReceived) && c.writtenNoticeSub5
+CC-561-5-b	c.originalCourt && (c.judgeReceived || c.clerkReceived) && c.writtenNoticeSub5
+CC-561-6	(c.provincialJudge || c.judge || c.clerk) && (c.notice3b || c.notice4 || c.notice5)
+CC-561-7-attend	c.reelectionFixedSub6
+CC-561-7-put	(c.attendsSub6 || c.producedSub6 || c.putSub3a) && (c.chargeRead || c.qualifyingIndictmentRead || c.informationRead)
+CC-561.1-1	(c.elected || c.deemed) && c.prosecutorWrittenConsent
+CC-561.1-2	(c.elected || c.deemed) && (c.noRequestNunavut || c.notEntitledNunavut) && c.trialIntervalKnown && decide (c.untilFirstTrialDays ≥ 60)
+CC-561.1-3	(c.elected || c.deemed) && c.requestNunavut && (c.beforeCompletion || (c.afterCompletion && c.completionIntervalKnown && decide (c.sinceCompletionDays < 60)))
+CC-561.1-4-notice	(c.intendsNunavut1 || c.intendsNunavut3) && c.beforeCompletion && (c.noConsentRequired || c.writtenConsentAttached)
+CC-561.1-4-put	(c.presidingJP || c.presidingJudge) && c.writtenNoticeSub4
+CC-561.1-5	c.nunavutInquiry && (c.intendsNunavut1 || c.intendsNunavut3) && c.judgeAlone && c.noIntendedRequest
+CC-561.1-6	c.intendsNunavutReelection && (c.noRequestNunavut || c.completedInquiry || c.notEntitledNunavut) && (c.noConsentRequired || c.writtenConsentAttached)
+CC-561.1-8	c.nunavutNotice4 || c.nunavutNotice5 || c.nunavutNotice6
+CC-561.1-9-attend	c.reelectionFixedSub8
+CC-561.1-9-put	(c.attendsSub8 || c.producedSub8 || c.putSub4) && (c.chargeRead || c.qualifyingIndictmentRead || c.informationRead)
+CC-561.1-10	c.nunavutCriminal
+CC-562-1	(c.reelectAi && c.beforeCompletion) || (c.reelectA && c.afterCompletion) || c.reelectB
+CC-562-2	((c.reelectAii && c.beforeCompletion) || c.reelect561sub2) && c.request536sub4
+CC-562.1-1	(c.reelectNunavut1 && c.judgeAlone && c.noRequestNunavut) || (c.reelectNunavut2 && c.otherMode && c.notEntitledNunavut)
+CC-562.1-2	c.reelectNunavut && c.beforeCompletion && (c.judgeAlone || c.judgeJury) && c.requestNunavut
+CC-562.1-3	c.nunavutCriminal
+CC-561-3-a-FR	c.intends561a && c.beforeCompletion && (c.noConsentRequired || c.writtenConsentAttached) && c.presidingJPReceivedWrittenNotice && c.intendsAii
+CC-561-3-b-FR	c.intends561a && c.beforeCompletion && (c.noConsentRequired || c.writtenConsentAttached) && c.presidingJPReceivedWrittenNotice && c.intendsAi && c.notProvincialJudge
+#test	CC-561-1-a-ii	true	electedNonProvincial=true,request536sub4=true,afterCompletion=true,completionIntervalKnown=true,newNonProvincial=true,sinceCompletionDays=59
+#test	CC-561-1-a-ii	false	electedNonProvincial=true,request536sub4=true,afterCompletion=true,completionIntervalKnown=true,newNonProvincial=true,sinceCompletionDays=60
+#test	CC-561-1-a-iii	false	electedNonProvincial=true,request536sub4=true,afterCompletion=true,completionIntervalKnown=true,prosecutorWrittenConsent=true,sinceCompletionDays=59
+#test	CC-561-1-a-iii	true	electedNonProvincial=true,request536sub4=true,afterCompletion=true,completionIntervalKnown=true,prosecutorWrittenConsent=true,sinceCompletionDays=60

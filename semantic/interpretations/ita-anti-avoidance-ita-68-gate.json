@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-ita-anti-avoidance-ita-68-gate-v1",
+  "provision": "I-3.3 68",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:68",
+      "language": "en",
+      "text": "Allocation of amounts in consideration for property, services or restrictive covenants68If an amount received or receivable from a person can reasonably be regarded as being in part the consideration for the disposition of a particular property of a taxpayer, for the provision of particular services by a taxpayer or for a restrictive covenant as defined by subsection 56.4(1) granted by a taxpayer,(a)the part of the amount that can reasonably be regarded as being the consideration for the disposition shall be deemed to be proceeds of disposition of the particular property irrespective of the form or legal effect of the contract or agreement, and the person to whom the property was disposed of shall be deemed to have acquired it for an amount equal to that part;(b)the part of the amount that can reasonably be regarded as being consideration for the provision of particular services shall be deemed to be an amount received or receivable by the taxpayer in respect of those services irrespective of the form or legal effect of the contract or agreement, and that part shall be deemed to be an amount paid or payable to the taxpayer by the person to whom the services were rendered in respect of those services; and(c)the part of the amount that can reasonably be regarded as being consideration for the restrictive covenant is deemed to be an amount received or receivable by the taxpayer in respect of the restrictive covenant irrespective of the form or legal effect of the contract or agreement, and that part is deemed to be an amount paid or payable to the taxpayer by the person to whom the restrictive covenant was granted.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] R.S., 1985, c. 1 (5th Supp.), s. 68; 2013, c. 34, s. 207",
+      "sha256": "ac8194fa525359fb762885e8580324da038f100a27e70519b15af263525e925d"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:68",
+      "language": "fr",
+      "text": "Contrepartie mixte68Dans le cas où il est raisonnable de considérer que le montant reçu ou à recevoir d’une personne représente en partie la contrepartie de la disposition d’un bien d’un contribuable, la contrepartie de la prestation de services par un contribuable ou la contrepartie d’une clause restrictive, au sens du paragraphe 56.4(1), accordée par un contribuable, les règles ci-après s’appliquent :a)la partie du montant qu’il est raisonnable de considérer comme la contrepartie de cette disposition est réputée être le produit de disposition du bien, quels que soient la forme et les effets juridiques du contrat ou de la convention, et la personne qui a acquis le bien à la suite de cette disposition est réputée l’acquérir pour un montant égal à cette partie;b)la partie du montant qu’il est raisonnable de considérer comme la contrepartie de la prestation de services est réputée être un montant reçu ou à recevoir par le contribuable pour ces services, quels que soient la forme et les effets juridiques du contrat ou de la convention, et être un montant payé ou payable au contribuable par la personne à qui ces services ont été rendus;c)la partie du montant qu’il est raisonnable de considérer comme la contrepartie de la clause restrictive est réputée être à la fois une somme reçue ou à recevoir par le contribuable au titre de la clause, quels que soient la forme et les effets juridiques du contrat ou de la convention, et une somme payée ou payable au contribuable par la personne à laquelle la clause a été accordée.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] L.R. (1985), ch. 1 (5e suppl.), art. 68; 2013, ch. 34, art. 207",
+      "sha256": "3ec89b4dfa91728c3f398bfb19b22c316b90d6ab3e8f113fab43470fa3999022"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = An amount received or receivable can reasonably be regarded as being in part consideration for property disposition, services, or a restrictive covenant",
+    "The additional typed condition uses the existing ItaAaCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "If an amount received or receivable can reasonably be regarded as being in part consideration for (a) the disposition of a particular property, (b) the provision of particular services, or (c) a restrictive covenant (as defined in subsection 56.4(1), named gap), irrespective of the form or legal effect of the contract or agreement, that part is deemed to be proceeds of disposition and acquisition cost (paragraph (a)), amount received/receivable and paid/payable for services (paragraph (b)), or amount received/receivable and paid/payable for the restrictive covenant (paragraph (c)). What can 'reasonably be regarded' is a judgment call (named gap).",
+    "formal_gate": "actor & p1 & candidate & typed",
+    "scope": "ita-anti-avoidance 68 (ITA-68). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

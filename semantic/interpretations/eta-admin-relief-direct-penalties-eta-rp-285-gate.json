@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-eta-admin-relief-direct-penalties-eta-rp-285-gate-v1",
+  "provision": "E-15 285",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:285",
+      "language": "en",
+      "text": "False statements or omissions285Every person who knowingly, or under circumstances amounting to gross negligence, makes or participates in, assents to or acquiesces in the making of a false statement or omission in a return, application, form, certificate, statement, invoice or answer (each of which is in this section referred to as a “return”) made in respect of a reporting period or transaction is liable to a penalty of the greater of $250 and 25% of the total of(a)if the false statement or omission is relevant to the determination of the net tax of the person for a reporting period, the amount determined by the formulaA - BwhereAis the net tax of the person for the period, andBis the amount that would be the net tax of the person for the period if the net tax were determined on the basis of the information provided in the return,(b)if the false statement or omission is relevant to the determination of an amount of tax payable by the person, the amount, if any, by which(i)that tax payableexceeds(ii)the amount that would be the tax payable by the person if the tax were determined on the basis of the information provided in the return, and(c)if the false statement or omission is relevant to the determination of a rebate under this Part, the amount, if any, by which(i)the amount that would be the rebate payable to the person if the rebate were determined on the basis of the information provided in the returnexceeds(ii)the amount of the rebate payable to the person.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2000, c. 30, s. 84",
+      "sha256": "b41c9629df8999c7927ee2382347fcfc65f138e2d6710c69aac263f78f731e4e"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:285",
+      "language": "fr",
+      "text": "Faux énoncés ou omissions285Toute personne qui, sciemment ou dans des circonstances équivalant à faute lourde, fait un faux énoncé ou une omission dans une déclaration, une demande, un formulaire, un certificat, un état, une facture ou une réponse — appelés « déclaration » au présent article — établi pour une période de déclaration ou une opération, ou y participe, y consent ou y acquiesce, est passible d’une pénalité de 250 $ ou, s’il est plus élevé, d’un montant égal à 25 % de la somme des montants suivants :a)si le faux énoncé ou l’omission a trait au calcul de la taxe nette de la personne pour une période de déclaration, le montant obtenu par la formule suivante :A - Boù :Areprésente la taxe nette de la personne pour la période,Ble montant qui correspondrait à la taxe nette de la personne pour la période si elle était déterminée d’après les renseignements indiqués dans la déclaration;b)si le faux énoncé ou l’omission a trait au calcul de la taxe payable par la personne, l’excédent éventuel de cette taxe sur le montant qui correspondrait à cette taxe si elle était déterminée d’après les renseignements indiqués dans la déclaration;c)si le faux énoncé ou l’omission a trait au calcul d’un remboursement prévu par la présente partie, l’excédent éventuel du remboursement qui serait payable à la personne s’il était déterminé d’après les renseignements indiqués dans la déclaration sur le remboursement payable à la personne.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2000, ch. 30, art. 84",
+      "sha256": "8228420e1f020e4e4cef3f1cfeb77a3017bfa991d6ccc9d6bb023213ca49031e"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the person. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "incident means the triggering event is alleged. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The person makes, participates in, assents to or acquiesces in a false statement or omission knowingly or in circumstances amounting to gross negligence.",
+    "p2 = The statement or omission is in a return, application, form, certificate, statement, invoice or answer made for a reporting period or transaction."
+  ],
+  "readings": {
+    "encoded_statement": "The penalty is the greater of $250 and 25% of the sum of the relevant components: actual net tax for the reporting period less net tax for the same period calculated from the information in the return, with a nil floor under section 125, excess of actual over return-based tax payable, and excess of return-based over actual rebate under Part IX. Use zero for both inputs of any irrelevant branch.",
+    "formal_gate": "actor & p1 & p2 & incident",
+    "scope": "eta-admin-relief-direct-penalties 285 (ETA-RP-285). Local penalty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & incident."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

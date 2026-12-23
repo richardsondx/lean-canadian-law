@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-trademarks-wreck-cc-406-a-gate-v1",
+  "provision": "C-46 406(a)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:406",
+      "language": "en",
+      "text": "Forging trademark406For the purposes of this Part, every one forges a trademark who(a)without the consent of the proprietor of the trademark, makes or reproduces in any manner that trademark or a mark so nearly resembling it as to be calculated to deceive; or(b)falsifies, in any manner, a genuine trademark.R.S., 1985, c. C-46, s. 4062014, c. 20, s. 366(E)",
+      "sha256": "db648bbc5479e34f8127b12160bbe5ed4c2a3fe40958cb2ebf2a83c56f2eaa1f"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:406",
+      "language": "fr",
+      "text": "Contrefaçon d’une marque de commerce406Pour l’application de la présente partie, contrefait une marque de commerce quiconque, selon le cas :a)sans le consentement du propriétaire de la marque de commerce, fait ou reproduit de quelque manière cette marque ou une marque lui ressemblant au point d’être conçue de manière à induire en erreur;b)falsifie, de quelque manière, une marque de commerce authentique.L.R. (1985), ch. C-46, art. 4062014, ch. 20, art. 366(A)",
+      "sha256": "5a86a37255a097019d4ec68b7b4fd866deed5d96b92fd1f5301ff6640cac1def"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "For Part X, a person forges a trademark by making or reproducing it or a mark so nearly resembling it as to be calculated to deceive, without the proprietor's consent.",
+    "formal_gate": "x.contains .withoutProprietorConsent = true ∧ (x.contains .makeMark = true ∨ x.contains .reproduceMark = true) ∧ (x.contains .sameMark = true ∨ x.contains .deceptivelySimilar = true)",
+    "scope": "Criminal Code 406(a) (CC-406-A). Typed condition before overrides. Test x.contains .withoutProprietorConsent = true ∧ (x.contains .makeMark = true ∨ x.contains .reproduceMark = true) ∧ (x.contains .sameMark = true ∨ x.contains .deceptivelySimilar = true)."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

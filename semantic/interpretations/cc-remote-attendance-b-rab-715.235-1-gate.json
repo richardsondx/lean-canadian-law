@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-remote-attendance-b-rab-715.235-1-gate-v1",
+  "provision": "C-46 715.235(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:715.235",
+      "language": "en",
+      "text": "Sentencing715.235(1)The court may, with the consent of the prosecutor and the offender, allow an offender to appear by audioconference or videoconference for sentencing purposes.Limitation(2)The court may allow the offender to appear by audioconference only if videoconferencing is not readily available.2022, c. 17, s. 46",
+      "sha256": "1346d18e2523d040b18c5fb59bd5f9fac09eda841fc4e9e15118f1c970d5e704"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:715.235",
+      "language": "fr",
+      "text": "Détermination de la peine715.235(1)Avec le consentement du poursuivant et du contrevenant, le tribunal peut permettre à ce dernier de comparaître par audioconférence ou vidéoconférence pour la détermination de la peine.Restriction(2)Toutefois, le tribunal ne peut permettre au contrevenant de comparaître par audioconférence que si la vidéoconférence n’est pas facilement accessible.2022, ch. 17, art. 46",
+      "sha256": "6f30bde234ea6ee4aec78211ee074b73412336439c3925b51fc32217efd0b547"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "The court may allow an offender to appear by audioconference or videoconference for sentencing with the consent of the prosecutor and the offender. Section 715.23 applies, and subsection (2) separately restricts audioconference.",
+    "formal_gate": "(x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ (x.purpose == some .offenderAppearingForSentencing) = true ∧ ((x.method == some .video) = true ∨ ((x.method == some .audio) = true ∧ x.videoEstablishedNotReadilyAvailable = true))",
+    "scope": "Criminal Code 715.235(1) (RAB-715.235-1). Typed condition before overrides. Test (x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ (x.purpose == some .offenderAppearingForSentencing) = true ∧ ((x.method == some .video) = true ∨ ((x.method == some .audio) = true ∧ x.videoEstablishedNotReadilyAvailable = true))."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

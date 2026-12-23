@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-165-2-gate-v1",
+  "provision": "E-15 165(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:165",
+      "language": "en",
+      "text": "Imposition of goods and services tax165(1)Subject to this Part, every recipient of a taxable supply made in Canada shall pay to Her Majesty in right of Canada tax in respect of the supply calculated at the rate of 5% on the value of the consideration for the supply.Tax in participating province(2)Subject to this Part, every recipient of a taxable supply made in a participating province shall pay to Her Majesty in right of Canada, in addition to the tax imposed by subsection (1), tax in respect of the supply calculated at the tax rate for that province on the value of the consideration for the supply.Zero-rated supply(3)The tax rate in respect of a taxable supply that is a zero-rated supply is 0%.Application in offshore areas(4)Subsection (2) does not apply to a supply of property or a service made in the Nova Scotia offshore area or the Newfoundland offshore area unless the supplier makes the supply in the course of an offshore activity or the recipient of the supply acquires the property or service for consumption, use or supply in the course of an offshore activity.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 1993, c. 27, s. 31; 1997, c. 10, ss. 17, 160; 2006, c. 4, s. 3; 2007, c. 18, s. 7, c. 35, s. 184",
+      "sha256": "28876ec34d883d2df3c04b4cc64739f796f6941b08bb9ae88d9119e59a23f146"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:165",
+      "language": "fr",
+      "text": "Taux de la taxe sur les produits et services165(1)Sous réserve des autres dispositions de la présente partie, l’acquéreur d’une fourniture taxable effectuée au Canada est tenu de payer à Sa Majesté du chef du Canada une taxe calculée au taux de 5 % sur la valeur de la contrepartie de la fourniture.Taux de la taxe dans les provinces participantes(2)Sous réserve des autres dispositions de la présente partie, l’acquéreur d’une fourniture taxable effectuée dans une province participante est tenu de payer à Sa Majesté du chef du Canada, outre la taxe imposée par le paragraphe (1), une taxe calculée au taux de taxe applicable à la province sur la valeur de la contrepartie de la fourniture.Fourniture détaxée(3)Le taux de la taxe relative à une fourniture détaxée est nul.Application dans les zones extracôtières(4)Le paragraphe (2) ne s’applique à la fourniture d’un bien ou d’un service effectuée dans la zone extracôtière de la Nouvelle-Écosse ou la zone extracôtière de Terre-Neuve que si le fournisseur l’effectue dans le cadre d’une activité extracôtière ou si l’acquéreur acquiert le bien ou le service pour consommation, utilisation ou fourniture dans le cadre d’une telle activité.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 1993, ch. 27, art. 31; 1997, ch. 10, art. 17 et 160; 2006, ch. 4, art. 3; 2007, ch. 18, art. 7, ch. 35, art. 184",
+      "sha256": "ad7adfb1031c9be622e5fceb82417fb278f255da8f97bdaeb7d5d2218fa7d9ec"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = every recipient of a taxable supply made in a participating province. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = taxable supply made in a participating province (determined under s. 144.1 and Schedule IX)",
+    "clear1 excludes defeat by Part IX",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Provincial HST component: subject to Part IX, every recipient of a taxable supply made in a participating province shall pay to Her Majesty in right of Canada, in addition to the 5% tax under s. 165(1), tax calculated at the tax rate for that province on the value of the consideration for the supply.",
+    "formal_gate": "actor & p1 & clear1 & omitted & typed",
+    "scope": "eta-charging-place-of-supply 165(2) (ETA-165-2). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

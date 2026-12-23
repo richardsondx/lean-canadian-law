@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-eta-rebates-eta-252.2-gate-gate-v1",
+  "provision": "E-15 252.2",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:252.2",
+      "language": "en",
+      "text": "Restriction252.2A rebate shall not be paid under section 252 to a person unless(a)the person files an application for the rebate within one year after(i)in the case of a rebate under subsection 252(1), the day the person exports the property to which the rebate relates, and(ii)in the case of a rebate under subsection 252(2), the day the tax to which the rebate relates became payable;(iii)[Repealed, 2017, c. 20, s. 38](b) and (c)[Repealed, 2000, c. 30, s. 69](d)at the time the application is made, the person is non-resident;(d.1)in the case of a rebate under subsection 252(1), the rebate is substantiated by a receipt for an amount that includes consideration, totalling at least $50, for taxable supplies (other than zero-rated supplies) in respect of which the person is otherwise eligible for a rebate under that subsection; and(e)the total of all amounts, each of which is consideration for a taxable supply (other than a zero-rated supply) in respect of which the rebate application is made, is at least $200.(f)[Repealed, 2007, c. 29, s. 48](g)[Repealed, 2017, c. 20, s. 38][NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1993, c. 27, s. 107; 1997, c. 10, s. 60; 2000, c. 30, s. 69; 2007, c. 18, s. 35(F), c. 29, s. 48; 2017, c. 20, s. 38",
+      "sha256": "107beade1ba7bfa4bfec2e0b3d39671f72606ca31c005fa77faeedf105a30e5c"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:252.2",
+      "language": "fr",
+      "text": "Restriction252.2Le remboursement prévu à l’article 252 n’est effectué au profit d’une personne que si les conditions suivantes sont réunies :a)la personne en fait la demande dans l’année suivant :(i)dans le cas d’un remboursement visé au paragraphe 252(1), le jour où la personne exporte le bien auquel le remboursement se rapporte,(ii)dans le cas d’un remboursement visé au paragraphe 252(2), le jour où la taxe à laquelle le remboursement se rapporte devient payable;(iii)[Abrogé, 2017, ch. 20, art. 38]b) et c)[Abrogés, 2000, ch. 30, art. 69]d)la personne est une non-résidente au moment où elle fait la demande;d.1)dans le cas du remboursement prévu au paragraphe 252(1), il est justifié par un reçu d’un montant qui comprend la contrepartie, totalisant au moins 50 $, relative à des fournitures taxables (sauf des fournitures détaxées) pour lesquelles la personne a droit par ailleurs à ce remboursement;e)le total des montants représentant chacun la contrepartie d’une fourniture taxable (sauf une fourniture détaxée) qui fait l’objet de la demande est d’au moins 200 $.f)[Abrogé, 2007, ch. 29, art. 48]g)[Abrogé, 2017, ch. 20, art. 38][NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1993, ch. 27, art. 107; 1997, ch. 10, art. 60; 2000, ch. 30, art. 69; 2007, ch. 18, art. 35(F), ch. 29, art. 48; 2017, ch. 20, art. 38",
+      "sha256": "826499571cb83c496937c7928a90d331686cf5f5732aa56c550c020b36f93145"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Apply within one year after export for s. 252(1), or within one year after the tax became payable for s. 252(2).",
+    "p2 = The applicant is non-resident when applying.",
+    "p3 = For s. 252(1) a receipt must substantiate at least $50 in consideration for otherwise eligible taxable supplies excluding zero-rated supplies.",
+    "p4 = Consideration for taxable supplies excluding zero-rated supplies in the application totals at least $200."
+  ],
+  "readings": {
+    "encoded_statement": "Withhold the s. 252 rebate unless all applicable filing, residence and consideration requirements are satisfied.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & performed",
+    "scope": "eta-rebates 252.2 (ETA-252.2-GATE). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

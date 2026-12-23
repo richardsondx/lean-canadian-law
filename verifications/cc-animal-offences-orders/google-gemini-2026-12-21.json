@@ -1,0 +1,2986 @@
+{
+  "block": "cc-animal-offences-orders",
+  "layer": "cross-family-judge",
+  "who": "Independent cross-family lawyer agent, Google Gemini",
+  "modelFamily": "Google Gemini",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN/FR; LIMS pit-date 2026-07-18; lastAmendedDate 2026-07-18; current-date 2026-07-21",
+  "statementHash": "stmt-671411fd",
+  "scopedStatementHash": "stmt-f4bd99dd",
+  "packetPath": "results/cc-animal-offences-orders-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+  "blindToPriorReasoning": true,
+  "mechanicalPrePass": {
+    "check_golden": "PASSED (--committed-only)",
+    "check_counts": "PASSED",
+    "block_checker": "PASSED (55 rules, 10 edges, 55 defLinks, 97 prose conditions, 10 combinations, 13 golden theorems)",
+    "lake_env_lean": "PASSED (CaLaw/Rules/CcAnimalOffencesOrders.lean, exit 0)",
+    "comparators": "not-applicable (0 formula rules, 0 unaccounted items)",
+    "accounting": "55 rules, 13 raw unaccounted items (9 shared-subsection/paragraph D1 false positives; 1 chapeau D1 false positive; 3 T1 'in the absence of' evidentiary presumption flags adjudicated in per-rule verdicts)"
+  },
+  "summary": {
+    "rulesJudged": 55,
+    "fieldsJudged": 440,
+    "counts": {
+      "ok": 431,
+      "wrong": 0,
+      "missing": 3,
+      "contestable": 6
+    },
+    "nonOkByField": {
+      "conditions": {
+        "contestable": 2,
+        "missing": 1
+      },
+      "defLinks": {
+        "missing": 2
+      },
+      "statement": {
+        "contestable": 1
+      },
+      "overrides": {
+        "contestable": 3
+      }
+    },
+    "escalationsCount": 2,
+    "bilingualPassCompleted": true,
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ]
+  },
+  "verdicts": [
+    {
+      "rule": "CC-445-1-a",
+      "provision": "445(1)(a)",
+      "section": "445",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition accurately captures the offence in 445(1)(a).",
+          "quote": "Every one commits an offence who, wilfully and without lawful excuse,(a)kills, maims, wounds, poisons or injures"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque' via 'every person'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately summarizes wilful, without-lawful-excuse killing/maiming/wounding/poisoning/injuring of dogs, birds or animals kept for a lawful purpose.",
+          "quote": "dogs, birds or animals that are kept for a lawful purpose"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers lawful-purpose requirement, wilful and without-lawful-excuse mens rea, and listed harms.",
+          "quote": "wilfully and without lawful excuse"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose offence provision; no dollar amounts or durations in 445(1)(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in 445(1)(a)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No statutory override or deeming phrases in 445(1)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'Every one'; no other defined terms in 445(1)(a)."
+        }
+      },
+      "bilingualCheck": "EN/FR agree on actus reus, mens rea ('wilfully and without lawful excuse' / 'volontairement et sans excuse légitime'), and lawful-purpose qualifier.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445-1-b",
+      "provision": "445(1)(b)",
+      "section": "445",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition accurately captures the offence in 445(1)(b).",
+          "quote": "places poison in such a position that it may easily be consumed"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately notes ready consumption without requiring actual harm, though paraphrases 'poison' as 'poisonous hazard'.",
+          "quote": "places poison in such a position that it may easily be consumed"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[2] replaces statutory 'poison' and 'easily be consumed' with 'the hazard' and 'readily consumed', omitting the explicit poison qualifier from the structured condition.",
+          "quote": "places poison in such a position that it may easily be consumed"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amounts or durations in 445(1)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No arithmetic formula in 445(1)(b)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming phrases in 445(1)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON for 'Every one'."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'places poison ... easily be consumed' / 'place du poison ... facilement consommé'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445-2-a",
+      "provision": "445(2)(a)",
+      "section": "445",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches indictable maximum punishment in 445(2)(a).",
+          "quote": "an indictable offence and liable to imprisonment for a term of not more than five years"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court is an intelligible institutional actor for a penalty rule (note: statutory subject is 'Every one who commits an offence').",
+          "quote": "Every one who commits an offence under subsection (1) is guilty of"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States indictable five-year maximum imprisonment accurately.",
+          "quote": "imprisonment for a term of not more than five years"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires conviction on indictment under s. 445(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule under repo convention; five-year cap is carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula in prose penalty rule."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases in 445(2)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No separate defined terms requiring links beyond the s. 445(1) reference."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'not more than five years' / 'emprisonnement maximal de cinq ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445-2-b",
+      "provision": "445(2)(b)",
+      "section": "445",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches summary conviction punishment in 445(2)(b).",
+          "quote": "an offence punishable on summary conviction and liable to a fine of not more than $10,000"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court imposes the summary penalty.",
+          "quote": "Every one who commits an offence under subsection (1) is guilty of"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states $10,000 max fine, two years less a day max imprisonment, or both.",
+          "quote": "a fine of not more than $10,000 or to imprisonment for a term of not more than two years less a day, or to both"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires summary conviction under s. 445(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose penalty rule carries $10,000 and two years less a day in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No typed formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases in 445(2)(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional defined terms required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: '$10,000' / 'dix mille dollars', 'two years less a day' / 'deux ans moins un jour', disjunctive 'or to both' / 'ou de l’une de ces peines'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-1-LAW-ENFORCEMENT",
+      "provision": "445.01(1)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches the law-enforcement-animal offence branch of 445.01(1).",
+          "quote": "kills, maims, wounds, poisons or injures a law enforcement animal"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures aiding a law enforcement officer in carrying out duties.",
+          "quote": "while it is aiding a law enforcement officer in carrying out that officer’s duties"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers wilful/without-lawful-excuse mens rea, listed harms, and active-duty aid nexus.",
+          "quote": "while it is aiding a law enforcement officer in carrying out that officer’s duties"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in 445.01(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in 445.01(1)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrases in 445.01(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON, CC-445.01-4-LAW-ENFORCEMENT-ANIMAL, and CC-445.01-4-LAW-ENFORCEMENT-OFFICER. Accounting D1 flags for military/service animals are shared-subsection false positives."
+        }
+      },
+      "bilingualCheck": "EN/FR agree substantively (FR places service animal first, law enforcement animal second).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-1-MILITARY",
+      "provision": "445.01(1)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches the military-animal branch of 445.01(1).",
+          "quote": "a military animal while it is aiding a member of the Canadian Forces"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states aiding a Canadian Forces member in performing official duties.",
+          "quote": "while it is aiding a member of the Canadian Forces in carrying out that member’s duties"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers mens rea, listed harms, and active-duty aid nexus.",
+          "quote": "while it is aiding a member of the Canadian Forces in carrying out that member’s duties"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in 445.01(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.01-4-MILITARY-ANIMAL. Accounting D1 flags for law-enforcement/service terms are shared-subsection false positives."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'aiding a member of the Canadian Forces' / 'assiste un membre des Forces canadiennes'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-1-SERVICE",
+      "provision": "445.01(1)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches the service-animal branch of 445.01(1).",
+          "quote": "or a service animal"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures service-animal branch without imposing an active-duty aid qualifier.",
+          "quote": "or a service animal"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers mens rea, service-animal definition, and listed harms.",
+          "quote": "or a service animal"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in 445.01(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.01-4-SERVICE-ANIMAL. Accounting D1 flags for other branches are shared-subsection false positives."
+        }
+      },
+      "bilingualCheck": "EN/FR agree (FR lists 'animal d’assistance' first, no active-duty clause attached).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-2-a-MAXIMUM",
+      "provision": "445.01(2)(a)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches indictable maximum in 445.01(2)(a).",
+          "quote": "an indictable offence and liable to imprisonment for a term of not more than five years"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court imposes the indictable maximum.",
+          "quote": "Every one who commits an offence under subsection (1) is guilty of"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States five-year maximum and accurately defers the minimum to its sibling rule.",
+          "quote": "imprisonment for a term of not more than five years"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires conviction on indictment under 445.01(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year maximum carried in prose statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accounting D1 flag for 'law enforcement animal' is a shared-paragraph false positive belonging to sibling CC-445.01-2-a-MINIMUM."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'not more than five years' / 'emprisonnement maximal de cinq ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-2-a-MINIMUM",
+      "provision": "445.01(2)(a)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches the six-month minimum sentence in 445.01(2)(a).",
+          "quote": "to a minimum punishment of imprisonment for a term of six months"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court applies the minimum punishment.",
+          "quote": "if a law enforcement animal is killed in the commission of the offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the enacted six-month minimum accurately and reserves constitutional/s. 718.4 application.",
+          "quote": "if a law enforcement animal is killed in the commission of the offence, to a minimum punishment of imprisonment for a term of six months"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires indictable conviction and killing of a law enforcement animal in commission of offence.",
+          "quote": "if a law enforcement animal is killed in the commission of the offence"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Six-month minimum carried in prose statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-445.01-4-LAW-ENFORCEMENT-ANIMAL properly."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'minimum punishment of imprisonment for a term of six months' / 'la peine minimale étant de six mois'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-2-b",
+      "provision": "445.01(2)(b)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches summary punishment in 445.01(2)(b).",
+          "quote": "an offence punishable on summary conviction and liable to a fine of not more than $10,000"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court imposes the summary penalty.",
+          "quote": "Every one who commits an offence under subsection (1) is guilty of"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States $10,000 fine, two years less a day imprisonment, or both.",
+          "quote": "a fine of not more than $10,000 or to imprisonment for a term of not more than two years less a day, or to both"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires summary conviction under 445.01(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts carried in prose statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional definitions required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree on $10,000 / 'dix mille dollars' and two years less a day / 'deux ans moins un jour'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-3",
+      "provision": "445.01(3)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty kind accurately reflects mandatory consecutive sentencing ('shall be served consecutively').",
+          "quote": "shall be served consecutively to any other punishment"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court carries the duty to impose consecutive service.",
+          "quote": "A sentence imposed on a person for an offence under subsection (1)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records both EN 'same event or series of events' and FR 'les mêmes faits' divergence transparently.",
+          "quote": "arising out of the same event or series of events"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures law-enforcement-animal offence and same-facts condition.",
+          "quote": "committed against a law enforcement animal"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts in 445.01(3)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override phrase targeting another section."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.01-4-LAW-ENFORCEMENT-ANIMAL."
+        }
+      },
+      "bilingualCheck": "Bilingual divergence accurately recorded: EN 'same event or series of events' vs. FR 'basée sur les mêmes faits'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-4-LAW-ENFORCEMENT-ANIMAL",
+      "provision": "445.01(4)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule matches 445.01(4).",
+          "quote": "law enforcement animal means a dog or horse that is trained to aid a law enforcement officer"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Pilot convention 'the Act' for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately defines dog or horse trained to aid a law enforcement officer in duties.",
+          "quote": "dog or horse that is trained to aid a law enforcement officer in carrying out that officer’s duties"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Scope 'within section 445.01' matches 'apply in this section'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-445.01-4-LAW-ENFORCEMENT-OFFICER properly."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'dog or horse' / 'Chien ou cheval'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-4-LAW-ENFORCEMENT-OFFICER",
+      "provision": "445.01(4)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule matches 445.01(4).",
+          "quote": "law enforcement officer means a police officer, a police constable"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Pilot convention 'the Act' for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists police officer, police constable, and exact paragraphs (b), (c.1), (d), (d.1), (e), (g) of s. 2 'peace officer'.",
+          "quote": "paragraph (b), (c.1), (d), (d.1), (e) or (g) of the definition peace officer in section 2"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Scope matches 'apply in this section'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits CC-2-PO (section 2 'peace officer' definition), which exists in the repo (e.g., CaLaw/Rules/CcAssaults.lean) and is directly cross-referenced by this definition (Pattern 18).",
+          "quote": "the definition peace officer in section 2"
+        }
+      },
+      "bilingualCheck": "EN/FR agree on all six referenced paragraphs (b), (c.1), (d), (d.1), (e), (g) of 'peace officer' / 'agent de la paix'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-4-MILITARY-ANIMAL",
+      "provision": "445.01(4)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule matches 445.01(4).",
+          "quote": "military animal means an animal that is trained to aid a member of the Canadian Forces"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Pilot convention 'the Act' for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate paraphrase of definition.",
+          "quote": "trained to aid a member of the Canadian Forces in carrying out that member’s duties"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Scope matches 'apply in this section'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No local/repo definition links required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'animal ... Canadian Forces' / 'Animal ... Forces canadiennes'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.01-4-SERVICE-ANIMAL",
+      "provision": "445.01(4)",
+      "section": "445.01",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule matches 445.01(4).",
+          "quote": "service animal means an animal that is required by a person with a disability"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Pilot convention 'the Act' for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures disability requirement, professional institution training, and EN 'in writing' vs. FR 'certificat' divergence.",
+          "quote": "is certified, in writing, as having been trained by a professional service animal institution"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Scope and written-certificate condition match shared EN/FR case.",
+          "quote": "is certified, in writing, as having been trained"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "Bilingual divergence accurately recorded: EN 'certified, in writing' vs. FR 'fait l’objet d’un certificat'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-a",
+      "provision": "445.1(1)(a)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches 445.1(1)(a).",
+          "quote": "unnecessary pain, suffering or injury to an animal or a bird"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque' (owner branch noted in statement/conditions).",
+          "quote": "Every one commits an offence who"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers both direct wilful causing and owner wilfully permitting.",
+          "quote": "wilfully causes or, being the owner, wilfully permits to be caused unnecessary pain, suffering or injury"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves both direct and owner-permission alternatives.",
+          "quote": "wilfully causes or, being the owner, wilfully permits"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'unnecessary' / 'sans nécessité'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-b-i",
+      "provision": "445.1(1)(b)(i)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches 445.1(1)(b)(i).",
+          "quote": "the fighting or baiting of animals or birds"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Lists all seven EN role verbs accurately.",
+          "quote": "in any manner encourages, aids, promotes, arranges, assists at, receives money for or takes part in"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurate condition referencing paragraph (1)(b) roles and fighting/baiting.",
+          "quote": "the fighting or baiting of animals or birds"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree substantively on fighting/baiting ('combat ou le harcèlement') and participatory roles.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-b-ii",
+      "provision": "445.1(1)(b)(ii)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches 445.1(1)(b)(ii).",
+          "quote": "the training, transporting or breeding of animals or birds for the purposes of subparagraph (i)"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures training, transporting, breeding for subparagraph (i) purposes.",
+          "quote": "for the purposes of subparagraph (i)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures role and purpose nexus.",
+          "quote": "the training, transporting or breeding of animals or birds"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'training, transporting or breeding' / 'dressage, le transport ou l’élevage'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-c-DIRECT",
+      "provision": "445.1(1)(c)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches direct-administration branch of 445.1(1)(c).",
+          "quote": "wilfully, without reasonable excuse, administers a poisonous or an injurious drug or substance"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Refers generically to 'a substance of the kind prohibited in paragraph (1)(c)' rather than stating 'poisonous or injurious drug or substance' directly in the operative statement (Pattern 42 adjacent).",
+          "quote": "administers a poisonous or an injurious drug or substance"
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "conditions[1] omits the statutory qualifier 'poisonous or an injurious drug or' and refers only to 'a substance described in paragraph (1)(c)'.",
+          "quote": "administers a poisonous or an injurious drug or substance"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'a poisonous or an injurious drug or substance' / 'une drogue ou substance empoisonnée ou nocive'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-c-PERMISSION",
+      "provision": "445.1(1)(c)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches owner-permission branch of 445.1(1)(c).",
+          "quote": "being the owner of such an animal or a bird, wilfully permits"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'being the owner of such an animal or a bird'.",
+          "quote": "being the owner of such an animal or a bird"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately flags owner-permission branch and reserves whether 'without reasonable excuse' extends to it.",
+          "quote": "being the owner of such an animal or a bird, wilfully permits a poisonous or an injurious drug or substance to be administered to it"
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions[1] refers to 'the administration described in paragraph (1)(c)' without naming 'poisonous or an injurious drug or substance' explicitly.",
+          "quote": "a poisonous or an injurious drug or substance to be administered to it"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree on owner-permission syntax where 'without reasonable excuse' / 'sans excuse raisonnable' appears only before the first verb.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does 'without reasonable excuse' / 'sans excuse raisonnable' in s. 445.1(1)(c) apply to the owner-permission branch as well as direct administration?",
+          "readingA": "Applies to both branches as a general defence to administering or permitting administration (basis: 'wilfully, without reasonable excuse, administers ... or, being the owner ... wilfully permits').",
+          "readingB": "Applies only to direct administration, leaving owner permission subject only to 'wilfully permits' (basis: placement of 'without reasonable excuse' before 'administers' only, repeated in FR 'sans excuse raisonnable, administre').",
+          "whatTurnsOnIt": "Availability of a reasonable-excuse defence for owners charged under the permission branch."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-d",
+      "provision": "445.1(1)(d)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches 445.1(1)(d).",
+          "quote": "promotes, arranges, conducts, assists in, receives money for or takes part in"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures all roles, captive-bird release, and shooting-purpose criteria.",
+          "quote": "captive birds are liberated by hand, trap, contrivance or any other means for the purpose of being shot when they are liberated"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves event and role requirements.",
+          "quote": "for the purpose of being shot when they are liberated"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree on captive-bird release-and-shoot events.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-1-e",
+      "provision": "445.1(1)(e)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches 445.1(1)(e).",
+          "quote": "permits the premises or any part thereof to be used for a purpose mentioned in paragraph (d)"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'owner, occupier or person in charge of any premises'.",
+          "quote": "being the owner, occupier or person in charge of any premises"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary including 'any part thereof'.",
+          "quote": "permits the premises or any part thereof to be used"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures premises status and permission for (1)(d) purpose.",
+          "quote": "being the owner, occupier or person in charge of any premises"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'in whole or in part' / 'en totalité ou en partie'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-2-a",
+      "provision": "445.1(2)(a)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches indictable maximum in 445.1(2)(a).",
+          "quote": "an indictable offence and liable to imprisonment for a term of not more than five years"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court imposes the penalty.",
+          "quote": "Every one who commits an offence under subsection (1) is guilty of"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate five-year maximum.",
+          "quote": "imprisonment for a term of not more than five years"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires indictable conviction under 445.1(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year cap carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional definitions required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-2-b",
+      "provision": "445.1(2)(b)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches summary punishment in 445.1(2)(b).",
+          "quote": "an offence punishable on summary conviction and liable to a fine of not more than $10,000"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court imposes the penalty.",
+          "quote": "Every one who commits an offence under subsection (1) is guilty of"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States $10,000 fine, two years less a day, or both.",
+          "quote": "a fine of not more than $10,000 or to imprisonment for a term of not more than two years less a day, or to both"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires summary conviction under 445.1(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional definitions required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-3",
+      "provision": "445.1(3)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "No dedicated presumption RuleKind exists; 'definition' follows pilot convention for proof-rule deemings.",
+          "quote": "is, in the absence of any evidence to the contrary, proof"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Trier of fact / court determining guilt applies the evidentiary presumption.",
+          "quote": "For the purposes of proceedings under paragraph (1)(a)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures failure of reasonable care/supervision causing pain/suffering/injury as proof of wilful causation/permission absent contrary evidence.",
+          "quote": "proof that the pain, suffering or injury was caused or was permitted to be caused wilfully"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes all three prerequisites: (1)(a) proceedings, causal failure, no contrary evidence.",
+          "quote": "in the absence of any evidence to the contrary"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "tools/accounting.py T1 flags 'in the absence of' as uncovered; rule carries no deeming edge even though functionally it establishes a rebuttable presumption of wilfulness.",
+          "quote": "in the absence of any evidence to the contrary"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'in the absence of any evidence to the contrary' / 'en l’absence de toute preuve contraire'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.1-4",
+      "provision": "445.1(4)",
+      "section": "445.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Follows pilot 'definition' convention for rebuttable evidentiary presumptions.",
+          "quote": "is, in the absence of any evidence to the contrary, proof"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the presumption.",
+          "quote": "For the purpose of proceedings under paragraph (1)(b)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states presence proves encouragement, aid, or assistance absent contrary evidence.",
+          "quote": "proof that he or she encouraged, aided or assisted at the fighting or baiting"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers (1)(b) proceedings, presence, and no contrary evidence.",
+          "quote": "was present at the fighting or baiting of animals or birds"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "tools/accounting.py T1 flags 'in the absence of' as uncovered; no deeming edge records the rebuttable presumption of encouragement/aid/assistance.",
+          "quote": "in the absence of any evidence to the contrary"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'encouraged, aided or assisted' / 'a encouragé ce combat ou ce harcèlement ou y a aidé ou assisté'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-1",
+      "provision": "445.2(1)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Definition rule matches 445.2(1).",
+          "quote": "cetacean includes any member of the cetacean order"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Pilot convention 'the Act' for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Inclusive definition naming whale, dolphin, porpoise examples accurately.",
+          "quote": "including a whale, dolphin or porpoise"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Scope 'within section 445.2' matches 'In this section'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined terms used."
+        }
+      },
+      "bilingualCheck": "EN/FR agree (note EN 'includes' vs. FR 's’entend de ... notamment' — inclusive in both contextually).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2",
+      "provision": "445.2(2)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate accurately models the chapeau making (2)(a)-(c) subject to (2.1)-(3.1).",
+          "quote": "Subject to subsections (2.1) to (3.1)"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the subject-to gate.",
+          "quote": "Subject to subsections (2.1) to (3.1), every person commits an offence who"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states subjection to (2.1)-(3.1) and notes separate Fisheries Act exceptions.",
+          "quote": "Subject to subsections (2.1) to (3.1)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Triggers on a charge under any paragraph of 445.2(2).",
+          "quote": "Subject to subsections (2.1) to (3.1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries four subjectTo edges targeting 445.2(2.1), (2.2), (3), and (3.1), all resolved locally.",
+          "quote": "Subject to subsections (2.1) to (3.1)"
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The chapeau text states 'every person commits an offence who' but omits CC-2-PERSON (unlike child rules CC-445.2-2-a, -b, and -c). Accounting D1 flag on 'cetacean' is a shared-subsection false positive.",
+          "quote": "every person commits an offence who"
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'Subject to subsections (2.1) to (3.1)' / 'Sous réserve des paragraphes (2.1) à (3.1)'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2-a",
+      "provision": "445.2(2)(a)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches 445.2(2)(a).",
+          "quote": "owns, has the custody of or controls a cetacean that is kept in captivity"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'every person'.",
+          "quote": "every person commits an offence who"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately notes FR 'a la garde ou assure la surveillance' wording difference and reserves turning cases.",
+          "quote": "owns, has the custody of or controls a cetacean that is kept in captivity"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captive cetacean and ownership/custody/control elements present.",
+          "quote": "a cetacean that is kept in captivity"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Incoming subjectTo/exception edges sit properly on gating subsections."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "Bilingual difference accurately recorded: EN 'controls' vs. FR 'assure la surveillance'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2-b",
+      "provision": "445.2(2)(b)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches 445.2(2)(b).",
+          "quote": "breeds or impregnates a cetacean"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'every person'.",
+          "quote": "every person commits an offence who"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary.",
+          "quote": "breeds or impregnates a cetacean"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches statutory predicate.",
+          "quote": "breeds or impregnates a cetacean"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Incoming edges sit properly on (2.1) and (3.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'breeds or impregnates' / 'fait se reproduire ou féconde'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2-c",
+      "provision": "445.2(2)(c)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches 445.2(2)(c).",
+          "quote": "possesses or seeks to obtain reproductive materials of cetaceans"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'every person'.",
+          "quote": "every person commits an offence who"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary (examples sperm/embryo are illustrative in statute).",
+          "quote": "possesses or seeks to obtain reproductive materials of cetaceans, including sperm or an embryo"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches statutory predicate.",
+          "quote": "possesses or seeks to obtain reproductive materials of cetaceans"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Incoming edges sit properly on (2.1) and (3.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'possesses or seeks to obtain' / 'possède ou tente d’obtenir'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2.1",
+      "provision": "445.2(2.1)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate matches non-application exception for gestating cetaceans.",
+          "quote": "paragraphs (2)(b) and (c) do not apply"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the transition gate.",
+          "quote": "If a cetacean is gestating on the day on which this subsection comes into force"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states June 21, 2019 commencement (confirmed by XML lims:inforce-start-date='2019-06-21').",
+          "quote": "for the period in which it gestates that includes the day on which this subsection comes into force"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers gestation on June 21, 2019 and same-gestation duration.",
+          "quote": "gestating on the day on which this subsection comes into force"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amounts; effective date properly stated."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two exception edges targeting 445.2(2)(b) and (c), both resolved locally.",
+          "quote": "paragraphs (2)(b) and (c) do not apply"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "EN/FR agree on gestation exception covering (2)(b) and (2)(c).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-2.2",
+      "provision": "445.2(2.2)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate matches non-application exception for offspring.",
+          "quote": "Paragraph (2)(a) does not apply to the offspring of a cetacean"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the gate.",
+          "quote": "Paragraph (2)(a) does not apply"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states offspring born immediately after gestation including June 21, 2019.",
+          "quote": "born immediately after a gestational period that included the day on which this subsection came into force"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches statutory timing condition.",
+          "quote": "born immediately after a gestational period"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge targets 445.2(2)(a) and resolves locally.",
+          "quote": "Paragraph (2)(a) does not apply to the offspring of a cetacean"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "EN/FR agree ('immediately after' / 'à l’issue de').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3",
+      "provision": "445.2(3)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate matches non-application chapeau for 445.2(2)(a).",
+          "quote": "Paragraph (2)(a) does not apply to a person who"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the gate.",
+          "quote": "Paragraph (2)(a) does not apply"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate chapeau summary covering (3)(a), (b), and (c).",
+          "quote": "Paragraph (2)(a) does not apply to a person who"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures (2)(a) offence and disjunctive (3)(a)-(c) trigger.",
+          "quote": "Paragraph (2)(a) does not apply to a person who"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge targets 445.2(2)(a), resolved locally.",
+          "quote": "Paragraph (2)(a) does not apply to a person who"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "EN/FR agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3-a",
+      "provision": "445.2(3)(a)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate matches continuing-captivity exception.",
+          "quote": "remains continuously in captivity thereafter"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the gate.",
+          "quote": "owns, has the custody of or controls a cetacean that is kept in captivity at the coming into force of this section"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary with June 21, 2019 commencement date.",
+          "quote": "at the coming into force of this section and remains continuously in captivity thereafter"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers (2)(a) scope and continuous captivity since commencement.",
+          "quote": "remains continuously in captivity thereafter"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Parent 445.2(3) holds the exception edge to 445.2(2)(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'remains continuously' / 'demeure continûment'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3-b",
+      "provision": "445.2(3)(b)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate matches assistance/care/rehabilitation exception.",
+          "quote": "for the purpose of providing it with assistance or care or to rehabilitate it"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the gate.",
+          "quote": "has the custody of or controls a cetacean that is kept in captivity"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately notes ambiguity of whether 'following an injury or another state of distress' qualifies assistance/care as well as rehabilitation.",
+          "quote": "following an injury or another state of distress"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches shared-case reading with qualifier preserved.",
+          "quote": "following an injury or another state of distress"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Parent 445.2(3) carries the exception edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "EN/FR agree on modifier-attachment ambiguity ('following an injury or another state of distress' / 'après qu’il s’est blessé ou trouvé en détresse').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3-c",
+      "provision": "445.2(3)(c)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate matches provincial-welfare-licence exception.",
+          "quote": "is authorized to keep a cetacean in captivity in the best interests of the cetacean’s welfare"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the gate.",
+          "quote": "pursuant to a licence issued by the Lieutenant Governor in Council"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary including best-interests welfare criterion and provincial issuer.",
+          "quote": "in the best interests of the cetacean’s welfare pursuant to a licence"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers (2)(a) scope, welfare purpose, and issuer.",
+          "quote": "by the Lieutenant Governor in Council of a province or by such other person or authority"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Parent 445.2(3) carries the exception edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "EN/FR agree on 'person or authority' / 'la personne ou l’autorité'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-3.1",
+      "provision": "445.2(3.1)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate matches scientific-research non-application exception.",
+          "quote": "Subsection (2) does not apply to a person who is conducting scientific research"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the gate.",
+          "quote": "Subsection (2) does not apply"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary of whole-subsection (2) carve-out for licensed scientific research.",
+          "quote": "conducting scientific research pursuant to a licence"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures research and provincial licence issuer.",
+          "quote": "pursuant to a licence issued by the Lieutenant Governor in Council"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge targets 445.2(2) and resolves locally.",
+          "quote": "Subsection (2) does not apply to a person who is conducting scientific research"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-4",
+      "provision": "445.2(4)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches entertainment-performance offence in 445.2(4).",
+          "quote": "Every person commits an offence who promotes, arranges, conducts, assists in, receives money for or takes part in"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every person' / 'quiconque'.",
+          "quote": "Every person commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Excellently records BOTH EN/FR divergences: 'captive cetaceans ... entertainment purposes' vs 'donnés en spectacle' and 'an authority' vs 'la personne ou l’autorité'.",
+          "quote": "unless the performance is authorized under a licence"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures role, entertainment performance in Canada, and lack of provincial licence.",
+          "quote": "in Canada, for performance for entertainment purposes"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries textual exception edge marked targetEncoded=false for the internal unless-licence clause.",
+          "quote": "unless the performance is authorized under a licence"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON and CC-445.2-1."
+        }
+      },
+      "bilingualCheck": "Both EN/FR divergences transparently documented in statement.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-445.2-5",
+      "provision": "445.2(5)",
+      "section": "445.2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches summary fine in 445.2(5).",
+          "quote": "liable to a fine not exceeding $200,000"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court imposes the fine.",
+          "quote": "Every one who commits an offence under subsection (2) or (4)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary conviction $200,000 max fine for (2) or (4).",
+          "quote": "an offence punishable on summary conviction and liable to a fine not exceeding $200,000"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires conviction under (2) or (4).",
+          "quote": "under subsection (2) or (4)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "$200,000 carried in prose statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional definitions required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: '$200,000' / '200 000 $'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-1-a",
+      "provision": "446(1)(a)",
+      "section": "446",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches 446(1)(a).",
+          "quote": "by wilful neglect causes damage or injury to animals or birds while they are being driven or conveyed"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one commits an offence"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary of wilful-neglect damage/injury while driven or conveyed.",
+          "quote": "while they are being driven or conveyed"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers driven/conveyed and wilful-neglect elements.",
+          "quote": "by wilful neglect causes damage or injury"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "Note subtle FR wording shift: FR 446(1)(a) says 'blessure ou lésion' whereas FR 446(3) says 'dommages ou des blessures'; EN uses 'damage or injury' in both.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-1-b-ABANDONMENT",
+      "provision": "446(1)(b)",
+      "section": "446",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches abandonment branch of 446(1)(b).",
+          "quote": "abandons it in distress"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'owner or the person having the custody or control'.",
+          "quote": "being the owner or the person having the custody or control"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary including domestic or captive wild animal/bird scope.",
+          "quote": "domestic animal or a bird or an animal or a bird wild by nature that is in captivity"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers status/scope and abandonment in distress.",
+          "quote": "abandons it in distress"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'abandons it in distress' / 'l’abandonne en détresse'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-1-b-CARE",
+      "provision": "446(1)(b)",
+      "section": "446",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches care-omission branch of 446(1)(b).",
+          "quote": "wilfully neglects or fails to provide suitable and adequate food, water, shelter and care"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches owner/custody/control actor.",
+          "quote": "being the owner or the person having the custody or control"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately records EN 'wilfully neglects or fails' / FR 'volontairement néglige ou omet' ambiguity and reserves disputed mental-element cases.",
+          "quote": "wilfully neglects or fails to provide suitable and adequate food, water, shelter and care"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers status and four conjunctive necessities.",
+          "quote": "suitable and adequate food, water, shelter and care"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "Bilingual mental-element ambiguity accurately preserved.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "In s. 446(1)(b), does 'wilfully' / 'volontairement' modify 'fails to provide' / 'omet de lui fournir' as well as 'neglects' / 'néglige'?",
+          "readingA": "Applies to both 'neglects' and 'fails', requiring wilful fault on either branch (shared-meaning reading).",
+          "readingB": "Applies only to 'neglects', allowing non-wilful failure to provide food/water/shelter/care to satisfy the actus reus.",
+          "whatTurnsOnIt": "Fault standard for failure-to-provide prosecutions under s. 446(1)(b)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-2-a",
+      "provision": "446(2)(a)",
+      "section": "446",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches indictable maximum in 446(2)(a).",
+          "quote": "liable to imprisonment for a term of not more than two years"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court imposes penalty.",
+          "quote": "Every one who commits an offence under subsection (1)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate two-year maximum.",
+          "quote": "not more than two years"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires indictable conviction under 446(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Two years carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional definitions required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-2-b",
+      "provision": "446(2)(b)",
+      "section": "446",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches summary conviction classification in 446(2)(b).",
+          "quote": "an offence punishable on summary conviction"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court applies summary conviction classification.",
+          "quote": "Every one who commits an offence under subsection (1)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately notes classification and defers general penalty to s. 787 outside this block.",
+          "quote": "an offence punishable on summary conviction"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires summary conviction under 446(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No specific amount stated in 446(2)(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional definitions required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-446-3",
+      "provision": "446(3)",
+      "section": "446",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Follows pilot 'definition' convention for rebuttable evidentiary presumptions.",
+          "quote": "proof that the damage or injury was caused by wilful neglect"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court determining guilt applies the evidentiary presumption.",
+          "quote": "For the purposes of proceedings under paragraph (1)(a)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary of wilful-neglect presumption absent contrary evidence.",
+          "quote": "in the absence of any evidence to the contrary, proof that the damage or injury was caused by wilful neglect"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures (1)(a) proceedings, causal failure, and no contrary evidence.",
+          "quote": "in the absence of any evidence to the contrary"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "tools/accounting.py T1 flags 'in the absence of' as uncovered; no deeming edge records the rebuttable presumption of wilful neglect.",
+          "quote": "in the absence of any evidence to the contrary"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "Note minor FR terminology difference: FR 446(3) says 'dommages ou des blessures' vs. FR 446(1)(a) 'blessure ou lésion'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447-1-ACTING",
+      "provision": "447(1)",
+      "section": "447",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches direct arena-building/keeping branch of 447(1).",
+          "quote": "builds, makes, maintains or keeps an arena for animal fighting"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches owner or occupier of premises.",
+          "quote": "on premises that he or she owns or occupies"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary of all four verbs.",
+          "quote": "builds, makes, maintains or keeps an arena for animal fighting"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers ownership/occupation and prohibited acts.",
+          "quote": "on premises that he or she owns or occupies"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'construit, fait, entretient ou garde'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447-1-ALLOWING",
+      "provision": "447(1)",
+      "section": "447",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches allowing branch of 447(1).",
+          "quote": "allows such an arena to be built, made, maintained or kept on such premises"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches owner or occupier of premises.",
+          "quote": "on premises that he or she owns or occupies"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary of allowing branch.",
+          "quote": "allows such an arena to be built, made, maintained or kept"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers ownership/occupation and allowing acts.",
+          "quote": "allows such an arena to be built, made, maintained or kept"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'permet qu’une telle arène soit construite, faite, entretenue ou gardée'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447-2-a",
+      "provision": "447(2)(a)",
+      "section": "447",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches indictable maximum in 447(2)(a).",
+          "quote": "an indictable offence and liable to imprisonment for a term of not more than five years"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court imposes penalty.",
+          "quote": "Every one who commits an offence under subsection (1)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate five-year maximum.",
+          "quote": "not more than five years"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires indictable conviction under 447(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five years carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional definitions required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447-2-b",
+      "provision": "447(2)(b)",
+      "section": "447",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Penalty kind matches summary punishment in 447(2)(b).",
+          "quote": "an offence punishable on summary conviction and liable to a fine of not more than $10,000"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Sentencing court imposes penalty.",
+          "quote": "Every one who commits an offence under subsection (1)"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate $10,000 fine, two years less a day, or both.",
+          "quote": "a fine of not more than $10,000 or to imprisonment for a term of not more than two years less a day, or to both"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Requires summary conviction under 447(1).",
+          "quote": "commits an offence under subsection (1)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Amounts carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No additional definitions required."
+        }
+      },
+      "bilingualCheck": "EN/FR agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-1-a-ORDER",
+      "provision": "447.1(1)(a)",
+      "section": "447.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power kind accurately reflects discretionary prohibition order ('The court may').",
+          "quote": "The court may, in addition to any other sentence"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'The court' / 'Le tribunal'.",
+          "quote": "The court may"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures four predicate subsections, residence clause, and EN 'animal or a bird' vs. FR 'un animal' divergence.",
+          "quote": "residing in the same premises as an animal or a bird"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers all four listed punishment subsections.",
+          "quote": "under subsection 445(2), 445.1(2), 446(2) or 447(2)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year minimum sits in sibling rule CC-447.1-1-a-MINIMUM."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "Bilingual divergence accurately recorded: EN 'an animal or a bird' vs. FR 'un animal' in the residence clause.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-1-a-MINIMUM",
+      "provision": "447.1(1)(a)",
+      "section": "447.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Duty kind accurately reflects mandatory five-year floor when a prohibition order is made for a second or subsequent offence.",
+          "quote": "in the case of a second or subsequent offence, for a minimum of five years"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'The court' / 'Le tribunal'.",
+          "quote": "The court may"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Properly conditional on the court deciding to make an order (does not turn the order itself into mandatory).",
+          "quote": "in the case of a second or subsequent offence, for a minimum of five years"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Preserves predicate conviction and decision to make an order.",
+          "quote": "in the case of a second or subsequent offence"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five-year minimum carried in statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'minimum of five years' / 'd’au moins cinq ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-1-b",
+      "provision": "447.1(1)(b)",
+      "section": "447.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Power kind accurately reflects discretionary restitution order ('order that the accused pay').",
+          "quote": "on application of the Attorney General or on its own motion, order that the accused pay"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'The court' / 'Le tribunal'.",
+          "quote": "The court may"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary of AG application/own motion, person or organization payee, reasonable readily ascertainable costs.",
+          "quote": "the reasonable costs that the person or organization incurred in respect of the animal or bird, if the costs are readily ascertainable"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All four statutory conditions preserved.",
+          "quote": "if the costs are readily ascertainable"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed dollar amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-AG, CC-2-PERSON, and CC-2-ORGANIZATION properly."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'readily ascertainable' / 'facilement déterminables'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-2",
+      "provision": "447.1(2)",
+      "section": "447.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Prohibition matches breach-of-order offence in 447.1(2).",
+          "quote": "Every one who contravenes an order made under paragraph (1)(a) is guilty of an offence punishable on summary conviction"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches 'Every one' / 'quiconque'.",
+          "quote": "Every one who contravenes"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary.",
+          "quote": "contravenes an order made under paragraph (1)(a)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers valid (1)(a) order and contravention.",
+          "quote": "contravenes an order made under paragraph (1)(a)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No specific amount in 447.1(2) (general summary penalty applies via s. 787)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No overrides."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON."
+        }
+      },
+      "bilingualCheck": "EN/FR agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-447.1-3",
+      "provision": "447.1(3)",
+      "section": "447.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "applicationGate accurately reflects cross-application of ss. 740 to 741.2.",
+          "quote": "Sections 740 to 741.2 apply, with any modifications that the circumstances require"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court applying restitution provisions.",
+          "quote": "Sections 740 to 741.2 apply"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurate summary of modified application to (1)(b) orders.",
+          "quote": "to orders made under paragraph (1)(b)"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Triggers on an order made under 447.1(1)(b).",
+          "quote": "to orders made under paragraph (1)(b)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "External sections 740-741.2 are outside the slice; no local edge needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No local definitions used."
+        }
+      },
+      "bilingualCheck": "EN/FR agree: 'with any modifications that the circumstances require' / 'avec les adaptations nécessaires'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

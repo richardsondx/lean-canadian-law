@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-eta-import-goods-imp-214.1-1-gate-v1",
+  "provision": "E-15 214.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:214.1",
+      "language": "en",
+      "text": "Deduction214.1Where tax under section 212.1 is payable by a person and all or any portion of that tax is an amount that is prescribed for the purposes of subsection 234(3), that amount shall be deducted from that tax in determining the amount required to be paid and collected under section 214.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1997, c. 10, s. 200",
+      "sha256": "de6bf3cf911a0a2ea6ed9b7ec04927c2600c33cfb7789392cff51c8d5b2310b6"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:214.1",
+      "language": "fr",
+      "text": "Déduction214.1Le montant déterminé par règlement pour l’application du paragraphe 234(3) doit être déduit, dans le calcul du montant à payer et à percevoir aux termes de l’article 214, de la taxe payable par une personne aux termes de l’article 212.1 s’il représente tout ou partie de cette taxe.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1997, ch. 10, art. 200",
+      "sha256": "2b8bfd3a7ea512ccac269048242178f8190f84e0aecf17e887902fe398b6dc1f"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Tax under s. 212.1 is payable by the person",
+    "p2 = All or a portion of that tax is an amount prescribed for the purposes of subsection 234(3)",
+    "The additional typed condition uses the existing EtaImpCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Where tax under s. 212.1 is payable by a person and all or any portion of that tax is an amount that is prescribed for the purposes of subsection 234(3), that amount shall be deducted from that tax in determining the amount required to be paid and collected under s. 214: amount payable = tax2121Payable − prescribed2343Amount. The prescribed amounts themselves are set by regulation and are not encoded.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "eta-import-goods 214.1 (IMP-214.1-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

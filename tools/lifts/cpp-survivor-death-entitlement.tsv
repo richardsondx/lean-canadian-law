@@ -1,0 +1,27 @@
+# Adjusted period excludes qualifying post-65 exemption months. Event years and completed periods supplied.
+CPP-44-1-C	c.partII && c.application60 && c.deceased && ((decide (c.baseYears ≥ 3) && c.adjustedPeriodKnown && decide (3 * c.baseYears ≥ c.adjustedYears)) || decide (c.baseYears ≥ 10))
+CPP-44-1-D	c.partII && c.survivor42 && c.deceased && ((decide (c.baseYears ≥ 3) && c.adjustedPeriodKnown && decide (3 * c.baseYears ≥ c.adjustedYears)) || decide (c.baseYears ≥ 10)) && c.yearKnown && (decide (c.yearCount ≥ 2019) || (c.ageKnown && (decide (c.survivorAge ≥ 65) || (c.deathAgeKnown && decide (c.deathAge ≥ 35)) || c.dependentsAtDeath || c.disabled)))
+CPP-44-1-F	c.partII && c.orphan42 && c.deceased && ((decide (c.baseYears ≥ 3) && c.adjustedPeriodKnown && decide (3 * c.baseYears ≥ c.adjustedYears)) || decide (c.baseYears ≥ 10))
+CPP-44-3	(c.purpose44c || c.purpose44d || c.purpose44f) && ((decide (c.baseYears ≥ 3) && c.adjustedPeriodKnown && decide (3 * c.baseYears ≥ c.adjustedYears)) || decide (c.baseYears ≥ 10))
+CPP-44p1-1	c.ministerInformed && c.satisfiedConvictionOfContributorKilling && (c.firstDegree || c.secondDegree || c.manslaughter) && (c.survivorPension || (c.deathBenefit && c.entitled71) || (c.orphanBenefit && c.satisfiedAdultSentence && c.satisfiedAgeKnown && decide (c.satisfiedAge ≥ 18)))
+CPP-44p1-2	c.ministerInformed && c.ministerSatisfied && (c.reversed || c.withdrawn || (c.stayed && c.notRecommencedInTime)) && c.appealsExhausted
+CPP-44p1-3	c.foreignConviction && (c.firstDegree || c.secondDegree || c.manslaughter)
+CPP-44p1-4	c.received44p1 && c.ministerLaterInformed && c.satisfiedConvictionOfContributorKilling && (c.firstDegree || c.secondDegree || c.manslaughter)
+CPP-44p1-5	c.ministerInformedConviction
+CPP-44p1-8	c.manslaughterConviction && c.probation731a
+CPP-44p2	c.division55p1b && c.dateKnown && decide (c.divisionDateCount ≥ 20250101) && (c.noNewConjugalRelationshipAtDeath || (c.durationKnown && decide (c.continuousMonths < 12)))
+CPP-63-1	c.remarried && c.nonePayableAtRemarriage && c.noneDuringRemarriage && (c.noLaterEntitlement || (c.laterSpouseDied && c.payableOnApplication && c.spouseNamed))
+CPP-63-2	c.pensionBeingPaid && c.remarried
+CPP-63-3	c.discontinued63sub2 && c.laterSpouseDied && c.application
+CPP-63-4	c.discontinued63sub2 && c.nonDeathEnd
+CPP-63-5	c.discontinued63sub2 && (c.laterPayable || c.equalPensionPayable)
+CPP-63-6	decide (c.simultaneousCPPCount ≥ 1) && decide (c.simultaneousCPPCount + c.simultaneousProvincialCount > 1)
+CPP-63-7	c.marriageDatesKnown && decide (c.marriageDays ≤ c.deathDays) && decide (c.deathDays ≤ c.firstYearLastDays) && c.ministerNotSatisfiedSurvivalExpectation
+CPP-63-7-1	c.durationKnown && decide (c.marriedCohabitationMonths + c.immediatePriorConjugalMonths ≥ 12)
+CPP-63-8	c.pending63sub3AtCommencement
+CPP-63-9	c.nonDeathEnd && c.beforeCommencement
+CPP-63-10	c.payable63p1
+CPP-63p1-1	c.remarried && c.afterCommencement
+CPP-63p1-2	(c.prevented63sub1Before || c.discontinued63sub2Before) && c.notPaidAtCommencement && c.writtenApplication
+CPP-63p1-3	c.ministerApproves63p1sub2Application
+CPP-63p1-4	c.payable63p1

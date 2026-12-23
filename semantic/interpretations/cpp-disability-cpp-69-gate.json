@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-cpp-disability-cpp-69-gate-v1",
+  "provision": "C-8 69",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:69",
+      "language": "en",
+      "text": "Commencement of pension69Subject to section 62, where payment of a disability pension is approved, the pension is payable for each month commencing with the fourth month following the month in which the applicant became disabled, except that where the applicant was, at any time during the five year period next before the month in which the applicant became disabled as a result of which the payment is approved, in receipt of a disability pension payable under this Act or under a provincial pension plan,(a)the pension is payable for each month commencing with the month next following the month in which the applicant became disabled as a result of which the payment is approved; and(b)the reference to “fifteen months” in paragraph 42(2)(b) shall be read as a reference to “twelve months”.R.S., 1985, c. C-8, s. 69; R.S., 1985, c. 30 (2nd Supp.), s. 38",
+      "sha256": "9593629a2d0479986f26913796c0d1c2846f0e5ad5fd9343246e89f74f0f4bed"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:69",
+      "language": "fr",
+      "text": "Ouverture de la pension69Sous réserve de l’article 62, lorsque le versement d’une pension d’invalidité est approuvé, la pension est payable pour chaque mois à compter du quatrième mois qui suit le mois où le requérant devient invalide sauf que lorsque le requérant a bénéficié d’une pension d’invalidité prévue par la présente loi ou par un régime provincial de pensions à un moment quelconque au cours des cinq années qui ont précédé le mois où a commencé l’invalidité au titre de laquelle le versement est approuvé :a)la pension est payable pour chaque mois commençant avec le mois qui suit le mois au cours duquel est survenue l’invalidité au titre de laquelle le versement est approuvé;b)la mention de « quinze mois » à l’alinéa 42(2)b) s’interprète comme une mention de « douze mois ».L.R. (1985), ch. C-8, art. 69; L.R. (1985), ch. 30 (2e suppl.), art. 38",
+      "sha256": "8b37f081dd51284173b82c1b3e5084e1385fc98daad06dcdf685d6e1c629d3f7"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Payment of a disability pension is approved",
+    "clear1 excludes defeat by 62",
+    "clear2 excludes defeat by 42(2)",
+    "The additional typed condition uses the existing BenefitClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Commencement of disability pension: subject to s. 62 (named gap), payable monthly commencing with the 4th month following the month the applicant became disabled (3-month waiting period), EXCEPT if the applicant received a CPP or provincial disability pension within the prior 5 years: (a) payable the month next following disability, and (b) the 15-month lookback in para. 42(2)(b) is read as 12 months (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & clear1 & clear2 & candidate & typed",
+    "scope": "cpp-disability 69 (CPP-69). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & clear2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

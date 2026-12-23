@@ -1,0 +1,17 @@
+CC-672.45-1-OWN-MOTION	(c.ncrMentalDisorderVerdict || c.unfitVerdict)
+CC-672.45-1-APPLICATION	(c.ncrMentalDisorderVerdict || c.unfitVerdict) && (c.accusedApplies || c.prosecutorApplies)
+CC-672.45-1.1	c.noHearing67245 && c.courtHoldsListedItem
+CC-672.45-2	c.dispositionHearingHeld && c.courtSatisfiedReadilyPossible && c.courtSatisfiedNoDelayWarranted
+CC-672.46-1	c.dispositionHearingHeld && c.noCourtDisposition && c.coveredInstrumentEffectiveAtQualifyingVerdict
+CC-672.46-2	c.boardDispositionPending && c.courtActsOnCoveredInstrument && c.causeShown
+CC-672.47-1	(c.ncrMentalDisorderVerdict || c.unfitVerdict) && c.noCourtDisposition
+CC-672.47-2	c.hearing67247sub1 && c.courtSatisfiedExceptionalCircumstancesWarrantExtension
+CC-672.47-3	c.courtDisposition67254 && c.otherThanAbsoluteDischarge
+CC-672.47-4	c.courtDisposition67264sub3
+CC-672.47-5	c.hearing67247sub4 && c.courtSatisfiedExceptionalCircumstancesWarrantExtension
+CC-672.48-1	c.unfitVerdict && (c.boardHearingToMakeDisposition || c.boardHearingToReviewDisposition)
+CC-672.48-2-BOARD-REFERRAL	c.unfitVerdict && (c.boardHearingToMakeDisposition || c.boardHearingToReviewDisposition) && c.boardFindsFitAtHearing
+CC-672.48-2-COURT-VERDICT	c.boardFindsFitAtHearing && c.returnedToCourtOnBoardOrder
+CC-672.48-3	c.detainedInHospital && c.accusedConsents && c.hospitalHeadConsents && c.chairFindsFit && c.chairExpectsNoTimelyBoardHearing
+CC-672.49-1	c.disposition67247 && c.detainedInHospital && (c.boardReasonableBeliefUnfitOnRelease || c.chairReasonableBeliefUnfitOnRelease)
+CC-672.49-2	(c.boardMakesDisposition67247 || c.chairMakesDisposition67247)

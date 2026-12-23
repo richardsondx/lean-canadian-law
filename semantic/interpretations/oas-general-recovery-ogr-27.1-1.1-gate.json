@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-oas-general-recovery-ogr-27.1-1.1-gate-v1",
+  "provision": "O-9 27.1(1.1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:27.1",
+      "language": "en",
+      "text": "Request for reconsideration by Minister27.1(1)A person who is dissatisfied with a decision or determination made under this Act that no benefit may be paid to the person, or respecting the amount of a benefit that may be paid to the person, may, within ninety days after the day on which the person is notified in writing of the decision or determination, or within any longer period that the Minister may, either before or after the expiration of those ninety days, allow, make a request to the Minister in the prescribed form and manner for a reconsideration of that decision or determination.Reconsideration — penalty(1.1)A person against whom a penalty has been assessed under section 44.1 or, subject to the regulations, any person on their behalf, who is dissatisfied with the decision to impose a penalty or with the amount of the penalty may, within ninety days after the day on which the person is notified in writing of the decision or determination, or within any longer period that the Minister may, either before or after the expiration of those ninety days, allow, request the Minister in the prescribed form and manner to reconsider the decision or determination.Decision of Minister(2)The Minister shall, without delay after receiving a request referred to in subsection (1) or (1.1), reconsider the decision or determination, as the case may be, and may confirm or vary it and may approve payment of a benefit, determine the amount of a benefit or determine that no benefit is payable, and shall without delay notify, in writing, the person who made the request of the Minister’s decision and of the reasons for it.1995, c. 33, s. 16; 1997, c. 40, s. 100",
+      "sha256": "7cee2aafe7126350f6d123fa8f43d54e97d03fee332f66fcc19a37ddff4f3348"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:27.1",
+      "language": "fr",
+      "text": "Demande de révision par le ministre27.1(1)La personne qui se croit lésée par une décision de refus ou de liquidation de la prestation prise en application de la présente loi peut, dans les quatre-vingt-dix jours suivant la notification par écrit de la décision, ou dans le délai plus long que le ministre peut accorder avant ou après l’expiration du délai de quatre-vingt-dix jours, demander au ministre, selon les modalités réglementaires, de réviser sa décision.Demande de révision d’une pénalité(1.1)La personne qui a été condamnée à verser une pénalité sous le régime de l’article 44.1 — ou, sous réserve des règlements, quiconque de sa part —, et se croit lésée par la décision d’infliger une pénalité ou par le montant de la pénalité peut, dans les quatre-vingt-dix jours suivant la notification par écrit de la décision ou du montant, ou dans le délai plus long que le ministre peut accorder avant ou après l’expiration du délai de quatre-vingt-dix jours, demander au ministre, selon les modalités réglementaires, de réviser la décision ou le montant de la pénalité.Décision du ministre(2)Le ministre étudie les demandes dès leur réception; il peut confirmer ou modifier sa décision soit en agréant le versement de la prestation ou en la liquidant, soit en décidant qu’il n’y a pas lieu de verser la prestation. Sans délai, il notifie sa décision et ses motifs.1995, ch. 33, art. 16; 1997, ch. 40, art. 100",
+      "sha256": "b8bd6d44dfbe2a6eb2767786871faf7629de9e6ede41404df5347cb8962e8134"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a person assessed a penalty under section 44.1 or a person on their behalf. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = a penalty has been assessed against the person under s. 44.1",
+    "p2 = dissatisfied with the decision to impose the penalty or its amount",
+    "p3 = made in the prescribed form and manner within 90 days after written notification, OR within any longer period allowed by the Minister before or after expiry",
+    "clear1 excludes defeat by the regulations",
+    "The additional typed condition uses the existing OgrCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "A person assessed a penalty under section 44.1 (or, subject to the regulations, someone on their behalf) who is dissatisfied with the imposition or amount of the penalty may request reconsideration by the Minister in the prescribed form and manner within 90 days after written notification, or any longer period the Minister allows before or after those 90 days.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & invoked & typed",
+    "scope": "oas-general-recovery 27.1(1.1) (OGR-27.1-1.1). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

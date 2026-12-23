@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-bia-property-exemptions-bia-69.3-2-b-gate-v1",
+  "provision": "B-3 69.3(2)(b)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:69.3",
+      "language": "en",
+      "text": "Stays of proceedings — bankruptcies69.3(1)Subject to subsections (1.1) and (2) and sections 69.4 and 69.5, on the bankruptcy of any debtor, no creditor has any remedy against the debtor or the debtor’s property, or shall commence or continue any action, execution or other proceedings, for the recovery of a claim provable in bankruptcy.End of stay(1.1)Subsection (1) ceases to apply in respect of a creditor on the day on which the trustee is discharged.Secured creditors(2)Subject to sections 79 and 127 to 135 and subsection 248(1), the bankruptcy of a debtor does not prevent a secured creditor from realizing or otherwise dealing with his or her security in the same manner as he or she would have been entitled to realize or deal with it if this section had not been passed, unless the court otherwise orders, but in so ordering the court shall not postpone the right of the secured creditor to realize or otherwise deal with his or her security, except as follows:(a)in the case of a security for a debt that is due at the date the bankrupt became bankrupt or that becomes due not later than six months thereafter, that right shall not be postponed for more than six months from that date; and(b)in the case of a security for a debt that does not become due until more than six months after the date the bankrupt became bankrupt, that right shall not be postponed for more than six months from that date, unless all instalments of interest that are more than six months in arrears are paid and all other defaults of more than six months standing are cured, and then only so long as no instalment of interest remains in arrears or defaults remain uncured for more than six months, but, in any event, not beyond the date at which the debt secured by the security becomes payable under the instrument or law creating the security.Exception(2.1)No order may be made under subsection (2) if the order would have the effect of preventing a secured creditor from realizing or otherwise dealing with financial collateral.(3)[Repealed, 2012, c. 31, s. 418]1992, c. 27, s. 36; 2005, c. 3, s. 14, c. 47, s. 62; 2007, c. 29, s. 96, c. 36, s. 36; 2012, c. 31, s. 418",
+      "sha256": "76a04261f39f001198490a9b2d0d8f0ab383a3924052849e01a2d0b56c817f04"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:69.3",
+      "language": "fr",
+      "text": "Suspension des procédures en cas de faillite69.3(1)Sous réserve des paragraphes (1.1) et (2) et des articles 69.4 et 69.5, à compter de la faillite du débiteur, ses créanciers n’ont aucun recours contre lui ou contre ses biens et ils ne peuvent intenter ou continuer aucune action, mesure d’exécution ou autre procédure en vue du recouvrement de réclamations prouvables en matière de faillite.Fin de la suspension(1.1)Le paragraphe (1) cesse de s’appliquer à tout créancier le jour de la libération du syndic.Créanciers garantis(2)Sous réserve des articles 79 et 127 à 135 et du paragraphe 248(1), la faillite d’un débiteur n’a pas pour effet d’empêcher un créancier garanti de réaliser sa garantie ou de faire toutes autres opérations à son égard tout comme il aurait pu le faire en l’absence du présent article, à moins que le tribunal n’en décide autrement. Tout report ordonné à cet égard doit toutefois être conforme aux règles suivantes :a)dans le cas d’une garantie relative à une dette échue à la date où le failli est devenu tel ou qui le devient dans les six mois suivants, l’exercice des droits du créancier ne peut être reporté à plus de six mois après cette date;b)dans le cas d’une garantie relative à une dette qui ne devient échue que plus de six mois après la date où le failli est devenu tel, l’exercice des droits du créancier peut être reporté à plus de six mois après cette date — mais en aucun cas au-delà de la date à laquelle la dette devient exigible en vertu de l’acte ou de la règle de droit instituant la garantie — seulement si tous les versements d’intérêts en souffrance depuis plus de six mois sont acquittés et si tous les autres manquements de plus de six mois sont réparés, et seulement tant qu’aucun versement d’intérêts ne demeure en souffrance, ou tant qu’aucun autre manquement ne reste sans réparation, pendant plus de six mois.Exception(2.1)L’ordonnance visée au paragraphe (2) ne peut avoir pour effet d’empêcher le créancier garanti de réaliser la garantie financière ou d’effectuer à l’égard de celle-ci toute autre opération.(3)[Abrogé, 2012, ch. 31, art. 418]1992, ch. 27, art. 36; 2005, ch. 3, art. 14, ch. 47, art. 62; 2007, ch. 29, art. 96, ch. 36, art. 36; 2012, ch. 31, art. 418",
+      "sha256": "b90397aeb39b7e13eebbb7b584c0aa2a3255ad154b61073897d827dec8ae5c90"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = court. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The debt does not become due until more than six months after the date of bankruptcy",
+    "p2 = Longer postponement only if arrears and defaults of more than six months are paid or cured, and only so long as no interest instalment remains in arrears or default remains uncured for more than six months",
+    "p3 = Never beyond the date the secured debt becomes payable"
+  ],
+  "readings": {
+    "encoded_statement": "For a security for a debt not due until more than six months after the bankruptcy, the court may not postpone the right for more than six months unless interest arrears and defaults of more than six months are paid or cured, and then only so long as no interest instalment remains in arrears or default remains uncured for more than six months, and never beyond the date the secured debt becomes payable.",
+    "formal_gate": "actor & p1 & p2 & p3 & performed",
+    "scope": "bia-property-exemptions 69.3(2)(b) (BIA-69.3-2-b). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

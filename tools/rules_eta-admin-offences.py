@@ -125,6 +125,8 @@ DATA = [
         "fine referred to in paragraph (a) and imprisonment for a term not "
         "exceeding twelve months.",
         amounts=[
+            ("minimum fine for s. 326(1) offence, $", 1000, 1),
+            ("maximum fine for s. 326(1) offence, $", 25000, 1),
             ("maximum imprisonment for s. 326(1) offence, months", 12, 1),
         ],
     ),
@@ -226,6 +228,10 @@ DATA = [
         "$25,000, or (g) both a fine referred to in paragraph (f) and "
         "imprisonment for a term not exceeding two years.",
         amounts=[
+            ("minimum summary fine rate for s. 327(1) offence, %", 50, 100),
+            ("maximum summary fine rate for s. 327(1) offence, %", 200, 100),
+            ("minimum fallback summary fine for s. 327(1) offence, $", 1000, 1),
+            ("maximum fallback summary fine for s. 327(1) offence, $", 25000, 1),
             ("maximum summary imprisonment for s. 327(1) offence, years", 2, 1),
         ],
     ),
@@ -257,6 +263,10 @@ DATA = [
         "$25,000, or (b) both a fine referred to in paragraph (a) and "
         "imprisonment for a term not exceeding five years.",
         amounts=[
+            ("minimum indictable fine rate for s. 327(2) offence, %", 100, 100),
+            ("maximum indictable fine rate for s. 327(2) offence, %", 200, 100),
+            ("minimum fallback indictable fine for s. 327(2) offence, $", 2000, 1),
+            ("maximum fallback indictable fine for s. 327(2) offence, $", 25000, 1),
             ("maximum indictable imprisonment for s. 327(2) offence, years", 5, 1),
         ],
     ),
@@ -366,6 +376,8 @@ DATA = [
         "not less than $10,000 and not more than $500,000 or to imprisonment "
         "for a term not exceeding two years, or to both.",
         amounts=[
+            ("minimum summary fine for s. 327.1(2) offence, $", 10000, 1),
+            ("maximum summary fine for s. 327.1(2) offence, $", 500000, 1),
             ("maximum summary imprisonment for s. 327.1(2) offence, years", 2, 1),
         ],
         defLinks=["ETA-327.1-1"],
@@ -393,6 +405,8 @@ DATA = [
         "less than $50,000 and not more than $1,000,000 or to imprisonment "
         "for a term not exceeding five years, or to both.",
         amounts=[
+            ("minimum indictable fine for s. 327.1(3) offence, $", 50000, 1),
+            ("maximum indictable fine for s. 327.1(3) offence, $", 1000000, 1),
             ("maximum indictable imprisonment for s. 327.1(3) offence, years", 5, 1),
         ],
     ),
@@ -468,6 +482,7 @@ DATA = [
         "exceeding $5,000 or to imprisonment for a term not exceeding twelve "
         "months, or to both.",
         amounts=[
+            ("maximum fine for s. 328(1) offence, $", 5000, 1),
             ("maximum imprisonment for s. 328(1) offence, months", 12, 1),
         ],
     ),
@@ -499,6 +514,7 @@ DATA = [
         "exceeding $5,000 or to imprisonment for a term not exceeding twelve "
         "months, or to both.",
         amounts=[
+            ("maximum fine for s. 328(2) offence, $", 5000, 1),
             ("maximum imprisonment for s. 328(2) offence, months", 12, 1),
         ],
         defLinks=["ETA-328-3-OFF", "ETA-328-3-CI"],
@@ -553,6 +569,8 @@ DATA = [
         "or (b) both a fine referred to in paragraph (a) and imprisonment "
         "for a term not exceeding six months.",
         amounts=[
+            ("fixed maximum fine component for s. 329(1) offence, $", 1000, 1),
+            ("variable maximum fine rate for s. 329(1) offence, %", 20, 100),
             ("maximum imprisonment for s. 329(1) offence, months", 6, 1),
         ],
     ),
@@ -573,6 +591,9 @@ DATA = [
         "for which no other penalty is provided under this Subdivision is "
         "guilty of an offence punishable on summary conviction and liable to "
         "a fine not exceeding $1,000.",
+        amounts=[
+            ("maximum fine for s. 329(2) offence, $", 1000, 1),
+        ],
     ),
 
     # ===== Section 330 =====
@@ -741,7 +762,7 @@ GOLDEN = [
     (
         "golden_326_offence_and_exemption",
         '(rule_ETA_326_1.kind == .prohibition && '
-        'rule_ETA_326_1.amounts.map (·.2) == [⟨12, 1⟩] && '
+        'rule_ETA_326_1.amounts.map (·.2) == [⟨1000, 1⟩, ⟨25000, 1⟩, ⟨12, 1⟩] && '
         'rule_ETA_326_3.kind == .exemption) = true',
     ),
     (
@@ -888,10 +909,17 @@ def main():
                 failures.append(f"{r['id']}: bad defLink {link}")
         for a in r["amounts"]:
             unit = a[0].rsplit(", ", 1)[-1]
-            forms = [f"{a[1]:,} {unit}"]
-            if a[1] in NUMBER_WORDS:
-                forms.append(NUMBER_WORDS[a[1]] + " " + unit)
-            if a[2] != 1 or not any(f in r["quote"] for f in forms):
+            if a[2] == 100 and unit == "%":
+                forms = [f"{a[1]}%", f"{a[1]:,} per cent"]
+                ok = any(f in r["quote"] for f in forms)
+            elif a[2] == 1 and unit == "$":
+                ok = f"${a[1]:,}" in r["quote"]
+            else:
+                forms = [f"{a[1]:,} {unit}"]
+                if a[1] in NUMBER_WORDS:
+                    forms.append(NUMBER_WORDS[a[1]] + " " + unit)
+                ok = a[2] == 1 and any(f in r["quote"] for f in forms)
+            if not ok:
                 failures.append(f"{r['id']}: amount {a} not in quote")
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
     render(rules, labels, definition_ids, SLICE)

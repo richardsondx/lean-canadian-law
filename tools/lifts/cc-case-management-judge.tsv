@@ -1,0 +1,17 @@
+# Local conditions only. Actor and conduct are supplied by the cited rule.
+CC-551.1-1	(c.prosecutorApplies || c.accusedApplies || c.chiefJusticeMotion || c.chiefJudgeMotion) && c.necessaryForAdministration && ((c.juryTrial && c.beforeJurySelection) || ((c.judgeAlone || c.provincialJudge) && c.beforeMeritsEvidence))
+CC-551.1-2	(c.conference || c.hearing) && c.toDetermineAppointmentNecessity
+CC-551.3-1	c.beforeMeritsEvidence && (!c.listedAdjudication || c.permittedUnder5517)
+CC-551.3-4	c.decisionUnder5513OneG && c.remainderOfTrial && !c.courtFindsBindingContraryToJustice
+CC-551.4-1	c.judgeSatisfiedFairEfficientMeasuresTaken && c.decidableIssuesAdjudicated
+CC-551.4-2	c.caseManagementJudge && c.hearsMeritsEvidence
+CC-551.6-1	c.referredByMeritsJudge && c.duringMeritsEvidence
+CC-551.6-2	c.adjudicatingIssue && c.duringMeritsEvidence
+CC-551.7-1	(c.issueI || c.issueII || c.issueIII) && c.relatedTrials && c.sameProvince && c.sameJurisdiction
+CC-551.7-2	c.making5517Determination
+CC-551.7-2B	(c.conferenceOrdered || c.hearingOrdered) && c.for5517Determination
+CC-551.7-3	c.jointHearing && c.foundInJusticeInterests
+CC-551.7-4	!c.indictableTrial || c.provincialJudge || c.indictmentPreferred
+CC-551.7-6	c.specifiedTrial && c.differentTerritorialDivision && c.officerReceivedOrder
+CC-551.7-8	c.orderUnder5517Two || c.orderUnder5517Three
+CC-551.7-11	c.judgeAdjudicatedIssue

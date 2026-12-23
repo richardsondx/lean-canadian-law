@@ -1,0 +1,856 @@
+{
+  "runHeader": {
+    "block": "cc-mental-disorder-enforcement",
+    "title": "Enforcement and regulations",
+    "act": "Criminal Code (C-46)",
+    "scope": "Part XX.1, ss. 672.9 to 672.95",
+    "layer": "second-reading",
+    "layerNote": "Filed as second-reading because docs/rules-blocks.json on main does not record the drafter's model family (it records only prior second-reading and source-first-expectations reviewers: OpenAI Codex (GPT-6 Luna)).",
+    "role": "Independent lawyer agent (bilingual verification run)",
+    "modelFamilyAndVersion": "Google Gemini",
+    "date": "2026-12-21",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, PIT 2026-07-18, XML current-date 2026-07-21",
+    "sourceHashes": {
+      "enXml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+      "frXml": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+      "rulesJson": "fb33944d089f10e18dc90c01063de69dcb1acebf98eabcff5bc0f7414e2f4f5c"
+    },
+    "statementHashMain": "stmt-1ef89170",
+    "statementHashBrief": "stmt-7b1017f3",
+    "packetPath": "results/cc-mental-disorder-enforcement-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml + results/cc-mental-disorder-definitions-rules.json",
+    "applicability": {
+      "checkedDate": "2026-12-21",
+      "pitDate": "2026-07-18",
+      "currentDate": "2026-07-21",
+      "sectionsInForce": "All six sections (672.9, 672.91, 672.92, 672.93, 672.94: inforce-start-date 2006-01-02; 672.95: inforce-start-date 2003-01-01). No repeal tombstones."
+    },
+    "mechanicalChecks": {
+      "rulesChecker": "C-46 cc-mental-disorder-enforcement: 15 rules {'duty': 7, 'permission': 2, 'power': 5, 'prohibition': 1}; 6 edges (2 internal); 38 definition links; 17 prose conditions; 0 combination theorems, 4 Lean golden checks — all bilingual quote and section checks pass",
+      "lakeEnvLean": "lake env lean CaLaw/Rules/CcMentalDisorderEnforcement.lean exited 0 (clean)",
+      "sorryNativeDecideGrep": "CLEAN: no sorry or native_decide found in CaLaw/ or Rules/",
+      "checkGolden": "GOLDEN CHECK PASSED (committed-only)",
+      "checkCounts": "COUNTS CHECK PASSED",
+      "accountingEn": "4 raw T1 'subject to' triggers on CC-672.92-1 (x1), CC-672.92-2 (x1), CC-672.92-4 (x2) — all adjudicated as status-condition uses ('who is subject to a disposition'), not override clauses.",
+      "accountingFr": "4 quote/T0 selection failures (CC-672.9, CC-672.91, CC-672.94, CC-672.94-DUTY) because English quotes do not match French XML text inside accounting.py.",
+      "comparators": "not-applicable (no typed formulas)",
+      "boundary": "not-applicable (no typed formulas)",
+      "properties": "not-applicable (no typed formulas)"
+    }
+  },
+  "verdicts": [
+    {
+      "rule": "CC-672.9",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'may be executed or served' and FR 'peut être exécuté ou signifié'; permissive execution/service across provinces matches kind=permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both EN and FR use passive voice ('may be executed or served' / 'peut être exécuté ou signifié'); identifying 'a person executing or serving a warrant or process' matches the passive structure without inventing a restricted officer class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures cross-provincial execution/service of warrants or process relating to an assessment order or disposition, and reserves the FR wording ('à l’égard d’un accusé visé par une décision ou une ordonnance d’évaluation' and 'décision')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No separate conditional trigger clause ('if'/'where') appears; the scope ('issued in relation to an assessment order or disposition made in respect of an accused', 'outside the province where the order or disposition was made') is carried in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amounts, percentages, fractions, or numeric deadlines appear in s. 672.9."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge quotes 'as if it had been issued in that province' (FR: 'comme s’il avait été délivré dans cette province') and properly marks targetEncoded=false with an accurate limiting note."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-ASSESSMENT, and CC-672.1-DISPOSITION — all three Part XX.1 defined terms used in s. 672.9."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.91",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'A peace officer may arrest an accused without a warrant' and FR 'L’agent de la paix peut arrêter un accusé sans mandat'; classic statutory arrest power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Directly names 'a peace officer' (EN) / 'L’agent de la paix' (FR)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures warrantless arrest anywhere in Canada on reasonable grounds of past or imminent contravention or wilful failure to comply, and reserves the FR difference attaching 'aux conditions prévues dans la décision ou l’ordonnance d’évaluation'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the reasonable-grounds condition including 'has contravened or wilfully failed to comply' and 'or is about to do so'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.91."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words appear in s. 672.91."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-ASSESSMENT, and CC-672.1-DISPOSITION — all Part XX.1 defined terms used in s. 672.91. 'peace officer' is defined in s. 2 (outside Part XX.1 closure)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'peace officer' (Criminal Code s. 2)",
+          "where": "src-data/laws-lois-xml/eng/acts/C-46.xml s. 2",
+          "limits": "actor, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.92-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'may release the accused from custody' and FR 'peut, dès que possible, mettre en liberté l’accusé'; permissive release power/permission matches kind=permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the peace officer' and FR 'L’agent de la paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves 'as soon as practicable', the conjunctive 'and' joining paragraphs (a) and (b) (FR: 'et : a) ... ; b) ...'), and reserves FR 'décision' and 'juge de paix'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both prerequisites: arrest under s. 672.91 and subject to a s. 672.54(b) disposition or an assessment order."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.92(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The phrase 'who is subject to a disposition made under paragraph 672.54(b)' states accused status rather than an override; accounting T1 flag confirmed as false positive."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-ASSESSMENT, and CC-672.1-DISPOSITION — all Part XX.1 defined terms used in s. 672.92(1)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'peace officer' and 'justice' (Criminal Code s. 2) and referenced disposition s. 672.54(b)",
+          "where": "C-46 s. 2 and s. 672.54(b)",
+          "limits": "actor, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.92-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'shall not release an accused under subsection (1)' and FR 'ne peut mettre l’accusé en liberté'; clear prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'A peace officer' and FR 'il' referring to the peace officer."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN (a)(iii) reads 'prevent the commission of an offence' while FR (a)(iii) reads 'd’empêcher qu’une autre infraction soit commise' ('another offence'), and statement omits to reserve that EN/FR difference (though it reserves 'décision' and 'juge de paix'). Statement also compresses EN (a)(iv) 'contravening or failing to comply with the disposition or assessment order' to 'prevent non-compliance' (while conditions[1] retains 'prevent contravention or non-compliance')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures all three disjunctive grounds (a), (b), and (c) and all four subparagraphs (a)(i)-(iv) including 'prevent contravention or non-compliance'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.92(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The phrase 'that the accused is subject to a disposition or an assessment order' describes accused status rather than overriding another provision; accounting T1 flag confirmed as false positive."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18 (dropped definition link): omits CC-672.1-COURT. Paragraph (b) expressly states 'a court, or Review Board, of another province' (FR: 'd’un tribunal ou de la commission d’examen d’une autre province'), and 'court' is defined in Part XX.1 s. 672.1(1) and encoded as CC-672.1-COURT in dependency block cc-mental-disorder-definitions (while CC-672.1-REVIEW-BOARD is already linked)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'peace officer' and 'justice' (Criminal Code s. 2) and referenced disposition s. 672.54",
+          "where": "C-46 s. 2 and s. 672.54",
+          "limits": "actor, conditions, defLinks"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 672.92(2)(a)(iii) cover preventing any offence (EN) or only another offence (FR)?",
+          "readingA": "Any offence — EN: 'prevent the commission of an offence'.",
+          "readingB": "Another offence — FR: 'd’empêcher qu’une autre infraction soit commise'.",
+          "whatTurnsOnIt": "Whether the bilingual shared meaning requires reservation or affects detention grounds where no prior offence is implicated (e.g., assessment order before verdict)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.92-3",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'the accused shall be taken before a justice' and FR 'doit être conduit devant un juge de paix'; mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both EN and FR use passive voice without naming the responsible actor; rule explicitly records that the provision does not specify the actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures territorial jurisdiction, 'without unreasonable delay', and 'within 24 hours after arrest'. Minor harmless boilerplate: mentions 'uses décision for disposition' even though s. 672.92(3) does not contain 'disposition'/'décision'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN 'If a peace officer does not release the accused' and FR 'L’accusé qui n’est pas mis en liberté'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule carries the 'twenty-four hours' ('vingt-quatre heures') deadline in statement per docs/rule-shape.md; no typed formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 672.92(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, the only Part XX.1 defined term used in s. 672.92(3)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'justice' and 'territorial division' (Criminal Code s. 2)",
+          "where": "C-46 s. 2",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.92-4",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'the accused shall be taken before a justice' and FR 'l’agent de la paix le conduit devant un juge de paix'; mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly distinguishes passive EN (actor unspecified) from active FR ('l’agent de la paix')."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the s. 672.91 arrest trigger, s. 672.54(c) disposition status, territorial jurisdiction, and 24-hour outer limit while reserving FR wording differences."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both arrest under s. 672.91 and subjection to a disposition under paragraph 672.54(c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule carries 'twenty-four hours' ('vingt-quatre heures') in statement per docs/rule-shape.md; no typed formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both accounting T1 'subject to' hits describe accused status ('who is subject to a disposition under paragraph 672.54(c)'), not override clauses."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED and CC-672.1-DISPOSITION — both Part XX.1 defined terms used in s. 672.92(4)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of 'justice', 'peace officer', and 'territorial division' (Criminal Code s. 2), and s. 672.54(c)",
+          "where": "C-46 s. 2 and s. 672.54(c)",
+          "limits": "actor, statement, conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.92-5",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'the accused shall be taken before a justice as soon as practicable' and FR 'l’accusé doit être conduit devant un tel juge de paix le plus tôt possible'; mandatory fallback duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive voice in both EN and FR; rule accurately notes the responsible person is not specified."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures the 24-hour unavailability trigger and fallback timing, and expressly reserves the substantive EN 'a justice' vs FR 'un tel juge de paix' jurisdictional difference."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Sets out both the subsection (3) route (peace officer does not release) and the subsection (4) route (including the s. 672.91 arrest trigger and s. 672.54(c) disposition), plus unavailability within 24 hours."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule carries '24 hours' ('vingt-quatre heures') in statement and conditions per docs/rule-shape.md; no typed formula."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two exception edges resolve internally to 672.92(3) and 672.92(4) (targetEncoded=true) quoting 'If a justice described in subsection (3) or (4) is not available within twenty-four hours after the arrest', matching both direction and scope."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, the only Part XX.1 defined term appearing directly in s. 672.92(5)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.93-1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'A justice shall release an accused' and FR 'est tenu de le remettre en liberté'; mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly records EN 'a justice' and reserves FR 'juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory release unless satisfied of reasonable grounds of contravention or failure to comply, and reserves FR 'décision'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions accurately reflect appearance under s. 672.92 and absence of satisfaction on reasonable grounds (matching FR 's’il n’est pas convaincu')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.93(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge quotes 'unless the justice is satisfied that there are reasonable grounds to believe that the accused has contravened or failed to comply with a disposition or an assessment order' with targetEncoded=false and a clear note explaining why the target is descriptive."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-ACCUSED, CC-672.1-ASSESSMENT, and CC-672.1-DISPOSITION — all Part XX.1 defined terms in s. 672.93(1)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.93-1.1",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'notice shall be given' and FR 'le juge de paix en donne avis'; mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly notes passive EN (actor unspecified) versus explicit FR 'le juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the notice duty to the court or Review Board that made the disposition or assessment order and reserves FR wording differences."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN 'If the justice releases the accused' and FR 'S’il remet l’accusé en liberté'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.93(1.1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 672.93(1.1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18 (dropped definition link): omits CC-672.1-COURT. Text expressly states 'the court or Review Board, as the case may be, that made the disposition or assessment order' (FR: 'au tribunal ou à la commission d’examen'), and 'court' is defined in Part XX.1 s. 672.1(1) and encoded as CC-672.1-COURT in cc-mental-disorder-definitions (while CC-672.1-REVIEW-BOARD is already linked)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.93-2",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'may make an order that is appropriate in the circumstances' and FR 'peut rendre à son égard l’ordonnance qu’il estime indiquée'; discretionary power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the justice' and reserves FR 'le juge de paix'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the interim-order power and cross-references CC-672.93-2-NOTICE for the second sentence's notice duty."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Accurately captures both the reasonable-grounds test and the 'pending a hearing...' limitation."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.93(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in the first sentence of s. 672.93(2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18 (dropped definition link): omits CC-672.1-COURT. Text expressly states 'a hearing of a court or Review Board with respect to the assessment order' (FR: 'l’audience du tribunal ou de la commission d’examen'), and 'court' is defined in Part XX.1 s. 672.1(1) and encoded as CC-672.1-COURT in cc-mental-disorder-definitions (while CC-672.1-REVIEW-BOARD is already linked)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.93-2-NOTICE",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'notice shall be given' and FR 'il fait parvenir un avis'; mandatory duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correctly notes passive EN (actor unspecified) versus active FR ('il', referring to the justice of the peace)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the notice duty for orders made under s. 672.93(2) and reserves FR wording differences."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN 'If the justice makes an order under this subsection'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in the second sentence of s. 672.93(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in the second sentence of s. 672.93(2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18 (dropped definition link): omits CC-672.1-COURT. Sentence expressly states 'notice shall be given to the court or Review Board, as the case may be, that made the disposition or assessment order' (FR: 'à la commission d’examen ou au tribunal'), and 'court' is defined in Part XX.1 s. 672.1(1) and encoded as CC-672.1-COURT in cc-mental-disorder-definitions (while CC-672.1-REVIEW-BOARD is already linked)."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.94",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'may exercise the powers' and FR 'peut exercer ... les attributions'; permissive power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'a Review Board' receiving notice under s. 672.93(1.1) or (2)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the power limb, reserves FR 'à l’égard de l’accusé', and references CC-672.94-DUTY for the duty limb."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN 'Where a Review Board receives a notice given under subsection 672.93(1.1) or (2)'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.94."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge quotes 'as if the Review Board were reviewing a disposition' (FR: 'comme s’il s’agissait de la révision d’une décision') with targetEncoded=false and an accurate note."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-REVIEW-BOARD, CC-672.1-DISPOSITION, and CC-672.1-ACCUSED."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Referenced Review Board powers in ss. 672.5 and 672.81 to 672.83",
+          "where": "C-46 ss. 672.5, 672.81-672.83 (outside this block)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.94-DUTY",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'shall perform the duties'; encodes the mandatory duty limb separately from CC-672.94."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'a Review Board' receiving notice under s. 672.93(1.1) or (2)."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN reads 'may exercise the powers and shall perform the duties' (mandatory duty), whereas FR reads only 'peut exercer à l’égard de l’accusé les attributions' (permissive modal 'peut exercer' with umbrella noun 'attributions', no separate 'doit' or 'est tenue de'). Statement reserves FR 'à l’égard de l’accusé' but does not reserve the EN mandatory vs FR permissive modal divergence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches EN 'Where a Review Board receives a notice given under subsection 672.93(1.1) or (2)'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.94."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Deeming edge quotes 'as if the Review Board were reviewing a disposition' with targetEncoded=false and an accurate note."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-REVIEW-BOARD, CC-672.1-DISPOSITION, and CC-672.1-ACCUSED."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Referenced Review Board duties in ss. 672.5 and 672.81 to 672.83",
+          "where": "C-46 ss. 672.5, 672.81-672.83 (outside this block)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does s. 672.94 impose a mandatory duty to perform ss. 672.5 and 672.81-672.83 duties upon notice?",
+          "readingA": "Mandatory — EN: 'it may exercise the powers and shall perform the duties'.",
+          "readingB": "Permissive umbrella phrasing — FR: 'peut exercer à l’égard de l’accusé les attributions'.",
+          "whatTurnsOnIt": "Whether the Review Board is legally obligated to perform review duties (e.g., notice/hearing duties) after receiving a s. 672.93(1.1) or (2) notice, or merely authorized to do so."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.95-a",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'The Governor in Council may make regulations' and FR 'Le gouverneur en conseil peut, par règlement'; delegated regulatory power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The Governor in Council' and FR 'Le gouverneur en conseil'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the regulation-making power and reserves FR 'toute mesure d’ordre réglementaire prévue par la présente partie'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No statutory prerequisites attach beyond the scope stated in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.95(a)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 672.95(a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-672.1-PRESCRIBED (which is itself English-only in s. 672.1(1))."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulations enacted under s. 672.95",
+          "where": "Consolidated Regulations (outside C-46 statutory XML)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.95-b",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Anchored to EN 'The Governor in Council may make regulations ... generally to carry out the purposes and provisions of this Part' and FR 'peut, par règlement ... prendre toute mesure d’application de la présente partie'; delegated regulatory power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The Governor in Council' and FR 'Le gouverneur en conseil'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures the general regulatory power and reserves FR 'prendre toute mesure d’application de la présente partie'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No statutory prerequisites attach."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or numeric deadlines appear in s. 672.95(b)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Non-computational rule; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words appear in s. 672.95(b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No Part XX.1 defined term appears in s. 672.95(b)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulations enacted under s. 672.95",
+          "where": "Consolidated Regulations (outside C-46 statutory XML)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ],
+  "summary": {
+    "rulesJudged": 15,
+    "fieldsJudged": 120,
+    "ok": 114,
+    "wrong": 0,
+    "missing": 4,
+    "contestable": 2,
+    "defectsByFieldAndClass": {
+      "defLinks/missing": "4 (Pattern 18 — dropped definition link CC-672.1-COURT in CC-672.92-2, CC-672.93-1.1, CC-672.93-2, CC-672.93-2-NOTICE)",
+      "statement/contestable": "2 (unreserved EN/FR divergences: CC-672.92-2 'an offence' vs 'une autre infraction' plus (a)(iv) compression; CC-672.94-DUTY 'shall perform the duties' vs 'peut exercer ... les attributions')"
+    },
+    "disagreementsWithPriorRuns": [
+      {
+        "rule": "CC-672.92-2",
+        "field": "defLinks",
+        "ourVerdict": "missing (CC-672.1-COURT)",
+        "priorVerdict": "pass (second-reading-final.json, OpenAI Codex (GPT-6 Luna), 2026-12-17)"
+      },
+      {
+        "rule": "CC-672.93-1.1",
+        "field": "defLinks",
+        "ourVerdict": "missing (CC-672.1-COURT)",
+        "priorVerdict": "pass (second-reading-final.json, OpenAI Codex (GPT-6 Luna), 2026-12-17)"
+      },
+      {
+        "rule": "CC-672.93-2",
+        "field": "defLinks",
+        "ourVerdict": "missing (CC-672.1-COURT)",
+        "priorVerdict": "pass (second-reading-final.json, OpenAI Codex (GPT-6 Luna), 2026-12-17)"
+      },
+      {
+        "rule": "CC-672.93-2-NOTICE",
+        "field": "defLinks",
+        "ourVerdict": "missing (CC-672.1-COURT)",
+        "priorVerdict": "pass (second-reading-final.json, OpenAI Codex (GPT-6 Luna), 2026-12-17)"
+      },
+      {
+        "rule": "CC-672.92-2",
+        "field": "statement",
+        "ourVerdict": "contestable (EN 'an offence' vs FR 'une autre infraction'; (a)(iv) compressed)",
+        "priorVerdict": "pass (second-reading-final.json, OpenAI Codex (GPT-6 Luna), 2026-12-17)"
+      },
+      {
+        "rule": "CC-672.94-DUTY",
+        "field": "statement",
+        "ourVerdict": "contestable (EN 'shall perform the duties' vs FR 'peut exercer ... les attributions')",
+        "priorVerdict": "pass (second-reading-final.json, OpenAI Codex (GPT-6 Luna), 2026-12-17)"
+      }
+    ],
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ]
+  }
+}

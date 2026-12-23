@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-ei-admin-reconsideration-eia-112-1-gate-v1",
+  "provision": "E-5.6 112(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:112",
+      "language": "en",
+      "text": "Reconsideration — Commission112(1)A claimant or other person who is the subject of a decision of the Commission, or the employer of the claimant, may make a request to the Commission in the prescribed form and manner for a reconsideration of that decision at any time within(a)30 days after the day on which a decision is communicated to them; or(b)any further time that the Commission may allow.Reconsideration(2)The Commission must reconsider its decision if a request is made under subsection (1).Regulations(3)The Governor in Council may make regulations setting out the circumstances in which the Commission may allow a longer period to make a request under subsection (1).1996, c. 23, s. 112; 1998, c. 19, s. 270; 1999, c. 31, s. 81(F); 2002, c. 8, s. 135; 2012, c. 19, s. 247",
+      "sha256": "f3c5e93d81638b2e5e15f8d91c7899b9ee4d299cbe1dee94c5a11d2e4fcef160"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:112",
+      "language": "fr",
+      "text": "Révision — Commission112(1)Quiconque fait l’objet d’une décision de la Commission, de même que tout employeur d’un prestataire faisant l’objet d’une telle décision, peut, dans les trente jours suivant la date où il en reçoit communication, ou dans le délai supplémentaire que la Commission peut accorder, et selon les modalités prévues par règlement, demander à la Commission de réviser sa décision.Nouvel examen(2)La Commission est tenue d’examiner de nouveau sa décision si une telle demande lui est présentée.Règlement(3)Le gouverneur en conseil peut, par règlement, préciser les cas où la Commission peut accorder un délai plus long pour présenter la demande visée au paragraphe (1).1996, ch. 23, art. 112; 1998, ch. 19, art. 270; 1999, ch. 31, art. 81(F); 2002, ch. 8, art. 135; 2012, ch. 19, art. 247",
+      "sha256": "dd475c8fd634d4fb0fa13919236fa88a8686f0287c5a8dd566f1158be66bd72a"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the claimant, person subject to the decision or claimant's employer. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Request in the prescribed form and manner within the ordinary time or the additional time the Commission allows",
+    "The additional typed condition uses the existing EiReviewCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "The claimant, another person subject to the Commission’s decision, or the claimant’s employer may request reconsideration in the prescribed form and manner within 30 days after communication of the decision to them, or within additional time the Commission allows.",
+    "formal_gate": "actor & p1 & invoked & typed",
+    "scope": "ei-admin-reconsideration 112(1) (EIA-112-1). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

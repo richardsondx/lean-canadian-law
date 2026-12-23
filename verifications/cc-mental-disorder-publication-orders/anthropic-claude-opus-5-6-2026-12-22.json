@@ -1,0 +1,1220 @@
+{
+  "runHeader": {
+    "block": "cc-mental-disorder-publication-orders",
+    "title": "Orders restricting publication",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 16 December second-reading verification ('Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-1ef89170",
+    "rulesExportSha256": "23a44f2e78812a527662d773fb0c4406c7fa8c4f5604842dc951b9650e2f8668",
+    "packet": "results/cc-mental-disorder-publication-orders-rules.json; ss. 672.501 and 672.5011 EN/FR and the s. 672.1 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and Part XX.1 definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the mechanical output and each other.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-mental-disorder-publication-orders: 23 rules {'applicationGate': 1, 'duty': 11, 'exemption': 2, 'penalty': 1, 'power': 3, 'prohibition': 5}; 11 edges with 9 internal; 49 definition links; 36 prose conditions; 10 combination theorems, 8 Lean golden checks all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcMentalDisorderPublicationOrders succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-672.501-9 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...conditions (9) an order made under subsection (3) may be subject to any conditions that the review board thinks fit.... accounting: 23 rules, 1 unaccounted items Adjudicated by the run agent, not a defect: “subject to any conditions” in s. 672.501(9) describes the terms of an order, not a displaced provision.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 178,
+    "missing": 2,
+    "contestable": 4
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-672.501-1",
+      "provision": "672.501(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the Review Board shall make an order\"; French \"la commission d’examen rend une ordonnance\" is the imperative present."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Review Board shall make an order directing\" puts the duty on the Board."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the section 672.5 hearing, both verdict branches, the subsection 486.4(1) offence, and both protected classes. The age limit falls on the witness only, as in \"a victim, or a witness who is under the age of eighteen years\"; the rule repeats the article (\"a victim or a witness under 18\"), which keeps that reading, though it drops the comma."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two conditions carry \"holds a hearing referred to in section 672.5 in respect of an accused\", the two alternative findings, and \"an offence referred to in subsection 486.4(1)\". No application is required and none is stated."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The age limit in \"a witness who is under the age of eighteen years\" (French \"d’un témoin âgé de moins de dix-huit ans\") is in the statement, but amounts is empty. Expected an entry for age under 18 years."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection has no override words. The limit on orders in subsection (4) is carried on CC-672.501-4, where its words are."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused, the not criminally responsible verdict, unfit to stand trial and victim are all used and linked. \"Mental disorder\" appears only inside the linked composite term, whose record links it. \"Person\" is not used in the English subsection."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "agree: English \"a witness who is under the age of eighteen years\" and French \"d’un témoin âgé de moins de dix-huit ans\" both confine the age limit to the witness (the French participle is masculine singular). French \"Dans le cadre des audiences qu’elle tient\" matches the hearing trigger.",
+      "gapCalls": [
+        {
+          "what": "The list of offences in subsection 486.4(1)",
+          "where": "Criminal Code s. 486.4(1)",
+          "limits": "conditions: which offences trigger the duty"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The extended limb of the section 2 definition of victim is for sections 672.5, 722 and 745.63 only, so section 672.501 takes the primary definition."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-2",
+      "provision": "672.501(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"a Review Board shall make an order\"; French \"la commission d’examen rend une ordonnance\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board is the body that must make the order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the hearing, both verdict branches, the section 163.1 offence, the under-18 witness, and \"any person who is the subject of a representation, written material or a recording\" with the section 163.1 meaning. The added sentence is accurate: subsection 486.4(1)(a)(i) lists section 163.1. It is explanatory and changes nothing operative."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers are there: the section 672.5 hearing for the accused, and \"an offence referred to in section 163.1\". No application is required."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The age limit in \"a witness who is under the age of eighteen years\" (French \"d’un témoin âgé de moins de dix-huit ans\") is in the statement, but amounts is empty. Expected an entry for age under 18 years."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection has no override words. Subsection (4) carries its own exception edge to this provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused, the verdict, unfit to stand trial and person (\"any person who is the subject of a representation\") are used and linked. \"Victim\" is not used in this subsection, so its absence is right."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "agree: \"any person who is the subject of a representation, written material or a recording\" matches \"d’une personne faisant l’objet d’une représentation, d’un écrit ou d’un enregistrement\"; the age limit matches too.",
+      "gapCalls": [
+        {
+          "what": "Meaning of child sexual abuse and exploitation material",
+          "where": "Criminal Code s. 163.1",
+          "limits": "statement: the second protected class"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The person link is right as a term link, but the inclusion of organizations in the section 2 record has no practical work here, since the context is a depicted individual.",
+        "The quote stops before the second protected class; the statement does carry it."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-3",
+      "provision": "672.501(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary: \"the Review Board may make an order\"; French \"la commission d’examen peut, sur demande, rendre une ordonnance\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board holds the power; the applicants are correctly put in the statement and conditions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the hearing, both verdict branches, the residual offence class, the three possible applicants, the protected identities and the test \"necessary for the proper administration of justice\"."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: English lets “a victim or a witness” apply; French says « la victime ou le témoin intéressé ». The condition follows the English and nothing in the record notes the difference. Reading A: the order protects the victim or witness who applies, so the witness concerned is meant in both versions. Reading B: the English could let any witness apply, and the difference should be recorded. The reader noted the point as guidance; the 19 December OpenAI run also found this field contestable."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"other than the offences referred to in subsection (1) or (2)\" sets this power’s own scope and displaces nothing, so no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused, the verdict, unfit to stand trial, prosecutor and victim are all used and linked. \"Person\" is not used in the English subsection."
+        }
+      },
+      "patterns": [
+        65
+      ],
+      "bilingualPass": "diverge-shared-meaning: English lets \"a victim or a witness\" apply, while French says \"la victime ou le témoin intéressé\". The English order then protects \"the victim or witness\", which points back to the one concerned, so the shared meaning is the victim or witness concerned. The necessity test matches: French \"la bonne administration de la justice l’exige\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The rule does not mention the French word \"intéressé\". The difference is slight, because the English definite article in \"the victim or witness\" points the same way."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-4",
+      "provision": "672.501(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Takes a class of disclosures out of the orders: \"does not apply in respect of the disclosure of information in the course of the administration of justice\". Exemption fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provision limits the order itself and names no person who must act, so the Act is a fair actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries all three orders, the administration of justice setting, and the purpose limit \"if it is not the purpose of the disclosure to make the information known in the community\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both cumulative limits are present, and the second keeps the statutory purpose test. The need for an order under (1) to (3) is in the statement and the three edges."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number to record; \"(1) to (3)\" are cross-references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three exception edges, one for each of \"subsections (1) to (3)\", sit on the provision with the words and point the right way. All three targets are rules in this block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The subsection uses no term with an encoded definition record; an empty list is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"if it is not the purpose of the disclosure to make the information known in the community\" matches \"si la communication ne vise pas à en informer la collectivité\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-5-a",
+      "provision": "672.501(5)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"An applicant for an order under subsection (3) shall\" \"apply in writing\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The applicant bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the applicant, the subsection (3) order, writing, and the Review Board as recipient."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, applying for a subsection (3) order, is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the paragraph."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is used and linked; no other defined term appears in this paragraph or its opening words."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: French puts the requirement on the application (\"est présentée par écrit à la commission d’examen\") rather than the applicant, with the same effect.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-5-b",
+      "provision": "672.501(5)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: the applicant \"shall\" \"provide notice of the application\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The applicant bears the duty; French says so expressly: \"est notifiée par le demandeur\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries all three recipient groups and the limit to affected persons \"that the Review Board specifies\". It says \"give notice\" without adding \"of the application\", but no other notice is in play and the quote has the words."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, applying for a subsection (3) order, is stated. The Board’s specification limits only the last recipient group and is correctly kept in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the paragraph."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prosecutor, accused, person (\"any other person affected by the order\") and Review Board are all used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"any other person affected by the order that the Review Board specifies\" matches \"toute autre personne touchée selon ce que la commission d’examen indique\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-6",
+      "provision": "672.501(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"shall set out the grounds\"; French \"Elle énonce les motifs invoqués\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "English puts the duty on \"An applicant for an order under subsection (3)\". French makes the application the subject, which comes to the same thing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the grounds and the necessity standard. \"In the application\" comes from the French subject \"Elle\" (the application). The French difference is recorded accurately and cases turning on it are reserved, which is a permitted marked gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, applying for a subsection (3) order, is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The subsection uses no term with an encoded definition record (it does not name the Review Board); an empty list is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"to establish that the order is necessary for the proper administration of justice\", French \"pour montrer que l’ordonnance servirait la bonne administration de la justice\". Subsection (3) sets necessity as the test in both languages (\"la bonne administration de la justice l’exige\"), so the grounds must in the end go to necessity.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The rule could add that the French of subsection (3) itself requires necessity, which largely settles the difference it reserves."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-7",
+      "provision": "672.501(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary: \"The Review Board may hold a hearing\"; \"the hearing may be in private\". Both limbs are powers of the same body."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board holds both powers."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the power to hold a hearing, its purpose, and the choice to hold it in private."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only setting, deciding \"whether an order under subsection (3) should be made\", is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is used and linked; no other defined term appears."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"the hearing may be in private\" matches \"à huis clos ou non\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-8",
+      "provision": "672.501(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory: \"the Review Board shall consider\"; French \"la commission d’examen prend en compte\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board bears the duty."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: paragraph (h) is “any other factor that the Review Board considers relevant” / « tout autre facteur qu’elle estime pertinent »; the statement says “any other relevant factor”. Reading A: a fair compression, since the Board is the one deciding. Reading B: it replaces the Board's own judgment with an objective test, and widens a mandatory duty. Classed the same way as the like point on s. 672.46(2) in cc-mental-disorder-initial-hearings. Paragraph (d) also loses “encouraging”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one setting, \"In determining whether to make an order under subsection (3)\", is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board and victim are used and linked. The English subsection does not use \"person\"; it says \"those affected by it\"."
+        }
+      },
+      "patterns": [
+        24,
+        84,
+        122
+      ],
+      "bilingualPass": "diverge-shared-meaning: paragraph (b) English \"a real and substantial risk that the victim or witness would suffer significant harm\", French \"tout risque sérieux de préjudice grave pour la victime ou le témoin\". The rule records this and reserves cases that turn on it. It is one factor to weigh, not a threshold. Paragraph (h) agrees in both languages on the Board’s own view of relevance.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-9",
+      "provision": "672.501(9)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary: \"may be subject to any conditions that the Review Board thinks fit\"; French \"peut assortir l’ordonnance de toute condition\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board chooses the conditions; French makes it the subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the subsection (3) limit and the Board’s own judgment (\"thinks fit\")."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one setting, an order made under subsection (3), is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the subsection."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; \"subject to any conditions\" describes terms of the order, not priority between provisions."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is used and linked; no other defined term appears."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"any conditions that the Review Board thinks fit\" matches \"toute condition qu’elle estime indiquée\". French \"l’ordonnance\" refers back to the subsection (3) order that English names.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-10",
+      "provision": "672.501(10)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The words \"Unless the Review Board refuses to make an order under subsection (3)\" fix when the bar in the three paragraphs operates. The bar itself is carried by the three paragraph rules, so a gate is the right kind here."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The gate places no norm on anyone; the persons barred are the actors of the paragraph rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the direction of \"Unless\": the restriction runs until and unless there is a refusal, so it also covers the time before a decision and after an order is made. The added sentence confining the exception to this subsection is accurate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The single condition is the negative of \"refuses to make an order under subsection (3)\", which is what the text requires (pattern 121 checked, not present)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The chapeau has no number other than cross-references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation, so no formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three exception edges, one per paragraph, each quoting the \"Unless\" words verbatim. All three targets are rules in this block, so the encoded flags are right. An exception edge suits \"Unless\"; rule-shape lets the operative words choose between it and subjectTo."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board is used and linked. The gate record does not itself use person or victim."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"Unless the Review Board refuses to make an order under subsection (3)\" and \"À moins que la commission d’examen ne refuse de rendre l’ordonnance\" set the same trigger; the French order is the subsection (3) one by context.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-10-a",
+      "provision": "672.501(10)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"no person shall publish\" is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"no person\" is unrestricted, and the actor is any person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the refusal carve-out, all three modes (publish in a document, broadcast, transmit in any way) and \"the contents of an application\". Reading that application as the subsection (3) one follows from the chapeau."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the non-refusal and the subject matter of the bar are recorded, and both must hold."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The chapeau exception is carried by the CC-672.501-10 gate, whose edge targets this rule. Nothing else in the paragraph overrides anything."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person (\"no person\") and Review Board (chapeau) are linked. Paragraph (a) does not use victim, so its absence is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"the contents of an application\" and \"le contenu de la demande\" both mean the subsection (3) application; French \"publier ou de diffuser de quelque façon que ce soit\" covers the English publish, broadcast and transmit.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-10-b",
+      "provision": "672.501(10)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"no person shall publish\" is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"no person\" is unrestricted, and the actor is any person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Repeats all three classes, \"any evidence taken, information given or submissions made at a hearing under subsection (7)\", with the carve-out and the three modes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records non-refusal and that the material comes from the subsection (7) hearing. The shorter \"from the subsection (7) hearing\" does not widen the class when read with the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number other than the cross-reference to subsection (7)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The gate rule carries the \"Unless\" edge to this paragraph. The mention of subsection (7) only identifies the hearing and overrides nothing."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person and Review Board are linked; no other encoded defined term is used in this paragraph."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"evidence taken, information given or submissions made\" corresponds to \"tout élément de preuve, tout renseignement ou toute observation présentés lors d’une audience\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-10-c",
+      "provision": "672.501(10)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"no person shall publish\" is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"no person\" is unrestricted, and the actor is any person."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the English limb, including \"as a victim or witness in the proceedings\", keeps \"other\", and records the French difference with an express reservation, which is a permitted marked gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Non-refusal and the identifying character of the other information are both recorded with their full qualifiers."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The gate rule carries the \"Unless\" edge to this paragraph; no other override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person, Review Board and victim are all used and linked. Witness has no encoded definition record."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-escalate: English requires information that could identify \"the person to whom the application relates as a victim or witness in the proceedings\"; French bars \"tout autre renseignement qui permettrait d’établir l’identité de la victime ou du témoin\". The rule already reserves the difference.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does paragraph (c) reach information that identifies the person without showing that they are a victim or witness in the proceedings?",
+          "readingA": "No. English: \"could identify the person to whom the application relates as a victim or witness in the proceedings\" ties identification to that role.",
+          "readingB": "Yes. French: \"permettrait d’établir l’identité de la victime ou du témoin\" looks only to the identity of the victim or witness.",
+          "whatTurnsOnIt": "Whether publishing the person’s identity without any link to the proceedings breaches the interim bar. The record reserves this point, so no field is marked down."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-11",
+      "provision": "672.501(11)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"is guilty of an offence punishable on summary conviction\" creates liability to punishment, which is the penalty kind."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text says \"Every person who fails to comply with an order\"; French \"Quiconque transgresse une ordonnance\". The record says \"any person subject to the order\". Reading A: the order binds everyone, so the phrase means the same class. Reading B: it adds a qualifier the text lacks, and in this same block \"the person who is the subject of an order\" (s. 672.5011(1)) means the protected person, so the actor can be read as the wrong party. \"Every person who fails to comply\" would avoid both problems."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the offence for orders under subsections (1) to (3) and its summary mode, and names the subsection 787(1) penalty as lying outside the block."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, failure to comply with \"an order made under any of subsections (1) to (3)\", is recorded with all three sources of the order."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no fine, term or other number. The general penalty amounts are in subsection 787(1) and should not be copied here (pattern 108)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The disclosure carve-out in subsection (4) is carried by that subsection’s own rule."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person is used (\"Every person\") and linked. The provision does not name the Review Board, a victim or an accused."
+        }
+      },
+      "patterns": [
+        114
+      ],
+      "bilingualPass": "agree: \"fails to comply with an order made under any of subsections (1) to (3)\" and \"transgresse une ordonnance rendue conformément à l’un des paragraphes (1) à (3)\" have the same reach.",
+      "gapCalls": [
+        {
+          "what": "The general summary conviction penalty",
+          "where": "Criminal Code s. 787(1), encoded as CC-787-1 in cc-summary-conviction-commencement",
+          "limits": "amounts and statement: the size of the punishment is not stated in this block"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.501-12",
+      "provision": "672.501(12)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The operative verb is \"also prohibits\", so prohibition fits; the clarifying character is carried by the edges."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The clarified order bars publication by anyone, in a provision that names no narrower class."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the setting (proceedings against a person who fails to comply), the three modes, and the protected class \"a victim or witness whose identity is protected by the order\", without adding the wider class of persons in subsection (2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the proceedings and the protected identity are recorded, and the order is tied to subsection (11)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number other than cross-references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three forGreaterCertainty edges with verbatim words. Subsection (11) defines the orders as those under (1) to (3), all encoded in this block, so targets and flags are right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person (\"any person who fails to comply\") and victim are linked. The provision does not name the Review Board."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"proceedings taken against any person who fails to comply with the order\" and French \"toute procédure relative à sa transgression\" differ in form, but both mean the proceedings about the breach; the protected identity is the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.5011-1",
+      "provision": "672.5011(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"The Review Board shall\" and \"est tenue\" impose a duty to vary or revoke."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The duty is placed on the Review Board."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers both classes of applicant including a prosecutor, the no-hearing direction, the \"unless\" carve-out with its opinion test, and the breadth of \"any order prohibiting the publication\". The French difference is reserved. The transitional sentence matches S.C. 2026, c. 19, s. 110 and the section’s in-force date of 18 July 2026 in the pinned XML."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The application, the order’s source and the applicant are in the first condition; the negative opinion is in the second. The \"unless\" limb keeps its direction."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no number, age or time limit."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge quotes \"unless the Review Board is of the opinion\", which cuts back the duty in this same subsection. Reading A: a descriptive target with the encoded flag off is an acceptable, if redundant, way to flag an internal carve-out. Reading B: rule-shape puts carve-outs in a provision’s own text under conditions, where this one already is, and keeps descriptive targets for things outside the slice; here the target is this very rule, 672.5011(1), so the unencoded flag wrongly suggests an outside target and the edge is surplus."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, person and prosecutor are all used in the subsection and linked. Victim and accused are not used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-escalate: \"may affect the privacy interests\" against \"pourrait porter atteinte au droit à la vie privée\". The French can be read as a higher threshold. The rule reserves cases that turn on it. The rest agrees.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "What level of effect on privacy takes the application out of the no-hearing path in subsection (1) and into the hearing in subsection (3)?",
+          "readingA": "Any possible effect on privacy interests. English: \"may affect the privacy interests of any person\".",
+          "readingB": "A possible infringement of the right to privacy. French: \"pourrait porter atteinte au droit à la vie privée de toute personne\".",
+          "whatTurnsOnIt": "Whether the Board must vary or revoke without a hearing, or must hold one, where the change could touch a protected person’s privacy without amounting to an infringement of a right. Both affected records reserve this point, so no field is marked down."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.5011-2",
+      "provision": "672.5011(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the prosecutor shall\" and \"le poursuivant est tenu de faire\" impose a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The duty is on the prosecutor who receives the request."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Has the request, the duty to apply on the person’s behalf, both forms of relief and \"as soon as feasible\". \"The subject\" is short, but the condition spells out who that is."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger is the request by the person who is the subject of the order. Tying \"an order\" to section 672.501 follows subsection (1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "\"as soon as feasible\" is a standard, not a number, so there is nothing to record."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person and prosecutor are used and linked. The Review Board is not named in this subsection."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"as soon as feasible\" and \"dans les meilleurs délais\" express the same standard. English \"an order\" and French \"l’ordonnance\" both refer back to the section 672.501 order.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.5011-3",
+      "provision": "672.5011(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the Review Board shall hold a hearing\" is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The duty is on the Review Board."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Gives the opinion trigger, the breadth of \"any order prohibiting the publication\", the mandatory hearing and its purpose, and reserves the French privacy wording. Placing it on a subsection (1) application follows from the section’s structure."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The pending application and the Board’s opinion are both recorded. The second is the exact counterpart of the negative condition in the subsection (1) rule."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection has no override words; the \"unless\" that hands these cases over sits in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board and person are used and linked. Prosecutor and accused do not appear."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-escalate: same difference as in subsection (1), \"may affect the privacy interests\" against \"pourrait porter atteinte au droit à la vie privée\". The rule reserves it.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "What level of effect on privacy takes the application out of the no-hearing path in subsection (1) and into the hearing in subsection (3)?",
+          "readingA": "Any possible effect on privacy interests. English: \"may affect the privacy interests of any person\".",
+          "readingB": "A possible infringement of the right to privacy. French: \"pourrait porter atteinte au droit à la vie privée de toute personne\".",
+          "whatTurnsOnIt": "Whether the Board must vary or revoke without a hearing, or must hold one, where the change could touch a protected person’s privacy without amounting to an infringement of a right. Both affected records reserve this point, so no field is marked down."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.5011-4",
+      "provision": "672.5011(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the Review Board shall consider\" is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The duty is on the Review Board."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Limits the factor to whether the order should be varied, as the text does, and keeps \"any other person who is the subject of any order\". The French wording is noted."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records the application and that the question is variation. It rightly does not add revocation or a hearing as a precondition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board and person are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: \"protects the privacy interests\" against \"protégeant le droit à la vie privée\". Here the phrase only describes a factor the Board must weigh, so the shared meaning is protection of the other person’s privacy, and the rule notes the French.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.5011-5",
+      "provision": "672.5011(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"is not required to provide notice\" lifts a duty without forbidding notice, which is an exemption (pattern 110 checked, not present)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The relief is given to the applicant."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the relief, limited to notice of the application and to the accused."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The existence of an application under the section is the only precondition the text implies."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The words are verbatim. No rule in this block requires notice of a variation application, since s. 672.501(5)(b) concerns subsection (3) applications only, so the descriptive target and the unencoded flag are right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused is used and linked. Applicant is not a defined term."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"The applicant is not required to provide notice of the application to the accused\" and \"Le demandeur n’est pas tenu de notifier la demande de révocation ou de modification à l’accusé\". The French names the type of application, as the rule does.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.5011-6",
+      "provision": "672.5011(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall not be permitted to make submissions\" and \"ne peut présenter des arguments\" bar the act, so prohibition is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the person barred. The English passive also speaks to the Board, but the French makes the accused the subject."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the bar and its extent, \"in relation to the application\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The existence of a variation or revocation application is the only precondition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection contains no override words and names no provision it displaces."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused is used and linked. No other encoded defined term appears."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"submissions in relation to the application\" and \"des arguments relativement à la demande\" have the same reach.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.5011-7",
+      "provision": "672.5011(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the prosecutor shall notify the accused\" is a duty; the French present indicative \"avise\" has the same force."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The duty is on the prosecutor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers both variation and revocation and names the person to be notified. No deadline is added, and the text has none."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger, \"If the order is varied or revoked\", is recorded for both outcomes."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no number or time limit."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The relief in subsection (5) concerns notice of the application, a different notice."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prosecutor and accused are used and linked. The Review Board is not named in this subsection."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"If the order is varied or revoked, the prosecutor shall notify the accused\" and \"Le poursuivant avise l’accusé si l’ordonnance est révoquée ou modifiée\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

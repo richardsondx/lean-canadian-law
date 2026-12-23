@@ -1,0 +1,549 @@
+{
+  "block": "cc-property-instruments",
+  "act": "Criminal Code (C-46)",
+  "scope": "Part IX, ss. 351–353.1; supplemental split approved on #976",
+  "claimIssue": 1826,
+  "statementHash": "stmt-6f9f8b01",
+  "statementHashNote": "Verified in docs/rules-blocks.json on main (stmt-6f9f8b01). Live brief at https://law.nshipyard.com/b/cc-property-instruments/agent.txt displayed stmt-3c82d298.",
+  "layer": "cross-family-judge",
+  "agentRole": "independent cross-family lawyer agent",
+  "modelFamily": "Google Gemini",
+  "modelVersion": "Google Gemini (Helium Medium)",
+  "sameFamilyAsDrafter": false,
+  "drafterFamily": "Grok Bot (recorded in docs/rules-blocks.json on main under notes and verifications[1].found)",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada C-46 EN/FR PIT 2026-07-18, current-date 2026-07-21, laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356",
+  "sourceDigests": {
+    "enXmlPath": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+    "enSha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "frXmlPath": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+    "frSha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "exportPath": "results/cc-property-instruments-rules.json",
+    "exportSha256": "b4882ce17ccf4c589ca2d76b68483b7545b371c993903f13d34a6fbddd2a4ec7"
+  },
+  "packetPath": "results/cc-property-instruments-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml (ss. 351, 352, 353, 353.1) + results/cc-property-instruments-golden.json + docs/error-patterns.md",
+  "mechanicalChecks": {
+    "blockChecker": "C-46 cc-property-instruments: 26 rules, 4 sections, 2 override edges (2 encoded), 9 definitions, export SHA-256 b4882ce17ccf4c589ca2d76b68483b7545b371c993903f13d34a6fbddd2a4ec7",
+    "lakeEnvLean": "PASS (CaLaw/Rules/CcPropertyInstruments.lean exited 0)",
+    "sorryNativeDecideGrep": "CLEAN: no sorry or native_decide",
+    "checkGoldenCommittedOnly": "PASS",
+    "checkCounts": "PASS",
+    "accounting": "accounting: 26 rules, 0 unaccounted items",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items (not-applicable)",
+    "boundary": "not-applicable (no typed formulas)",
+    "properties": "not-applicable (no typed formulas)"
+  },
+  "aggregate": {
+    "rulesJudged": 26,
+    "fieldsJudged": 208,
+    "defectsByField": {},
+    "defectsByClass": {},
+    "totalWrong": 0,
+    "totalMissing": 0,
+    "totalContestable": 0,
+    "disagreementsWithPriorRuns": []
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "frenchVersionChecked": true,
+  "rules": [
+    {
+      "rule": "CC-351-1",
+      "provision": "351(1)",
+      "bilingual": "Versions agree: EN 'Every person who, without lawful excuse, has in their possession any instrument suitable for the purpose of breaking into any place, motor vehicle, vault or safe knowing that the instrument has been used or is intended to be used for that purpose' matches FR 'Quiconque, sans excuse légitime, a en sa possession un instrument pouvant servir à pénétrer par effraction dans un endroit, un véhicule à moteur, une chambre forte ou un coffre-fort, sachant que l’instrument a été utilisé ou est destiné à être utilisé à cette fin'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Offence-creating provision prohibiting possession of break-in instruments; 'prohibition' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'Quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures without lawful excuse, possession, suitability for breaking into any place/motor vehicle/vault/safe, and knowledge of use or intended use." },
+        "conditions": { "verdict": "ok", "reason": "All three conjunctive elements (possession/suitability, knowledge, without lawful excuse) are preserved separately." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in the chapeau; maximum term sits in s. 351(1)(a)." },
+        "formula": { "verdict": "ok", "reason": "Prose rule; no formula in statute." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 351(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links person, possession (s. 4(3)), break (s. 321), and place (s. 348(3)); s. 2 'motor vehicle' is a documented external gap." }
+      },
+      "gapCalls": [{ "what": "Definition of 'motor vehicle' (C-46 s. 2)", "where": "C-46 s. 2", "limits": ["statement", "conditions", "defLinks"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-351-1-a",
+      "provision": "351(1)(a)",
+      "bilingual": "Versions agree: EN 'indictable offence and liable to imprisonment for a term not exceeding ten years' matches FR 'acte criminel passible d’un emprisonnement maximal de dix ans'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prescribes indictable punishment; 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act' for sentencing prescription." },
+        "statement": { "verdict": "ok", "reason": "States indictable offence under s. 351(1) and ten-year maximum imprisonment." },
+        "conditions": { "verdict": "ok", "reason": "Captures underlying s. 351(1) offence and Crown proceeding by indictment." },
+        "amounts": { "verdict": "ok", "reason": "Records ['maximum imprisonment, years', 10, 1], matching 'ten years' / 'dix ans'." },
+        "formula": { "verdict": "ok", "reason": "No arithmetic formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (a)." },
+        "defLinks": { "verdict": "ok", "reason": "Continuation of s. 351(1) chapeau; no extra defined terms introduced." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-351-1-b",
+      "provision": "351(1)(b)",
+      "bilingual": "Versions agree: EN 'offence punishable on summary conviction' matches FR 'infraction punissable sur déclaration de culpabilité par procédure sommaire'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prescribes summary conviction liability; 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures summary conviction liability for s. 351(1)." },
+        "conditions": { "verdict": "ok", "reason": "Captures commission of s. 351(1) and summary election." },
+        "amounts": { "verdict": "ok", "reason": "No amount in paragraph (b); general ceiling lives in s. 787 (named external gap)." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No additional defined terms in paragraph (b)." }
+      },
+      "gapCalls": [{ "what": "General summary conviction penalty ceiling (C-46 s. 787)", "where": "C-46 s. 787(1)", "limits": ["amounts", "statement"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-351-2",
+      "provision": "351(2)",
+      "bilingual": "Versions agree: EN 'Every person who, with intent to commit an indictable offence, has their face masked or coloured or is otherwise disguised' matches FR 'Quiconque, dans l’intention de commettre un acte criminel, a la figure couverte d’un masque ou enduite de couleur ou est autrement déguisé'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Offence-creating prohibition on disguise with intent; 'prohibition' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'Quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Captures masked/coloured/otherwise disguised and intent to commit an indictable offence." },
+        "conditions": { "verdict": "ok", "reason": "Preserves actus reus (mask/colour/disguise) and mens rea (intent to commit an indictable offence)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in chapeau." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-351-2-a",
+      "provision": "351(2)(a)",
+      "bilingual": "Versions agree: EN 'not more than 10 years' matches FR 'maximal de dix ans'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Indictable penalty rule; 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Captures indictable offence and 10-year maximum imprisonment." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 351(2) offence and Crown proceeding by indictment." },
+        "amounts": { "verdict": "ok", "reason": "Records ['maximum imprisonment, years', 10, 1]." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No additional defined terms in paragraph (a)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-351-2-b",
+      "provision": "351(2)(b)",
+      "bilingual": "Versions agree: EN 'an offence punishable on summary conviction' matches FR 'une infraction punissable sur déclaration de culpabilité par procédure sommaire'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Summary penalty rule; 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "States summary conviction liability for s. 351(2)." },
+        "conditions": { "verdict": "ok", "reason": "Captures commission of s. 351(2) and summary election." },
+        "amounts": { "verdict": "ok", "reason": "No amount in paragraph (b); s. 787 ceiling is a named external gap." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No additional defined terms." }
+      },
+      "gapCalls": [{ "what": "General summary conviction penalty ceiling (C-46 s. 787)", "where": "C-46 s. 787(1)", "limits": ["amounts", "statement"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-352",
+      "provision": "352",
+      "bilingual": "Bilingual divergence explicitly documented: EN includes past intention ('has been used or is or was intended to be used for that purpose'), whereas FR omits past intention ('a été utilisé ou est destiné à être utilisé à cette fin'). Both statement and conditions quote FR verbatim.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Offence-creating prohibition; 'prohibition' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'Quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully captures coin-operated/currency exchange device scope, lawful excuse, and explicitly notes the FR omission of past intention." },
+        "conditions": { "verdict": "ok", "reason": "Preserves all three elements and quotes the FR mental element phrase." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in chapeau." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-4-3, and CC-321-BREAK." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": ["Under R. v. Daoust, where EN 'is or was intended' is broader than FR 'est destiné à être utilisé', the rule properly surfaces both texts rather than silently choosing EN alone."],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-352-a",
+      "provision": "352(a)",
+      "bilingual": "Versions agree: EN 'not more than two years' matches FR 'maximal de deux ans'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Indictable penalty rule; 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Captures two-year maximum imprisonment on indictment for s. 352." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 352 offence and Crown proceeding by indictment." },
+        "amounts": { "verdict": "ok", "reason": "Records ['maximum imprisonment, years', 2, 1]." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No additional defined terms." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-352-b",
+      "provision": "352(b)",
+      "bilingual": "Versions agree: EN 'an offence punishable on summary conviction' matches FR 'une infraction punissable sur déclaration de culpabilité par procédure sommaire'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Summary penalty rule; 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "States summary conviction liability for s. 352." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 352 offence and summary election." },
+        "amounts": { "verdict": "ok", "reason": "No amount in paragraph (b); s. 787 ceiling is a named external gap." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No additional defined terms." }
+      },
+      "gapCalls": [{ "what": "General summary conviction penalty ceiling (C-46 s. 787)", "where": "C-46 s. 787(1)", "limits": ["amounts", "statement"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-1-a",
+      "provision": "353(1)(a)",
+      "bilingual": "Versions agree: EN 'sells, offers for sale or advertises in a province an automobile master key otherwise than under the authority of a licence issued by the Attorney General of that province' matches FR 'vend, offre en vente ou annonce dans une province un passe-partout d’automobile autrement que sous l’autorité d’une licence émise par le procureur général de cette province'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Offence-creating prohibition; 'prohibition' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'quiconque' in s. 353(1) chapeau." },
+        "statement": { "verdict": "ok", "reason": "Captures selling/offering/advertising, provincial nexus, automobile master key, and lack of provincial AG licence authority." },
+        "conditions": { "verdict": "ok", "reason": "Both conduct/provincial nexus and absence of licence authority are stated." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in paragraph (a)." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception sits on s. 353(1.1), not here." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-2-AG, CC-353-5-KEY, and CC-353-5-LICENCE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-1-b",
+      "provision": "353(1)(b)",
+      "bilingual": "Versions agree: EN 'purchases or has in his possession in a province an automobile master key otherwise than under the authority of a licence issued by the Attorney General of that province' matches FR 'achète ou a en sa possession dans une province un passe-partout d’automobile autrement que sous l’autorité d’une licence émise par le procureur général de cette province'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Offence-creating prohibition; 'prohibition' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'quiconque' in s. 353(1) chapeau." },
+        "statement": { "verdict": "ok", "reason": "Captures purchasing or possessing in a province without provincial AG licence authority." },
+        "conditions": { "verdict": "ok", "reason": "Both purchase/possession and lack of licence authority are captured." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in paragraph (b)." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception sits on s. 353(1.1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-2-AG, CC-4-3, CC-353-5-KEY, and CC-353-5-LICENCE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-1-IND",
+      "provision": "353(1)",
+      "bilingual": "Versions agree: EN 'indictable offence and liable to imprisonment for a term of not more than two years' matches FR 'acte criminel passible d’un emprisonnement maximal de deux ans'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Indictable penalty clause of s. 353(1); 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Captures indictable mode and two-year maximum imprisonment." },
+        "conditions": { "verdict": "ok", "reason": "Captures commission under para. (a) or (b) and indictable election." },
+        "amounts": { "verdict": "ok", "reason": "Records ['maximum imprisonment, years', 2, 1]." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in penalty clause." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-353-5-KEY, CC-353-5-LICENCE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-1-SUM",
+      "provision": "353(1)",
+      "bilingual": "Versions agree: EN 'or is guilty of an offence punishable on summary conviction who' matches FR 'ou d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Summary penalty clause of s. 353(1); 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Captures summary conviction liability under s. 353(1)." },
+        "conditions": { "verdict": "ok", "reason": "Captures commission under para. (a) or (b) and summary election." },
+        "amounts": { "verdict": "ok", "reason": "No amount in clause; s. 787 ceiling is a named external gap." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-353-5-KEY, CC-353-5-LICENCE." }
+      },
+      "gapCalls": [{ "what": "General summary conviction penalty ceiling (C-46 s. 787)", "where": "C-46 s. 787(1)", "limits": ["amounts", "statement"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-1.1",
+      "provision": "353(1.1)",
+      "bilingual": "Bilingual structural divergence explicitly documented: EN 'by reason only that the police officer possesses an automobile master key for the purposes of the execution of the police officer’s duties' vs FR 'spécialement autorisé par le chef du service de police dont il fait partie à avoir en sa possession un passe-partout d’automobile pour l’accomplissement de ses fonctions' (FR omits 'by reason only' and ties 'pour l’accomplissement de ses fonctions' to authorization).",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Carves police officers possessing master keys for duty out of s. 353(1); 'exemption' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a police officer' / 'l’agent de police'." },
+        "statement": { "verdict": "ok", "reason": "Captures special authorization, duty-execution possession limit, and explicitly documents the EN/FR structural divergence." },
+        "conditions": { "verdict": "ok", "reason": "Lists police officer status, chief's special authorization, and duty-execution possession." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 353(1.1)." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge 'not guilty of an offence under subsection (1)' sits on s. 353(1.1) and points to encoded target '353(1)'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-4-3 and CC-353-5-KEY; properly omits CC-2-PO because the provision says 'police officer' ('agent de police'), not 'peace officer'." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-2",
+      "provision": "353(2)",
+      "bilingual": "Versions agree: EN 'may contain such terms and conditions relating to the sale, offering for sale, advertising, purchasing, having in possession or use of an automobile master key as the Attorney General of that province may prescribe' matches FR 'peut contenir les modalités que le procureur général de la province peut prescrire, relativement à la vente, à l’offre de vente, à l’annonce, à l’achat, à la possession ou à l’utilisation d’un passe-partout d’automobile'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary authority to prescribe licence terms and conditions; 'power' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'the Attorney General of a province'." },
+        "statement": { "verdict": "ok", "reason": "Lists all six regulated activities (sale, offering, advertising, purchasing, possession, use)." },
+        "conditions": { "verdict": "ok", "reason": "Ties power to licences described in para. 353(1)(a) or (b)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG, CC-4-3, CC-353-5-KEY, and CC-353-5-LICENCE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-2.1",
+      "provision": "353(2.1)",
+      "bilingual": "Substantively equivalent: EN 'licences as described in paragraph (1)(a) or (b)' vs FR 'une licence au titre du présent article' (quoted in statement and conditions).",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary fee-prescribing authority; 'power' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Attorney General of a province'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states power to prescribe fees for issue or renewal of s. 353(1)(a)/(b) licences and notes FR wording." },
+        "conditions": { "verdict": "ok", "reason": "Properly frames purpose ('fees are prescribed for the issue or renewal') without requiring an already-issued/renewed licence event gate." },
+        "amounts": { "verdict": "ok", "reason": "No fixed fee amount in statute." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-353-5-LICENCE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-3-a",
+      "provision": "353(3)(a)",
+      "bilingual": "Versions agree: EN 'shall keep a record of the transaction showing the name and address of the purchaser and particulars of the licence issued to the purchaser as described in paragraph (1)(b)' matches FR 'conserve un enregistrement de l’opération indiquant les nom et adresse de l’acheteur et les détails de la licence émise à l’acheteur comme l’indique l’alinéa (1)b)'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory record-keeping obligation; 'duty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one who sells an automobile master key'." },
+        "statement": { "verdict": "ok", "reason": "Captures purchaser name/address and particulars of para. (1)(b) licence." },
+        "conditions": { "verdict": "ok", "reason": "Triggered by selling an automobile master key." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-353-5-KEY, and CC-353-5-LICENCE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-3-b",
+      "provision": "353(3)(b)",
+      "bilingual": "Versions agree: EN 'shall produce the record for inspection at the request of a peace officer' matches FR 'présente cet enregistrement pour examen à la demande d’un agent de la paix'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory production obligation; 'duty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one who sells an automobile master key'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures standalone duty to produce transaction record at peace officer's request." },
+        "conditions": { "verdict": "ok", "reason": "Captures sale and peace officer's request without imposing an extra requirement that the seller already holds the record." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-2-PO, and CC-353-5-KEY." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-4",
+      "provision": "353(4)",
+      "bilingual": "Versions agree: EN 'Every one who fails to comply with subsection (3) is guilty of an offence punishable on summary conviction' matches FR 'Est coupable d’une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque ne se conforme pas au paragraphe (3)'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates summary conviction penalty for non-compliance with s. 353(3); 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects summary conviction offence for failing to comply with s. 353(3)." },
+        "conditions": { "verdict": "ok", "reason": "Captures failure to comply with para. 353(3)(a) or (b)." },
+        "amounts": { "verdict": "ok", "reason": "No amount in s. 353(4); s. 787 ceiling is a named external gap." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'Every one'." }
+      },
+      "gapCalls": [{ "what": "General summary conviction penalty ceiling (C-46 s. 787)", "where": "C-46 s. 787(1)", "limits": ["amounts", "statement"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-5-KEY",
+      "provision": "353(5)",
+      "bilingual": "Versions agree: EN 'includes a key, pick, rocker key or other instrument designed or adapted to operate the ignition or other switches or locks of a series of motor vehicles' matches FR 'S’entend notamment d’une clef, d’un crochet, d’une clef à levier ou de tout autre instrument conçu ou adapté pour faire fonctionner l’allumage ou d’autres commutateurs ou des serrures d’une série de véhicules à moteur'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition rule; 'definition' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Preserves inclusive scope ('includes') and full instrument/switch/lock wording." },
+        "conditions": { "verdict": "ok", "reason": "Preserves section-scoped inclusive application ('in section 353')." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No internal definitions linked; 'motor vehicles' is the documented s. 2 gap." }
+      },
+      "gapCalls": [{ "what": "Definition of 'motor vehicle' (C-46 s. 2)", "where": "C-46 s. 2", "limits": ["statement", "defLinks"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353-5-LICENCE",
+      "provision": "353(5)",
+      "bilingual": "Minor wording nuance documented: EN 'includes any authorization' vs FR 'S’entend également de toute autre forme d’autorisation' (quoted in statement).",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition rule; 'definition' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Preserves inclusive scope and quotes FR wording verbatim." },
+        "conditions": { "verdict": "ok", "reason": "Preserves section-scoped inclusive application ('in section 353')." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms used inside definition." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353.1-1",
+      "provision": "353.1(1)",
+      "bilingual": "Versions agree: EN 'Every person commits an offence who, without lawful excuse, wholly or partially alters, removes or obliterates a vehicle identification number on a motor vehicle' matches FR 'Commet une infraction quiconque, sans excuse légitime, modifie, enlève ou oblitère, en tout ou en partie, le numéro d’identification d’un véhicule à moteur'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Offence-creating prohibition; 'prohibition' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Captures wholly/partially, alter/remove/obliterate, VIN on motor vehicle, and without lawful excuse." },
+        "conditions": { "verdict": "ok", "reason": "Separates actus reus and absence of lawful excuse." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 353.1(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception sits on s. 353.1(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and CC-353.1-2; s. 2 'motor vehicle' is a named external gap." }
+      },
+      "gapCalls": [{ "what": "Definition of 'motor vehicle' (C-46 s. 2)", "where": "C-46 s. 2", "limits": ["statement", "conditions", "defLinks"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353.1-2",
+      "provision": "353.1(2)",
+      "bilingual": "Versions agree (FR term recorded): EN 'vehicle identification number means any number or other mark placed on a motor vehicle for the purpose of distinguishing it from other similar motor vehicles' matches FR 'numéro d’identification s’entend de tout numéro ou de toute autre marque apposé sur un véhicule à moteur et ayant pour but de le distinguer des véhicules semblables'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition rule; 'definition' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Preserves exhaustive meaning ('means') and records FR term 'numéro d’identification'." },
+        "conditions": { "verdict": "ok", "reason": "Preserves section-scoped exhaustive application ('for the purpose of section 353.1')." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No internal definitions linked; 'motor vehicle' is the named s. 2 gap." }
+      },
+      "gapCalls": [{ "what": "Definition of 'motor vehicle' (C-46 s. 2)", "where": "C-46 s. 2", "limits": ["statement", "defLinks"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353.1-3",
+      "provision": "353.1(3)",
+      "bilingual": "Versions agree: EN 'Despite subsection (1), it is not an offence to wholly or partially alter, remove or obliterate a vehicle identification number on a motor vehicle during regular maintenance or any repair or other work done on the vehicle for a legitimate purpose, including a modification of the vehicle' matches FR 'Malgré le paragraphe (1), ne constitue pas une infraction le fait de modifier, d’enlever ou d’oblitérer, en tout ou en partie, le numéro d’identification d’un véhicule à moteur dans le cadre de son entretien normal ou de toute réparation ou de tout travail effectué sur celui-ci dans un but légitime, notamment lorsqu’une modification y est apportée'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Carves legitimate maintenance/repair/work out of s. 353.1(1); 'exemption' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches 'any person' implied by impersonal 'it is not an offence'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully preserves 'Despite subsection (1)', wholly/partially altering/removing/obliterating, and regular maintenance/repair/legitimate work including modification." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the act and the legitimate-purpose maintenance/repair/modification context." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Notwithstanding edge 'Despite subsection (1)' sits on s. 353.1(3) and points to encoded target '353.1(1)'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-353.1-2." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353.1-4-a",
+      "provision": "353.1(4)(a)",
+      "bilingual": "Versions agree: EN 'indictable offence and liable to imprisonment for a term of not more than five years' matches FR 'acte criminel passible d’un emprisonnement maximal de cinq ans'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Indictable penalty rule; 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Captures five-year maximum imprisonment on indictment for s. 353.1(1)." },
+        "conditions": { "verdict": "ok", "reason": "Captures commission of s. 353.1(1) and indictable election." },
+        "amounts": { "verdict": "ok", "reason": "Records ['maximum imprisonment, years', 5, 1]." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for chapeau 'Every person'." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-353.1-4-b",
+      "provision": "353.1(4)(b)",
+      "bilingual": "Versions agree: EN 'an offence punishable on summary conviction' matches FR 'une infraction punissable sur déclaration de culpabilité par procédure sommaire'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Summary penalty rule; 'penalty' matches." },
+        "actor": { "verdict": "ok", "reason": "Matches convention 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "States summary conviction liability for s. 353.1(1)." },
+        "conditions": { "verdict": "ok", "reason": "Captures commission of s. 353.1(1) and summary election." },
+        "amounts": { "verdict": "ok", "reason": "No amount in paragraph (b); s. 787 ceiling is a named external gap." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for chapeau 'Every person'." }
+      },
+      "gapCalls": [{ "what": "General summary conviction penalty ceiling (C-46 s. 787)", "where": "C-46 s. 787(1)", "limits": ["amounts", "statement"] }],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

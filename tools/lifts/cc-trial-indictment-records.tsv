@@ -1,0 +1,37 @@
+# English Nunavut exceptions, joint charge and natural-person scope. Both availability formulations for the victim gate.
+CC-566-1	c.outsideNunavut && c.indictableTrial && c.notProvincialJudge
+CC-566-2	c.outsideNunavut && (c.election536 || c.reelection561) && c.judgeAlone
+CC-566-3	c.outsideNunavut && c.indictment566Two
+CC-566.1-1	c.nunavut && c.indictableTrial && c.outside553 && c.outsideJudgeAloneException
+CC-566.1-2	c.nunavut && (c.election536One || c.reelection561One) && c.judgeAlone && c.inquiryRequested536OneThree
+CC-566.1-3	c.nunavut && c.indictment566OneTwo
+CC-566.1-4	c.nunavut
+CC-567	c.outsideNunavut && decide (c.accusedCount ≥ 2) && c.jointCharge && c.oneInformation && c.divergentTrialModes
+CC-567.1-1	c.nunavut && decide (c.accusedCount ≥ 2) && c.jointCharge && c.oneInformation && c.divergentTrialModes
+CC-567.1-2	c.nunavut
+CC-568-JURY	c.outsideNunavut && (c.election536 || c.reelection561 || c.reelection565Two) && (c.judgeAlone || c.provincialJudge) && (c.lifeMaximum || (c.maximumKnown && decide (c.maximumMonths > 60)))
+CC-568-JURISDICTION	c.outsideNunavut && c.agRequiresJury568
+CC-568-INQUIRY	c.outsideNunavut && c.agRequiresJury568 && c.inquiryRequested536Four && c.noPreviousInquiry && c.noReelection565Two
+CC-569-1-JURY	c.nunavut && (c.election536One || c.reelection561One || c.reelection565Two) && c.judgeAlone && (c.lifeMaximum || (c.maximumKnown && decide (c.maximumMonths > 60)))
+CC-569-1-JURISDICTION	c.nunavut && c.agRequiresJury569
+CC-569-1-INQUIRY	c.nunavut && c.agRequiresJury569 && c.inquiryRequested536OneThree && c.noPreviousInquiry && c.noReelection565Two
+CC-569-2	c.nunavut
+CC-570-1-ENDORSE	c.partXIX && (c.guiltyPleaAccepted || c.guiltFinding)
+CC-570-1-DISPOSE	c.partXIX && (c.guiltyPleaAccepted || c.guiltFinding)
+CC-570-1-DRAW	c.partXIX && (c.guiltyPleaAccepted || c.guiltFinding) && c.recordRequested
+CC-570-1-DELIVER	c.partXIX && (c.guiltyPleaAccepted || c.guiltFinding) && c.recordRequested
+CC-570-2-ACQUIT	c.partXIX && c.notGuiltyFinding
+CC-570-2-DRAW	c.partXIX && c.notGuiltyFinding
+CC-570-2-COPY	c.partXIX && c.notGuiltyFinding && c.certifiedCopyRequested
+CC-570-3	c.partXIX && c.electsProvincialJudge
+CC-570-4	(c.form35 || c.form36 || c.form37) && (c.judgeCertified || c.clerkCertified || c.properOfficerCertified || c.trueCopyProved) && c.identityProved
+CC-570-5-WARRANT	c.naturalPerson && c.convicted
+CC-570-5-528	c.committalWarrant && c.under570Five
+CC-570-6	c.clerkSignedWarrant && c.sameClerkCertified
+CC-571-1	c.partXIX && c.trialNotFinallyTerminated
+CC-571-2-JUSTICE	c.partXIX && c.decidingAdjournment && c.onOrAfterJuly182026
+CC-571-2-VICTIM	c.partXIX && c.decidingAdjournment && c.onOrAfterJuly182026 && c.readilyAvailable && c.atJudgesDisposal
+CC-572-XVI	c.partXIX && c.consistentWithPart
+CC-572-XVIII	c.partXIX && c.provincialJudgeInquiry && c.recordTransmission && c.consistentWithPart
+CC-572-XX	c.partXIX && c.consistentWithPart
+CC-572-XXIII	c.partXIX && c.consistentWithPart

@@ -1,0 +1,312 @@
+{
+  "block": "cc-mental-disorder-stays",
+  "title": "Stays of proceedings",
+  "act": "Criminal Code (C-46)",
+  "agentRole": "cross-family-judge",
+  "layer": "cross-family-judge",
+  "modelFamily": "Google Gemini",
+  "modelVersion": "Gemini Helium (Medium)",
+  "who": "Independent cross-family lawyer agent (Google Gemini, Gemini Helium (Medium))",
+  "sameFamilyAsDrafter": false,
+  "drafterModelFamilyOnMain": "OpenAI Codex GPT-6 family (recorded in docs/rules-blocks.json verifications[0].who: 'Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter')",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356, C-46 EN/FR, pit-date 2026-07-18, current-date 2026-07-21",
+  "sourceDigests": {
+    "eng/acts/C-46.xml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "fra/lois/C-46.xml": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+  },
+  "statementHash": "stmt-c79d4357",
+  "parentClaimStatementHash": "stmt-1ef89170",
+  "packetPath": "results/cc-mental-disorder-stays-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+  "applicabilityPreflight": {
+    "checkedDate": "2026-12-21",
+    "inforceStartDate": "2005-06-30",
+    "lastAmendedDate": "2005-06-30",
+    "enactingNote": "2005, c. 22, s. 33 / 2005, ch. 22, art. 33",
+    "repealPlaceholder": false,
+    "status": "In force throughout pinned consolidation (pit-date 2026-07-18, current-date 2026-07-21) in both EN and FR."
+  },
+  "mechanicalChecks": {
+    "checkGoldenCommittedOnly": "PASSED",
+    "checkCounts": "PASSED",
+    "blockChecker": "C-46 cc-mental-disorder-stays: 12 rules {'applicationGate': 2, 'duty': 3, 'power': 6, 'saving': 1}; 3 edges with 0 internal; 40 definition links; 18 prose conditions; 4 combination theorems, 12 Lean golden checks; all quote, override-words and section checks pass",
+    "accounting": "accounting: 12 rules, 0 unaccounted items",
+    "comparators": "not-applicable (0 typed formulas)",
+    "boundary": "not-applicable (0 typed formulas)",
+    "properties": "not-applicable (0 typed formulas)",
+    "leanSliceCheck": "lake env lean CaLaw/Rules/CcMentalDisorderStays.lean exited 0",
+    "sorryNativeDecideGrep": "0 matches across CaLaw/ and Rules/"
+  },
+  "summary": {
+    "rulesJudged": 12,
+    "fieldsJudged": 96,
+    "defectsByField": {},
+    "defectsByClass": {},
+    "totalDefects": 0,
+    "gapCalls": 1,
+    "escalations": 3
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-672.851-1",
+      "provision": "672.851(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"The Review Board may, of its own motion, make a recommendation\", granting a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Both EN (\"The Review Board\") and FR (\"La commission d’examen\") identify the Review Board as actor." },
+        "statement": { "verdict": "ok", "reason": "Captures own-motion recommendation to the court with jurisdiction over the charged offence, prior hearing under s. 672.81 or 672.82, relevant information including disposition information under s. 672.51(1) and assessment report under s. 672.121(a), and both opinion limbs." },
+        "conditions": { "verdict": "ok", "reason": "All three conjunctive prerequisites (found unfit, hearing under s. 672.81 or 672.82, Board opinion on both unfitness/permanence and significant threat) match paragraphs (a) and (b)." },
+        "amounts": { "verdict": "ok", "reason": "No dollar amounts, percentages, fractions, or numeric thresholds appear in s. 672.851(1)." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula is present in s. 672.851(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override, deeming, or exception wording appears in s. 672.851(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links all six encoded definitions used in the provision: Review Board, court, accused, unfit to stand trial, disposition information (s. 672.51(1)), and assessment." }
+      },
+      "bilingual": "Versions agree (EN 'any relevant information' / FR 'tout renseignement utile'; EN 'not likely to ever become fit' / FR 'ne le sera vraisemblablement jamais').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.851-2",
+      "provision": "672.851(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"the Review Board shall provide notice\", imposing a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Both EN (\"the Review Board\") and FR (\"La commission d’examen\") name the Review Board." },
+        "statement": { "verdict": "ok", "reason": "States notice to the accused, prosecutor, and any other party meeting the interest threshold, and expressly reserves disputes turning on EN \"substantial interest\" vs FR \"intérêt réel\"." },
+        "conditions": { "verdict": "ok", "reason": "Captures the trigger \"If the Review Board makes a recommendation to the court to hold an inquiry\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts or deadlines appear in s. 672.851(2)." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override, deeming, or exception wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links Review Board, court, accused, prosecutor, and party." }
+      },
+      "bilingual": "Subtle divergence: EN \"a substantial interest in protecting the interests of the accused\" vs FR \"un intérêt réel à protéger les intérêts de l’accusé\" (explicitly noted and reserved in statement).",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "What threshold governs third-party notice eligibility under s. 672.851(2)?",
+          "readingA": "EN text: \"any party who, in the opinion of the Review Board, has a substantial interest in protecting the interests of the accused\"",
+          "readingB": "FR text: \"toute autre partie qui, à son avis, a un intérêt réel à protéger les intérêts de l’accusé\"",
+          "whatTurnsOnIt": "Whether a party with a genuine/real but arguably less than 'substantial' interest is entitled to notice."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.851-3",
+      "provision": "672.851(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"the court may hold an inquiry\", creating a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Correctly identifies \"the court with jurisdiction over the charged offence\" via the cross-reference to subsection (1)." },
+        "statement": { "verdict": "ok", "reason": "Preserves the timing qualifier \"As soon as practicable\" and the discretionary inquiry power to determine whether to order a stay." },
+        "conditions": { "verdict": "ok", "reason": "Captures receipt of the Review Board recommendation under subsection (1)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts or fixed day limits appear in s. 672.851(3)." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override, deeming, or exception wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links court and Review Board." }
+      },
+      "bilingual": "Versions agree (EN 'As soon as practicable' / FR 'Dans les meilleurs délais possible').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.851-4",
+      "provision": "672.851(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"A court may, of its own motion, conduct an inquiry\", creating a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Both EN (\"A court\") and FR (\"le tribunal\") designate the court." },
+        "statement": { "verdict": "ok", "reason": "Faithfully captures own-motion inquiry, relevant-information basis, and both opinion prongs (a) and (b)." },
+        "conditions": { "verdict": "ok", "reason": "Captures the relevant-information basis and both conjunctive prongs from paragraphs (a) and (b)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts or thresholds." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override, deeming, or exception wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links court, accused, and unfit to stand trial." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.851-5",
+      "provision": "672.851(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"it shall order an assessment of the accused\", imposing a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Both EN (\"the court\") and FR (\"le tribunal\") designate the court." },
+        "statement": { "verdict": "ok", "reason": "States mandatory assessment order whenever an inquiry is held under subsection (3) or (4)." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"If the court holds an inquiry under subsection (3) or (4)\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override, deeming, or exception wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links court, assessment, and accused." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.851-6",
+      "provision": "672.851(6)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"Section 672.51 applies to an inquiry of the court under this section\", which is an applicationGate extending s. 672.51 to both inquiry routes." },
+        "actor": { "verdict": "ok", "reason": "Follows docs/rule-shape.md convention using \"the Act\" for structural application gates." },
+        "statement": { "verdict": "ok", "reason": "Accurately states that s. 672.51 applies to either inquiry route under s. 672.851." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"The court holds an inquiry under section 672.851\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge targeting external provision \"672.51\" (targetEncoded=false) with verbatim words \"applies to an inquiry of the court under this section\", matching docs/rule-shape.md." },
+        "defLinks": { "verdict": "ok", "reason": "Links court." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Operative subsections of s. 672.51 beyond imported definition s. 672.51(1) are outside this block.",
+          "whereItLives": "Criminal Code s. 672.51 (cc-mental-disorder-hearing-records)",
+          "whichRuleFieldsItLimits": "CC-672.851-6 overrides[0] (targetEncoded=false)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.851-7",
+      "provision": "672.851(7)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"The court may, on completion of an inquiry under this section, order a stay of proceedings\", creating a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Both EN (\"The court\") and FR (\"Le tribunal\") designate the court." },
+        "statement": { "verdict": "ok", "reason": "Covers all three cumulative criteria (a)-(c) and expressly reserves cases turning on EN \"clear information\" vs FR \"renseignements concluants\"." },
+        "conditions": { "verdict": "ok", "reason": "Lists completion of inquiry plus all three cumulative satisfaction prongs (a), (b), and (c)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override, deeming, or exception wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links court, accused, and unfit to stand trial." }
+      },
+      "bilingual": "Subtle divergence: EN \"clear information\" vs FR \"renseignements concluants\" (explicitly noted and reserved in statement).",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "What evidentiary standard governs paragraph 672.851(7)(a)?",
+          "readingA": "EN text: \"on the basis of clear information, that the accused remains unfit to stand trial and is not likely to ever become fit to stand trial\"",
+          "readingB": "FR text: \"sur le fondement de renseignements concluants, que l’accusé n’est toujours pas apte à subir son procès et ne le sera vraisemblablement jamais\"",
+          "whatTurnsOnIt": "Whether 'clear information' sets a lower threshold than 'renseignements concluants' (conclusive information)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.851-8",
+      "provision": "672.851(8)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"the court shall consider any submissions... and the following factors\", imposing a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Both EN (\"the court\") and FR (\"le tribunal\") designate the court." },
+        "statement": { "verdict": "ok", "reason": "Captures submissions of prosecutor, accused, and all other parties, and all four factors (a)-(d) including s. 672.33 evidence-sufficiency inquiry and any other relevant factor." },
+        "conditions": { "verdict": "ok", "reason": "Captures the chapeau trigger \"In order to determine whether a stay of proceedings is in the interests of the proper administration of justice\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override, deeming, or exception wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links court, prosecutor, accused, and party." }
+      },
+      "bilingual": "Minor lexical variations without substantive conflict: EN 'the prosecutor, the accused and all other parties' vs FR 'le poursuivant, l’accusé ou toute autre partie'; FR (c) adds 'toujours' ('still sufficient evidence').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.851-9-GRANTED",
+      "provision": "672.851(9)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "First sentence terminates the legal operation of prior dispositions upon a stay order (\"ceases to have effect\"), fitting applicationGate under the repo's nine-kind taxonomy." },
+        "actor": { "verdict": "ok", "reason": "Follows docs/rule-shape.md convention using \"the Act\" for automatic statutory effect." },
+        "statement": { "verdict": "ok", "reason": "States clearly that ordering a stay causes any disposition made in respect of the accused to cease to have effect." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"If a stay of proceedings is ordered by the court\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge with verbatim words \"ceases to have effect\" targeting \"any disposition made in respect of the accused\" (targetEncoded=false)." },
+        "defLinks": { "verdict": "ok", "reason": "Links court, disposition, and accused." }
+      },
+      "bilingual": "Versions agree (EN 'ceases to have effect' / FR 'rend inopérante').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.851-9-REFUSED",
+      "provision": "672.851(9)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Second sentence preserves the unfitness finding and any disposition in force until the Review Board acts under s. 672.83 (\"remain in force, until\"), matching kind saving." },
+        "actor": { "verdict": "ok", "reason": "Follows docs/rule-shape.md convention using \"the Act\" for automatic statutory preservation." },
+        "statement": { "verdict": "ok", "reason": "Accurately states that refusing a stay keeps the unfitness finding and any disposition in force until the Review Board holds a disposition hearing and makes a disposition under s. 672.83." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"If a stay of proceedings is not ordered\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "Carries an exception edge with verbatim words \"remain in force, until\" targeting the preserved finding and disposition (targetEncoded=false)." },
+        "defLinks": { "verdict": "ok", "reason": "Links court, accused, unfit to stand trial, disposition, and Review Board." }
+      },
+      "bilingual": "Versions agree on effect (EN 'disposition hearing' vs FR 'audience de révision' for the s. 672.83 hearing; EN 'finding' vs FR 'verdict').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.852-1",
+      "provision": "672.852(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"The Court of Appeal may allow an appeal\", creating a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Both EN (\"The Court of Appeal\") and FR (\"La cour d’appel\") designate the Court of Appeal." },
+        "statement": { "verdict": "ok", "reason": "States discretionary appeal allowance against a s. 672.851(7) stay order on the disjunctive unreasonable/unsupported-by-evidence grounds." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the target order (stay under s. 672.851(7)) and the opinion threshold (\"unreasonable or cannot be supported by the evidence\")." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override, deeming, or exception wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links court of appeal." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-672.852-2",
+      "provision": "672.852(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "The provision says \"it may set aside the order for a stay of proceedings and restore...\", creating a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Both EN (\"the Court of Appeal\") and FR (\"la cour d’appel\") designate the Court of Appeal." },
+        "statement": { "verdict": "ok", "reason": "States the remedial power accurately and expressly notes and reserves the EN conjunctive \"and\" vs FR disjunctive \"ou\" between restoring the unfitness finding and the disposition." },
+        "conditions": { "verdict": "ok", "reason": "Captures \"If the Court of Appeal allows the appeal\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation or typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override, deeming, or exception wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links court of appeal, unfit to stand trial, accused, and disposition." }
+      },
+      "bilingual": "Divergence: EN \"and restore the finding ... and the disposition\" (conjunctive) vs FR \"et rétablir le verdict ... ou toute décision\" (disjunctive), explicitly noted and reserved in statement.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Under s. 672.852(2), may the Court of Appeal restore only one of the unfitness finding or the disposition?",
+          "readingA": "EN text: \"restore the finding that the accused is unfit to stand trial and the disposition made in respect of the accused\"",
+          "readingB": "FR text: \"rétablir le verdict d’inaptitude de l’accusé à subir son procès ou toute décision rendue à son égard\"",
+          "whatTurnsOnIt": "Whether a remedy restoring only the finding or only the disposition is authorized."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-eta-import-goods-imp-212.1-3-gate-v1",
+  "provision": "E-15 212.1(3)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:212.1",
+      "language": "en",
+      "text": "Meaning of commercial goods212.1(1)In this section, commercial goods means goods that are imported for sale or for any commercial, industrial, occupational, institutional or other like use.Tax in participating province(2)Subject to this Part, every person that is liable under the Customs Act to pay duty on imported goods, or would be so liable if the goods were subject to duty, shall pay to Her Majesty in right of Canada, in addition to the tax imposed by section 212, a tax on the goods calculated at the tax rate for a participating province on the value of the goods if(a)the goods are prescribed goods imported at a place in the participating province; or(b)the goods are not prescribed for the purposes of paragraph (a) and the person is resident in the participating province.Exception(3)Paragraph (2)(b) does not apply to goods that are accounted for as commercial goods under section 32 of the Customs Act, specified motor vehicles or a mobile home or a floating home that has been used or occupied in Canada by any individual.Application in offshore areas(4)Paragraph (2)(b) does not apply to goods imported by or on behalf of a person that is resident in the Nova Scotia offshore area or the Newfoundland offshore area unless the goods are imported for consumption, use or supply in the course of an offshore activity or the person is also resident in a participating province that is not an offshore area.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1997, c. 10, s. 198; 2012, c. 19, s. 21",
+      "sha256": "82fb3eebc1d91ad264c1458c0e7f76ea5fc6db58f457b95a75fb044c108f5c5b"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:212.1",
+      "language": "fr",
+      "text": "Définition de produit commercial212.1(1)Au présent article, produit commercial s’entend d’un produit qui est importé pour vente ou pour usage commercial, industriel, professionnel, institutionnel ou semblable.Taxe dans les provinces participantes(2)Sous réserve des autres dispositions de la présente partie, la personne qui est redevable de droits imposés, en vertu de la Loi sur les douanes, sur des produits importés, ou qui serait ainsi redevable si les produits étaient frappés de droits, est tenue de payer à Sa Majesté du chef du Canada, outre la taxe imposée par l’article 212, une taxe sur les produits calculée au taux de taxe applicable à une province participante sur la valeur des produits si :a)les produits sont visés par règlement et sont importés à un endroit situé dans la province participante;b)les produits ne sont pas visés par règlement pour l’application de l’alinéa a) et la personne réside dans la province participante.Exception(3)L’alinéa (2)b) ne s’applique pas aux produits déclarés, en détail ou provisoirement, à titre de produits commerciaux en vertu de l’article 32 de la Loi sur les douanes, aux véhicules à moteur déterminés, ni aux maisons mobiles ou aux maisons flottantes qu’un particulier a utilisées ou occupées au Canada.Application dans les zones extracôtières(4)L’alinéa (2)b) ne s’applique pas aux produits importés par une personne résidant dans la zone extracôtière de la Nouvelle-Écosse ou la zone extracôtière de Terre-Neuve, ou pour son compte, à moins qu’ils ne soient importés pour consommation, utilisation ou fourniture dans le cadre d’une activité extracôtière ou que la personne ne réside également dans une province participante qui n’est pas une zone extracôtière.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1997, ch. 10, art. 198; 2012, ch. 19, art. 21",
+      "sha256": "e3ace950144ae896aa262b52392465e4d45f6e7137173b5859375227fdbf3a01"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a person liable under s. 212.1(2)(b). Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The goods would otherwise be taxed under the paragraph 212.1(2)(b) route",
+    "clear1 excludes defeat by 212.1(2)",
+    "The additional typed condition uses the existing EtaImpCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Paragraph 212.1(2)(b) does not apply to goods that are accounted for as commercial goods under s. 32 of the Customs Act, to specified motor vehicles, or to a mobile home or a floating home that has been used or occupied in Canada by any individual.",
+    "formal_gate": "actor & p1 & clear1 & candidate & typed",
+    "scope": "eta-import-goods 212.1(3) (IMP-212.1-3). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

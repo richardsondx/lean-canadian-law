@@ -1,0 +1,38 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-30-1-gate-v1",
+  "provision": "E-5.6 30(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:30",
+      "language": "en",
+      "text": "Disqualification — misconduct or leaving without just cause30(1)A claimant is disqualified from receiving any benefits if the claimant lost any employment because of their misconduct or voluntarily left any employment without just cause, unless(a)the claimant has, since losing or leaving the employment, been employed in insurable employment for the number of hours required by section 7 or 7.1 to qualify to receive benefits; or(b)the claimant is disentitled under sections 31 to 33 in relation to the employment.Length of disqualification(2)The disqualification is for each week of the claimant’s benefit period following the waiting period and, for greater certainty, the length of the disqualification is not affected by any subsequent loss of employment by the claimant during the benefit period.Not retroactive(3)If the event giving rise to the disqualification occurs during a benefit period of the claimant, the disqualification does not include any week in that benefit period before the week in which the event occurs.Suspension(4)Despite subsection (6), the disqualification is suspended during any week for which the claimant is otherwise entitled to special benefits.Restriction on qualifying for benefits(5)If a claimant who has lost or left an employment as described in subsection (1) makes an initial claim for benefits, the following hours may not be used to qualify under section 7 or 7.1 to receive benefits:(a)hours of insurable employment from that or any other employment before the employment was lost or left; and(b)hours of insurable employment in any employment that the claimant subsequently loses or leaves, as described in subsection (1).Restriction on number of weeks and rate of benefits(6)No hours of insurable employment in any employment that a claimant loses or leaves, as described in subsection (1), may be used for the purpose of determining the maximum number of weeks of benefits under subsection 12(2) or the claimant’s rate of weekly benefits under section 14.Interpretation(7)For greater certainty, but subject to paragraph (1)(a), a claimant may be disqualified under subsection (1) even if the claimant’s last employment before their claim for benefits was not lost or left as described in that subsection and regardless of whether their claim is an initial claim for benefits.1996, c. 23, s. 302021, c. 23, s. 316",
+      "sha256": "09639746d69b6869de5bacf7b236f48e2e072d6b30410d30b70a1645c40954a6"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:30",
+      "language": "fr",
+      "text": "Exclusion : inconduite ou départ sans justification30(1)Le prestataire est exclu du bénéfice des prestations s’il perd un emploi en raison de son inconduite ou s’il quitte volontairement un emploi sans justification, à moins, selon le cas :a)que, depuis qu’il a perdu ou quitté cet emploi, il ait exercé un emploi assurable pendant le nombre d’heures requis, au titre de l’article 7 ou 7.1, pour recevoir des prestations de chômage;b)qu’il ne soit inadmissible, à l’égard de cet emploi, pour l’une des raisons prévues aux articles 31 à 33.Exclusion non touchée par une perte d’emploi subséquente(2)L’exclusion vaut pour toutes les semaines de la période de prestations du prestataire qui suivent son délai de carence. Il demeure par ailleurs entendu que la durée de cette exclusion n’est pas affectée par la perte subséquente d’un emploi au cours de la période de prestations.Rétroactivité(3)Dans les cas où l’événement à l’origine de l’exclusion survient au cours de sa période de prestations, l’exclusion du prestataire ne comprend pas les semaines de la période de prestations qui précèdent celle où survient l’événement.Suspension de l’exclusion(4)Malgré le paragraphe (6), l’exclusion est suspendue pendant les semaines pour lesquelles le prestataire a autrement droit à des prestations spéciales.Restriction : application des articles 7 et 7.1(5)Dans les cas où le prestataire qui a perdu ou quitté un emploi dans les circonstances visées au paragraphe (1) formule une demande initiale de prestations, les heures d’emploi assurable provenant de cet emploi ou de tout autre emploi qui précèdent la perte de cet emploi ou le départ volontaire et les heures d’emploi assurable dans tout emploi que le prestataire perd ou quitte par la suite, dans les mêmes circonstances, n’entrent pas en ligne de compte pour l’application de l’article 7 ou 7.1.Restriction : nombre de semaines et taux de prestations(6)Les heures d’emploi assurable dans un emploi que le prestataire perd ou quitte dans les circonstances visées au paragraphe (1) n’entrent pas en ligne de compte pour déterminer le nombre maximal de semaines pendant lesquelles des prestations peuvent être versées, au titre du paragraphe 12(2), ou le taux de prestations, au titre de l’article 14.Précision(7)Sous réserve de l’alinéa (1)a), il demeure entendu qu’une exclusion peut être imposée pour une raison visée au paragraphe (1) même si l’emploi qui précède immédiatement la demande de prestations — qu’elle soit initiale ou non — n’est pas l’emploi perdu ou quitté au titre de ce paragraphe.1996, ch. 23, art. 302021, ch. 23, art. 316",
+      "sha256": "3b3c33e1e994bba3b8530ba099b17e84238fc18e3db59847530664467b3b6e95"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a claimant. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "incident means the triggering event is alleged. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Claimant lost employment because of misconduct or voluntarily left without just cause",
+    "p2 = Neither requalifying hours exception (a) nor ss. 31-33 disentitlement exception (b) applies",
+    "clear1 excludes defeat by 31",
+    "clear2 excludes defeat by 32(1)",
+    "clear3 excludes defeat by 33(1)",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Disqualification for misconduct or voluntarily leaving without just cause: a claimant is disqualified from receiving any benefits if they lost employment due to misconduct or voluntarily left without just cause, UNLESS (a) since losing/leaving, they accumulated the hours of insurable employment (ei-premiums-earnings, named gap) required by s. 7 or 7.1 to qualify, or (b) they are disentitled under ss. 31-33 for that employment. 'Misconduct' and 'just cause' are case-law standards (named gaps; prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & clear1 & clear2 & clear3 & incident & typed",
+    "scope": "ei-regular-benefits 30(1) (EIA-30-1). Local penalty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & clear2 & clear3 & incident & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

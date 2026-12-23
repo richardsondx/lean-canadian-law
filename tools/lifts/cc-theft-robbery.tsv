@@ -1,0 +1,30 @@
+# The general and minimum penalty selectors distinguish the parts of the combined robbery and extortion records. The $5,000 comparisons are independent of the testamentary instrument limb, preserving the recorded overlap.
+CC-322-1	(c.taking || c.conversion) && c.fraudulent && c.withoutColourOfRight && (c.intendsDepriveOwnerOrSpecialHolder || c.intendsPledgeOrDepositAsSecurity || c.intendsPartWithRiskOfFailedReturn || c.intendsPreventRestorationInOriginalCondition)
+CC-322-2	c.intentToSteal && (c.movesThing || c.causesMovement || c.beginsMakingMovable)
+CC-322-5	c.wildLivingCreature && c.inCaptivity
+CC-333_1-1	c.theft && c.motorVehicle
+CC-333_1-3	c.theft && c.motorVehicle && (c.violenceDuringTheft || c.threatensViolenceDuringTheft || c.attemptsViolenceDuringTheft)
+CC-333_1-4	c.theft && c.motorVehicle && (c.benefitsCriminalOrganization || c.directedByCriminalOrganization || c.associatedWithCriminalOrganization)
+CC-334-A	c.theft && (c.testamentaryInstrument || (c.valueKnown && decide (c.valueCents > 500000)))
+CC-334-B	c.theft && c.valueKnown && decide (c.valueCents ≤ 500000)
+CC-343	(c.theft && (c.toExtortStolenThing || c.toPreventOrOvercomeResistance) && (c.violenceToPersonOrProperty || c.threatensViolenceToPersonOrProperty)) || (c.stealsFromPerson && c.personalViolenceToVictim && (c.atTheft || c.immediatelyBefore || c.immediatelyAfter)) || (c.assault && c.intentStealFromVictim) || (c.stealsFromPerson && (c.armedOffensiveWeapon || c.armedImitation))
+CC-344-1	c.robbery && (c.generalPenalty || (c.minimumPenalty && (c.restrictedFirearmUsed || c.prohibitedFirearmUsed || (c.firearmUsed && (c.benefitsCriminalOrganization || c.directedByCriminalOrganization || c.associatedWithCriminalOrganization)))))
+CC-346-1	c.noReasonableJustificationOrExcuse && c.intendsObtainAnything && (c.threats || c.accusations || c.menaces || c.violence) && (c.inducesAct || c.attemptsInduceAct)
+CC-346-1_1	c.extortion && (c.generalPenalty || (c.minimumPenalty && (c.restrictedFirearmUsed || c.prohibitedFirearmUsed || (c.firearmUsed && (c.benefitsCriminalOrganization || c.directedByCriminalOrganization || c.associatedWithCriminalOrganization)))))
+CC-346-1_4	c.courtFindsGuilty346 && (c.sexualNature || c.sexualPurpose)
+CC-348-1	(c.breaksAndEnters && (c.intendsIndictableOffenceInside || c.commitsIndictableOffenceInside)) || (c.breaksOut && (c.commitsIndictableOffenceInside || c.enteredWithIndictableIntent))
+CC-348-1D	c.offence348sub1 && c.dwelling
+CC-348-1E	c.offence348sub1 && c.nonDwelling
+CC-348-2	c.proceedings348 && (c.evidenceBreakEntry || c.evidenceAttemptBreakEntry || c.evidenceBreakOut)
+CC-349-1	c.noLawfulExcuse && (c.entersDwelling || c.inDwelling) && c.intendsIndictableOffenceInside
+CC-349-2	c.proceedings349 && c.evidenceNoLawfulExcuse && (c.evidenceEntersDwelling || c.evidenceInDwelling)
+CC-350-B	c.entryByThreat || c.entryByArtifice || c.entryByInsideCollusion || (c.noLawfulJustificationOrExcuse && (c.entryByPermanentOpening || c.entryByTemporaryOpening))
+CC-354-1	(c.possessesPropertyOrThing || c.possessesProceeds) && (c.knowsPartOrWholeDerivedFromCanadianIndictable || c.knowsPartOrWholeDerivedFromEquivalentActOrOmission)
+CC-354-2	c.proceedings354sub1 && (c.evidencePossessesVehicle || c.evidencePossessesVehiclePart) && (c.evidenceVinRemoved || c.evidenceVinObliterated)
+CC-354-4	c.possesses && (c.peaceOfficer || c.underOfficerDirection) && (c.investigation || c.otherExecutionOfOfficerDuties)
+CC-355-A	c.offence354 && (c.testamentaryInstrument || (c.valueKnown && decide (c.valueCents > 500000)))
+CC-355-B	c.offence354 && c.valueKnown && decide (c.valueCents ≤ 500000)
+#test	CC-334-A	false	theft=true,valueKnown=true,valueCents=500000
+#test	CC-334-A	true	theft=true,valueKnown=true,valueCents=500001
+#test	CC-334-B	true	theft=true,valueKnown=true,valueCents=500000
+#test	CC-334-B	false	theft=true,valueKnown=true,valueCents=500001

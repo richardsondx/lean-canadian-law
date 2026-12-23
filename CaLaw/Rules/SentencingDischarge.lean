@@ -28,7 +28,8 @@ def r_CC_730_1 : Rule :=
     quote := "instead of convicting the accused, by order direct that the accused be discharged absolutely or on the conditions prescribed in a probation order made under subsection 731(2)",
     formula := none,
     amounts := [("excluded term of imprisonment (years)", ⟨14, 1⟩)],
-    defLinks := ["CC-2-ORG"] }
+    defLinks := ["CC-2-ORG"],
+    dischargeCond := some .discharge }
 
 def r_CC_730_2 : Rule :=
   { id := "CC-730-2",
@@ -46,7 +47,8 @@ def r_CC_730_2 : Rule :=
     quote := "the appearance notice, summons, undertaking or release order issued to, given or entered into by the accused continues in force",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .continuation }
 
 def r_CC_730_3 : Rule :=
   { id := "CC-730-3",
@@ -65,7 +67,8 @@ def r_CC_730_3 : Rule :=
     quote := "the offender shall be deemed not to have been convicted of the offence except that",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .discharged }
 
 def r_CC_730_3A : Rule :=
   { id := "CC-730-3A",
@@ -81,7 +84,8 @@ def r_CC_730_3A : Rule :=
     quote := "the offender may appeal from the determination of guilt as if it were a conviction in respect of the offence",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .discharged }
 
 def r_CC_730_3B : Rule :=
   { id := "CC-730-3B",
@@ -97,7 +101,8 @@ def r_CC_730_3B : Rule :=
     quote := "may appeal from the decision of the court not to convict the offender of the offence as if that decision were a judgment or verdict of acquittal of the offence or a dismissal of the information against the offender",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-AG"] }
+    defLinks := ["CC-2-AG"],
+    dischargeCond := some .prosecutionAppeal }
 
 def r_CC_730_3C : Rule :=
   { id := "CC-730-3C",
@@ -111,7 +116,8 @@ def r_CC_730_3C : Rule :=
     quote := "the offender may plead autrefois convict in respect of any subsequent charge relating to the offence",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .sameOffence }
 
 def r_CC_730_4A : Rule :=
   { id := "CC-730-4A",
@@ -125,7 +131,8 @@ def r_CC_730_4A : Rule :=
     quote := "revoke the discharge, convict the offender of the offence to which the discharge relates and impose any sentence that could have been imposed if the offender had been convicted at the time of discharge",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .revocation }
 
 def r_CC_730_4B : Rule :=
   { id := "CC-730-4B",
@@ -139,7 +146,8 @@ def r_CC_730_4B : Rule :=
     quote := "no appeal lies from a conviction under this subsection where an appeal was taken from the order directing that the offender be discharged",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .priorAppeal }
 
 def r_CC_731_1A : Rule :=
   { id := "CC-731-1A",
@@ -153,7 +161,8 @@ def r_CC_731_1A : Rule :=
     quote := "if no minimum punishment is prescribed by law, suspend the passing of sentence and direct that the offender be released on the conditions prescribed in a probation order",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .suspendedSentence }
 
 def r_CC_731_1B : Rule :=
   { id := "CC-731-1B",
@@ -167,7 +176,8 @@ def r_CC_731_1B : Rule :=
     quote := "in addition to fining or sentencing the offender to imprisonment for a term not exceeding two years, direct that the offender comply with the conditions prescribed in a probation order",
     formula := none,
     amounts := [("maximum custodial term (years)", ⟨2, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .combinedSentence }
 
 def r_CC_731_2 : Rule :=
   { id := "CC-731-2",
@@ -181,7 +191,8 @@ def r_CC_731_2 : Rule :=
     quote := "A court may also make a probation order where it discharges an accused under subsection 730(1)",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .discharged }
 
 def r_CC_731_1_1 : Rule :=
   { id := "CC-731.1-1",
@@ -195,7 +206,8 @@ def r_CC_731_1_1 : Rule :=
     quote := "Before making a probation order, the court shall consider whether section 109 or 110 is applicable",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .beforeOrder }
 
 def r_CC_731_1_2 : Rule :=
   { id := "CC-731.1-2",
@@ -212,7 +224,8 @@ def r_CC_731_1_2 : Rule :=
     quote := "For greater certainty, a condition of a probation order referred to in paragraph 732.1(3)(d) does not affect the operation of section 109 or 110",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .orderCondition }
 
 def r_CC_732_1A : Rule :=
   { id := "CC-732-1A",
@@ -226,7 +239,8 @@ def r_CC_732_1A : Rule :=
     quote := "that the sentence be served intermittently at such times as are specified in the order",
     formula := none,
     amounts := [("maximum intermittent sentence (days)", ⟨90, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .intermittent }
 
 def r_CC_732_1B : Rule :=
   { id := "CC-732-1B",
@@ -240,7 +254,8 @@ def r_CC_732_1B : Rule :=
     quote := "that the offender comply with the conditions prescribed in a probation order when not in confinement during the period that the sentence is being served and, if the court so orders, on release from prison after completing the intermittent sentence",
     formula := none,
     amounts := [("maximum intermittent sentence (days)", ⟨90, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .compliance }
 
 def r_CC_732_2 : Rule :=
   { id := "CC-732-2",
@@ -254,7 +269,8 @@ def r_CC_732_2 : Rule :=
     quote := "on giving notice to the prosecutor, apply to the court that imposed the sentence to allow it to be served on consecutive days",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .application }
 
 def r_CC_732_3 : Rule :=
   { id := "CC-732-3",
@@ -270,7 +286,8 @@ def r_CC_732_3 : Rule :=
     quote := "the unexpired portion of the intermittent sentence shall be served on consecutive days unless the court otherwise orders",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    dischargeCond := some .continuousService }
 
 def rules : List Rule := [r_CC_730_1, r_CC_730_2, r_CC_730_3, r_CC_730_3A, r_CC_730_3B, r_CC_730_3C, r_CC_730_4A, r_CC_730_4B, r_CC_731_1A, r_CC_731_1B, r_CC_731_2, r_CC_731_1_1, r_CC_731_1_2, r_CC_732_1A, r_CC_732_1B, r_CC_732_2, r_CC_732_3]
 
@@ -290,5 +307,132 @@ theorem golden_probation_custodial_limit : r_CC_731_1B.kind = .power ∧ r_CC_73
 theorem golden_firearm_orders_preserved : r_CC_731_1_2.kind = .saving ∧ edgeExists rules "CC-731.1-2" "109" .forGreaterCertainty = true ∧ edgeExists rules "CC-731.1-2" "110" .forGreaterCertainty = true := by decide
 theorem golden_intermittent_cap : r_CC_732_1A.kind = .power ∧ r_CC_732_1A.amounts.map (·.2) = [⟨90, 1⟩] ∧ r_CC_732_1B.amounts = r_CC_732_1A.amounts := by decide
 theorem golden_consecutive_days_default : r_CC_732_3.kind = .duty ∧ edgeExists rules "CC-732-3" "court order varying consecutive-day service" .exception = true := by decide
+
+inductive ServicePhase where
+  | beforeStart | inCustody | betweenPeriods | releasedOnCompletion
+  deriving DecidableEq, BEq
+
+def ServicePhase.serving (p : ServicePhase) : Bool :=
+  p == .inCustody || p == .betweenPeriods
+
+/-- Local findings for one offender. Times are ordered instants in a shared
+    chronology. Sentence lengths use their statutory units, with months for
+    the two-year limit. No conversion from calendar years to days is assumed.
+    False means that the common reading has not been established, including
+    the bilingual gaps recorded in the underlying rule statements. -/
+structure CaseFacts where
+  naturalPerson : Bool := false
+  guiltyPlea : Bool := false
+  foundGuilty : Bool := false
+  noMinimum : Bool := false
+  neitherFourteenYearsNorLife : Bool := false
+  bestInterests : Bool := false
+  notContraryToPublicInterest : Bool := false
+  neverInCustody : Bool := false
+  releasedUnderPartXVI : Bool := false
+  notConvicted : Bool := false
+  validInstrumentUnderPartXVIAndTerms : Bool := false
+  dispositionPending : Bool := false
+  noCustodyOrderAtPleaOrFinding : Bool := false
+  discharged730 : Bool := false
+  attorneyGeneral : Bool := false
+  informantOrAgent : Bool := false
+  summaryProceeding : Bool := false
+  laterChargeSameOffence : Bool := false
+  originalProbationCourt : Bool := false
+  boundByDischargeProbation : Bool := false
+  subsequentConviction : Bool := false
+  appealPeriodExpired : Bool := false
+  noAppeal : Bool := false
+  convictionAppealDismissed : Bool := false
+  writtenElectionOrAbandonmentNotifiedToCourt : Bool := false
+  convictedUnder730Four : Bool := false
+  dischargeAppealed : Bool := false
+  convicted : Bool := false
+  consideredAgeAndCharacter : Bool := false
+  consideredNatureAndCircumstances : Bool := false
+  fine : Bool := false
+  prisonMonths : Option Nat := none
+  now : Nat := 0
+  probationOrderAt : Option Nat := none
+  condition732OneThreeD : Bool := false
+  prisonDays : Option Nat := none
+  convictingCourtSentences : Bool := false
+  consideredAccommodation : Bool := false
+  phase : ServicePhase := .beforeStart
+  postReleaseComplianceOrdered : Bool := false
+  intermittentOrder : Bool := false
+  prosecutorNotified : Bool := false
+  applicationToSentencingCourt : Bool := false
+  newImprisonmentForDifferentOffence : Bool := false
+  noContraryOrder : Bool := false
+
+def gateHolds (c : CaseFacts) (g : DischargeCond) : Bool :=
+  let guilt := c.guiltyPlea || c.foundGuilty
+  let assessed := c.convicted && c.consideredAgeAndCharacter && c.consideredNatureAndCircumstances
+  let shortTerm := assessed && c.convictingCourtSentences && c.consideredAccommodation &&
+    c.prisonDays.any (fun d => decide (0 < d ∧ d ≤ 90))
+  let serving := c.intermittentOrder && c.phase.serving
+  match g with
+  | .discharge => c.naturalPerson && guilt && c.noMinimum && c.neitherFourteenYearsNorLife &&
+      c.bestInterests && c.notContraryToPublicInterest
+  | .continuation => (c.neverInCustody || c.releasedUnderPartXVI) && guilt && c.notConvicted &&
+      c.validInstrumentUnderPartXVIAndTerms && c.dispositionPending && c.noCustodyOrderAtPleaOrFinding
+  | .discharged => c.discharged730
+  | .prosecutionAppeal => c.discharged730 &&
+      (c.attorneyGeneral || (c.informantOrAgent && c.summaryProceeding))
+  | .sameOffence => c.discharged730 && c.laterChargeSameOffence
+  | .revocation => c.originalProbationCourt && c.boundByDischargeProbation && c.subsequentConviction &&
+      ((c.appealPeriodExpired && c.noAppeal) || c.convictionAppealDismissed ||
+        c.writtenElectionOrAbandonmentNotifiedToCourt)
+  | .priorAppeal => c.convictedUnder730Four && c.dischargeAppealed
+  | .suspendedSentence => assessed && c.noMinimum
+  | .combinedSentence => assessed && (c.fine || c.prisonMonths.any (fun m => decide (0 < m ∧ m ≤ 24)))
+  | .beforeOrder => c.probationOrderAt.any (fun t => decide (c.now < t))
+  | .orderCondition => c.condition732OneThreeD
+  | .intermittent => shortTerm
+  | .compliance => shortTerm && (c.phase == .betweenPeriods ||
+      (c.phase == .releasedOnCompletion && c.postReleaseComplianceOrdered))
+  | .application => serving && c.prosecutorNotified && c.applicationToSentencingCourt
+  | .continuousService => serving && c.newImprisonmentForDifferentOffence && c.noContraryOrder
+
+def applies (r : Rule) (c : CaseFacts) : Bool := r.dischargeCond.any (gateHolds c)
+
+theorem coverage : rules.all (fun r => r.dischargeCond.isSome) = true := by decide
+
+private def assessedCase : CaseFacts :=
+  { convicted := true, consideredAgeAndCharacter := true, consideredNatureAndCircumstances := true,
+    convictingCourtSentences := true, consideredAccommodation := true, prisonDays := some 90 }
+
+theorem duration_limits :
+    applies r_CC_731_1B { assessedCase with prisonMonths := some 24 } = true ∧
+    applies r_CC_731_1B { assessedCase with prisonMonths := some 25 } = false ∧
+    applies r_CC_732_1A assessedCase = true ∧
+    applies r_CC_732_1A { assessedCase with prisonDays := some 91 } = false := by decide
+
+theorem before_order_strict :
+    applies r_CC_731_1_1 { now := 9, probationOrderAt := some 10 } = true ∧
+    applies r_CC_731_1_1 { now := 10, probationOrderAt := some 10 } = false := by decide
+
+theorem timing_limb :
+    applies r_CC_732_1B { assessedCase with phase := .betweenPeriods } = true ∧
+    applies r_CC_732_1B { assessedCase with phase := .releasedOnCompletion } = false ∧
+    applies r_CC_732_1B { assessedCase with phase := .releasedOnCompletion, postReleaseComplianceOrdered := true } = true := by decide
+
+private def servingCase : CaseFacts :=
+  { intermittentOrder := true, phase := .betweenPeriods, prosecutorNotified := true,
+    applicationToSentencingCourt := true, newImprisonmentForDifferentOffence := true,
+    noContraryOrder := true }
+
+theorem service_boundaries :
+    applies r_CC_732_2 servingCase = true ∧
+    applies r_CC_732_2 { servingCase with phase := .beforeStart } = false ∧
+    applies r_CC_732_3 servingCase = true ∧
+    applies r_CC_732_3 { servingCase with noContraryOrder := false } = false := by decide
+
+theorem appeal_window :
+    applies r_CC_730_4A { boundByDischargeProbation := true, subsequentConviction := true, appealPeriodExpired := true, noAppeal := true } = false ∧
+    applies r_CC_730_4A { originalProbationCourt := true, boundByDischargeProbation := true, subsequentConviction := true, appealPeriodExpired := true, noAppeal := true } = true ∧
+    applies r_CC_730_4A { originalProbationCourt := true, boundByDischargeProbation := true, subsequentConviction := true, noAppeal := true } = false := by decide
 
 end CaLaw.Rules.SentencingDischarge

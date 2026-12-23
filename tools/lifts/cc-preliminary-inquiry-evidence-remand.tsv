@@ -1,0 +1,46 @@
+CC-540-1-A	c.accusedBeforeJustice && c.preliminaryInquiry
+CC-540-1-B	c.accusedBeforeJustice && c.preliminaryInquiry
+CC-540-2-A	c.writtenDeposition && c.accusedPresent && c.beforeWitnessQuestion
+CC-540-2-B	c.writtenDeposition && c.accusedPresent && c.beforeWitnessQuestion
+CC-540-2-C	c.writtenDeposition && c.accusedPresent && c.beforeWitnessQuestion
+CC-540-3	c.writtenDeposition
+CC-540-4	c.stenographerAppointed && c.notSwornCourtStenographer
+CC-540-5	(c.recordedByJusticeAppointee || c.recordedByStatutoryAppointee) && (c.justiceRequestsTranscription || c.partyRequestsTranscription)
+CC-540-6	c.codeProceedings && c.compliantAudioRecording && (c.justiceRequestsProcessingAndTranscription || c.partyRequestsProcessingAndTranscription)
+CC-540-7	c.partXVIII && c.otherwiseInadmissible && c.justiceFindsCredibilityThresholdMet
+CC-540-8	c.tendered540sub7 && c.noContraryOrder && c.reasonableNoticeAllOthers && c.copiesOfApplicableStatementsProvided
+CC-540-9	c.partyApplies && c.intendedTender540sub7
+CC-541-1	c.prosecutionEvidenceRecorded && (c.readingNotRequired || c.evidenceRead)
+CC-541-2	c.unrepresented && c.beforeAccusedWitnessHeard
+CC-541-3	c.unrepresented && c.respondsToAddress
+CC-541-4	c.unrepresented && c.addressCompliant && (c.noResponse || (c.respondsToAddress && c.responseRecordedCompliantly))
+CC-541-5	c.calledByAccused && c.testimonyRelevant
+CC-542-1	(c.admission || c.confession || c.statement) && c.admissibleAgainstAccused
+CC-542-2	c.reportCoversAdmissionConfessionOrNature && c.tenderedAtInquiry && !c.discharged && !(c.orderedTrial && c.trialEnded)
+CC-543-1-ORDER	c.chargedOutsideAllegedOffenceJurisdiction && c.bothPartiesHeard
+CC-543-1-WARRANT	c.chargedOutsideAllegedOffenceJurisdiction && c.bothPartiesHeard && c.inCustody
+CC-543-2-DUTY	(c.order543sub1 || c.warrant543sub1)
+CC-543-2-EVIDENCE	c.transcriptTransmitted543sub2
+CC-543-2-RELEASE	(c.order543sub1 || c.warrant543sub1) && (c.appearanceNotice || c.undertaking || c.releaseOrder)
+CC-544-1-A	c.abscondsDuringInquiry && c.inquiryForChargedOffence
+CC-544-1-B-I	c.abscondsDuringInquiry && c.inquiryForChargedOffence
+CC-544-1-B-II	c.abscondsDuringInquiry && c.inquiryForChargedOffence && c.arrestWarrantIssued
+CC-544-2	c.inquiryContinued544sub1
+CC-544-3	c.inquiryContinued544sub1 && ((c.englishReading && c.reappears) || (c.frenchReading && c.noLongerAppears)) && c.exceptionalCircumstances && c.justiceFindsReopeningInInterestsOfJustice
+CC-544-4	c.abscondsDuringInquiry && c.inquiryContinues
+CC-544-5	c.inquiryContinued544sub1 && c.prosecutionEvidenceConcluded && c.accusedAbsent && c.counselPresent && c.permittedUnder537
+CC-545-1	c.presentAtInquiry && c.requiredToTestify && c.noReasonableExcuseOffered && (c.refusesOath || (c.sworn && c.refusesAnswer) || c.failsRequiredProduction || c.refusesSignDeposition)
+CC-545-2	c.presentAtInquiry && c.requiredToTestify && c.noReasonableExcuseOffered && (c.refusesOath || (c.sworn && c.refusesAnswer) || c.failsRequiredProduction || c.refusesSignDeposition) && c.beforeJusticeAtResumption && c.refusesAgain && c.notYetConsented
+CC-545-3	c.otherSufficientEvidenceTaken
+CC-546-A	(c.atInquiry || c.afterInquiry)
+CC-546-B	(c.atInquiry || c.afterInquiry)
+CC-546-C	(c.atInquiry || c.afterInquiry)
+CC-547	(c.irregularity546 || c.defect546 || c.variance546) && c.justiceFindsDeceivedOrMisled
+CC-547.1-A	c.partXVIII && c.evidenceStarted && (c.justiceDied || c.justiceCannotContinue) && c.recorded540 && c.available
+CC-547.1-B	c.partXVIII && c.evidenceStarted && (c.justiceDied || c.justiceCannotContinue) && (c.notRecorded540 || c.unavailable)
+CC-543-1-CONTINUE	c.transferred543sub1
+CC-544-1-B-I-DUTY	c.continued544bI && c.allEvidenceTaken
+CC-540-5-EXEMPT	(c.recordedByJusticeAppointee || c.recordedByStatutoryAppointee)
+CC-544-1-B-II-RESUME	c.adjourned544bII
+CC-543-2-APPEAR	(c.order543sub1 || c.warrant543sub1) && (c.appearanceNotice || c.undertaking || c.releaseOrder) && c.appearanceTimeSpecified && c.printedReferenceApplies
+CC-544-5-FR	c.inquiryContinued544sub1 && c.prosecutionEvidenceTaken && c.permittedUnder537

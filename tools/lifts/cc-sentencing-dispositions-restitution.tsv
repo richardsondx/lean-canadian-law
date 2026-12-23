@@ -1,0 +1,33 @@
+# DateCount values use YYYYMMDD. Supply valid dates. The English and French fine-priority alternatives remain separate, with no automatic choice of reading.
+CC-738-1	(c.convicted || c.discharged730) && c.sentencingOrDischargingCourt && (c.agApplies || c.ownMotion) && (c.propertyLossRoute || c.injuryRoute || c.relocationRoute || c.identityRoute || c.removalRoute)
+CC-738-1-A	(c.convicted || c.discharged730) && c.sentencingOrDischargingCourt && (c.agApplies || c.ownMotion) && (c.fromOffence || c.fromArrest || c.fromAttemptedArrest) && (c.damaged || c.lost || c.destroyed) && (c.noReturn || c.valuedAtReturn) && c.ascertainable
+CC-738-1-B	(c.convicted || c.discharged730) && c.sentencingOrDischargingCourt && (c.agApplies || c.ownMotion) && (c.fromOffence || c.fromArrest || c.fromAttemptedArrest) && (c.bodilyHarm || c.psychologicalHarm) && c.resultingPecuniaryDamage && c.ascertainable
+CC-738-1-C	(c.convicted || c.discharged730) && c.sentencingOrDischargingCourt && (c.agApplies || c.ownMotion) && c.versionFrom20260718 && c.offenderCausedHarmOrThreat && c.householdMember && (c.bodilyHarm || c.psychologicalHarm || c.threatOfSuchHarm) && (c.fromOffence || c.fromArrest || c.fromAttemptedArrest) && c.actualReasonableListedTemporaryRelocationExpenses && c.ascertainable
+CC-738-1-D	(c.convicted || c.discharged730) && c.sentencingOrDischargingCourt && (c.agApplies || c.ownMotion) && (c.offence4022 || c.offence403) && c.resultingReasonableIdentityRestorationExpenses && c.ascertainable
+CC-738-1-E	(c.convicted || c.discharged730) && c.sentencingOrDischargingCourt && (c.agApplies || c.ownMotion) && c.offence1621sub1 && c.resultingReasonableRemovalExpenses && c.ascertainable
+CC-738-2	c.enforcementTerm && c.optionalOrderCondition
+CC-739	(c.convicted || c.discharged730) && c.obtainedFromOffence && (c.returnedToOwner || c.returnedToLawfulHolderWithRightAtOffence) && c.goodFaith && c.withoutNotice && c.noKnowledgeOfCriminalOrigin && (c.transferForValueByOffender || c.loanSecuredByOffencePropertyToOffender)
+CC-739-A	(c.convicted || c.discharged730) && c.obtainedFromOffence && (c.returnedToOwner || c.returnedToLawfulHolderWithRightAtOffence) && c.goodFaith && c.withoutNotice && c.noKnowledgeOfCriminalOrigin && c.transferForValueByOffender
+CC-739-B	(c.convicted || c.discharged730) && c.obtainedFromOffence && (c.returnedToOwner || c.returnedToLawfulHolderWithRightAtOffence) && c.goodFaith && c.withoutNotice && c.noKnowledgeOfCriminalOrigin && c.loanSecuredByOffencePropertyToOffender
+CC-739.1	(c.considering738 || c.considering739) && c.conductDateKnown && decide (c.conductDateCount ≥ 20150723)
+CC-739.2-FULL	(c.order738 || c.order739) && c.conductDateKnown && decide (c.conductDateCount ≥ 20150723) && c.instalmentsNotAppropriate
+CC-739.2-PERIODIC	(c.order738 || c.order739) && c.conductDateKnown && decide (c.conductDateCount ≥ 20150723) && c.instalmentsAppropriate
+CC-739.3-MULTIPLE	(c.order738 || c.order739) && c.conductDateKnown && decide (c.conductDateCount ≥ 20150723)
+CC-739.3-AMOUNTS	(c.order738 || c.order739) && c.conductDateKnown && decide (c.conductDateCount ≥ 20150723) && decide (c.recipientCount > 1)
+CC-739.3-PRIORITY	(c.order738 || c.order739) && c.conductDateKnown && decide (c.conductDateCount ≥ 20150723) && decide (c.recipientCount > 1)
+CC-739.4-1-ORDER	c.beneficiaryRequestsRouting && c.authorityDesignated && c.conductDateKnown && decide (c.conductDateCount ≥ 20150723)
+CC-739.4-1-ENFORCE	c.beneficiaryRequestsRouting && c.orderForDesignatedAuthority && c.conductDateKnown && decide (c.conductDateCount ≥ 20150723)
+CC-739.4-1-REMIT	c.beneficiaryRequestsRouting && c.orderForDesignatedAuthority && c.conductDateKnown && decide (c.conductDateCount ≥ 20150723) && c.authorityReceivedAmounts
+CC-739.4-2	c.designationFor7394sub1
+CC-740-A-FIRST	c.restitutionApplicableAndAppropriate && c.federalForfeitureAvailableSameProperty
+CC-740-B-FIRST	c.restitutionApplicableAndAppropriate && (c.frenchFineBranch || (c.englishFineBranch && c.consideringFine && c.apparentInabilityToComplyWithBoth))
+CC-740-THEN	c.restitutionApplicableAndAppropriate && c.restitutionOrderedFirst && (c.federalForfeitureAvailableSameProperty || (c.englishFineBranch && c.consideringFine && c.apparentInabilityToComplyWithBoth) || (c.frenchFineBranch && c.ableToComplyWithBoth))
+CC-740.1-DEEM	(c.order7321 || c.order7423) && c.versionFrom20260718 && c.paymentRequired && c.terminatedBeforeFullPayment && c.offenceDateKnown && decide (c.offenceDateCount ≥ 20260718)
+CC-740.1-DURATION	(c.order7321 || c.order7423) && c.versionFrom20260718 && c.paymentRequired && c.terminatedBeforeFullPayment && c.offenceDateKnown && decide (c.offenceDateCount ≥ 20260718) && c.continuedAsDeemedRestitution
+CC-741-1-DEFAULT	(c.order7321 || c.order738 || c.order739 || c.order7423) && (c.unpaidInFullAtDeadline || c.missedPeriodicPayment)
+CC-741-1-REGISTER	(c.order7321 || c.order738 || c.order739 || c.order7423) && (c.unpaidInFullAtDeadline || c.missedPeriodicPayment) && c.competentCanadianCivilCourt
+CC-741-1-EFFECT	c.judgmentEnteredByFiling741
+CC-741-2-FUNDS	(c.order738 || c.order739) && c.moneyFoundAtArrestInPossession && c.noOtherOwnershipOrPossessionClaimOrDispute
+CC-741.1-DIRECT	(c.order738 || c.order739)
+CC-741.1-PUBLIC	(c.order738 || c.order739) && c.paymentToRegulationDesignatedAuthority
+CC-741.2	(c.order738 || c.order739) && c.civilRemedySameActOrOmission

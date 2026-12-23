@@ -1,0 +1,38 @@
+# Local conditions only. Actor and conduct are supplied by the cited rule.
+CC-581-1	c.countFramed && c.indictment
+CC-581-2-a	c.specifiedOffenceAllegation && c.under581One
+CC-581-2-b	c.specifiedOffenceAllegation && c.under581One
+CC-581-2-c	c.specifiedOffenceAllegation && c.under581One && c.sufficientNotice
+CC-581-3	c.countFramed && c.allegedOffence
+CC-581-3-OTHER-DETAILS	c.incompleteDetails && c.beyondRequiredDetails
+CC-581-4	c.charge47 || c.charge50 || c.charge51 || c.charge52 || c.charge53
+CC-581-5	c.reference && c.inCreatingEnactment
+CC-581-5-CONSIDER	c.decidingSufficiency && c.authorizedReference
+CC-582	(c.highTreason || c.firstDegreeMurder) && c.noSpecificCharge
+CC-583	c.courtFinds581OtherwiseMet
+CC-583-a	c.courtFinds581OtherwiseMet && c.injuryTargetUnnamed
+CC-583-b	c.courtFinds581OtherwiseMet && (c.ownerUnnamed || c.interestHolderUnnamed)
+CC-583-c	c.courtFinds581OtherwiseMet && c.fraudIntentAlleged && c.targetIdentificationOmitted
+CC-583-d	c.courtFinds581OtherwiseMet && c.subjectWritingOmitted
+CC-583-e	c.courtFinds581OtherwiseMet && c.subjectWordsOmitted
+CC-583-f	c.courtFinds581OtherwiseMet && c.meansOmitted
+CC-583-g	c.courtFinds581OtherwiseMet && (c.nameOmitted || c.preciseDescriptionOmitted)
+CC-583-h	c.courtFinds581OtherwiseMet && c.priorConsentRequired && c.consentStatementOmitted
+CC-584-1-LIBEL	c.publishing && (c.seditiousLibel || c.defamatoryLibel) && c.soleDefect && c.subjectWordsOmitted
+CC-584-1-OBSCENE-WRITING	(c.selling || c.exhibiting) && c.obsceneWriting && c.soleDefect && c.subjectWritingOmitted
+CC-584-2	c.publishingLibel && c.criminalInnuendoPleaded
+CC-584-3	c.publishingLibel && c.trial
+CC-585	(c.charge585A || c.charge585B || c.charge585C || c.charge585D) && c.soleDefect && c.listedOmission
+CC-586	(c.falsePretences || c.fraud || c.fraudulentAttempt || c.fraudulentConspiracy) && c.soleDefect && c.missingNatureDetails
+CC-587-1	c.courtFindsNecessaryForFairTrial
+CC-587-1-a	c.courtFindsNecessaryForFairTrial && c.listedChargeBasis
+CC-587-1-b	c.courtFindsNecessaryForFairTrial && (c.falsePretences || c.fraud)
+CC-587-1-c	c.courtFindsNecessaryForFairTrial && (c.fraudulentAttempt || c.fraudulentConspiracy)
+CC-587-1-d	c.courtFindsNecessaryForFairTrial && c.passagesReliedOn && c.obsceneWriting && (c.selling || c.exhibiting)
+CC-587-1-e	c.courtFindsNecessaryForFairTrial && (c.subjectWriting || c.subjectWords)
+CC-587-1-f	c.courtFindsNecessaryForFairTrial && c.meansOfCommission
+CC-587-1-g	c.courtFindsNecessaryForFairTrial && c.referredInIndictment && (c.person || c.place || c.thing)
+CC-587-2	c.decidingParticularRequirement
+CC-587-3-a	c.delivered && c.under587
+CC-587-3-b	c.delivered && c.under587
+CC-587-3-c	c.delivered && c.under587

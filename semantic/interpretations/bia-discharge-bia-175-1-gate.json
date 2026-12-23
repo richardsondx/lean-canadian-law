@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-bia-discharge-bia-175-1-gate-v1",
+  "provision": "B-3 175(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:175",
+      "language": "en",
+      "text": "Court may grant certificates175(1)A statutory disqualification on account of bankruptcy ceases when the bankrupt obtains from the court his discharge with a certificate to the effect that the bankruptcy was caused by misfortune without any misconduct on his part.Appeal(2)The court may, if it thinks fit, grant a certificate mentioned in subsection (1), and a refusal to grant such a certificate is subject to appeal.R.S., c. B-3, s. 145",
+      "sha256": "2858d148ba10f9da5a19c485cce193372588f509ecca44e3df1dd24a510d89ab"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:175",
+      "language": "fr",
+      "text": "Le tribunal peut accorder certificat175(1)Une incapacité établie par un texte de loi quelconque, en raison de faillite, cesse lorsque le failli obtient du tribunal sa libération, ainsi qu’un certificat attestant que la faillite provient d’un malheur, sans mauvaise conduite de la part du failli.Appel(2)Le tribunal peut, s’il le juge à propos, accorder le certificat mentionné au paragraphe (1), et appel peut être interjeté du refus d’accorder ce certificat.S.R., ch. B-3, art. 145",
+      "sha256": "845c9e5c94ddf5affc84805e490485a8b9713c5f3462dc209ae238cc09697dd9"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a discharged bankrupt. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The bankrupt obtains from the court a discharge with a certificate that the bankruptcy was caused by misfortune without any misconduct on the bankrupt's part",
+    "clear1 excludes defeat by a statutory disqualification on account of bankruptcy (other statutes)"
+  ],
+  "readings": {
+    "encoded_statement": "A statutory disqualification on account of bankruptcy ceases when the bankrupt obtains a discharge with a certificate that the bankruptcy was caused by misfortune without misconduct. Which disqualifications exist is set by other statutes, not encoded.",
+    "formal_gate": "actor & p1 & clear1 & candidate",
+    "scope": "bia-discharge 175(1) (BIA-175-1). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

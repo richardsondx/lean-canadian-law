@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-ita-non-refundable-credits-ita-118.93-gate-v1",
+  "provision": "I-3.3 118.93",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:118.93",
+      "language": "en",
+      "text": "Credits in separate returns118.93If a separate return of income with respect to a taxpayer is filed under subsection 70(2), 104(23) or 150(4) for a particular period and another return of income under this Part with respect to the taxpayer is filed for a period ending in the calendar year in which the particular period ends, for the purpose of computing the tax payable under this Part by the taxpayer in those returns, the total of all deductions claimed in all those returns under any of subsections 118(3) and (10) and sections 118.01 to 118.7 and 118.9 shall not exceed the total that could be deducted under those provisions for the year with respect to the taxpayer if no separate returns were filed under any of subsections 70(2), 104(23) and 150(4).[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] R.S., 1985, c. 1 (5th Supp.), s. 118.93; 2006, c. 4, s. 68; 2007, c. 2, s. 29",
+      "sha256": "1d6d3457d4dea23aef9958986578a842b29e0ab737c3d56e4110772e2f957762"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:118.93",
+      "language": "fr",
+      "text": "Crédits dans des déclarations de revenu distinctes118.93Lorsqu’une déclaration de revenu distincte est produite à l’égard d’un contribuable en application des paragraphes 70(2), 104(23) ou 150(4) pour une période donnée et qu’une autre déclaration de revenu à l’égard du contribuable est produite en vertu de la présente partie pour une période se terminant dans l’année civile où la période donnée se termine, pour le calcul de l’impôt à payer par le contribuable en vertu de la présente partie dans ces déclarations, le total des déductions demandées dans ces déclarations en application des paragraphes 118(3) et (10) et des articles 118.01 à 118.7 et 118.9 ne peut dépasser le total qui pourrait être déduit en application de ces dispositions pour l’année à l’égard du contribuable si aucune déclaration de revenu distincte n’était produite en application des paragraphes 70(2), 104(23) et 150(4).[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] L.R. (1985), ch. 1 (5e suppl.), art. 118.93; 2006, ch. 4, art. 68; 2007, ch. 2, art. 29",
+      "sha256": "2fcd9ea01eb983d8879602744edc31d24840b90d3f2316ab6b10734e090ae215"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a taxpayer who files a separate return under subsection 70(2), 104(23) or 150(4) and another return for the same calendar year. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = a separate return of income is filed with respect to the taxpayer under subsection 70(2), 104(23) or 150(4) for a particular period",
+    "p2 = another return of income under Part I is filed with respect to the taxpayer for a period ending in the calendar year in which the particular period ends",
+    "p3 = sepClaimed is the total of all deductions claimed in all those returns under subsections 118(3) and (10) and sections 118.01 to 118.7 and 118.9",
+    "p4 = sepLimit is the total that could be deducted under those provisions for the year if no separate returns were filed",
+    "p5 = the total claimed does not exceed sepLimit"
+  ],
+  "readings": {
+    "encoded_statement": "Credits in separate returns: where a separate return is filed for a taxpayer under 70(2), 104(23) or 150(4) for a period and another return under Part I is filed for a period ending in the calendar year in which that period ends, the total of all deductions claimed in all those returns under 118(3) and (10) and ss. 118.01 to 118.7 and 118.9 shall not exceed the total that could be deducted for the year if no separate returns were filed. The typed formula is that cap: the lesser of sepClaimed (the total claimed in all the returns) and sepLimit (the total deductible if there were no separate returns). The allocation between the returns is not typed.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & p5 & performed",
+    "scope": "ita-non-refundable-credits 118.93 (ITA-118.93). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & p5 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

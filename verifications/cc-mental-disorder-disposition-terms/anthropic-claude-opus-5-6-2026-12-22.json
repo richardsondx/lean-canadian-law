@@ -1,0 +1,1178 @@
+{
+  "runHeader": {
+    "block": "cc-mental-disorder-disposition-terms",
+    "title": "Dispositions and their terms",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 16 December second-reading verification ('Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-1ef89170",
+    "rulesExportSha256": "16d6c6705a72e61b52378ca70cf1d780c7bc076a24aa77a755dd6cac8d53c765",
+    "packet": "results/cc-mental-disorder-disposition-terms-rules.json; ss. 672.54 to 672.57 EN/FR and the s. 672.1 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and Part XX.1 definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the mechanical output and each other.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-mental-disorder-disposition-terms: 22 rules {'applicationGate': 1, 'definition': 2, 'duty': 13, 'permission': 2, 'power': 3, 'prohibition': 1}; 4 edges (0 resolved, 4 marked unencoded); 101 definition links; 42 prose conditions; 4 combinations; 17 golden theorems all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcMentalDisorderDispositionTerms succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-672.54 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...lutely; (b) by order, direct that the accused be discharged subject to such conditions as the court or review board considers appropriate; o... CC-672.54 [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...rect that the accused be detained in custody in a hospital, subject to such conditions as the court or review board considers appropriate. 1... CC-672.54-b [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...(b) by order, direct that the accused be discharged subject to such conditions as the court or review board considers appropriate; o... CC-672.54-c [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...rect that the accused be detained in custody in a hospital, subject to such conditions as the court or review board considers appropriate.... accounting: 22 rules, 4 unaccounted items Adjudicated by the run agent, not defects: “subject to such conditions” in s. 672.54(b) and (c) describes the terms of the disposition, not a displaced provision.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 167,
+    "contestable": 6,
+    "missing": 2,
+    "wrong": 1
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-672.54",
+      "provision": "672.54",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"it shall ... make one of the following dispositions\" is mandatory; FR \"le tribunal ou la commission d’examen rend\" is the same obligation."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau names \"a court or Review Board\"; FR \"le tribunal ou la commission d’examen\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the selection (\"necessary and appropriate in the circumstances\"), \"the paramount consideration\", and all three other factors: mental condition, reintegration, \"the other needs of the accused\". The gloss on 672.64(3) is accurate: that subsection says the court \"shall make a disposition under paragraph 672.54(c)\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Lists every gateway in the chapeau: 672.45(2), 672.47, 672.64(3), 672.83 and 672.84. FR lists the same five."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The chapeau states no quantity, time limit or count; the only figures are section numbers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The chapeau has no subject-to, despite, exception or deeming words. The displacement by the high-risk regime is stated in 672.64(3), outside this text."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, disposition and accused are all used in the chapeau and all linked. The NCR verdict, the hospital and the significant threat appear only in paragraphs (a) and (c), which have their own records."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN \"the safety of the public, which is the paramount consideration\" / FR \"la sécurité du public qui est le facteur prépondérant\"; EN \"necessary and appropriate\" / FR \"nécessaire et indiquée\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.54-a",
+      "provision": "672.54(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph completes \"it shall ... make one of the following dispositions\", and its own trigger (\"the accused is not a significant threat\") points to this one disposition. Duty is a sound classification; see the guidance note."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board, as in the chapeau and in \"in the opinion of the court or Review Board\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the order, the absolute discharge, the NCR verdict and the opinion test. The negative direction (\"is not a significant threat\") is kept, and the test is tied to 672.5401 as that section directs."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The gateways, NCR verdict and opinion are present, but the chapeau limit \"necessary and appropriate in the circumstances\" (FR \"nécessaire et indiquée dans les circonstances\") is absent although sibling records CC-672.54-b and -c both carry it. Reading A: the chapeau governs all three paragraphs, so the limit belongs here too; without it, and with 672.64(3) listed as a gateway, the record read alone orders an absolute discharge even where 672.64(3) requires a paragraph (c) disposition. Reading B: once there is no significant threat an absolute discharge is by itself the necessary and appropriate disposition, so a separate condition would wrongly suggest a further hurdle, and the 672.64(3) limit belongs to that subsection and is noted on CC-672.54."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (a) states no quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in paragraph (a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links court, Review Board, disposition, accused, NCR verdict and CC-672.5401, the in-block meaning of \"significant threat to the safety of the public\". Each term is used; none is surplus."
+        }
+      },
+      "patterns": [
+        31
+      ],
+      "bilingualPass": "agree: EN \"in the opinion of the court or Review Board, the accused is not a significant threat\" / FR \"si le tribunal ou la commission est d’avis qu’il ne représente pas un risque important\"; same trigger and same order.",
+      "gapCalls": [
+        {
+          "what": "Judicial interpretation of whether an absolute discharge is compulsory once no significant threat is found",
+          "where": "Case law, not in the packet",
+          "limits": "kind and conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "kind: the text alone reaches the duty through \"shall\" plus the paragraph (a) trigger. Any further support from case law is outside the packet and was not relied on."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.54-b",
+      "provision": "672.54(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Within the mandatory choice this paragraph is one available order; the duty to choose is carried by CC-672.54 and the statement says so. Power is sound for a route with no trigger of its own."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board, as in \"such conditions as the court or Review Board considers appropriate\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the order, the discharge, the conditions and the decision-maker’s own judgment of what is appropriate, and ties the route to the selection duty."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All five chapeau gateways and the \"necessary and appropriate in the circumstances\" limit are recorded. Paragraph (b) adds no trigger, and none (such as an NCR verdict) has been imported from (a)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) states no quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in paragraph (b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, disposition and accused are the defined terms used; no surplus link."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN \"discharged subject to such conditions as the court or Review Board considers appropriate\" / FR \"libération de l’accusé sous réserve des modalités que le tribunal ou la commission juge indiquées\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "conditions: the chapeau lists subsection 672.64(3) for all three paragraphs, so the record follows the text, but 672.64(3) itself requires a paragraph (c) disposition. CC-672.54 states this; a reader of CC-672.54-b alone would not see it."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.54-c",
+      "provision": "672.54(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "One available order within the mandatory choice; the statement points to the selection duty and says 672.64(3) prescribes this route after a high-risk finding."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board, as in the paragraph and the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries order, custody, hospital and the conditions considered appropriate. The added sentence matches 672.64(3), which requires this route and bars most conditions permitting absence from the hospital."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All five gateways and the \"necessary and appropriate in the circumstances\" limit are recorded; paragraph (c) adds no trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (c) states no quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in 672.54(c). The restriction is written in 672.64(3), and an edge sits on the provision that contains the words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Adds CC-672.1-HOSPITAL for \"in custody in a hospital\" to the four chapeau terms; complete, none surplus."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN \"detained in custody in a hospital\" / FR \"détention de l’accusé dans un hôpital\"; the conditions wording matches paragraph (b) in both languages.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.5401",
+      "provision": "672.5401",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"a significant threat to the safety of the public means\" fixes the meaning of a term."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition records carry \"the Act\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps \"serious physical or psychological harm\", the source in criminal conduct, and \"not necessarily violent\" as \"whether or not violent\". The inclusive list (victims, witnesses, persons under eighteen) is stated as inclusive."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one scope limit, \"For the purposes of section 672.54\", is recorded."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The age in \"any person under the age of 18 years\" (FR \"les personnes âgées de moins de dix-huit ans\") is right in the statement (\"persons under eighteen\") but amounts is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The age is a class description, not a computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "A plain definition; no deeming, exception or subject-to words."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "CC-2-VICTIM is right for \"any victim of or witness to the offence\". CC-2-PERSON is doubtful for \"any person under the age of 18 years\" (FR \"les personnes âgées de moins de dix-huit ans\"). Reading A: s. 2 applies throughout the Act and the word \"person\" is used, so the link stands. Reading B: that record extends \"person\" to Her Majesty and an organization, which cannot have an age, so the word is not used in its defined sense and the link is surplus."
+        }
+      },
+      "patterns": [
+        20,
+        38
+      ],
+      "bilingualPass": "agree: EN \"including any victim of or witness to the offence, or any person under the age of 18 years\" / FR \"notamment les victimes et les témoins de l’infraction et les personnes âgées de moins de dix-huit ans\"; EN \"criminal in nature but not necessarily violent\" / FR \"de nature criminelle, mais non nécessairement violent\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.541-a",
+      "provision": "672.541(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the court or Review Board shall ... take into consideration\" is mandatory; FR \"prend en compte\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Either body can hold the hearings listed in (a), so naming both is right."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers both uses in the text (\"the appropriate disposition or conditions under section 672.54\"), every statement filed, and the relevance limit."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "NCR verdict, filing under 672.5(14), all six hearing provisions (672.45, 672.47, 672.64, 672.81, 672.82, 672.84(5)) and the extent limit are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (a) states no quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "References to other provisions identify hearings and criteria; nothing is overridden."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, accused, NCR verdict, disposition and victim are all used in the chapeau or paragraph (a). High-risk accused is not used in (a) and is rightly not linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: EN \"to the extent that the statement is relevant to its consideration of the criteria set out in section 672.54\" / FR \"dans le cadre des critères énoncés à l’article 672.54\". FR frames the same limit by the criteria rather than by relevance; both confine use of the statement to those criteria. The hearing list is identical.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.541-b",
+      "provision": "672.541(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory consideration under the chapeau \"shall\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The chapeau says \"the court or Review Board\", but only a court makes the finding (672.64(1) \"the court may\") or revokes it (672.84(3) \"the court shall\"). Naming the court alone is accurate for paragraph (b), not a lost actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both decisions (\"whether to find that the accused is a high-risk accused, or to revoke such a finding\") are matched to their own criteria, 672.64(1) or 672.84(3), which preserves \"as the case may be\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "NCR verdict, filing, both hearing types and the extent limit are recorded, with the two hearings as alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) states no quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused, NCR verdict, high-risk accused and victim are linked. Review Board appears only in the shared chapeau and is not an actor in this branch, so its omission matches the actor field."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: EN \"to the extent that the statement is relevant to its consideration of the criteria\" / FR \"dans le cadre des critères énoncés aux paragraphes 672.64(1) ou 672.84(3), selon le cas\"; same limit in different form. The hearings and the two decisions match.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.541-c",
+      "provision": "672.541(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory consideration under the chapeau \"shall\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The referral decision belongs to the Review Board alone: 672.84(1) says \"If a Review Board holds a hearing under section 672.81 or 672.82 ... it shall ... refer the finding\". The narrowing is accurate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the referral question, each statement filed, and the relevance limit tied to 672.84(1)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "NCR verdict, filing, a 672.81 or 672.82 hearing \"in respect of a high-risk accused\", and the extent limit are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (c) states no quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused, NCR verdict, high-risk accused, victim and court are all used in the chapeau or paragraph (c) (\"refer to the court for review\"); none is surplus."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: EN \"to the extent that the statement is relevant to its consideration of the criteria set out in subsection 672.84(1)\" / FR \"dans le cadre des critères énoncés au paragraphe 672.84(1)\"; same limit. EN \"refer to the court for review the finding\" / FR \"l’affaire doit être renvoyée à la cour pour révision de la déclaration\": FR refers the matter for review of the finding, with the same effect.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "statement: \"the court\" here is the superior court of criminal jurisdiction, as 672.84(1) says. Paragraph (c) says only \"the court\", so the record follows its own text."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.542",
+      "provision": "672.542",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall consider whether it is desirable\" is a duty to consider; the record does not overstate it as a duty to impose."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"When a court or Review Board holds a hearing referred to in section 672.5, the court or Review Board shall\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the consideration duty, any person’s safety and security, the particular attention to victims, witnesses and justice system participants, and the link to (a) and (b). The s. 2 source of justice system participant is named. The sentence on EN \"or\" and FR \"tout ou partie\" is an accurate, permitted marked gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger, a hearing referred to in section 672.5, is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The section states no quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, accused, disposition, person and victim are used and linked. Justice system participant is also a s. 2 term, but no encoded record exists to link, so this is a gap call rather than a defect."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: FR \"tout ou partie des obligations suivantes\" expressly allows one or all; EN joins (a) and (b) with \"or\". In a duty to consider additions, EN \"or\" readily bears the inclusive sense, so all or part is the shared meaning. The record notes the difference and reserves it. EN \"safety and security\" / FR \"sécurité\" is a doublet for one word.",
+      "gapCalls": [
+        {
+          "what": "Definition of \"justice system participant\"",
+          "where": "Criminal Code s. 2; no encoded definition record is listed in the packet or found in results/",
+          "limits": "defLinks and the scope of the persons given particular consideration"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.542-a-CONTACT",
+      "provision": "672.542(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The duty to consider in the chapeau applies to this item."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board holding a 672.5 hearing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps \"directly or indirectly\", the three classes (\"any victim, witness or other person\") and \"identified in the disposition\". \"Desirable protective condition\" compresses the chapeau test, which CC-672.542 states in full."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The hearing trigger is recorded; paragraph (a) adds no other precondition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity in this branch."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person and victim are used in the no-contact branch itself, and the four chapeau terms are linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN \"abstain from communicating, directly or indirectly, with any victim, witness or other person identified in the disposition\" / FR \"s’abstenir de communiquer, directement ou indirectement, avec toute personne  —  victime, témoin ou autre  —  qui est identifiée dans la décision\". FR makes plain that \"identified\" applies to all three classes, as the statement can be read.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "statement: the wording asks whether a desirable condition \"would require\" no contact, where the text asks whether it is desirable to include that condition. Same inquiry; \"consider whether it is desirable to require\", as in CC-672.542-b, would be closer."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.542-a-PLACE",
+      "provision": "672.542(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The duty to consider in the chapeau applies to this item."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board holding a 672.5 hearing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries \"refrain from going to any place specified in the disposition\". The chapeau safety test is compressed to \"protective\" and stated in full on CC-672.542."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The hearing trigger is recorded; the place branch adds no other precondition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity in this branch."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Court, Review Board, accused and disposition are linked from the chapeau, but person and victim are not. Reading A: the same chapeau tests desirability \"in the interests of the safety and security of any person, particularly a victim\" (FR \"la sécurité de toute personne, en particulier celle des victimes\"), so CC-2-PERSON and CC-2-VICTIM are missing. Reading B: the place branch uses neither term and the parent record CC-672.542 links both, so leaving them out avoids surplus links."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: EN \"refrain from going to any place specified in the disposition\" / FR \"d’aller dans un lieu qui y est mentionné\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.542-b",
+      "provision": "672.542(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The duty to consider in the chapeau applies to this item."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board holding a 672.5 hearing."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the desirability question, \"any other condition specified in the disposition\", and the necessity judgment, with \"those persons\" resolved to the persons described in the section."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The hearing trigger and the paragraph’s own limit (\"considers necessary to ensure the safety and security of those persons\") are recorded, the latter confined to this category."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (b) states no quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "CC-2-PERSON is linked for \"those persons\", but CC-2-VICTIM is not. Reading A: \"those persons\" (FR \"ces personnes\") refers back to \"any person, particularly a victim of or witness to the offence\", so the victim definition is relied on and the link is missing. Reading B: \"those persons\" is the whole class \"any person\", which the person link covers, and the parent record links victim."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN \"comply with any other condition specified in the disposition\" / FR \"observer telles autres modalités que le tribunal ou la commission d’examen estime nécessaires\". FR does not repeat \"specified in the disposition\", but its chapeau makes these obligations \"à titre de modalité de la décision\", so the result is the same.",
+      "gapCalls": [
+        {
+          "what": "Definition of \"justice system participant\"",
+          "where": "Criminal Code s. 2; no encoded definition record is listed in the packet or found in results/",
+          "limits": "defLinks and the scope of the persons given particular consideration"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.55-1-DIRECTION",
+      "provision": "672.55(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“No disposition made under section 672.54 shall direct” / « ne peut prescrire » is a direct bar, not a gate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The bar is on the content of the disposition, and only a court or Review Board makes a section 672.54 disposition, so naming them is accurate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both limbs: “be carried out” and “that the accused submit to such treatment”. The consented-condition carve-out is pointed to and stated in the sibling rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is a “disposition made under section 672.54”. The carve-out is not a condition of the bar on directing treatment."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number attached to this norm."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The “except that” words are carried as an exception edge by the sibling CC-672.55-1-CONDITION, which encodes that clause; no other override words appear."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, accused and disposition are all used in the subsection. Treatment is not a defined term in s. 672.1."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN “any psychiatric or other treatment” and FR « de traitement, notamment un traitement psychiatrique » cover the same treatment; “shall direct” / « ne peut prescrire … ou ordonner » are the same bar.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.55-1-CONDITION",
+      "provision": "672.55(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the disposition may include a condition” / « elle peut toutefois comporter une condition » is permissive."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court or Review Board makes the disposition and must hold the opinion on the condition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Consent to the condition, and the court or Board’s view that it is both reasonable and necessary in the accused’s interests, are all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three cumulative requirements are listed: section 672.54 disposition, “the accused has consented to the condition”, and “reasonable and necessary in the interests of the accused”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "wrong",
+          "reason": "The kind (exception) and direction are right, but the target is free text with targetEncoded false. The bar it excepts from, “No disposition made under section 672.54 shall direct that any psychiatric or other treatment of the accused be carried out”, is s. 672.55(1), encoded in this block as CC-672.55-1-DIRECTION. The target should be 672.55(1) and marked encoded; docs/rule-shape.md reserves descriptive targets for things outside the slice."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, accused and disposition are all used; no other defined term is."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN “where the accused has consented to the condition” and FR « à laquelle celui-ci consent » both require consent to the condition; “reasonable and necessary in the interests of the accused” matches « raisonnable et nécessaire aux intérêts de l’accusé ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.56-1-DELEGATION",
+      "provision": "672.56(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may delegate” / « peut déléguer » authorises the Board to confer authority on another person: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“A Review Board that makes a disposition” is the holder; a court is rightly not included."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Delegate, subject matter (increase or decrease of restrictions on liberty) and both limits (“within any limits and subject to any conditions set out in that disposition”) are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger, a disposition “under paragraph 672.54(b) or (c)”, is complete."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity in the text; the numerals are cross-references."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“subject to any conditions set out in that disposition” is recorded as subjectTo. Its target is a document’s conditions, outside the slice, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused, disposition, hospital and person are all used in this sentence."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « assouplir ou … resserrer les privations de liberté » matches “increased or decreased”, and « à l’intérieur des limites prévues par la décision et sous réserve des modalités de celle-ci » matches the two English limits.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.56-1-DEEMING",
+      "provision": "672.56(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A deeming rule is carried as definition under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Act” is the convention for a deeming."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "“any direction so made is deemed for the purposes of this Act to be a disposition made by the Review Board”: scope, subject and deemed result are carried, and “properly made under this delegation” renders “so made”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“so made” is unpacked into a subsection (1) delegation and a direction within the disposition’s limits and conditions. The reference to subsection 672.56(1) brings in the paragraph 672.54(b) or (c) trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming in the text, one deeming edge; a deeming target is a subject matter, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, disposition, accused and hospital are used in the subsection. “Person” does not appear in the deeming clause itself."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « toute modification qu’ordonne ainsi cette personne est, pour l’application de la présente loi, réputée être une décision de la commission d’examen ». FR says « modification » and EN “direction”, but the only directions authorised are increases or decreases.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.56-1.1",
+      "provision": "672.56(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The subsection makes the restrictions of subsection 672.64(3) apply to delegated directions when “the accused is a high-risk accused”, so applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person exercising the delegated power is the one limited by the restrictions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the shared core and records that EN covers “any direction” and FR « Le pouvoir d’assouplir ». The increase-only case is a marked reservation, not a silent choice."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "High-risk status and the delegation are listed; the relaxation condition matches the shared core and the difference is disclosed in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge to 672.64(3) is right and correctly unencoded in this block. Reading A: that is enough, because “subject to the restrictions set out in subsection 672.64(3)” names only that target. Reading B: “any direction” means one made under the power in s. 672.56(1), encoded here as CC-672.56-1-DELEGATION, so the limit should also carry an edge back to 672.56(1); FR puts the limit on « Le pouvoir d’assouplir » itself, and the marginal note calls the subsection an exception."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "High-risk accused and accused are used in the text; Review Board, hospital and disposition are used through the delegation condition and the actor."
+        }
+      },
+      "patterns": [
+        113,
+        124
+      ],
+      "bilingualPass": "diverge-escalate: EN “any direction is subject to the restrictions”; FR only « Le pouvoir d’assouplir les privations de liberté d’un accusé à haut risque est assujetti aux restrictions ». Relaxing directions are caught by both; an increase-only direction is caught by EN alone.",
+      "gapCalls": [
+        {
+          "what": "Content of the restrictions on hospital absences",
+          "where": "Criminal Code s. 672.64(3), encoded in cc-mental-disorder-high-risk-dual-status (CC-672.64-3-ABSENCE)",
+          "limits": "statement, overrides"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Do the subsection 672.64(3) restrictions apply to a delegated direction that only increases the restrictions on a high-risk accused’s liberty?",
+          "readingA": "Yes: “any direction is subject to the restrictions set out in subsection 672.64(3)”.",
+          "readingB": "No: « Le pouvoir d’assouplir les privations de liberté » is the only power made subject to them.",
+          "turnsOn": "An increase-only direction that still leaves in place an absence not meeting s. 672.64(3). The effect is probably small, because those restrictions already bind the underlying disposition."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.56-2-a",
+      "provision": "672.56(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall … make a record” / « est tenue de porter » is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“A person who increases the restrictions … pursuant to authority delegated to the person by a Review Board”; under subsection (1) the only delegate is the person in charge of the hospital."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records the increase on “the file of the accused”, and states the EN/FR difference between the increase and the decision to increase."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Delegated authority and a significant increase (“significantly” / « d’une façon importante ») are both listed. “In the common covered case” marks the reservation explained in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Paragraph (a) has no number; the seven days belong to notice to the Board."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in this paragraph."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused and person are used in subsection (2); hospital is needed for the named actor. Disposition is not used in subsection (2)."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: EN attaches the duty to a person who “increases the restrictions”, FR to one who « décide de resserrer d’une façon importante les privations de liberté ». Under subsection (1) the delegated act is itself a direction (“authority to direct” / « qu’ordonne ainsi cette personne »), so in the ordinary case the decision and the increase are the same act. The record reserves the interval case.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.56-2-b-ACCUSED",
+      "provision": "672.56(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall … give notice” / « est tenue … d’en aviser » is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“A person who increases the restrictions … pursuant to authority delegated to the person by a Review Board”; under subsection (1) the only delegate is the person in charge of the hospital."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Recipient, subject and timing (“as soon as is practicable”) are carried, and the decision/increase difference is reserved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Delegated authority and a significant increase (“significantly” / « d’une façon importante ») are both listed. “In the common covered case” marks the reservation explained in the statement. The seven-day test is rightly left out: it qualifies only notice “to the Review Board”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The seven-day period does not govern notice to the accused, so an empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused and person are used in subsection (2); hospital is needed for the named actor. Disposition is not used in subsection (2)."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: EN attaches the duty to a person who “increases the restrictions”, FR to one who « décide de resserrer d’une façon importante les privations de liberté ». Under subsection (1) the delegated act is itself a direction (“authority to direct” / « qu’ordonne ainsi cette personne »), so in the ordinary case the decision and the increase are the same act. The record reserves the interval case. « dès que cela est réalisable » matches “as soon as is practicable”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.56-2-b-BOARD",
+      "provision": "672.56(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall … give notice … to the Review Board” is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“A person who increases the restrictions … pursuant to authority delegated to the person by a Review Board”; under subsection (1) the only delegate is the person in charge of the hospital."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Recipient, timing and the more-than-seven-days trigger are carried, with the reservation marked."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers are listed, and “more than seven days” keeps the strict comparator of “exceeding seven days” / « pendant plus de sept jours »."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text sets a numeric trigger, “for a period exceeding seven days” / « pendant plus de sept jours ». It is right in the statement and conditions, but amounts is empty; it should record 7 days."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused and person are used in subsection (2); hospital is needed for the named actor. Disposition is not used in subsection (2)."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN attaches the duty to a person who “increases the restrictions”, FR to one who « décide de resserrer d’une façon importante les privations de liberté ». Under subsection (1) the delegated act is itself a direction (“authority to direct” / « qu’ordonne ainsi cette personne »), so in the ordinary case the decision and the increase are the same act. The record reserves the interval case. The seven-day period runs from the restrictions being in force in both versions (“remain in force” / « demeure en vigueur »).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.57-WARRANT",
+      "provision": "672.57",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“it shall issue a warrant of committal” / « fait émettre un mandat de dépôt » is mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the court or Review Board” / « Le tribunal ou la commission » that makes the disposition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The duty and its object are carried, the FR causative wording is noted, and the form question is sent to the sibling rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger, “makes a disposition under paragraph 672.54(c)”, is listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "49 is a form number, not a quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, accused and disposition are all used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: EN “shall issue”, FR « fait émettre » (causes to issue). Either way the court or Board must see that a warrant of committal issues; the record notes the wording.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.57-FORM",
+      "provision": "672.57",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Reading A: EN “which may be in Form 49” gives a choice, so permission is right. Reading B: FR « fait émettre un mandat de dépôt selon la formule 49 » makes the form part of the duty, so the norm is a duty and permission follows EN only. The statement discloses the difference but the kind takes one side."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court or Review Board issues the warrant."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Says Form 49 may be used, quotes the substance of both versions and reserves the different-form case: a marked gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The paragraph 672.54(c) disposition is the only trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "49 is a form number, not a quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, accused and disposition are used in the section."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-escalate: EN “which may be in Form 49” is permissive; FR « selon la formule 49 » is not. Using Form 49 satisfies both; a warrant in another form satisfies EN but may not satisfy FR.",
+      "gapCalls": [
+        {
+          "what": "General validity rule for forms: forms varied to suit the case “or forms to the like effect are deemed to be good, valid and sufficient”",
+          "where": "Criminal Code s. 849(1) (full XML, outside this packet’s sections)",
+          "limits": "statement (narrows the reserved different-form case)"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Must the warrant of committal follow Form 49?",
+          "readingA": "No: “which may be in Form 49”.",
+          "readingB": "Yes: « selon la formule 49 ».",
+          "turnsOn": "Validity of a warrant in a different form. Section 849(1) already saves forms varied to suit the case or to the like effect, so only a materially different form is in doubt."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+CC-672.64-1	c.prosecutorAppliedBeforeAbsoluteDischarge && c.ncrMentalDisorder && c.seriousPersonalInjuryOffence67281 && c.ageKnown && decide (c.offenceAge ≥ 18) && c.hearingConcluding && (c.substantialLikelihoodDangerousViolence || (c.brutalActs && (c.gravePhysicalRisk || c.gravePsychologicalRisk)))
+CC-672.64-1-a	c.consideringHighRiskFinding && c.substantialLikelihoodDangerousViolence
+CC-672.64-1-b	c.consideringHighRiskFinding && c.brutalActs && (c.gravePhysicalRisk || c.gravePsychologicalRisk)
+CC-672.64-2	c.consideringHighRiskFinding
+CC-672.64-3-DETENTION	c.highRiskFinding
+CC-672.64-3-ABSENCE	c.settingDetentionConditions67264sub3
+CC-672.64-4	c.highRiskFindingRejected
+CC-672.64-5	c.highRiskFinding
+CC-672.67-1	c.imprisonmentImposed && c.dualStatusAfterOrder && c.priorCustodialDisposition && c.placementPending
+CC-672.67-2	c.custodialDispositionImposed && c.dualStatusAfterOrder && c.priorImprisonment && c.placementPending
+CC-672.68-2	(c.ministerApplies || c.boardOwnMotion) && (c.courtSentenceCustody || c.custodialDisposition) && (c.boardFindsInappropriateForMentalHealth || c.boardFindsInappropriateForOthersSafety) && c.reasonableNoticeOffender && c.reasonableNoticeMinister
+CC-672.68-3	c.boardDecidingPlacement
+CC-672.68-4	(c.receivedMinisterApplication || c.boardNotifiesMinister67268sub2)
+CC-672.68-5	c.detainedInPrisonUnderPlacement
+CC-672.69-1	c.dualStatus && c.placementMade && (c.purposeReviewSentence || c.purposeReviewDisposition)
+CC-672.69-2	(c.ministerRequestsReview || c.affectedOffenderRequestsReview) && c.significantChange && c.boardSatisfiedReviewRequired
+CC-672.69-3	c.boardOwnMotion && c.reasonableNoticeOffender && c.reasonableNoticeMinister
+CC-672.69-4	c.dualStatus && c.placementProceeding
+CC-672.7-1	c.dualStatus && (c.ministerIntendsRelease || c.boardIntendsRelease)
+CC-672.7-2	c.placementMade
+CC-672.71-1-SERVICE	c.dualStatus && (c.detainedUnderPlacement || c.detainedUnderDisposition)
+CC-672.71-1-CONFINEMENT	c.dualStatus && (c.detainedUnderPlacement || c.detainedUnderDisposition)
+CC-672.71-2	c.dualStatus && (c.convicted || c.conditionalDischargeProbation730) && c.noImprisonment

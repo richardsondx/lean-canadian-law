@@ -1,0 +1,41 @@
+# Amounts are in Canadian cents. The $2 checks require known nonnegative totals. Eligibility findings are supplied by the Minister, including documentation assumptions.
+ETA-296-2	c.assessingPeriodNetTax && c.qualifiesOnDueDateAssumingDocumentation && (c.unclaimedBeforeNotice || c.claimedButDisallowed) && (c.qualifiesAtNotice || c.failsOnlyClaimExpiry)
+ETA-296-2.1	(c.assessingPeriodNetTax || c.assessingOverduePartIX) && c.qualifiesAtRelevantDateAssumingRequiredPayment && c.unclaimedBeforeNotice && (c.qualifiesAtNotice || c.failsOnlyClaimExpiry)
+ETA-296-3	c.netTaxOverpaymentOnAssessment && c.outsideLateAssessment298ab
+ETA-296-3.1	c.unappliedRebate296sub2p1 && c.outsideLateAssessment298ab
+ETA-296-4	c.overpaymentOrInterest && (c.setoff296sub3b || c.refund296sub3c)
+ETA-296-4.1	c.unappliedAllowableRebateOrInterest && (c.setoff || c.refund)
+ETA-296-5	(c.assessingPeriodNetTax || c.assessingTax || c.assessingOtherPayable) && (c.allowance296sub2 || c.application296sub2p1 || c.application296sub3 || c.refund296sub3 || c.application296sub3p1 || c.refund296sub3p1)
+ETA-296-6	c.reassessmentAmountsKnown && decide (c.paidCents > c.reassessedCents)
+ETA-296-6.1	c.paid && c.ministerCancels2811
+ETA-296-7	c.wouldRefund296
+ETA-297-1	c.receivedApplication && (c.under2151 || c.divisionVI)
+ETA-297-3	c.assessment && c.rebatePayable
+ETA-297-4	c.qualifyingRebate && c.paid297sub3
+ETA-297.1-1	c.ministerDeterminedPartIXTotal && decide (c.partIXTotalCents ≤ 200)
+ETA-297.1-2	c.payableTotalKnown && decide (c.payableCents ≤ 200)
+ETA-298-1-A	(c.netTax || c.refund2301 || c.refundInterest2301)
+ETA-298-1-A01	c.netTax && c.solelyFor21801
+ETA-298-1-A1	(c.payable228sub2p1b || c.payable228sub2p3d || c.payable23201sub5c || c.payable23202sub4c)
+ETA-298-1-B	c.divisionIITax && (c.supply221sub2 || c.supply221sub2p1)
+ETA-298-1-C	c.divisionIITax && c.otherThan221sub2And2p1
+ETA-298-1-DI	c.divisionIVTax && (c.under21801 || c.under2181sub1p2)
+ETA-298-1-DII	c.divisionIVTax && c.otherThan21801And2181sub1p2
+ETA-298-1-D1	c.divisionIVp1Tax
+ETA-298-1-E	c.penalty && c.outsideExcludedPenaltyList298e
+ETA-298-1-F	(c.under177sub1p1 || c.under266 || c.under2671 || c.under270sub4 || c.divisionVIISubdivisionB1)
+ETA-298-1-G	c.assessingTrustee && c.divisionVIISubdivisionA
+ETA-298-3	c.reassessment && (c.implementsObjectionDecision || c.implementsAppealDecision || (c.disposesAppeal && c.writtenConsent) || c.implementsAlternativeBasis298sub6p1)
+ETA-298-4	(c.misrepresentation && (c.neglect || c.carelessness || c.wilfulDefault)) || (c.fraud && (c.returnPartIX || c.rebateApplicationVI || c.informationProvisionOrOmissionIX)) || c.effectiveWaiverForMatter
+ETA-298-5	c.existingPayment && c.wrongReportingPeriod
+ETA-298-6	c.taxReduction && (c.requiresCreditReduction || c.requiresRebateReduction)
+ETA-298-6.1	c.ordinaryPeriodExpired && !(c.onAppeal && c.evidenceRequiresLeave && c.admissionInappropriate)
+ETA-298-6.2	c.reassessment && c.implementsAlternativeBasis298sub6p1 && c.subjectToLimit298sub6p3
+ETA-298-6.3	c.independentLateReassessmentAuthority && c.coversPortion
+ETA-298-7	(c.withinOrdinaryPeriod298sub1 || c.withinOrdinaryPeriod298sub2)
+ETA-298-8	c.waiverFiled298sub7
+ETA-299-3.1	c.bodyAssessment && c.notIndividual && c.notCorporation && c.liableRepresentative
+ETA-299-5	c.soleGround && c.noncomplianceWithDirectoryProvision
+ETA-300.1-COLLECTED	c.relevantInfoUnderCRAContract && c.uncollected && c.agreement83
+#test	ETA-297.1-1	true	ministerDeterminedPartIXTotal=true,partIXTotalCents=200
+#test	ETA-297.1-1	false	ministerDeterminedPartIXTotal=true,partIXTotalCents=201

@@ -1,0 +1,349 @@
+{
+  "block": "cc-public-military-stores",
+  "claimIssue": 1774,
+  "statementHash": "stmt-464bad8c",
+  "agentTxtStatementHashNote": "https://law.nshipyard.com/b/cc-public-military-stores/agent.txt reports stmt-f13d5b6d while docs/rules-blocks.json and CaLaw/Rules/CcPublicMilitaryStores.lean record stmt-464bad8c.",
+  "layer": "second-reading",
+  "sameFamilyAsDrafter": "unknown-on-main (drafter model family is not recorded in docs/rules-blocks.json on main; prior artifact google-gemini-4-neon-2026-12-19.md names google/gemini-4-neon as drafter, which is the same Google Gemini family as this run)",
+  "agentRole": "lawyer-agent (independent second reading)",
+  "model": "Google Gemini (Gemini Helium Medium)",
+  "family": "google",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; C-46 EN/FR PIT 2026-07-18, current-date 2026-07-21; EN LF sha256:acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR LF sha256:b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+  "packetPath": "results/cc-public-military-stores-rules.json (LF sha256:9bb6fd5c80cb236b808a081d137faa685f9949e0d51fd0e433ccc4444819dcc8) + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+  "scope": "15 rules across Criminal Code Part X ss. 416-421 (120 core fields: 8 fields x 15 rules)",
+  "mechanicalChecks": {
+    "check_golden": "PASS (committed-only)",
+    "check_counts": "PASS",
+    "comparators": "PASS (0 formula rules, 0 unaccounted items)",
+    "accounting": "1 false positive: CC-416 [quote/T0] quote not found in official XML because accounting.elem_text inserts a space before punctuation after inline <XRefExternal>Canada Gazette</XRefExternal>,; 14 other rules clean (15 rules, 1 unaccounted item)",
+    "block_checker": "PASS (tools/rules_cc-public-military-stores.py verified pinned EN/FR XML + verbatim quotes/anchors; byte-identical regeneration)",
+    "lake_env_lean": "PASS (CaLaw/Rules/CcPublicMilitaryStores.lean)",
+    "sorry_native_decide": "CLEAN (no sorry or native_decide in CaLaw/ or Rules/)"
+  },
+  "summary": {
+    "rulesJudged": 15,
+    "fieldsJudged": 120,
+    "defectsByFieldAndClass": {
+      "defLinks:missing (pattern 18)": 5
+    },
+    "affectedRules": [
+      "CC-419-a",
+      "CC-419-c",
+      "CC-419-d",
+      "CC-420-1",
+      "CC-421-1"
+    ],
+    "disagreementsWithPriorRuns": [
+      "Both prior runs (google-gemini-4-neon-2026-12-19.md and codex-bilingual-reading.md) treated 'Canadian Forces' as an unencoded external s. 2 definition gap, whereas CC-2-CF is already encoded and exported in CaLaw/Rules/FoundationsGeneral.lean:31 (already imported by CaLaw/Rules/CcPublicMilitaryStores.lean:7). This run therefore marks defLinks as missing on CC-419-a, CC-419-c, CC-419-d, CC-420-1, and CC-421-1."
+    ]
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "frenchVersionChecked": true,
+  "verdicts": [
+    {
+      "rule": "CC-416",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive statutory power ('may, by notice ... prescribe' / 'peut ... prescrire') matches kind=power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'The Governor in Council' / 'Le gouverneur en conseil'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully captures prescribing distinguishing marks for public stores to denote Her Majesty's property in Canada or any other right." },
+        "conditions": { "verdict": "ok", "reason": "Captures the publication condition: 'by notice to be published in the Canada Gazette'." },
+        "amounts": { "verdict": "ok", "reason": "Section 416 contains no numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Section 416 contains no formula." },
+        "overrides": { "verdict": "ok", "reason": "Section 416 contains no override, exception, or deeming language." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PROP for 'property'. 'public stores' is a genuinely unencoded s. 2 definition recorded in gapCalls." }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [
+        { "what": "s. 2 definition of 'public stores' ('approvisionnements publics')", "where": "Criminal Code s. 2 (not yet encoded in imported slices)", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-417-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines 'distinguishing mark' ('means' / 's'entend de'), matching kind=definition." },
+        "actor": { "verdict": "ok", "reason": "Convention for definition rules is 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately resolves 'this section' to 'section 417' and preserves the reference to section 416." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional definition whose scope ('For the purposes of this section') is stated in statement." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 417(3)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 417(3)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming clause in s. 417(3)." },
+        "defLinks": { "verdict": "ok", "reason": "'public stores' is not yet encoded in imported slices (noted in gapCalls); no other encoded s. 2 definition is missing." }
+      },
+      "bilingualPass": "Versions agree; minor stylistic difference ('appropriated for use' vs 'propre à être employée').",
+      "gapCalls": [
+        { "what": "s. 2 definition of 'public stores' ('approvisionnements publics')", "where": "Criminal Code s. 2 (not yet encoded in imported slices)", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-417-1-a",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Hybrid offence creating criminal liability for prohibited conduct, matching kind=prohibition." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Preserves the offence, hybrid election, 'not more than two years' cap, and 'without lawful authority' qualifier." },
+        "conditions": { "verdict": "ok", "reason": "Captures both applying a distinguishing mark to anything and acting without lawful authority." },
+        "amounts": { "verdict": "ok", "reason": "Records the exact 2-year maximum imprisonment on indictment." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 417(1)(a)." },
+        "overrides": { "verdict": "ok", "reason": "Carries a scoped exception edge anchored verbatim to 'without lawful authority'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and local CC-417-3 ('distinguishing mark')." }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-417-1-b",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Hybrid offence prohibiting removal/destruction/obliteration with specified intent." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully preserves intent, verbs ('removes, destroys, or obliterates'), 'in whole or in part', and 2-year maximum." },
+        "conditions": { "verdict": "ok", "reason": "Captures both actus reus ('in whole or in part') and specific intent to conceal Her Majesty's property in public stores." },
+        "amounts": { "verdict": "ok", "reason": "Records the exact 2-year maximum imprisonment on indictment." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 417(1)(b)." },
+        "overrides": { "verdict": "ok", "reason": "Paragraph (b) has no 'without lawful authority' carve-out; empty overrides list is accurate." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-2-PROP, and CC-417-3; 'public stores' is noted in gapCalls." }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [
+        { "what": "s. 2 definition of 'public stores' ('approvisionnements publics')", "where": "Criminal Code s. 2 (not yet encoded in imported slices)", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-417-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Hybrid offence prohibiting unauthorized transactions in marked public stores." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'Quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Preserves all five verbs, knowledge requirement, 'without lawful authority', hybrid election, and 2-year maximum." },
+        "conditions": { "verdict": "ok", "reason": "Lists all three elements: prohibited transaction, knowledge of mark, and without lawful authority." },
+        "amounts": { "verdict": "ok", "reason": "Records the exact 2-year maximum imprisonment on indictment." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 417(2)." },
+        "overrides": { "verdict": "ok", "reason": "Carries a scoped exception edge anchored verbatim to 'without lawful authority'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON and CC-417-3; 'public stores' is noted in gapCalls." }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [
+        { "what": "s. 2 definition of 'public stores' ('approvisionnements publics')", "where": "Criminal Code s. 2 (not yet encoded in imported slices)", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-418-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Indictable offence prohibiting selling/delivering defective stores or fraud regarding Crown stores." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Preserves both limbs, the 'to Her Majesty' vs 'for Her Majesty' distinction, and 14-year maximum." },
+        "conditions": { "verdict": "ok", "reason": "Captures the disjunctive limbs accurately." },
+        "amounts": { "verdict": "ok", "reason": "Records the exact 14-year maximum imprisonment on indictment." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 418(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override or exception words in s. 418(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'Every one'." }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-418-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Indictable offence for organizational representatives participating in or failing to report s. 418(1) fraud." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one who, being a representative of an organization that commits, by fraud, an offence under subsection (1)'." },
+        "statement": { "verdict": "ok", "reason": "Preserves both (a) knowing participation and (b) knowledge/reason to suspect plus failure to inform responsible government/department." },
+        "conditions": { "verdict": "ok", "reason": "Captures the representative status prerequisite and both disjunctive limbs including past/present/imminent fraud." },
+        "amounts": { "verdict": "ok", "reason": "Records the exact 14-year maximum imprisonment on indictment." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 418(2)." },
+        "overrides": { "verdict": "ok", "reason": "No override or exception words in s. 418(2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON, CC-2-ORG, and CC-2-REP." }
+      },
+      "bilingualPass": "Versions agree ('representative' / 'agent' matches the s. 2 defined pair).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-419-a",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Summary conviction offence prohibiting unauthorized wearing of military uniforms." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Preserves uniform scope, similarity standard ('likely to be mistaken therefor'), and summary conviction." },
+        "conditions": { "verdict": "ok", "reason": "Captures both wearing condition and 'without lawful authority'." },
+        "amounts": { "verdict": "ok", "reason": "No explicit numeric amount in s. 419(a)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 419(a)." },
+        "overrides": { "verdict": "ok", "reason": "Carries a scoped exception edge anchored verbatim to 'without lawful authority'." },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision expressly uses 'Canadian Forces' ('wears a uniform of the Canadian Forces or any other naval, army or air force'), and CC-2-CF is already encoded and exported in CaLaw/Rules/FoundationsGeneral.lean:31 (already imported by CaLaw/Rules/CcPublicMilitaryStores.lean:7). defLinks contains only ['CC-2-PERSON'] and omits 'CC-2-CF' (error pattern 18)."
+        }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-419-b",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Summary conviction offence prohibiting unauthorized wearing of military/war marks, medals, or decorations." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully lists all items and explicitly notes the FR drafting nuance ('French: l'une de ces distinctions honorifiques')." },
+        "conditions": { "verdict": "ok", "reason": "Captures both item list/imitation/mistaken-for alternatives and 'without lawful authority'." },
+        "amounts": { "verdict": "ok", "reason": "No explicit numeric amount in s. 419(b)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 419(b)." },
+        "overrides": { "verdict": "ok", "reason": "Carries a scoped exception edge anchored verbatim to 'without lawful authority'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON; 'military' is a genuinely unencoded s. 2 definition recorded in gapCalls." }
+      },
+      "bilingualPass": "Minor drafting nuance: EN enumerates 'any such mark, medal, ribbon, badge, chevron, decoration or order' while FR summarizes with 'l'une de ces distinctions honorifiques'. Under R. v. Daoust, shared meaning covers the items enumerated in the opening clause of s. 419(b).",
+      "gapCalls": [
+        { "what": "s. 2 definition of 'military' ('militaire')", "where": "Criminal Code s. 2 (not yet encoded in imported slices)", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-419-c",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Summary conviction offence prohibiting unauthorized possession of another person's military service document." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Preserves all four document types, force scope, and conjunctive 'not issued to and does not belong to' requirement." },
+        "conditions": { "verdict": "ok", "reason": "Captures possession condition and 'without lawful authority'." },
+        "amounts": { "verdict": "ok", "reason": "No explicit numeric amount in s. 419(c)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 419(c)." },
+        "overrides": { "verdict": "ok", "reason": "Carries a scoped exception edge anchored verbatim to 'without lawful authority'." },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision expressly uses 'Canadian Forces' ('from the Canadian Forces or any other naval, army or air force'), and CC-2-CF is already encoded and exported in CaLaw/Rules/FoundationsGeneral.lean:31 (already imported by CaLaw/Rules/CcPublicMilitaryStores.lean:7). defLinks contains only ['CC-2-PERSON'] and omits 'CC-2-CF' (error pattern 18)."
+        }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-419-d",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Summary conviction offence prohibiting unauthorized possession of an altered military document lacking verifying initials." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every person' / 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Preserves full list of documents, current/former member scope, and unverified alteration requirement." },
+        "conditions": { "verdict": "ok", "reason": "Captures altered document possession and 'without lawful authority'." },
+        "amounts": { "verdict": "ok", "reason": "No explicit numeric amount in s. 419(d)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 419(d)." },
+        "overrides": { "verdict": "ok", "reason": "Carries a scoped exception edge anchored verbatim to 'without lawful authority'." },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision expressly uses 'Canadian Forces' ('issued to an officer or a person in or who has been in the Canadian Forces or any other naval, army or air force'), and CC-2-CF is already encoded and exported in CaLaw/Rules/FoundationsGeneral.lean:31 (already imported by CaLaw/Rules/CcPublicMilitaryStores.lean:7). defLinks contains only ['CC-2-PERSON'] and omits 'CC-2-CF' (error pattern 18)."
+        }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-420-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Hybrid offence prohibiting buying, receiving, or detaining military stores from a member, deserter, or absentee without leave." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one' / 'Quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Preserves all verbs, source persons, Crown ownership/accountability alternatives, hybrid election, and 5-year maximum." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the acquisition/detention act and the ownership/accountability status." },
+        "amounts": { "verdict": "ok", "reason": "Records the exact 5-year maximum imprisonment on indictment." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 420(1)." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides list is accurate; the statutory defence sits on s. 420(2) pointing to 420(1)." },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision expressly uses 'Canadian Forces' ('from a member of the Canadian Forces or a deserter or an absentee without leave therefrom'), and CC-2-CF is already encoded and exported in CaLaw/Rules/FoundationsGeneral.lean:31 (already imported by CaLaw/Rules/CcPublicMilitaryStores.lean:7). defLinks contains only ['CC-2-PERSON'] and omits 'CC-2-CF' (error pattern 18). 'military' remains a genuinely unencoded s. 2 gap."
+        }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [
+        { "what": "s. 2 definition of 'military' ('militaire')", "where": "Criminal Code s. 2 (not yet encoded in imported slices)", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-420-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory defence / bar to conviction taking accused persons out of s. 420 liability, matching kind=exemption." },
+        "actor": { "verdict": "ok", "reason": "The accused bears the burden of establishing absence of knowledge and reason to suspect." },
+        "statement": { "verdict": "ok", "reason": "Preserves the conjunctive 'did not know and had no reason to suspect' standard and ownership/accountability alternatives." },
+        "conditions": { "verdict": "ok", "reason": "Captures the full statutory defence condition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 420(2)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 420(2)." },
+        "overrides": { "verdict": "ok", "reason": "Carries an internal encoded exception edge targeting 420(1) with verbatim words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON; 'military' is a genuinely unencoded s. 2 gap." }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [
+        { "what": "s. 2 definition of 'military' ('militaire')", "where": "Criminal Code s. 2 (not yet encoded in imported slices)", "limits": "defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-421-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Evidentiary proof rule under the pilot convention for deeming/proof provisions, matching kind=definition." },
+        "actor": { "verdict": "ok", "reason": "Applied by the court in proceedings under ss. 417 to 420." },
+        "statement": { "verdict": "ok", "reason": "Preserves scope (ss. 417 to 420), 'at any time performing duties', 'in the absence of any evidence to the contrary', and 'prior to that time was regular'." },
+        "conditions": { "verdict": "ok", "reason": "Captures all three conditions including absence of evidence to the contrary." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 421(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 421(1)." },
+        "overrides": { "verdict": "ok", "reason": "Carries a deeming edge with targetEncoded=false anchored verbatim to the proof clause." },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision expressly uses 'Canadian Forces' twice ('performing duties in the Canadian Forces' and 'enrolment in the Canadian Forces prior to that time'), and CC-2-CF is already encoded and exported in CaLaw/Rules/FoundationsGeneral.lean:31 (already imported by CaLaw/Rules/CcPublicMilitaryStores.lean:7). defLinks contains only ['CC-2-PERSON'] and omits 'CC-2-CF' (error pattern 18)."
+        }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-421-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory evidentiary presumption of knowledge for s. 417(2) charges, matching kind=definition." },
+        "actor": { "verdict": "ok", "reason": "Applied by the court on a s. 417(2) charge." },
+        "statement": { "verdict": "ok", "reason": "Preserves charge scope (s. 417(2)), time anchor ('at that time'), and all three predicate statuses (service/employment of Her Majesty, marine stores dealer, old metals dealer)." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the s. 417(2) charge and the alternative status predicates at the time of the alleged offence." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 421(2)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 421(2)." },
+        "overrides": { "verdict": "ok", "reason": "Carries a deeming edge with targetEncoded=false anchored verbatim to the presumption clause." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-417-3 for 'distinguishing mark'." }
+      },
+      "bilingualPass": "Versions agree (EN/FR).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

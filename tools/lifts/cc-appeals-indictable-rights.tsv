@@ -1,0 +1,25 @@
+# Ineligibility periods measured in whole years. Inputs refer to the challenged decision.
+CC-675-1A-II	(c.fact || c.mixed) && ((c.appealCourtLeave || c.judgeLeave) || c.trialCertificate)
+CC-675-1A-III	c.otherGround && c.appealCourtFindsSufficient && c.appealCourtLeave
+CC-675-1B	(c.appealCourtLeave || c.judgeLeave) && c.sentenceNotFixedByLaw
+CC-675-1.1	(c.appealCourtLeave || c.judgeLeave) && c.noSummaryAppeal && c.jointTrialWithIndictable && c.indictableAppeal
+CC-675-2	(c.secondDegree || (c.manslaughter && (c.paragraph236a || c.paragraph236b || c.paragraph236c || c.paragraph236d))) && c.lifeSentence && c.periodSpecified && decide (c.ineligibilityYears > 10)
+CC-675-2.1	c.order743p6
+CC-675-2.2	c.ageKnown && decide (c.offenceAge < 18) && (c.firstDegree || (c.secondDegree || (c.manslaughter && (c.paragraph236a || c.paragraph236b || c.paragraph236c || c.paragraph236d)))) && c.lifeSentence && c.ineligibleUntilJudgeSpecifiedPeriod
+CC-675-2.3	c.order745p51sub1
+CC-675-3	(c.ncr || c.unfit) && (c.lawAlone || ((c.fact || c.mixed) && ((c.appealCourtLeave || c.judgeLeave) || c.trialCertificate)) || (c.otherGround && c.appealCourtFindsSufficient && c.appealCourtLeave))
+CC-675-4	c.judgeRefused675 && c.outsideSub1b && c.writtenNoticeFiled && c.intervalKnown && decide (c.daysAfterRefusalCount ≤ 7)
+CC-676-1A	(c.acquittal || c.ncr) && c.trialCourt && c.indictment && c.lawAlone
+CC-676-1B	c.superiorCriminalCourt && (c.quashesIndictment || c.refusesIndictmentJurisdiction || c.failsIndictmentJurisdiction)
+CC-676-1C	c.trialCourt && (c.staysIndictment || c.quashesIndictment)
+CC-676-1D	(c.appealCourtLeave || c.judgeLeave) && c.sentenceNotFixedByLaw
+CC-676-1.1	(c.appealCourtLeave || c.judgeLeave) && c.noSummaryAppeal && c.jointTrialWithIndictable && c.indictableAppeal
+CC-676-3	c.unfit && c.lawAlone
+CC-676-4	(c.secondDegree || (c.manslaughter && (c.paragraph236a || c.paragraph236b || c.paragraph236c || c.paragraph236d))) && c.periodSpecified && decide (c.ineligibilityYears < 25)
+CC-676-5	c.declined743p6
+CC-676-6	c.declined745p51sub1
+CC-676.1	c.orderedCosts && (c.appealCourtLeave || c.judgeLeave)
+CC-677	c.appealJudge && (c.dissentsWhole || c.dissentsPart)
+CC-678-1	(c.proposesAppeal || c.seeksLeave) && c.noticeRuleManner && c.noticeRulePeriod
+CC-678-2	c.appealNoticeTime || c.leaveApplicationNoticeTime
+CC-678-1A	c.reasonableServiceEfforts && c.respondentNotFound && c.substitutedAsDirected && c.withinDirectedPeriod

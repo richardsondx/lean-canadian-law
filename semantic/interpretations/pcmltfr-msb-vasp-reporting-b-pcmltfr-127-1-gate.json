@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-pcmltfr-msb-vasp-reporting-b-pcmltfr-127-1-gate-v1",
+  "provision": "SOR/2002-184 127(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:127",
+      "language": "en",
+      "text": "127(1)If a person or entity that is required to report the initiation of an international electronic funds transfer under these Regulations initiates two or more international electronic funds transfers that total $10,000 or more within 24 consecutive hours, those transactions are deemed to be a single transaction of $10,000 or more if that person or entity knows that(a)the electronic funds transfers are initiated at the request of the same person or entity;(b)the requests are made on behalf of the same person or entity; or(c)the amounts are for the same beneficiary.(2)Paragraphs (1)(a) and (b) do not apply if the requests to initiate the electronic funds transfers are made by or on behalf of(a)a public body;(b)a corporation or trust that has minimum net assets of $75 million on its last audited balance sheet, whose shares or units are traded on a Canadian stock exchange or a stock exchange designated under subsection 262(1) of the Income Tax Act and that operates in a country that is a member of the Financial Action Task Force; or(c)an administrator of a pension fund that is regulated under federal or provincial legislation.SOR/2019-240, s. 44",
+      "sha256": "dd118683085545023701ff7951388b29f15f8d59c4a5fc66b3d3ad65c8db06bd"
+    },
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:127",
+      "language": "fr",
+      "text": "127(1)Sont considérés comme une seule opération de 10 000 $ ou plus les télévirements internationaux totalisant 10 000 $ ou plus qui sont amorcés au cours d’une période de vingt-quatre heures consécutives, si la personne ou entité devant déclarer qu’elle a amorcé un télévirement international en application du présent règlement sait :a)soit que les télévirements sont amorcés à la demande de la même personne ou entité;b)soit que les demandes pour que soit amorcé un télévirement sont faites pour le compte de la même personne ou entité;c)soit que les sommes sont pour le même bénéficiaire.(2)Les alinéas (1)a) et b) ne s’appliquent pas si les demandes pour que soient amorcés les télévirements sont faites :a)par un organisme public ou pour son compte;b)par une personne morale ou une fiducie dont l’actif net, d’après son dernier bilan vérifié, est de 75 000 000 $ ou plus, dont les actions ou unités sont cotées dans une bourse de valeurs au Canada ou une bourse de valeurs désignée en vertu du paragraphe 262(1) de la Loi de l’impôt sur le revenu et qui exerce ses activités dans un pays membre du Groupe d’action financière ou pour le compte d’une telle personne morale ou d’une telle fiducie;c)par un administrateur d’un fonds de pension qui est régi par la législation fédérale ou provinciale ou pour son compte.DORS/2019-240, art. 44",
+      "sha256": "c03a177196ecd7ffad0531584847f7d3c7aff17bedbfa22324478920240bc5f6"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the person or entity is required under SOR/2002-184 to report the initiation of an international electronic funds transfer",
+    "p2 = two or more international electronic funds transfers totalling $10,000 or more are initiated within 24 consecutive hours",
+    "p3 = the person or entity knows that (a) the electronic funds transfers are initiated at the request of the same person or entity, (b) the requests are made on behalf of the same person or entity, or (c) the amounts are for the same beneficiary"
+  ],
+  "readings": {
+    "encoded_statement": "If a person or entity required under SOR/2002-184 to report the initiation of an international electronic funds transfer initiates two or more international electronic funds transfers totalling $10,000 or more within 24 consecutive hours, those transactions are deemed to be a single transaction of $10,000 or more if that person or entity knows that the transfers are initiated at the request of the same person or entity, the requests are made on behalf of the same person or entity, or the amounts are for the same beneficiary. English states 'two or more' while French uses the plural 'les télévirements internationaux'; under R. v. Daoust, two or more is the shared meaning. Window-aggregation machinery is future machinery (prose debt); beneficiary is an external named gap. Prose conditions are marked debt under Design Plan v2.",
+    "formal_gate": "actor & p1 & p2 & p3 & candidate",
+    "scope": "pcmltfr-msb-vasp-reporting-b 127(1) (PCMLTFR-127-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

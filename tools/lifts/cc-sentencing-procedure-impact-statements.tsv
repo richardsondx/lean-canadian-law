@@ -1,0 +1,24 @@
+# English reading of filing and counsel access.
+CC-722-1	(c.determiningSentence || c.consideringDischarge730) && c.prepared722 && c.filed && (c.offenceHarm || c.offenceLoss) && c.victimImpact
+CC-722-2	c.guiltFound && c.earliestFeasible && c.beforeSentence
+CC-722-3	(c.prosecutorApplies || c.victimApplies || c.courtInitiative) && (c.enablePreparation || c.enableEvidenceSub9) && c.courtNoInterferenceJustice
+CC-722-5A	c.victimRequestsReading
+CC-722-5B	c.victimRequestsSupportedReading && (c.chosenSupportPerson || c.supportAnimal) && c.closeProximity
+CC-722-5C	c.victimRequestsShieldedReading && (c.outsideCourtroom || ((c.screen || c.otherDevice) && c.avoidsSeeingOffender))
+CC-722-5D	c.victimRequestsOtherMode && c.courtFindsAppropriate
+CC-722-6A	c.victimPresenting && c.preOffenceVictimPhoto && c.courtNoDisruption
+CC-722-6B	c.presentingForVictim && c.preOffenceVictimPhoto && c.courtNoDisruption
+CC-722-7	c.outsideCourtroom && c.offenderCanWatch && (c.judgeCanWatch || c.justiceCanWatch) && (c.closedCircuit || c.videoConference) && c.counselCommunicationWhileWatching
+CC-722-8	c.consideringStatementSub1 && c.portionRelevant
+CC-722-9	(c.determiningSentence || c.consideringDischarge730)
+CC-722.1-COPY	c.guiltFound && c.statement722sub1 && c.earliestPracticable
+CC-722.2-1	(c.determiningSentence || c.consideringDischarge730) && c.communityRepresentative && c.prepared722p2 && c.filed && (c.offenceHarm || c.offenceLoss) && c.communityImpact
+CC-722.2-1.1	c.guiltFound && c.earliestFeasible && c.beforeSentence
+CC-722.2-1.2	(c.prosecutorApplies || c.communityApplies || c.courtInitiative) && (c.enablePreparation || c.enableEvidenceSub6) && c.courtNoInterferenceJustice
+CC-722.2-3A	c.makerRequestsReading
+CC-722.2-3B	c.makerRequestsSupportedReading && (c.chosenSupportPerson || c.supportAnimal) && c.closeProximity
+CC-722.2-3C	c.makerRequestsShieldedReading && (c.outsideCourtroom || ((c.screen || c.otherDevice) && c.avoidsSeeingOffender))
+CC-722.2-3D	c.makerRequestsOtherMode && c.courtFindsAppropriate
+CC-722.2-4	c.outsideCourtroom && c.offenderCanWatch && (c.judgeCanWatch || c.justiceCanWatch) && (c.closedCircuit || c.videoConference) && c.counselCommunicationWhileWatching
+CC-722.2-5	c.guiltFound && c.communityStatement && c.earliestFeasible
+CC-722.2-6	(c.determiningSentence || c.consideringDischarge730)

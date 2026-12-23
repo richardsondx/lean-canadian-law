@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-oas-allowance-oas-20b-gate-v1",
+  "provision": "O-9 20",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:20",
+      "language": "en",
+      "text": "Failure to comply with Act20Payment of an allowance under section 19 or 21 may be suspended if the beneficiary fails to comply with any of the provisions of this Act or the regulations, but payment may be resumed when the beneficiary complies with those provisions.R.S., 1985, c. O-9, s. 20; R.S., 1985, c. 34 (1st Supp.), s. 3; 2000, c. 12, s. 209(E)",
+      "sha256": "19414c0d128180a5972d6d48a4ad7e60fedf09af703867a614e7354827b7a4a4"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:20",
+      "language": "fr",
+      "text": "Inobservation de la loi20Le service de l’allocation prévue aux articles 19 ou 21 peut être suspendu en cas de manquement aux dispositions de la présente loi ou de ses règlements; il ne peut alors reprendre qu’après observation, par le prestataire, de ces dispositions.L.R. (1985), ch. O-9, art. 20; L.R. (1985), ch. 34 (1er suppl.), art. 3; 2000, ch. 12, art. 209(A)",
+      "sha256": "ce5f90f191913f4e165b578d65bf4b9f49938e74a458593dc6bb4cb024e81d93"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Minister (the text does not name who resumes). Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Payment was suspended under section 20",
+    "p2 = The beneficiary complies with those provisions",
+    "The additional typed condition uses the existing OasAllowCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Payment of an allowance suspended under section 20 may be resumed when the beneficiary complies with the provisions not complied with.",
+    "formal_gate": "actor & p1 & p2 & invoked & typed",
+    "scope": "oas-allowance 20 (OAS-20B). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

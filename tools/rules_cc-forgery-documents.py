@@ -1,46 +1,14 @@
 #!/usr/bin/env python3
+# Drafter: OpenAI Codex GPT-6 (condition lift only)
+# Reader: OpenAI Codex GPT-6 (same-family second reading of the lift)
 # Drafter: Muse Spark
 # Reader: Muse Spark (separate same-family bilingual second reading, filed openly as a second reading)
 """Rules block cc-forgery-documents: Criminal Code (C-46), Part IX selected
-sections: s. 321 (definitions for the Part), s. 322 (theft), s. 333.1
-(motor vehicle theft), s. 334 (punishment for theft), s. 343 (robbery),
-s. 344 (robbery punishment), s. 346 (extortion), s. 348 (breaking and
-entering), s. 349 (being unlawfully in a dwelling-house), s. 350
-(entrance), s. 354 (possession of property obtained by crime) and
-s. 355 (punishment). First sub-block of cc-offences-property, split
-per Steward's decision on claim issue #976.
+sections 366–378. Local condition gates assume the act described in each
+statement. Established offences are supplied separately for penalty gates.
 
 Statement hash: stmt-6f9f8b01. Claim issue: #1244; approved split recorded in #1139.
 
-No provision in scope computes a numeric amount from a formula; the
-dollar thresholds ($5,000 in ss. 334 and 355) and imprisonment terms
-are recorded in statements, conditions and (for terms printed with
-their unit in the quote) in `amounts`. No rule carries a typed
-formula, so comparators, boundary and properties are not-applicable.
-Prose conditions in `conditions` are recorded as marked debt under
-Design Plan v2 until Stage 4a Criminal Code domain structures land.
-
-Definition closure: encoded in-block are the seven s. 321 terms
-(break, credit card, document, exchequer bill, exchequer bill paper,
-false document, revenue paper), s. 348(3) place, s. 350 entrance and
-deemed breaking and entering, s. 354(3) vehicle identification
-number, and the timing, secrecy, purpose, subsequent-offence and
-sequence-of-convictions rules of ss. 322, 333.1(2), 344(2)-(3) and
-346(1.2)-(1.3). Named external gaps: theft and robbery themselves
-are offences, not s. 2 definitions; dwelling-house, motor vehicle,
-criminal organization, firearm classes, peace officer and
-testamentary instrument take their meanings from s. 2 and other
-Parts (cc-foundations and related blocks) and are relied on by
-reference; colour of right, fraudulent intent and reasonable
-justification or excuse are case-law territory, marked as gaps,
-never as satisfied rules.
-
-This tool is the checker and renderer. It checks sections, verbatim
-quotes, override words, definition links and amounts, and renders
-CaLaw/Rules/ForgeryDocuments.lean and results/cc-forgery-documents-rules.json.
-
-Run: python3 tools/rules_cc-forgery-documents.py
-Then: lake env lean CaLaw/Rules/ForgeryDocuments.lean
 """
 
 import html
@@ -215,6 +183,168 @@ def lean_str(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
+GATES = {
+    "CC-366-1-A": "prejudice",
+    "CC-366-1-B": "induce",
+    "CC-366-3": "completion",
+    "CC-366-4": "incomplete",
+    "CC-366-5": "goodFaith",
+    "CC-367-A": "forgery",
+    "CC-367-B": "forgery",
+    "CC-368-1-A": "forged",
+    "CC-368-1-B": "forged",
+    "CC-368-1-C": "transfer",
+    "CC-368-1-D": "possession",
+    "CC-368-1.1-A": "dealingOffence",
+    "CC-368-1.1-B": "dealingOffence",
+    "CC-368-2-PLACE": "proceeding",
+    "CC-368.1": "equipment",
+    "CC-368.1-PENALTY": "equipmentOffence",
+    "CC-368.2": "covert",
+    "CC-369-A": "paper",
+    "CC-369-B": "seal",
+    "CC-369-PENALTY": "paperOrSealOffence",
+    "CC-372-1": "falseInfo",
+    "CC-372-2": "indecent",
+    "CC-372-3": "harassment",
+    "CC-372-4-A": "communicationOffence",
+    "CC-372-4-B": "communicationOffence",
+    "CC-374-A": "defraud",
+    "CC-374-B": "knowledge",
+    "CC-374-PENALTY": "instrumentOffence",
+    "CC-375-CONDUCT": "forgedBasis",
+    "CC-375": "forgedBasisOffence",
+    "CC-376-1-A": "fraudulent",
+    "CC-376-1-B": "knowinglyNoExcuse",
+    "CC-376-1-B2": "knowinglyNoExcuse",
+    "CC-376-1-C": "stampPossession",
+    "CC-376-2-A": "noAuthority",
+    "CC-376-2-B": "noAuthority",
+    "CC-376-2-C": "noAuthority",
+    "CC-376-2-D": "noAuthority",
+    "CC-376-1-PENALTY": "stampOffence",
+    "CC-376-2-PENALTY": "equipmentStampOffence",
+    "CC-377-1-A": "register",
+    "CC-377-1-B": "falseEntry",
+    "CC-377-1-C": "unlawful",
+    "CC-377-1-D": "unlawful",
+    "CC-377-1-PENALTY": "registerOffence",
+    "CC-378-PENALTY": "certificateOffence",
+    "CC-378-A": "authorizedFalse",
+    "CC-378-B": "unauthorizedFraud",
+    "CC-378-C": "falseDeclaration",
+}
+
+LIFT = """
+/-- Prior offence findings, after resolving applicable exceptions.
+    The alternatives for an indictment or summary conviction share a trigger. -/
+inductive Offence where
+  | forgery366 | dealing368 | equipment368_1 | paperOrSeal369 | communications372
+  | instrument374 | proceeds375 | stamps376_1 | marks376_2 | registers377 | certificates378
+  deriving DecidableEq
+
+/-- Local conditions given the actor and conduct specified by the rule.
+    A penalty is queried separately with the established offence.
+    A negative result on an unrelated scenario does not decide liability. -/
+inductive Facts where
+  | established (offence : Offence)
+  | maker (knowsFalse prejudiceThroughGenuineUse induceAction induceInaction : Bool)
+  | document (incomplete nonBinding indicatesGenuineUse : Bool)
+  | request (goodFaith police forces federalOrProvincialDepartmentOrAgency : Bool)
+  | dealing (knowsForged believesForged knowsUseOffence recklessUseOffence
+      intendsUse intendsCausingUse intendsTransferOffence : Bool)
+  | proceedings (under368 : Bool)
+  | equipment (authority excuse knowsUsed knowsAdapted knowsIntended : Bool)
+  | officer (publicOfficer soleCovertPurpose establish maintain dutyUse : Bool)
+  | paper (authority excuse exchequer revenue banknote imitation : Bool)
+  | seal (authority excuse canada province publicBodyOrAuthorityInCanada court : Bool)
+  | information (knowsFalse injure alarm conveys causes letter telecom : Bool)
+  | indecent (alarm annoy indecent telecom : Bool)
+  | harassment (excuse harass repeated telecom : Bool)
+  | instrument (defraud authority : Bool)
+  | utter (knowsFraudulentUnauthorizedMaking : Bool)
+  | proceeds (issuedByLaw knowsForgedBasis : Bool)
+  | stamp (fraudulent knowingly excuse : Bool)
+  | die (excuse made possessed knowingly : Bool)
+  | mark (authority : Bool)
+  | register (unlawful requiredOrAuthorizedInCanada knownFalseEntry erasesMaterialPart : Bool)
+  | electionDocument (unlawful : Bool)
+  | certificate (authorized required knowsFalse fraudulent : Bool)
+
+def holds (g : ForgeryCond) (f : Facts) : Bool :=
+  match g, f with
+  | .prejudice, .maker k p _ _ => k && p
+  | .induce, .maker k _ act omitAct => k && (act || omitAct)
+  | .completion, .maker k p act omitAct => k && (p || act || omitAct)
+  | .incomplete, .document i n use => (i || n) && use
+  | .goodFaith, .request good police forces govt => good && (police || forces || govt)
+  | .forged, .dealing k b _ _ _ _ _ => k || b
+  | .transfer, .dealing k b known reckless _ _ _ => (k || b) && (known || reckless)
+  | .possession, .dealing k b _ _ a d t => (k || b) && (a || d || t)
+  | .proceeding, .proceedings under368 => under368
+  | .equipment, .equipment auth excuse used adapted intended =>
+      !auth && !excuse && (used || adapted || intended)
+  | .covert, .officer officer sole establish maintain duties =>
+      officer && sole && (establish || maintain) && duties
+  | .paper, .paper auth excuse e r b i => !auth && !excuse && (e || r || b || i)
+  | .seal, .seal auth excuse c p b court => !auth && !excuse && (c || p || b || court)
+  | .falseInfo, .information k injure alarm direct causes letter telecom =>
+      k && (injure || alarm) && (direct || (causes && (letter || telecom)))
+  | .indecent, .indecent alarm annoy indecent telecom => (alarm || annoy) && indecent && telecom
+  | .harassment, .harassment excuse intent repeated telecom => !excuse && intent && repeated && telecom
+  | .defraud, .instrument intent auth => intent && !auth
+  | .knowledge, .utter k => k
+  | .forgedBasis, .proceeds issued k => issued && k
+  | .fraudulent, .stamp fraud _ _ => fraud
+  | .knowinglyNoExcuse, .stamp _ k excuse => k && !excuse
+  | .stampPossession, .die excuse made possessed k => !excuse && (made || (possessed && k))
+  | .noAuthority, .mark auth => !auth
+  | .register, .register unlawful covered _ _ => unlawful && covered
+  -- The s. 377(1)(b) quotation includes erasure independently of false insertion.
+  | .falseEntry, .register unlawful covered known erased => unlawful && covered && (known || erased)
+  | .unlawful, .electionDocument unlawful => unlawful
+  | .authorizedFalse, .certificate auth req k _ => (auth || req) && k
+  | .unauthorizedFraud, .certificate auth req _ fraud => !auth && !req && fraud
+  | .falseDeclaration, .certificate auth req k _ => (auth || req) && k
+  | .forgery, .established .forgery366
+  | .dealingOffence, .established .dealing368
+  | .equipmentOffence, .established .equipment368_1
+  | .paperOrSealOffence, .established .paperOrSeal369
+  | .communicationOffence, .established .communications372
+  | .instrumentOffence, .established .instrument374
+  | .forgedBasisOffence, .established .proceeds375
+  | .stampOffence, .established .stamps376_1
+  | .equipmentStampOffence, .established .marks376_2
+  | .registerOffence, .established .registers377
+  | .certificateOffence, .established .certificates378 => true
+  | _, _ => false
+
+def matchesCase (r : Rule) (f : Facts) : Bool := r.forgeryCond.any (holds · f)
+
+theorem coverage : rules.all (fun r => r.forgeryCond.isSome == !r.conditions.isEmpty) = true := by decide
+
+example : matchesCase rule_CC_366_1_A (.maker true true false false) = true := by decide
+example : matchesCase rule_CC_366_1_B (.maker true true false false) = false := by decide
+example : matchesCase rule_CC_366_3 (.maker false true true true) = false := by decide
+example : matchesCase rule_CC_366_5 (.request true false true false) = true := by decide
+example : matchesCase rule_CC_368_1_C (.dealing false true false true false false false) = true := by decide
+example : matchesCase rule_CC_368_1_D (.dealing false true false true false false false) = false := by decide
+example : matchesCase rule_CC_368_1 (.equipment false true true false false) = false := by decide
+example : matchesCase rule_CC_368_2 (.officer true false true false true) = false := by decide
+example : matchesCase rule_CC_369_A (.paper false false false false false true) = true := by decide
+example : matchesCase rule_CC_372_1 (.information true false true false true false false) = false := by decide
+example : matchesCase rule_CC_372_1 (.information true false true true false false false) = true := by decide
+example : matchesCase rule_CC_374_A (.instrument true true) = false := by decide
+example : matchesCase rule_CC_375 (.established .proceeds375) = true := by decide
+example : matchesCase rule_CC_376_1_C (.die false true false false) = true := by decide
+example : matchesCase rule_CC_376_1_C (.die false false true false) = false := by decide
+example : matchesCase rule_CC_377_1_B (.register true true false true) = true := by decide
+example : matchesCase rule_CC_377_1_B (.register true true false false) = false := by decide
+example : matchesCase rule_CC_377_1_C (.electionDocument true) = true := by decide
+example : matchesCase rule_CC_378_B (.certificate false true false true) = false := by decide
+example : matchesCase rule_CC_378_B (.certificate false false false true) = true := by decide
+"""
+
 def render(rules, labels, definition_ids, path):
     lines = []
     lines.append(
@@ -223,7 +353,7 @@ def render(rules, labels, definition_ids, path):
     )
     lines.append(
         "-- Criminal Code (C-46): rules block cc-forgery-documents "
-        "(ss. 321 to 355 (selected sections))."
+        "(ss. 366 to 378 (selected sections))."
     )
     lines.append("import CaLaw.Rules")
     lines.append("")
@@ -257,6 +387,8 @@ def render(rules, labels, definition_ids, path):
         lines.append(f"    statement := {lean_str(r['statement'])},")
         conds = ", ".join(lean_str(c) for c in r["conditions"])
         lines.append(f"    conditions := [{conds}],")
+        if "forgeryCond" in r:
+            lines.append(f"    forgeryCond := some .{r['forgeryCond']},")
         if r["overrides"]:
             lines.append("    overrides := [")
             for o in r["overrides"]:
@@ -311,6 +443,7 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    lines.append(LIFT)
     lines.append("end CaLaw.Rules.ForgeryDocuments")
     lines.append("")
     with open(path, "w", encoding="utf-8") as f:
@@ -325,6 +458,11 @@ def main():
     labels = [s["label"] for s in inst["sections"] if s["ctx"] == "body" and s["label"] in {"366", "367", "368", "368.1", "368.2", "369", "372", "374", "375", "376", "377", "378"}]
     texts = section_texts(os.path.join(XML_DIR, inst["file"]))
     rules = DATA
+    if set(GATES) != {r["id"] for r in rules if r["conditions"]}:
+        raise ValueError("forgery gate coverage mismatch")
+    for r in rules:
+        if r["conditions"]:
+            r["forgeryCond"] = GATES[r["id"]]
     failures = []
     ids = [r["id"] for r in rules]
     if len(ids) != len(set(ids)):

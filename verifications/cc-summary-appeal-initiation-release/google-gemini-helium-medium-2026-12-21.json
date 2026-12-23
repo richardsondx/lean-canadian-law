@@ -1,0 +1,658 @@
+{
+  "block": "cc-summary-appeal-initiation-release",
+  "layer": "cross-family-judge",
+  "role": "Independent cross-family lawyer agent",
+  "modelFamily": "Google Gemini",
+  "modelVersion": "Gemini Helium (Medium)",
+  "model": "google-gemini-helium-medium",
+  "sameFamilyAsDrafter": false,
+  "drafterModelFamily": "OpenAI Codex (recorded in docs/rules-blocks.json on main under verifications[0].who: 'Independent blind second reader, OpenAI Codex GPT-6 Luna (same model family as drafter)')",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French, lims:pit-date 2026-07-18 / current-date 2026-07-21",
+  "sourceHashes": {
+    "eng/acts/C-46.xml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "fra/lois/C-46.xml": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+  },
+  "statementHash": "stmt-3bc612ef",
+  "scope": "All 34 rules across Criminal Code Part XXVII, ss. 812–820 (272 fields total: 34 rules × 8 fields), judged blind to prior runs' raw verdicts against official EN+FR XML, docs/rule-shape.md, and docs/error-patterns.md.",
+  "mechanicalLayers": {
+    "generatorCheck": "C-46 cc-summary-appeal-initiation-release: 34 rules {'applicationGate': 1, 'definition': 4, 'duty': 15, 'exemption': 1, 'permission': 8, 'power': 4, 'saving': 1}; 7 edges (5 resolved); 100 definition links; 60 prose conditions; 8 golden theorems; 4 worked golden cases. All paired scope, repeal, version, quote and override-words checks passed.",
+    "goldenCheck": "GOLDEN CHECK PASSED (committed-only)",
+    "countsCheck": "COUNTS CHECK PASSED",
+    "accountingEnglish": "accounting: 34 rules, 0 unaccounted items",
+    "accountingFrench": "CC-813 [quote/T0] quote not found in the official XML; packet text unavailable (1 expected English-only Rule.quote flag)",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items (not-applicable)",
+    "boundary": "not-applicable (no typed formulas)",
+    "properties": "not-applicable (no typed formulas)",
+    "forbiddenTokens": "0 sorry/native_decide hits in CaLaw/Rules/CcSummaryAppealInitiationRelease.lean"
+  },
+  "rules": [
+    {
+      "rule": "CC-812-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines 'appeal court' for sections 813 to 828 ('appeal court means')." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Lists all active paragraphs (a)–(d), (h)–(i), omits repealed (e)–(g), and transparently notes successor-court mapping is unresolved." },
+        "conditions": { "verdict": "ok", "reason": "Captures the scope limit 'For the purposes of sections 813 to 828'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 812(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 812(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 812(1)." },
+        "defLinks": { "verdict": "ok", "reason": "No earlier encoded definitions required in s. 812(1)." }
+      },
+      "bilingual": "Versions agree on all active courts; EN includes 'sitting' in (a) which FR omits ('dans la région...'), immaterial.",
+      "gapCalls": [
+        { "what": "Successor-court name mapping (e.g., Court of King's Bench in NB, MB, SK, AB)", "where": "Provincial judicature legislation / Interpretation Act", "limits": "CC-812-1 statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-812-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes what constitutes 'appeal court' in Nunavut appeals from a Nunavut Court of Justice judge." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the rule and explicitly records the EN/FR divergence ('verdict' appears only in EN)." },
+        "conditions": { "verdict": "contestable", "reason": "Follows the English text 'conviction, order, sentence or verdict' while the French text lists only 'condamnation, ordonnance ou sentence', omitting verdict." , "quote": "a conviction, order, sentence or verdict" },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 812(2)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 812(2)." },
+        "overrides": { "verdict": "ok", "reason": "No express override words in s. 812(2), though it operates as the specific Nunavut forum rule alongside s. 812(1)(i)." },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-785-SUMMARY-CONVICTION-COURT (encoded in CcSummaryConvictionCommencement.lean and linked on CC-819-1) despite referencing 'a summary conviction court'.", "quote": "of a summary conviction court consisting of a judge of the Nunavut Court of Justice" }
+      },
+      "bilingual": "Versions diverge: EN includes 'verdict', FR lists 'condamnation, ordonnance ou sentence' only. Shared meaning under R. v. Daoust is conviction, order, or sentence; escalated for adjudication.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does a Nunavut Court of Appeal judge constitute the appeal court under s. 812(2) for an appeal from a verdict (NCRMD or unfit to stand trial)?",
+          "readingA": "Yes, following the English text: 'a conviction, order, sentence or verdict'.",
+          "readingB": "No, following the narrower shared meaning with the French text: 'une condamnation, ordonnance ou sentence'.",
+          "whatTurnsOnIt": "Which court hears an appeal from a verdict rendered by a Nunavut Court of Justice judge sitting as a summary conviction court."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-813-a-CONVICTION-ORDER",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may appeal' grants a permission to the defendant." },
+        "actor": { "verdict": "ok", "reason": "Names 'the defendant', matching s. 813(a)." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the defendant's right to appeal a conviction or order under Part XXVII." },
+        "conditions": { "verdict": "ok", "reason": "Captures both 'under this Part' and 'Except where otherwise provided by law'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Chapeau 'Except where otherwise provided by law' is placed in conditions only, with no exception override edge pointing outside the slice (targetEncoded: false).", "quote": "Except where otherwise provided by law" },
+        "defLinks": { "verdict": "wrong", "reason": "Copy-pasted section-wide list includes surplus links unused by s. 813(a)(i) (CC-2-AG, CC-2-PERSON, CC-2-PROSECUTOR, CC-2-MENTAL-DISORDER, CC-2-UNFIT-TO-STAND-TRIAL, CC-785-SENTENCE, CC-785-INFORMATION); Pattern 20.", "quote": "the defendant in proceedings under this Part may appeal to the appeal court (i) from a conviction or order made against him" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-813-a-SENTENCE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may appeal' grants a permission." },
+        "actor": { "verdict": "ok", "reason": "Names 'the defendant'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the defendant's sentence appeal right." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XXVII scope and 'No other law provides otherwise'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Chapeau 'Except where otherwise provided by law' is in conditions only, with no exception override edge (targetEncoded: false).", "quote": "Except where otherwise provided by law" },
+        "defLinks": { "verdict": "wrong", "reason": "Copy-pasted section-wide list includes surplus links unused by s. 813(a)(ii) (CC-2-AG, CC-2-PERSON, CC-2-PROSECUTOR, CC-2-MENTAL-DISORDER, CC-2-UNFIT-TO-STAND-TRIAL, CC-785-ORDER, CC-785-INFORMATION); Pattern 20.", "quote": "against a sentence passed on him" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-813-a-VERDICT",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may appeal' grants a permission." },
+        "actor": { "verdict": "ok", "reason": "Names 'the defendant'." },
+        "statement": { "verdict": "ok", "reason": "Accurately names both verdicts ('unfit to stand trial' and 'not criminally responsible on account of mental disorder')." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XXVII scope and 'No other law provides otherwise'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Chapeau 'Except where otherwise provided by law' is in conditions only, with no exception override edge (targetEncoded: false).", "quote": "Except where otherwise provided by law" },
+        "defLinks": { "verdict": "wrong", "reason": "Copy-pasted section-wide list includes surplus links unused by s. 813(a)(iii) (CC-2-AG, CC-2-PERSON, CC-2-PROSECUTOR, CC-785-SENTENCE, CC-785-ORDER, CC-785-INFORMATION); Pattern 20.", "quote": "against a verdict of unfit to stand trial or not criminally responsible on account of mental disorder" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-813-b-ORDER",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may appeal' grants a permission." },
+        "actor": { "verdict": "ok", "reason": "Names 'the informant, the Attorney General or the Attorney General's agent'." },
+        "statement": { "verdict": "ok", "reason": "Accurately covers orders staying proceedings on or dismissing an information." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XXVII scope and 'No other law provides otherwise'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Chapeau 'Except where otherwise provided by law' is in conditions only, with no exception override edge (targetEncoded: false).", "quote": "Except where otherwise provided by law" },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-785-INFORMANT (encoded in CcSummaryConvictionCommencement.lean) while retaining surplus links (CC-2-PERSON, CC-2-PROSECUTOR, CC-2-MENTAL-DISORDER, CC-2-UNFIT-TO-STAND-TRIAL, CC-785-SENTENCE); Patterns 18 and 20.", "quote": "the informant, the Attorney General or his agent" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-813-b-SENTENCE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may appeal' grants a permission." },
+        "actor": { "verdict": "ok", "reason": "Names 'the informant, the Attorney General or the Attorney General's agent'." },
+        "statement": { "verdict": "ok", "reason": "Accurately covers sentence appeals by the informant/AG/agent." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XXVII scope and 'No other law provides otherwise'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Chapeau 'Except where otherwise provided by law' is in conditions only, with no exception override edge (targetEncoded: false).", "quote": "Except where otherwise provided by law" },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-785-INFORMANT (encoded in CcSummaryConvictionCommencement.lean) while retaining surplus links (CC-2-PERSON, CC-2-PROSECUTOR, CC-2-MENTAL-DISORDER, CC-2-UNFIT-TO-STAND-TRIAL, CC-785-ORDER, CC-785-INFORMATION); Patterns 18 and 20.", "quote": "the informant, the Attorney General or his agent" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-813-b-VERDICT",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may appeal' grants a permission." },
+        "actor": { "verdict": "ok", "reason": "Names 'the informant, the Attorney General or the Attorney General's agent'." },
+        "statement": { "verdict": "ok", "reason": "Accurately covers NCRMD and unfit verdicts." },
+        "conditions": { "verdict": "ok", "reason": "Captures Part XXVII scope and 'No other law provides otherwise'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Chapeau 'Except where otherwise provided by law' is in conditions only, with no exception override edge (targetEncoded: false).", "quote": "Except where otherwise provided by law" },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-785-INFORMANT (encoded in CcSummaryConvictionCommencement.lean) while retaining surplus links (CC-2-PERSON, CC-2-PROSECUTOR, CC-785-SENTENCE, CC-785-ORDER, CC-785-INFORMATION); Patterns 18 and 20.", "quote": "the informant, the Attorney General or his agent" }
+      },
+      "bilingual": "Versions agree (FR reverses verdict order; same two verdicts).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-813",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Confers the same appeal rights (permission) on the Attorney General of Canada or agent." },
+        "actor": { "verdict": "ok", "reason": "Names 'the Attorney General of Canada or the Attorney General of Canada's agent'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures proceedings instituted at the instance of and conducted by or on behalf of the Government of Canada." },
+        "conditions": { "verdict": "missing", "reason": "Omits 'No other law provides otherwise.' from the shared section chapeau 'Except where otherwise provided by law', unlike all six sibling s. 813 rules (Pattern 31).", "quote": "Except where otherwise provided by law" },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Chapeau 'Except where otherwise provided by law' has no exception override edge (targetEncoded: false).", "quote": "Except where otherwise provided by law" },
+        "defLinks": { "verdict": "wrong", "reason": "Copy-pasted section-wide list includes surplus links unused in the closing clause itself (CC-2-PERSON, CC-2-PROSECUTOR, CC-2-MENTAL-DISORDER, CC-2-UNFIT-TO-STAND-TRIAL, CC-785-SENTENCE, CC-785-ORDER, CC-785-INFORMATION); Pattern 20.", "quote": "the Attorney General of Canada or his agent has the same rights of appeal" }
+      },
+      "bilingual": "Versions agree (FR uses 'représentant' for the federal AG's agent and 'agent' for the provincial AG's agent).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-814-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall be heard' imposes a venue duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures Manitoba/Alberta venue nearest where the cause of the proceeding arose." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 813 and Manitoba/Alberta." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception properly sits on CC-814-1-OTHER-PLACE where the 'but' clause appears." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS and CC-812-1, both used in s. 814(1)." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-814-1-OTHER-PLACE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may ... appoint' is a power." },
+        "actor": { "verdict": "ok", "reason": "Names 'a judge of the appeal court' (statute says 'the judge of the appeal court'; minor article variation)." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the power to appoint another hearing place on a party's application." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 813, MB/AB, and party application." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge sits on this rule and resolves to 814(1) (targetEncoded: true)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-812-1." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-814-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall be heard' imposes a venue duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves 'at the judicial centre nearest the place where the adjudication was made'." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 813 and Saskatchewan." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception sits on CC-814-2-OTHER-PLACE." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus link CC-785-PROCEEDINGS: s. 814(2) uses 'adjudication' ('le jugement'), not 'proceedings' (Pattern 20).", "quote": "at the judicial centre nearest to the place where the adjudication was made" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-814-2-OTHER-PLACE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may ... appoint' is a power." },
+        "actor": { "verdict": "ok", "reason": "Names 'a judge of the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the Saskatchewan power to appoint another hearing place." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 813, Saskatchewan, and party application." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge sits on this rule and resolves to 814(2) (targetEncoded: true)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-812-1." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-814-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall be heard' imposes a venue duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures British Columbia venue nearest the place where the adjudication was made." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 813 and British Columbia." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception sits on CC-814-3-OTHER-PLACE." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus link CC-785-PROCEEDINGS: s. 814(3) uses 'adjudication' ('le jugement'), not 'proceedings' (Pattern 20).", "quote": "nearest to the place where the adjudication was made" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-814-3-OTHER-PLACE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may ... appoint' is a power." },
+        "actor": { "verdict": "ok", "reason": "Names 'a judge of the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the BC power to appoint another hearing place." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 813, BC, and party application." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge sits on this rule and resolves to 814(3) (targetEncoded: true)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-812-1." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-814-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall be heard' imposes a venue duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures territorial venue rules with no judicial change-of-place clause." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 813 and Yukon/NWT/Nunavut." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 814(4)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS and CC-812-1." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-815-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall give notice' imposes a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appellant'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states manner and period directed by rules of court." },
+        "conditions": { "verdict": "ok", "reason": "Captures 'proposes to appeal to the appeal court'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus link CC-785-PROCEEDINGS: s. 815(1) does not use the term 'proceedings' / 'procédures' (Pattern 20).", "quote": "An appellant who proposes to appeal to the appeal court shall give notice of appeal" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [
+        { "what": "Court rules specifying manner and filing period for notice of appeal", "where": "Applicable provincial/territorial summary conviction appeal rules", "limits": "CC-815-1 statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-815-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may extend' is a power." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appeal court or a judge of that court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the extension-of-time power." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional discretionary power." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-812-1." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-816-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall ... remain in custody' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appellant who was the defendant'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures remaining in custody unless s. 515 release order is made, adapted to suit the circumstances." },
+        "conditions": { "verdict": "ok", "reason": "Captures defendant status, s. 813 appeal, and being in custody." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge sits on this rule and resolves to 816(1) (targetEncoded: true)." },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-785-SUMMARY-CONVICTION-COURT (encoded in CcSummaryConvictionCommencement.lean) despite referencing 'before a summary conviction court' (Pattern 18).", "quote": "in proceedings before a summary conviction court" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [
+        { "what": "Section 515 release-order mechanics and adapted forms", "where": "Criminal Code s. 515 (outside slice)", "limits": "CC-816-1 statement and overrides" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-816-1-SURRENDER",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'must include the condition' is a mandatory duty on the appeal court making the order." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures mandatory surrender condition (minor: drops 'into custody', matching FR 'se livre')." },
+        "conditions": { "verdict": "ok", "reason": "Captures making a release order under s. 816(1)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-812-1." }
+      },
+      "bilingual": "Versions agree (EN adds 'into custody'; FR uses 'se livre').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-816-1.1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall ... immediately release' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the person having custody of the appellant'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures immediate release upon compliance." },
+        "conditions": { "verdict": "ok", "reason": "Captures release order made and appellant compliance." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-812-1 (indirectly via the release order issued under 816(1))." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-816-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Directs when ss. 495.1, 512.3, and 524 apply (applicationGate)." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states ss. 495.1, 512.3, and 524 apply with modifications required by the circumstances." },
+        "conditions": { "verdict": "ok", "reason": "Captures proceedings under s. 816." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Incorporation-by-reference to outside-slice sections 495.1, 512.3, 524 (not an override keyword)." },
+        "defLinks": { "verdict": "ok", "reason": "No slice-required links (CC-785-PROCEEDINGS could optionally be added)." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [
+        { "what": "Substantive text of ss. 495.1, 512.3, and 524", "where": "Criminal Code (outside slice)", "limits": "CC-816-2 scope of incorporated procedure" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-817-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall ... appear before a justice' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the prosecutor appealing under section 813'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states duty to appear immediately after filing notice and proof of service under s. 815." },
+        "conditions": { "verdict": "ok", "reason": "Captures prosecutor status, s. 813 appeal, and filing notice and proof of service." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words on this clause (AG exemption sits on CC-817-3)." },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-785-SUMMARY-CONVICTION-COURT and CC-785-PROCEEDINGS (both encoded in CcSummaryConvictionCommencement.lean) despite referencing 'in proceedings before a summary conviction court' (Pattern 18).", "quote": "The prosecutor in proceedings before a summary conviction court" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-817-1-RECOGNIZANCE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'the justice shall ... order' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the justice'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states hearing opportunity and recognizance terms (sureties, amount, money or valuable security deposit)." },
+        "conditions": { "verdict": "ok", "reason": "Captures prosecutor appearance under s. 817(1)." },
+        "amounts": { "verdict": "ok", "reason": "No fixed amounts; justice directs amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROSECUTOR and CC-2-VS." }
+      },
+      "bilingual": "Minor wording note: EN says 'a reasonable opportunity to be heard'; FR omits 'raisonnable' ('la possibilité de se faire entendre').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-817-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "States mandatory condition of the recognizance (duty)." },
+        "actor": { "verdict": "ok", "reason": "Names 'the prosecutor entering the recognizance'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures personal or counsel appearance at appeal court sittings." },
+        "conditions": { "verdict": "ok", "reason": "Captures recognizance entered under s. 817." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-785-PROSECUTOR despite 'the prosecutor will appear' (linked on sibling rules CC-817-1 and CC-817-1-RECOGNIZANCE; Pattern 18).", "quote": "that the prosecutor will appear personally or by counsel" }
+      },
+      "bilingual": "Operative text agrees. LIMS in-force metadata differs (EN 2019-12-18; FR 2023-01-14 via 2022, c. 17, s. 54(F)), already noted in run.json.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-817-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'This section does not apply' removes a class from s. 817 duties (exemption)." },
+        "actor": { "verdict": "ok", "reason": "Names 'the Attorney General or counsel acting on the Attorney General's behalf'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states s. 817 does not apply to AG/AG-counsel appeals." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional class exemption." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge sits on s. 817(3) targeting 'the duties imposed by section 817' (targetEncoded: false because it names the whole section rather than individual rule provisions)." },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-2-AG (encoded in CcFoundationsGeneral.lean) despite referencing 'the Attorney General' (Pattern 18).", "quote": "an appeal taken by the Attorney General or by counsel acting on behalf of the Attorney General" }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-818-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may ... apply' grants a permission." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appellant or respondent'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures review application timing ('before or at any time during the hearing of the appeal')." },
+        "conditions": { "verdict": "ok", "reason": "Captures prior s. 817 order." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-812-1." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-818-2-a-DISMISS",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall ... dismiss' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states dismissal when applicant does not show cause, after reasonable opportunity to be heard." },
+        "conditions": { "verdict": "ok", "reason": "Captures hearing, reasonable opportunity, and failure to show cause." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-812-1." }
+      },
+      "bilingual": "Minor wording note: EN says 'a reasonable opportunity to be heard'; FR omits 'raisonnable' ('la possibilité de se faire entendre').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-818-2-b-ALLOW",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall ... allow the application, vacate ... and make' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures all three remedial steps when cause is shown." },
+        "conditions": { "verdict": "ok", "reason": "Captures hearing, reasonable opportunity, and showing cause." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-812-1." }
+      },
+      "bilingual": "Minor wording note: EN says 'a reasonable opportunity to be heard'; FR omits 'raisonnable'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-818-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "States legal force and effect of an order under s. 818 (definition)." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states same force and effect as if made by the justice." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No express 'deemed' / 'réputé' keyword (uses 'as if' / 'comme si')." },
+        "defLinks": { "verdict": "ok", "reason": "No earlier encoded definitions required." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-819-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall, forthwith ... apply' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the person having custody of the appellant'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures 30-day trigger and immediate duty to apply to fix a hearing date." },
+        "conditions": { "verdict": "ok", "reason": "Captures conviction by summary conviction court, custody pending appeal, and 30 days elapsed." },
+        "amounts": { "verdict": "ok", "reason": "30-day prose deadline is carried in statement and conditions (no typed formula)." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-812-1." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-819-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall ... fix a date ... and give such directions' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Names 'the appeal court'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures fixing a hearing date and directions to expedite." },
+        "conditions": { "verdict": "ok", "reason": "Captures s. 819(1) application and reasonable opportunity for the prosecutor to be heard." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-785-PROSECUTOR (encoded in CcSummaryConvictionCommencement.lean) despite referencing 'the prosecutor' (Pattern 18).", "quote": "after giving the prosecutor a reasonable opportunity to be heard" }
+      },
+      "bilingual": "Minor wording notes: FR omits 'raisonnable' before 'possibilité de se faire entendre' and adds 'et l'appel de l'appelant' after 'hâter l'audition'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-820-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Preserves the s. 813 appeal right against waiver from fine payment alone (saving)." },
+        "actor": { "verdict": "ok", "reason": "Names 'a person entitled to appeal under section 813'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures non-waiver by reason only of paying the fine without indicating intent or reserving the right." },
+        "conditions": { "verdict": "ok", "reason": "Captures paying the fine on conviction and not indicating intent or reserving the right." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Edge target '813' resolves to rule CC-813 (the Attorney General of Canada closing clause), whereas paying a fine imposed on conviction implicates the defendant's appeal right under CC-813-a-CONVICTION-ORDER / CC-813-a-SENTENCE.", "quote": "does not waive his right of appeal under section 813 by reason only that he pays the fine imposed on conviction" },
+        "defLinks": { "verdict": "ok", "reason": "No slice-required links (CC-2-PERSON is optional for ordinary-sense 'person')." }
+      },
+      "bilingual": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-820-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "States a rebuttable deeming/presumption rule (definition)." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states presumption not to have been appealed against until the contrary is shown." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional presumption." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Deeming edge present with targetEncoded: false." },
+        "defLinks": { "verdict": "missing", "reason": "Omits CC-785-ORDER and CC-785-SENTENCE (both encoded in CcSummaryConvictionCommencement.lean) despite referencing 'A conviction, order or sentence' (Pattern 18).", "quote": "A conviction, order or sentence shall be deemed not to have been appealed against" }
+      },
+      "bilingual": "Versions agree (EN 'shall be deemed' / FR 'est censée').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ],
+  "summaryCounts": {
+    "rulesJudged": 34,
+    "fieldsJudged": 272,
+    "byVerdict": {
+      "ok": 245,
+      "wrong": 7,
+      "missing": 11,
+      "contestable": 9
+    },
+    "defectsByFieldAndClass": {
+      "defLinks": {
+        "missing": 10,
+        "wrong": 7,
+        "note": "Missing (10 rules): CC-812-2 (CC-785-SUMMARY-CONVICTION-COURT), CC-813-b-ORDER/SENTENCE/VERDICT (CC-785-INFORMANT), CC-816-1 (CC-785-SUMMARY-CONVICTION-COURT), CC-817-1 (CC-785-SUMMARY-CONVICTION-COURT, CC-785-PROCEEDINGS), CC-817-2 (CC-785-PROSECUTOR), CC-817-3 (CC-2-AG), CC-819-2 (CC-785-PROSECUTOR), CC-820-2 (CC-785-ORDER, CC-785-SENTENCE). Wrong/surplus (7 rules, Pattern 20): CC-813-a-CONVICTION-ORDER, CC-813-a-SENTENCE, CC-813-a-VERDICT, CC-813, CC-814-2, CC-814-3, CC-815-1."
+      },
+      "overrides": {
+        "contestable": 8,
+        "note": "7 s. 813 rules omit an exception override edge for 'Except where otherwise provided by law' (targetEncoded: false); CC-820-1 edge target '813' resolves to the federal AG clause CC-813 rather than the defendant's appeal right rules."
+      },
+      "conditions": {
+        "missing": 1,
+        "contestable": 1,
+        "note": "CC-813 omits 'No other law provides otherwise.' from the shared chapeau (Pattern 31); CC-812-2 includes EN-only 'verdict'."
+      }
+    }
+  },
+  "notChecked": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedNote": "Fixed 5-item menu retained per task schema; French XML text was read and compared inline above (bilingual divergence on s. 812(2) and minor wording notes on ss. 812(1), 816(1), 817(1)-(2), 818(2), 819(2), 820(2)), but no formal judicial bilingual adjudication is claimed."
+}

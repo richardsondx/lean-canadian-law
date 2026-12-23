@@ -1,0 +1,49 @@
+CC-810.1-1	c.reasonableFearOfAnother && c.listedOffence8101 && c.youngestAffectedAgeKnown && decide (c.youngestAffectedAge < 18)
+CC-810.2-1	c.reasonableFearOfAnother && c.offence752 && c.agConsents
+CC-810.1-2	c.judgeReceivedInformation8101
+CC-810.1-3	c.hearingParties && c.judgeSatisfiedEvidenceSupportsReasonableFear
+CC-810.1-3.01	c.hearingParties && c.judgeSatisfiedEvidenceSupportsReasonableFear && c.priorSexualConvictionAgainstMinorEstablished
+CC-810.1-3.1	(c.failsToEnter || c.refusesToEnter) && c.adultCodeDisposition
+CC-810.1-4	(c.informantAppliesToVary || c.defendantAppliesToVary)
+CC-810.1-5	c.proceeding8101
+CC-810.1-5-FORM-23	c.recognizanceOrdered8101 && (c.failsToEnter || c.refusesToEnter) && c.adultCodeDisposition
+CC-810.2-2	c.judgeReceivedInformation8102
+CC-810.2-3	c.hearingParties && c.judgeSatisfiedEvidenceSupportsReasonableFear
+CC-810.2-3.1	c.hearingParties && c.judgeSatisfiedEvidenceSupportsReasonableFear && c.priorConviction8102sub1Established
+CC-810.2-4	(c.failsToEnter || c.refusesToEnter) && c.adultCodeDisposition
+CC-810.2-7	(c.informantAppliesToVary || c.defendantAppliesToVary || c.agAppliesToVary)
+CC-810.2-8	c.proceeding8102
+CC-810.2-8-FORM-23	c.recognizanceOrdered8102 && (c.failsToEnter || c.refusesToEnter) && c.adultCodeDisposition
+CC-810.1-3.02	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.2-4.1	c.decidingConditions8102 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-a	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-a.1	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-b	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-b.1	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-c	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-d	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct && c.agRequestsMonitoring
+CC-810.1-3.02-e	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-f	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-g	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-h	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.02-i	c.decidingConditions8101 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.2-4.1-a	c.decidingConditions8102 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.2-4.1-b	c.decidingConditions8102 && c.reasonableCondition && c.desirableForGoodConduct && c.agRequestsMonitoring
+CC-810.2-4.1-c	c.decidingConditions8102 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.2-4.1-d	c.decidingConditions8102 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.2-4.1-e	c.decidingConditions8102 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.2-4.1-f	c.decidingConditions8102 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.2-4.1-g	c.decidingConditions8102 && c.reasonableCondition && c.desirableForGoodConduct
+CC-810.1-3.03	c.decidingConditions8101
+CC-810.1-3.03-ADD	c.decidingConditions8101 && (c.prohibitionDesirableForDefendantSafety || c.prohibitionDesirableForOthersSafety)
+CC-810.1-3.04	c.possessionConditionAdded8101
+CC-810.1-3.04-DOCUMENTS	c.possessionConditionAdded8101
+CC-810.1-3.05	c.decidingConditions8101
+CC-810.1-3.05-ADD	c.decidingConditions8101 && c.reportingDesirable
+CC-810.2-5	c.decidingConditions8102
+CC-810.2-5-ADD	c.decidingConditions8102 && (c.prohibitionDesirableForDefendantSafety || c.prohibitionDesirableForOthersSafety)
+CC-810.2-5.1	c.possessionConditionAdded8102
+CC-810.2-5.1-DOCUMENTS	c.possessionConditionAdded8102
+CC-810.2-6	c.decidingConditions8102
+CC-810.2-6-ADD	c.decidingConditions8102 && c.reportingDesirable
+CC-810.2-5.2	c.recognizanceMade8102 && c.possessionConditionOmitted

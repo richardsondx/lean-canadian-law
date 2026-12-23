@@ -1,0 +1,46 @@
+CC-318-1	(c.advocatesGenocide || c.promotesGenocide)
+CC-318-3	c.agHasNotConsented
+CC-319-1	c.communicatesStatements && c.publicPlace && c.incitesGroupHatred && c.likelyBreachOfPeace
+CC-319-2	c.communicatesStatements && c.notPrivateConversation && c.wilfullyPromotesGroupHatred
+CC-319-2.1	c.communicatesStatements && c.notPrivateConversation && c.wilfullyPromotesAntisemitism && (c.condonesHolocaust || c.deniesHolocaust || c.downplaysHolocaust)
+CC-319-2.2	c.wilfullyPromotesGroupHatred && c.publicDisplay && (c.principalListedEntitySymbol || c.naziHakenkreuz || c.naziDoubleSigRune || c.noose || c.likelyMistakenForListedSymbol)
+CC-319-2.3	c.committed319sub2p2
+CC-319-3-a	c.accusedProvesTruth
+CC-319-3-c	c.relevantPublicInterest && c.publicBenefit && c.reasonableBeliefTrue
+CC-319-3-d	c.goodFaith && c.intentPointOutForRemoval && c.producesOrTendsToProduceCanadianGroupHatred
+CC-319-3.1-a	c.accusedProvesTruth
+CC-319-3.1-c	c.relevantPublicInterest && c.publicBenefit && c.reasonableBeliefTrue
+CC-319-3.1-d	c.goodFaith && c.intentPointOutForRemoval && c.producesOrTendsToProduceAntisemitism
+CC-319-3.2-a	c.legitimateDisplayPurpose && c.notContraryToPublicInterest
+CC-319-3.2-b	c.goodFaith && c.intentPointOutForRemoval && c.producesOrTendsToProduceCanadianGroupHatred
+CC-319-4	(c.convicted319sub1 || c.convicted319sub2 || c.convicted319sub2p1 || c.convicted319sub2p2 || c.convicted318) && (c.usedForOffence || c.relatedToOffence)
+CC-319-6.1	c.agHasNotConsented
+CC-320-1	c.judgeSatisfiedOnOath && c.reasonableGroundsPublicationHatePropaganda && (c.copiesKeptForSale || c.copiesKeptForDistribution) && c.premisesWithinJurisdiction
+CC-320-2	c.warrantIssued320 && c.elapsedKnown && decide (c.elapsedDays ≤ 7)
+CC-320-3	c.seized320 && c.allegedHatePropaganda
+CC-320-4	c.courtSatisfiedPublicationHatePropaganda
+CC-320-5	c.courtNotSatisfiedPublicationHatePropaganda
+CC-320-6	(c.order320sub4 || c.order320sub5) && c.appellantAppeared && (c.lawGround || c.factGround || c.mixedGround)
+CC-320-7	c.agHasNotConsented
+CC-320.1-1	c.judgeSatisfiedOnOath && c.reasonableGroundsPublicationHatePropaganda && (c.reasonableGroundsHateMaterial || c.reasonableGroundsDataMakingHateAvailable) && c.storedOnComputerSystem && c.publiclyAvailableThroughSystem && c.systemWithinJurisdiction
+CC-320.1-2-A	c.judgeReceivedInformation3201c && c.withinReasonableTimeOfReceipt
+CC-320.1-2-B	(c.posterUnidentified || c.posterUnlocatable || c.posterResidesAbroad)
+CC-320.1-4	c.posterFailsToAppear
+CC-320.1-5	c.courtSatisfiedOnBalance && c.publiclyAvailable && (c.hatePropaganda || c.dataMakingHateAvailable)
+CC-320.1-6	c.deletionOrder3201sub5
+CC-320.1-7	(c.publicAvailabilityNotEstablished || c.hateMaterialOrFacilitatingDataNotEstablished)
+CC-320.1-9	c.finalAppealTimeNotExpired
+CC-320.1001-1	(c.includedCodeOffence || c.includedOtherFederalOffence) && c.motivatedByHatred && (c.raceGround || c.nationalOrEthnicOriginGround || c.languageGround || c.colourGround || c.religionGround || c.sexGround || c.ageGround || c.disabilityGround || c.sexualOrientationGround || c.genderIdentityOrExpressionGround)
+CC-320.1001-4	c.includedSummaryOnly
+CC-320.1001-5-a	c.guiltyIndictable3201001 && c.finiteMaximumKnown && decide (2 ≤ c.maximumYears) && decide (c.maximumYears < 5)
+CC-320.1001-5-b	c.guiltyIndictable3201001 && c.finiteMaximumKnown && decide (5 ≤ c.maximumYears) && decide (c.maximumYears < 10)
+CC-320.1001-5-c	c.guiltyIndictable3201001 && c.finiteMaximumKnown && decide (10 ≤ c.maximumYears) && decide (c.maximumYears < 14)
+CC-320.1001-5-d	c.guiltyIndictable3201001 && (c.lifeMaximum || (c.finiteMaximumKnown && decide (14 ≤ c.maximumYears)))
+CC-320.1001-6	c.federalProvisionApplicableToIncludedOffence
+CC-320.102	c.knowingly && c.causesAnotherToUndergoConversionTherapy
+CC-320.103	c.knowingly && (c.promotesConversionTherapy || c.advertisesConversionTherapy)
+CC-320.104	(c.financialBenefit || c.otherMaterialBenefit) && c.knowsDerivedFromConversionTherapy
+#test	CC-320.1001-5-a	true	guiltyIndictable3201001=true,finiteMaximumKnown=true,maximumYears=4
+#test	CC-320.1001-5-a	false	guiltyIndictable3201001=true,finiteMaximumKnown=true,maximumYears=5
+#test	CC-320.1001-5-b	false	guiltyIndictable3201001=true,finiteMaximumKnown=true,maximumYears=4
+#test	CC-320.1001-5-b	true	guiltyIndictable3201001=true,finiteMaximumKnown=true,maximumYears=5

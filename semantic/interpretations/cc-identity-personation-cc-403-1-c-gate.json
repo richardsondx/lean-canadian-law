@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-identity-personation-cc-403-1-c-gate-v1",
+  "provision": "C-46 403(1)(c)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:403",
+      "language": "en",
+      "text": "Identity fraud403(1)Everyone commits an offence who fraudulently personates another person, living or dead,(a)with intent to gain advantage for themselves or another person;(b)with intent to obtain any property or an interest in any property;(c)with intent to cause disadvantage to the person being personated or another person; or(d)with intent to avoid arrest or prosecution or to obstruct, pervert or defeat the course of justice.Clarification(2)For the purposes of subsection (1), personating a person includes pretending to be the person or using the person’s identity information — whether by itself or in combination with identity information pertaining to any person — as if it pertains to the person using it.Punishment(3)Everyone who commits an offence under subsection (1)(a)is guilty of an indictable offence and liable to imprisonment for a term of not more than 10 years; or(b)is guilty of an offence punishable on summary conviction.R.S., 1985, c. C-46, s. 403; 1994, c. 44, s. 27; 2009, c. 28, s. 10",
+      "sha256": "ab120daccd34e74e7d0971e385043ab3b0403610d6dae26345f8a9fc3bbb3de5"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:403",
+      "language": "fr",
+      "text": "Fraude à l’identité403(1)Commet une infraction quiconque, frauduleusement, se fait passer pour une autre personne, vivante ou morte :a)soit avec l’intention d’obtenir un avantage pour lui-même ou pour une autre personne;b)soit avec l’intention d’obtenir un bien ou un intérêt sur un bien;c)soit avec l’intention de causer un désavantage à la personne pour laquelle il se fait passer, ou à une autre personne;d)soit avec l’intention d’éviter une arrestation ou une poursuite, ou d’entraver, de détourner ou de contrecarrer le cours de la justice.Clarification(2)Pour l’application du paragraphe (1), se fait passer pour une autre personne quiconque prétend être celle-ci ou utilise comme s’il se rapportait à lui tout renseignement identificateur ayant trait à elle, que ce renseignement soit utilisé seul ou en conjonction avec d’autres renseignements identificateurs relatifs à toute personne.Peine(3)Quiconque commet une infraction prévue au paragraphe (1) est coupable :a)soit d’un acte criminel passible d’un emprisonnement maximal de dix ans;b)soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.L.R. (1985), ch. C-46, art. 403; 1994, ch. 44, art. 27; 2009, ch. 28, art. 10",
+      "sha256": "a452b7c076ac10565e9375f3d652f3cbc03093539da9ded69d43905e9d54b743"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "A person commits an offence by fraudulently personating another person, living or dead, with intent to cause disadvantage to the person being personated or another person.",
+    "formal_gate": "x.personates = true ∧ (x.intents.contains .disadvantageTarget = true ∨ x.intents.contains .disadvantageOther = true)",
+    "scope": "Criminal Code 403(1)(c) (CC-403-1-C). Typed condition before overrides. Test x.personates = true ∧ (x.intents.contains .disadvantageTarget = true ∨ x.intents.contains .disadvantageOther = true)."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

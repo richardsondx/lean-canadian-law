@@ -1,0 +1,26 @@
+# Completed calendar months for two-year cutoffs. Day counts share an epoch. November boundary is 1992-11-01.
+CC-743	c.convicted && c.indictable && c.noSpecialPunishment
+CC-743.1-1	c.noContraryProvision && (c.lifeSentence || (c.termKnown && decide (c.termMonths ≥ 24)) || (c.consecutive && c.eachBelowTwoYearsLimit && c.aggregateKnown && decide (c.aggregateMonths ≥ 24)))
+CC-743.1-2	c.penitentiarySentence && c.beforeExpiry && c.newImprisonment && c.termKnown && decide (c.termMonths < 24)
+CC-743.1-3	c.imprisonment && c.outsideOne && c.outsideTwo && c.noSpecialPrison && c.lawfulPlace
+CC-743.1-3.1	c.partXXIVSupervision && c.anotherOffenceSentence && c.duringSupervision
+CC-743.1-4	c.lawfulNonPenitentiaryImprisonment && c.penitentiarySentence && c.noContraryProvision
+CC-743.1-5	c.nonPenitentiaryImprisonment && decide (c.consecutiveCount ≥ 2) && c.eachBelowTwoYearsLimit && c.unexpiredKnown && decide (c.unexpiredMonths ≥ 24)
+CC-743.1-5-REDUCED	c.transferredUnderFive && (c.termSetAside || c.termReduced) && c.remainingAtTransferKnown && decide (c.remainingAtTransferMonths < 24)
+CC-743.1-6-PENITENTIARY	c.forSubsectionThree && (c.noFixedDay || (c.orderDayKnown && c.relevantDayKnown && decide (c.relevantDayCount < c.orderDayCount)))
+CC-743.2	c.courtSentencesToPenitentiary || c.courtCommitsToPenitentiary
+CC-743.21-1	(c.victimIdentified || c.witnessIdentified || c.otherPersonIdentified) && c.duringCustody
+CC-743.21-2-A	c.orderUnderOne && c.noncompliance && c.noLawfulExcuse
+CC-743.21-2-B	c.orderUnderOne && c.noncompliance && c.noLawfulExcuse
+CC-743.5-1	c.imprisonmentDuringYouthOrder && (c.yoaK || c.yoaKOne || c.ycjaN || c.ycjaO || c.ycjaQ || c.ycjaR)
+CC-743.5-2	c.federalNonYouthImprisonment && c.youthOrderDuringImprisonment && (c.yoaK || c.yoaKOne || c.ycjaN || c.ycjaO || c.ycjaQ || c.ycjaR)
+CC-743.5-3-A	c.forCorrections139 && c.imprisonmentDuringYouthOrder && (c.yoaK || c.yoaKOne || c.ycjaN || c.ycjaO || c.ycjaQ || c.ycjaR)
+CC-743.5-3-B	c.forCorrections139 && c.federalNonYouthImprisonment && c.youthOrderDuringImprisonment && (c.yoaK || c.yoaKOne || c.ycjaN || c.ycjaO || c.ycjaQ || c.ycjaR)
+CC-743.6-1	c.onOrAfterNov1992 && ((c.lifeSentence && c.notMandatoryMinimum) || (c.termKnown && decide (c.termMonths ≥ 24))) && (c.scheduleI || c.scheduleII) && c.indictment && c.offenceAndOffenderConsidered && (c.denunciationRequires || c.specificDeterrenceRequires || c.generalDeterrenceRequires)
+CC-743.6-1.1	((c.lifeSentence && c.notMandatoryMinimum) || (c.termKnown && decide (c.termMonths ≥ 24))) && c.organizationOffence && !(c.offence467Eleven || c.offence467OneEleven || c.offence467Twelve || c.offence467Thirteen)
+CC-743.6-1.2	(c.lifeSentence || (c.termKnown && decide (c.termMonths ≥ 24))) && (c.terrorism || (c.offence467Eleven || c.offence467OneEleven || c.offence467Twelve || c.offence467Thirteen)) && c.offenceAndOffenderConsidered && c.courtNotSatisfiedOrdinaryPeriodAdequate
+CC-743.6-2	c.courtFunction && c.under743Six
+CC-744-ARREST	c.federalCommittalWarrant && c.directedToActor && c.arrestNecessaryForSubject
+CC-744-CONVEY	c.committalWarrant && c.directedToActor
+CC-744-DELIVER	c.committalWarrant && c.directedToActor
+CC-744-RECEIPT	c.prisonerDeliveredToKeeper && c.warrantDeliveredToKeeper

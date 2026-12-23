@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-bia-property-exemptions-bia-72-1-gate-v1",
+  "provision": "B-3 72(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:72",
+      "language": "en",
+      "text": "Application of other substantive law72(1)The provisions of this Act shall not be deemed to abrogate or supersede the substantive provisions of any other law or statute relating to property and civil rights that are not in conflict with this Act, and the trustee is entitled to avail himself of all rights and remedies provided by that law or statute as supplementary to and in addition to the rights and remedies provided by this Act.Operation of provincial law re documents executed under Act(2)No bankruptcy order, assignment or other document made or executed under the authority of this Act shall, except as otherwise provided in this Act, be within the operation of any legislative enactment in force at any time in any province relating to deeds, mortgages, hypothecs, judgments, bills of sale, chattel mortgages, property or registration of documents affecting title to or liens or charges on real or personal property or immovables or movables.R.S., 1985, c. B-3, s. 72; 1997, c. 12, s. 68(F); 2004, c. 25, s. 45",
+      "sha256": "fe799d27c0848db82a867a2ed8c31ac2c3f1ad29592fd3a8c358a9752ab0656d"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:72",
+      "language": "fr",
+      "text": "Application d’autres lois positives72(1)La présente loi n’a pas pour effet d’abroger ou de remplacer les dispositions de droit substantif d’une autre loi ou règle de droit concernant la propriété et les droits civils, non incompatibles avec la présente loi, et le syndic est autorisé à se prévaloir de tous les droits et recours prévus par cette autre loi ou règle de droit, qui sont supplémentaires et additionnels aux droits et recours prévus par la présente loi.Application de lois provinciales(2)Nulle ordonnance de faillite, cession ou autre document fait ou souscrit sous l’autorité de la présente loi n’est, sauf disposition contraire de celle-ci, assujetti à l’application de toute loi en vigueur à toute époque dans une province relativement aux actes, hypothèques, jugements, actes de vente, biens ou enregistrements de pièces affectant le titre afférent aux biens, meubles ou immeubles, personnels ou réels, ou les privilèges ou charges sur ces biens.L.R. (1985), ch. B-3, art. 72; 1997, ch. 12, art. 68(F); 2004, ch. 25, art. 45",
+      "sha256": "6d3739aaba4a4f39f424b44c6987c988b943fb570407a6726390bd6f1c214be9"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the matter is submitted for preservation. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The other law relates to property and civil rights",
+    "p2 = It is not in conflict with this Act",
+    "clear1 excludes defeat by other law relating to property and civil rights"
+  ],
+  "readings": {
+    "encoded_statement": "The Act does not abrogate or supersede the substantive provisions of any other law relating to property and civil rights that are not in conflict with it, and the trustee may use all rights and remedies under that law in addition to those under the Act.",
+    "formal_gate": "actor & p1 & p2 & clear1 & candidate",
+    "scope": "bia-property-exemptions 72(1) (BIA-72-1). Local saving disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

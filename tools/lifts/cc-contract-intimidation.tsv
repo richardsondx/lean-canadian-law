@@ -1,0 +1,43 @@
+# Local conditions only. Actor and conduct are supplied by the cited rule.
+CC-422-1-A	c.wilfulBreach && (c.knowsProbableLifeDanger || c.reasonableCauseProbableLifeDanger)
+CC-422-1-B	c.wilfulBreach && (c.knowsProbableSeriousInjury || c.reasonableCauseProbableSeriousInjury)
+CC-422-1-C	c.wilfulBreach && (c.knowsProbableValuablePropertyThreat || c.reasonableCauseProbableValuablePropertyThreat)
+CC-422-1-D	c.wilfulBreach && (c.knowsProbableSubstantialUtilityDeprivation || c.reasonableCauseProbableSubstantialUtilityDeprivation)
+CC-422-1-E	c.wilfulBreach && (c.knowsProbableCommonCarrierRailDelayOrPrevention || c.reasonableCauseProbableCommonCarrierRailDelayOrPrevention)
+CC-422-1-F	c.offenceEstablished && c.under422One
+CC-422-1-G	c.offenceEstablished && c.under422One
+CC-422-2-A	c.employeeStoppage && c.employmentDisagreement && c.legalStepsCompletedBefore && c.finalSettlementTermsSatisfiedBefore
+CC-422-2-B	c.memberStoppage && c.labourOrganization && c.bargainingAgentDisagreement && c.employmentMatter && c.legalStepsCompletedBefore && c.finalSettlementTermsSatisfiedBefore
+CC-422-3	c.attorneyGeneralConsent && c.institutionOfProceedings
+CC-423-1-A	c.wrongful && c.noAuthority && (c.compelLawfulActionAbstention || c.compelActionDespiteRightToAbstain) && (((c.violence || c.threatensViolence) && (c.otherPerson || c.intimatePartner || c.children)) || c.propertyInjury)
+CC-423-1-B	c.wrongful && c.noAuthority && (c.compelLawfulActionAbstention || c.compelActionDespiteRightToAbstain) && (c.intimidates || c.attemptsIntimidation) && (c.otherPerson || c.relative) && (c.violenceThreat || c.injuryThreat || c.punishmentThreat || c.propertyThreat)
+CC-423-1-C	c.wrongful && c.noAuthority && (c.compelLawfulActionAbstention || c.compelActionDespiteRightToAbstain) && c.persistentFollowing
+CC-423-1-D	c.wrongful && c.noAuthority && (c.compelLawfulActionAbstention || c.compelActionDespiteRightToAbstain) && (c.owned || c.used) && (c.hides || c.deprives || c.hindersUse)
+CC-423-1-E	c.wrongful && c.noAuthority && (c.compelLawfulActionAbstention || c.compelActionDespiteRightToAbstain) && c.follows && c.withOthers && c.disorderly && c.highway
+CC-423-1-F	c.wrongful && c.noAuthority && (c.compelLawfulActionAbstention || c.compelActionDespiteRightToAbstain) && (c.besets || c.watches) && (c.residence || c.work || c.business || c.present)
+CC-423-1-G	c.wrongful && c.noAuthority && (c.compelLawfulActionAbstention || c.compelActionDespiteRightToAbstain) && c.highway && (c.blocks || c.obstructs)
+CC-423-1-PENALTY-A	c.offenceEstablished && c.under423One
+CC-423-1-PENALTY-B	c.offenceEstablished && c.under423One
+CC-423-2	(c.attendsAtOrNear || c.approaches) && c.soleInformationPurpose
+CC-423.1-1-A	c.conduct && c.noAuthority && (c.groupFearIntent || c.publicFearIntent) && c.impedeCriminalJustice
+CC-423.1-1-B	c.conduct && c.noAuthority && c.intendsFear && (c.justiceParticipant || c.militaryJusticeParticipant) && c.impedeDuties
+CC-423.1-1-C	c.conduct && c.noAuthority && c.intendsFear && c.journalist && c.impedePublicTransmission && c.criminalOrganizationInformation
+CC-423.1-3	c.contravention && c.under423PointOne
+CC-423.1-4	c.termUsed && c.under423PointOne
+CC-423.2-1-A	c.conduct && c.intendsFear && c.impedeProfessionalHealthServices
+CC-423.2-1-B	c.conduct && c.intendsFear && c.healthProfessional && c.impedeDuties
+CC-423.2-1-C	c.conduct && c.intendsFear && c.assistsHealthProfessional && c.impedeAssistance
+CC-423.2-2	c.intentional && (c.obstruction || c.interference) && c.lawfulAccess && c.noAuthority && c.healthServicesProvidedByProfessional
+CC-423.2-3-A	c.offence423TwoOne || c.offence423TwoTwo
+CC-423.2-3-B	c.offence423TwoOne || c.offence423TwoTwo
+CC-423.2-4	(c.attendsAtOrNear || c.approaches) && c.soleInformationPurpose
+CC-423.2-5	c.provincialEntitlement && c.healthServices
+CC-423.3-1-A-I	c.conduct && c.intendsFear && c.impedeAccess && c.primaryWorship
+CC-423.3-1-A-II-A	c.conduct && c.intendsFear && c.impedeAccess && c.primaryIdentifiableGroupUse && (c.administrative || c.social || c.cultural || c.sports)
+CC-423.3-1-A-II-B	c.conduct && c.intendsFear && c.impedeAccess && c.primaryIdentifiableGroupUse && (c.educational || c.daycare)
+CC-423.3-1-A-II-C	c.conduct && c.intendsFear && c.impedeAccess && c.primaryIdentifiableGroupUse && c.seniorResidence
+CC-423.3-1-B	c.conduct && c.intendsFear && c.impedeAccess && c.cemetery
+CC-423.3-2	c.intentional && (c.obstruction || c.interference) && c.lawfulAccess && c.noAuthority && c.listedPlace
+CC-423.3-3-A	c.offence423ThreeOne || c.offence423ThreeTwo
+CC-423.3-3-B	c.offence423ThreeOne || c.offence423ThreeTwo
+CC-423.3-4	(c.attendsAtOrNear || c.approaches) && c.soleInformationPurpose && c.listedPlace

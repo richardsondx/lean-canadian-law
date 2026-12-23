@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-cpp-disability-cpp-70-3-gate-v1",
+  "provision": "C-8 70(3)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:70",
+      "language": "en",
+      "text": "When pension ceases to be payable70(1)A disability pension ceases to be payable with the payment(a)for the month in which the beneficiary ceases to be disabled;(b)for the month immediately preceding the month in which the beneficiary commences to receive a retirement pension under this Act or under a provincial pension plan;(c)for the month in which the beneficiary reaches sixty-five years of age; or(d)for the month in which the beneficiary dies.Application for retirement pension deemed to have been made(2)Where a disability pension ceases to be payable to a person by reason of his having reached sixty-five years of age, an application under section 60 shall be deemed to have been made by and received from that person, in the month in which he reached that age, for a retirement pension to commence with the month following that month.Effect of receiving a retirement pension(3)A person who commences to receive a retirement pension under this Act or under a provincial pension plan is thereafter ineligible to apply or re-apply, at any time, for a disability pension under this Act, except as provided in section 66.1 or in a substantially similar provision of a provincial pension plan, as the case may be.R.S., 1985, c. C-8, s. 70; R.S., 1985, c. 30 (2nd Supp.), s. 39",
+      "sha256": "70a8b7ce1f42ba1492dcd81a63dcc399df676e4f39caacd20edc8e8a7407484d"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:70",
+      "language": "fr",
+      "text": "Cas où la pension cesse d’être payable70(1)Une pension d’invalidité cesse d’être payable avec le paiement qui concerne, selon le cas :a)le mois au cours duquel le bénéficiaire cesse d’être invalide;b)le mois précédant le mois au cours duquel le bénéficiaire commence à recevoir une pension de retraite conformément à la présente loi ou à un régime provincial de pensions;c)le mois au cours duquel le bénéficiaire atteint l’âge de soixante-cinq ans;d)le mois du décès du bénéficiaire.La demande de pension de retraite est présumée avoir été faite(2)Lorsqu’une pension d’invalidité cesse d’être payable à une personne parce qu’elle a atteint l’âge de soixante-cinq ans, il est réputé avoir été fait par cette personne et avoir été reçu d’elle, dans le mois où elle a atteint cet âge, une demande prévue par l’article 60 réclamant une pension de retraite à compter du mois qui suit le mois susmentionné.Effet du versement d’une pension de retraite(3)Une personne n’est en aucun cas admissible à demander ou à redemander une pension d’invalidité en application de la présente loi, si elle a commencé à recevoir une pension de retraite conformément à la présente loi ou à un régime provincial de pensions, sauf selon ce qui est prévu à cet égard à l’article 66.1 ou aux termes d’une disposition en substance semblable d’un régime provincial de pensions, selon le cas.L.R. (1985), ch. C-8, art. 70; L.R. (1985), ch. 30 (2e suppl.), art. 39",
+      "sha256": "459bfead036bc37030681db52ba799d229de27d8ea412b74d1a3617f36374f4b"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a person who has commenced receiving a retirement pension. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Person has commenced receiving a retirement pension under CPP or a provincial pension plan",
+    "p2 = Section 66.1 (or substantially similar provincial cancellation provision) does not apply",
+    "clear1 excludes defeat by 66.1",
+    "The additional typed condition uses the existing BenefitClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Ineligibility for disability pension after retirement commencement: a person who commences to receive a retirement pension under CPP or a provincial pension plan is thereafter ineligible to apply or re-apply at any time for a CPP disability pension, EXCEPT as provided in s. 66.1 (cancellation within the prescribed period under s. 66.1, cpp-retirement / CPP Regulations) or a substantially similar provincial provision (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & clear1 & performed & typed",
+    "scope": "cpp-disability 70(3) (CPP-70-3). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

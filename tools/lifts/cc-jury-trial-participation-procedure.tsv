@@ -1,0 +1,25 @@
+CC-650-1	c.notOrganization
+CC-650-1.1	c.prosecutorConsents && c.accusedConsents && c.noWitnessEvidence
+CC-650-2-a	c.misconductInterrupts && c.continuationInPresenceInfeasible
+CC-650-2-b	(c.noConditions || c.allConditionsConsideredProper)
+CC-650-2-c	c.fitnessAtIssue && c.courtSatisfiedRiskToMentalConditionIfPresent
+CC-650-3	c.prosecutionClosed
+CC-650.01-3-a	c.designationFiled && c.noOralWitnessEvidence && c.noJurySelection && c.noHabeasApplication
+CC-650.01-3-b	c.designationFiled && c.noContraryOrder
+CC-650.01-3-c	c.designationFiled && c.noContraryOrder
+CC-650.01-4-SUMMONS	c.presenceOrdered && c.beyondDesignatedCounselAppearance
+CC-650.01-4-WARRANT	c.presenceOrdered && c.beyondDesignatedCounselAppearance
+CC-650.02	c.courtSatisfiedWithTechnology
+CC-650.1	c.juryTrial && c.beforeJuryCharge
+CC-651-1	(c.accusedRepresented || c.jointlyTriedCoaccusedRepresented)
+CC-651-1-PROSECUTOR-SUM	(c.accusedRepresented || c.jointlyTriedCoaccusedRepresented) && c.prosecutionClosed && c.noIntentionAnnouncedForRepresentedAccused
+CC-651-2	c.authorizedDefenceSpeaker && (c.choosesOpening || (c.examiningWitnesses && c.openingConcluded) || (c.summingUp && c.allEvidenceConcluded))
+CC-651-3	(c.noDefenceWitness && c.defenceAddressesLast) || (c.defenceWitnessExamined && c.prosecutionAddressesLast)
+CC-651-4	c.jointTrial && decide (c.accusedCount ≥ 2) && c.defenceWitnessExamined
+CC-652-1	c.judgeFindsInterestsOfJustice && c.jurySworn && c.verdictPending
+CC-652-2	c.viewOrdered652sub1
+CC-652-3	c.viewOrdered652sub1
+CC-652.1-2	c.remainingKnown && (decide (c.remainingCount = 13) || decide (c.remainingCount = 14))
+CC-653-1	c.judgeSatisfiedJuryCannotAgree && c.judgeSatisfiedFurtherDetentionUseless
+CC-653-2	c.discretionExercised653sub1
+CC-653.1	c.mistrial && (c.disclosureRuling || c.admissibilityRuling || c.charterRuling) && (c.madeBeforeMeritsEvidence || c.possibleBeforeMeritsEvidence) && c.courtNotSatisfiedBindingAgainstJustice

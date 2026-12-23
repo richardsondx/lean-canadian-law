@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-144.1-gate-v1",
+  "provision": "E-15 144.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:144.1",
+      "language": "en",
+      "text": "Supply in a province144.1For the purposes of this Part, a supply is deemed to be made in a province if it is made in Canada and is, under the rules set out in Schedule IX, made in the province, but is deemed to be made outside the province in any other case and a supply made in Canada that is not made in any participating province is deemed to be made in a non-participating province.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1997, c. 10, s. 158",
+      "sha256": "6ba9775ee0a3a4e740d3b2bbb7ded77d3022ce8c2e7c118aada2d3751ac0229e"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:144.1",
+      "language": "fr",
+      "text": "Fourniture dans une province144.1Pour l’application de la présente partie, une fourniture est réputée effectuée dans une province si elle est effectuée au Canada ainsi que dans la province aux termes des règles énoncées à l’annexe IX. Dans les autres cas, elle est réputée effectuée hors de la province. Par ailleurs, les fournitures effectuées au Canada qui ne sont pas effectuées dans une province participante sont réputées effectuées dans une province non participante.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1997, ch. 10, art. 158",
+      "sha256": "d6b0dd7823d6966e8938d57c7139300e902350ccbe8221fe22a6088ff2b3c863"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = supply made in Canada and made in the province under Schedule IX -> deemed made in the province",
+    "p2 = any other case -> deemed made outside the province",
+    "p3 = supply made in Canada and not made in any participating province -> deemed made in a non-participating province",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Supply in a province (Schedule IX gateway): for Part IX, (1) a supply is deemed made in a province if it is made in Canada and is, under Schedule IX, made in the province; (2) it is deemed made outside the province in any other case; and (3) a supply made in Canada that is not made in any participating province is deemed made in a non-participating province.",
+    "formal_gate": "actor & p1 & p2 & p3 & candidate & typed",
+    "scope": "eta-charging-place-of-supply 144.1 (ETA-144.1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

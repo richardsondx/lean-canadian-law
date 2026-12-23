@@ -1,0 +1,39 @@
+{
+  "interpretation_bundle_id": "interp-pcmltfr-msb-vasp-reporting-a-pcmltfr-35.1-a-gate-v1",
+  "provision": "SOR/2002-184 35.1(a)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:35.1",
+      "language": "en",
+      "text": "35.1A foreign money services business is not required to report the transaction or information referred to in paragraph 33(1)(a) or (f) or to keep the record referred to in section 34 or 35 if the cash or virtual currency is received only for the purpose of transport(a)to or from a person or entity referred to in section 5 of the Act, if the transport is carried out at the request of such a person or entity and the cash or virtual currency is of an amount that is not declared to the foreign money services business and that they cannot readily determine;(b)between the Bank of Canada and a person or entity in Canada; or(c)between two places of business of the same person or entity, if that person or entity is referred to in section 5 of the Act and the transport is carried out at their request.SOR/2023-193, s. 9",
+      "sha256": "47c1cb35364b95b995626606388e17878767f9477c020f56d0d9807967fa00b8"
+    },
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:35.1",
+      "language": "fr",
+      "text": "35.1L’entreprise de services monétaires étrangère n’est pas tenue de faire la déclaration visée aux alinéas 33(1)a) ou f), ni de tenir le relevé visé aux articles 34 ou 35 si la somme est reçue uniquement afin d’être transportée, selon le cas :a)en provenance ou à destination d’une personne ou entité visée à l’article 5 de la Loi, si le transport est effectué à la demande d’une telle personne ou entité et si la somme est d’un montant qui n’est pas déclaré à l’entreprise de services monétaires étrangère et que cette dernière ne peut déterminer facilement;b)entre la Banque du Canada et une personne ou entité se trouvant au Canada;c)entre deux établissements d’une même personne ou entité, si cette personne ou entité est visée à l’article 5 de la Loi et si le transport est effectué à sa demande.DORS/2023-193, art. 9",
+      "sha256": "4e94dc7328f85ce3d8a40934e9163466b34a39c4d27406276f2e5285c268e6ac"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a foreign money services business. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the cash or virtual currency is received only for transport to or from a person or entity referred to in section 5 of the Act",
+    "p2 = the transport is carried out at the request of such a person or entity",
+    "p3 = the amount is not declared to the foreign money services business and the business cannot readily determine it",
+    "clear1 excludes defeat by 33(1)(a)",
+    "clear2 excludes defeat by 33(1)(f)",
+    "clear3 excludes defeat by 34",
+    "clear4 excludes defeat by 35"
+  ],
+  "readings": {
+    "encoded_statement": "The foreign money services business need not make the section 33 cash or virtual currency receipt reports or keep the section 34 or 35 records when the stated transport conditions hold. Prose conditions are marked debt under Design Plan v2.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & clear2 & clear3 & clear4 & candidate",
+    "scope": "pcmltfr-msb-vasp-reporting-a 35.1(a) (PCMLTFR-35.1-A). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & clear2 & clear3 & clear4 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

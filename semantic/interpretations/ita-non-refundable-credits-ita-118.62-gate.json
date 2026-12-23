@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ita-non-refundable-credits-ita-118.62-gate-v1",
+  "provision": "I-3.3 118.62",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:118.62",
+      "language": "en",
+      "text": "Credit for interest on student loan118.62For the purpose of computing an individual’s tax payable under this Part for a taxation year, there may be deducted the amount determined by the formulaA × BwhereAis the appropriate percentage for the year; andBis the total of all amounts (other than any amount paid on account of or in satisfaction of a judgement) each of which is an amount of interest paid in the year (or in any of the five preceding taxation years that are after 1997, to the extent that it was not included in computing a deduction under this section for any other taxation year) by the individual or a person related to the individual on a loan made to, or other amount owing by, the individual under the Canada Student Loans Act, the Canada Student Financial Assistance Act, the Apprentice Loans Act or a law of a province governing the granting of financial assistance to students at the post-secondary school level.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1999, c. 22, s. 38; 2014, c. 39, s. 35",
+      "sha256": "9fb067df0622f7228f03b19b26a6b0264c8e93aa09eb0b1291c74010f05a8d78"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:118.62",
+      "language": "fr",
+      "text": "Crédit pour intérêts sur les prêts aux étudiants118.62Le montant obtenu par la formule suivante est déductible dans le calcul de l’impôt payable par un particulier en vertu de la présente partie pour une année d’imposition :A × Boù :Areprésente le taux de base pour l’année;Ble total des montants (sauf un montant versé en paiement intégral ou partiel d’un jugement) représentant chacun un montant d’intérêt payé au cours de l’année (ou d’une des cinq années d’imposition précédentes postérieures à 1997, dans la mesure où il n’a pas été inclus, pour une autre année d’imposition, dans le calcul de la déduction prévue par le présent article) par le particulier ou une personne qui lui est liée sur un prêt consenti au particulier, ou tout autre montant dont il est débiteur, en vertu de la Loi fédérale sur les prêts aux étudiants, de la Loi fédérale sur l’aide financière aux étudiants, de la Loi sur les prêts aux apprentis ou d’une loi provinciale régissant l’octroi d’aide financière aux étudiants de niveau postsecondaire.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1999, ch. 22, art. 38; 2014, ch. 39, art. 35",
+      "sha256": "1e37ee290727ea3e8d01186702ee640a980e5f459a209a81ff47c4981177a6e2"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = an individual computing the tax payable under Part I for a taxation year. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = A is the appropriate percentage for the year, taken at 14% (s. 248(1) with s. 117(2)(a))",
+    "p2 = loanInt is B: the total of the amounts, other than any paid on account of or in satisfaction of a judgement, of interest paid in the year or in any of the five preceding taxation years that are after 1997, to the extent not included in computing a deduction under this section for any other year",
+    "p3 = the interest is paid by the individual or a person related to the individual (section 251, not encoded) on a loan or other amount owing by the individual under the Canada Student Loans Act, the Canada Student Financial Assistance Act, the Apprentice Loans Act or a provincial law governing financial assistance to students at the post-secondary school level",
+    "p4 = aggregation over payments and the six years is not typed"
+  ],
+  "readings": {
+    "encoded_statement": "Credit for interest on student loan: for computing tax payable under Part I, the individual may deduct A x B, where A is the appropriate percentage (14%) and B is the total of the interest (other than amounts paid on a judgement) paid in the year, or in any of the five preceding years after 1997 to the extent not included in a deduction under this section for any other year, by the individual or a related person on a loan under the Canada Student Loans Act, the Canada Student Financial Assistance Act, the Apprentice Loans Act or a provincial student financial assistance law at the post-secondary level. The typed formula takes B as the input loanInt. B is an aggregation over a set of payments and over up to six years with a per-year used-up state, which the spec cannot express; it is not typed. The five-year carry is not a rule the formula checks.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & invoked",
+    "scope": "ita-non-refundable-credits 118.62 (ITA-118.62). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & invoked."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

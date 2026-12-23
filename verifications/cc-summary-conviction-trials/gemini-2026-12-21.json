@@ -1,0 +1,658 @@
+{
+  "block": "cc-summary-conviction-trials",
+  "act": "Criminal Code (C-46)",
+  "layer": "cross-family-judge",
+  "layerNote": "Filed as cross-family-judge because docs/rules-blocks.json on main records the drafter's model family under verifications[0].who ('OpenAI Codex GPT-6 family, same family as drafter'), which differs from Google Gemini.",
+  "who": "Independent cross-family lawyer agent, Google Gemini (Gemini Helium (Medium) runner with isolated Independent Legal Advisor second-reading subagent)",
+  "model": "google/gemini",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 (EN C-46.xml lims:pit-date 2026-07-18 sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR C-46.xml lims:pit-date 2026-07-18 sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+  "statementHash": "stmt-987a3e72",
+  "scope": "35 rules across Criminal Code Part XXVII ss. 798-803 (including s. 802.1), 8 fields per rule (280 fields total), bilingual EN+FR XML pass.",
+  "summary": {
+    "rulesJudged": 35,
+    "fieldsJudged": 280,
+    "counts": {
+      "ok": 274,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 6
+    },
+    "defectsByFieldAndClass": {
+      "kind/contestable": 1,
+      "conditions/contestable": 1,
+      "statement/contestable": 3,
+      "overrides/contestable": 1
+    },
+    "note": "No wrong or missing verdicts. Six quote-anchored contestable calls: CC-798 kind (applicationGate vs power/definition), CC-800-2-WARRANT conditions (omits explicit 'require' prerequisite), CC-801-1-INFORMATION/a/b statement (bilingual omission parity with CC-800-1 for EN 'for the trial' vs FR 'comparaît'), and CC-802.1 overrides (prose self-target marked targetEncoded=false for an in-slice section)."
+  },
+  "notChecked": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedNote": "Fixed 5-item menu retained for schema completeness. French version was in fact checked directly against src-data/laws-lois-xml/fra/lois/C-46.xml (lims:pit-date 2026-07-18) in the bilingual pass below; it is listed in the menu only where required by schema conventions, with the remaining four items genuinely not checked.",
+  "mechanical": {
+    "checkGolden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+    "checkCounts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "blockChecker": "C-46 cc-summary-conviction-trials: 35 rules {'applicationGate': 1, 'duty': 12, 'permission': 11, 'power': 9, 'prohibition': 2}; 6 edges (2 resolved); 92 definition links; 78 prose conditions; 5 combinations; 21 golden theorems. All paired scope, repeal, version, quote and override-words checks passed.",
+    "accounting": "accounting: 35 rules, 0 unaccounted items",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items",
+    "lakeEnvLean": "lake env lean CaLaw/Rules/CcSummaryConvictionTrials.lean exited 0",
+    "lakeBuildCaLaw": "Build completed successfully (278 jobs).",
+    "sorryNativeDecideGrep": "CLEAN: no sorry or native_decide in CaLaw/ or Rules/"
+  },
+  "verdicts": [
+    {
+      "rule": "CC-798",
+      "bilingual": "Versions agree: EN 'has jurisdiction to try, determine and adjudge proceedings to which this Part applies' and FR 'a juridiction pour instruire, décider et juger les procédures que vise la présente partie'.",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Under docs/rule-shape.md, applicationGate is for a provision that 'fixes when another rule applies' and carries an exception/subjectTo edge. Section 798 has no overrides and confers territorial authority ('has jurisdiction to try, determine and adjudge'), fitting power (or the definition/scope convention) more closely."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN 'Every summary conviction court' / FR 'Toute cour des poursuites sommaires' matches 'the summary conviction court'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Captures jurisdiction to try, determine and adjudge Part XXVII proceedings in the territorial division of the person constituting the court."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both Part XXVII scope and territorial division jurisdiction over the person constituting the court."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or threshold in s. 798."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in s. 798; null is accurate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in s. 798."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-785-SUMMARY-CONVICTION-COURT, CC-785-PROCEEDINGS, and CC-2-PERSON; all exist in dependency slices and match the terms used."
+        }
+      }
+    },
+    {
+      "rule": "CC-799-DISMISS",
+      "bilingual": "Versions agree: EN 'may dismiss the information' and FR 'peut rejeter la dénonciation'.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may dismiss' / 'peut rejeter' is a discretionary court power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the summary conviction court' matches EN/FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states dismissal power when defendant appears for trial and duly notified prosecutor does not appear."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes Part XXVII scope, defendant appears for trial, and prosecutor had due notice and does not appear."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount in s. 799."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in s. 799."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 799."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links summary conviction court, information, proceedings, prosecutor, and trial definitions from CC-785."
+        }
+      }
+    },
+    {
+      "rule": "CC-799-ADJOURN",
+      "bilingual": "Versions agree in shared meaning: EN adds 'to some other time' while FR states 'ajourner le procès aux conditions qu’elle estime opportunes', carrying the same adjournment meaning.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may adjourn' / 'peut ... ajourner' is a discretionary court power." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves disjunctive alternative ('may instead adjourn') and 'on terms it considers proper' / 'aux conditions qu’elle estime opportunes'." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope, defendant appears for trial, duly notified prosecutor does not appear." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount in s. 799." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 799." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 799." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT, CC-785-PROCEEDINGS, CC-785-PROSECUTOR, CC-785-TRIAL." }
+      }
+    },
+    {
+      "rule": "CC-800-1",
+      "bilingual": "Minor wording difference properly noted and reserved: EN 'Where the prosecutor and defendant appear for the trial' vs FR 'Lorsque le poursuivant et le défendeur comparaissent'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall proceed to hold the trial' / 'procède à la tenue du procès' imposes a duty." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures mandatory trial holding and expressly notes the EN/FR 'for the trial' wording nuance." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope and both prosecutor and defendant appearing for trial." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount in s. 800(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 800(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 800(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, proceedings, prosecutor, and trial definitions from CC-785." }
+      }
+    },
+    {
+      "rule": "CC-800-2-PERSONAL",
+      "bilingual": "Versions agree: EN 'A defendant may appear personally' and FR 'Un défendeur peut comparaître personnellement'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may appear personally' is a permission." },
+        "actor": { "verdict": "ok", "reason": "'the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "States personal appearance permission and notes special organizational appearance rule (s. 800(3))." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope matches." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in this branch; court override sits on CC-800-2-REQUIRE." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-800-2-COUNSEL",
+      "bilingual": "Versions agree: EN 'by counsel' and FR 'par l’entremise d’un avocat'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may appear ... by counsel' is a permission." },
+        "actor": { "verdict": "ok", "reason": "'the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "States counsel appearance permission and notes court power to require personal appearance." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope matches." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in this branch." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-800-2-AGENT",
+      "bilingual": "Versions agree: EN 'or agent' and FR 'ou représentant'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may appear ... by ... agent' is a permission." },
+        "actor": { "verdict": "ok", "reason": "'the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "States agent appearance permission and cross-references both personal-appearance requirement and s. 802.1 limit." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope matches." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in this branch; s. 802.1 holds the notwithstanding edges." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-800-2-REQUIRE",
+      "bilingual": "Versions agree: EN 'but the summary conviction court may require the defendant to appear personally' and FR 'mais la cour des poursuites sommaires peut exiger que le défendeur comparaisse personnellement'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may require' / 'peut exiger' is a court power." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures power to require personal appearance despite ordinary representation." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope matches." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge sits on s. 800(2) containing 'but the summary conviction court may require the defendant to appear personally'." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-800-2-WARRANT",
+      "bilingual": "Versions agree: EN 'may require the defendant to appear personally and may, if it thinks fit, issue a warrant in Form 7 ...' and FR 'peut exiger que le défendeur comparaisse personnellement et, si elle le juge à propos, décerner un mandat selon la formule 7 ...'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary Form 7 warrant and adjournment power." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'In connection with requiring the defendant’s personal appearance', Form 7 warrant, and adjournment to await appearance." },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Condition 2 states 'appropriate in connection with personal appearance', omitting the verb 'require' from EN 'may require the defendant to appear personally and may, if it thinks fit, issue a warrant in Form 7' / FR 'peut exiger que le défendeur comparaisse personnellement et, si elle le juge à propos, décerner un mandat'."
+        },
+        "amounts": { "verdict": "ok", "reason": "Form 7 is a form identifier, not a numeric threshold." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in this branch." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT, CC-785-PROCEEDINGS, and CC-785-TRIAL." }
+      }
+    },
+    {
+      "rule": "CC-800-3-REPRESENTATION",
+      "bilingual": "Versions agree: EN 'Where the defendant is an organization, it shall appear by counsel or agent' and FR 'Lorsque le défendeur est une organisation, celle-ci doit comparaître par avocat ou représentant'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall appear' / 'doit comparaître' is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the organization that is the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurate paraphrase of mandatory counsel/agent appearance for an organization." },
+        "conditions": { "verdict": "ok", "reason": "Includes Part XXVII scope and defendant being an organization." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 800(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-ORGANIZATION and CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-800-3-ABSENT",
+      "bilingual": "Versions agree: EN 'on proof of service of the summons, proceed ex parte to hold the trial' and FR 'sur preuve de la signification de la sommation, procéder ex parte à la tenue du procès'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may ... proceed ex parte' is a court power." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves proof of service of summons and ex parte trial holding." },
+        "conditions": { "verdict": "ok", "reason": "Includes all four conditions: Part XXVII, organization defendant, non-appearance, and proof of service of summons." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 800(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, organization, proceedings, and trial." }
+      }
+    },
+    {
+      "rule": "CC-801-1-INFORMATION",
+      "bilingual": "Minor wording difference not noted in statement: EN 'Where the defendant appears for the trial' vs FR 'Si le défendeur comparaît' (omits 'pour le procès').",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall be stated to him' / 'on lui expose' imposes a duty." },
+        "actor": { "verdict": "ok", "reason": "Passive statutory phrasing is faithfully rendered as 'the authority arraigning the defendant at trial'." },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "EN states 'Where the defendant appears for the trial' while FR states 'Si le défendeur comparaît' without 'pour le procès'. Because CC-800-1 in this same slice flags and reserves that exact scope qualifier, omitting the bilingual note here breaks internal reservation parity."
+        },
+        "conditions": { "verdict": "ok", "reason": "Includes Part XXVII scope and defendant appearing for trial." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMATION, CC-785-PROCEEDINGS, and CC-785-TRIAL." }
+      }
+    },
+    {
+      "rule": "CC-801-1-a",
+      "bilingual": "Same chapeau wording nuance as CC-801-1-INFORMATION: EN 'for the trial' vs FR 'Si le défendeur comparaît'. Paragraph (a) agrees across EN/FR.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'he shall be asked ... whether he pleads guilty or not guilty' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Passive statutory phrasing matches 'the authority arraigning the defendant at trial'." },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Inherits s. 801(1) chapeau EN 'Where the defendant appears for the trial' vs FR 'Si le défendeur comparaît' without the bilingual reservation note carried on CC-800-1."
+        },
+        "conditions": { "verdict": "ok", "reason": "Includes Part XXVII scope, defendant appears for trial, and offence punishable on summary conviction." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-INFORMATION, CC-785-PROCEEDINGS, and CC-785-TRIAL." }
+      }
+    },
+    {
+      "rule": "CC-801-1-b",
+      "bilingual": "Same chapeau wording nuance as CC-801-1-INFORMATION: EN 'for the trial' vs FR 'Si le défendeur comparaît'. Paragraph (b) agrees across EN/FR.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'he shall be asked ... whether he has cause to show' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Passive statutory phrasing matches 'the authority arraigning the defendant at trial'." },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Inherits s. 801(1) chapeau EN 'Where the defendant appears for the trial' vs FR 'Si le défendeur comparaît' without the bilingual reservation note carried on CC-800-1."
+        },
+        "conditions": { "verdict": "ok", "reason": "Includes Part XXVII scope, defendant appears for trial, and authorized order proceeding." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-ORDER, CC-785-PROCEEDINGS, and CC-785-TRIAL." }
+      }
+    },
+    {
+      "rule": "CC-801-2-GUILTY",
+      "bilingual": "Versions agree: EN 'shall convict the defendant, discharge the defendant under section 730' and FR 'le condamne, l’absout en vertu de l’article 730'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall convict ... discharge ... under section 730' is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Properly separates guilty-plea track ('as the case may be' / 'selon le cas') and preserves s. 730 discharge option." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII, summary offence proceeding, and guilty plea." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount; s. 730 is a cross-reference." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-SUMMARY-CONVICTION-COURT and CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-801-2-ORDER",
+      "bilingual": "Versions agree: EN 'does not show sufficient cause ... make an order against the defendant accordingly' and FR 'n’établit aucun motif suffisant ... rend une ordonnance contre lui en conséquence'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall ... make an order' is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Properly separates order-proceeding track." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII, authorized order proceeding, and failure to show sufficient cause." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, order, and proceedings." }
+      }
+    },
+    {
+      "rule": "CC-801-3-TRIAL",
+      "bilingual": "Versions agree: EN 'shall proceed with the trial' and FR 'procède au procès'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall proceed with the trial' is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves both not-guilty plea and statement-of-cause triggers." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII and either disputed plea or statement of cause." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, order, proceedings, and trial." }
+      }
+    },
+    {
+      "rule": "CC-801-3-EVIDENCE",
+      "bilingual": "Versions agree: EN 'witnesses for the prosecutor and the defendant in accordance with the provisions of Part XVIII relating to preliminary inquiries' and FR 'des témoins, tant à charge qu’à décharge, en conformité avec les dispositions de la partie XVIII relatives aux enquêtes préliminaires'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall take the evidence' is a duty." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves both prosecutor and defendant witnesses and Part XVIII incorporation." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII and either not-guilty plea or statement of cause." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, order, proceedings, and prosecutor." }
+      }
+    },
+    {
+      "rule": "CC-802-1-PROSECUTOR",
+      "bilingual": "Versions agree: EN 'entitled personally to conduct his case' and FR 'a le droit de conduire personnellement sa cause'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory entitlement to act is encoded as permission." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor under Part XXVII' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states entitlement to conduct case personally." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope matches." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links proceedings and prosecutor definitions." }
+      }
+    },
+    {
+      "rule": "CC-802-1-DEFENCE",
+      "bilingual": "Versions agree: EN 'entitled to make his full answer and defence' and FR 'a le droit d’y faire une réponse et défense complète'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory entitlement encoded as permission." },
+        "actor": { "verdict": "ok", "reason": "'the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states full answer and defence entitlement." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope matches." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-802-2-PROSECUTOR",
+      "bilingual": "Versions agree: EN 'may examine and cross-examine witnesses personally or by counsel or agent' and FR 'peut interroger et contre-interroger les témoins personnellement ou par l’intermédiaire d’un avocat ou représentant'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may examine and cross-examine' is a permission." },
+        "actor": { "verdict": "ok", "reason": "'the prosecutor under Part XXVII' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states all three modes (personally, counsel, agent)." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope matches." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links proceedings and prosecutor definitions." }
+      }
+    },
+    {
+      "rule": "CC-802-2-PERSONAL-OR-COUNSEL",
+      "bilingual": "Versions agree on defendant's examination/cross-examination personally or by counsel.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permission to examine and cross-examine witnesses." },
+        "actor": { "verdict": "ok", "reason": "'the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately covers personal and counsel branches." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope matches." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-802-2-AGENT",
+      "bilingual": "Versions agree on defendant's agent branch, cross-referenced to s. 802.1.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permission to examine and cross-examine witnesses by agent." },
+        "actor": { "verdict": "ok", "reason": "'the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states permission subject to s. 802.1 limitation." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope matches." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in s. 802(2); s. 802.1 carries the notwithstanding edge." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-802-3",
+      "bilingual": "Versions agree: EN 'Every witness at a trial in proceedings to which this Part applies shall be examined under oath' and FR 'Chaque témoin à un procès, dans des procédures que vise la présente partie, est interrogé sous serment'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall be examined under oath' / 'est interrogé sous serment' is a duty." },
+        "actor": { "verdict": "ok", "reason": "Passive statutory phrasing matches 'the authority taking evidence at the trial'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states oath requirement for every witness at a Part XXVII trial." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope and witness at the trial." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words; solemn affirmation equivalence lives in Canada Evidence Act s. 14." },
+        "defLinks": { "verdict": "ok", "reason": "Links proceedings and trial definitions." }
+      }
+    },
+    {
+      "rule": "CC-802.1",
+      "bilingual": "Versions agree: EN 'Despite subsections 800(2) and 802(2), a defendant may not appear or examine or cross-examine witnesses by agent if ... liable, on summary conviction, to imprisonment for a term of more than six months, unless' and FR 'Malgré les paragraphes 800(2) et 802(2), le défendeur ne peut comparaître ou interroger ou contre-interroger des témoins par l’entremise d’un représentant si l’infraction est passible ... d’un emprisonnement de plus de six mois, sauf si'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may not appear or examine or cross-examine witnesses by agent' is a prohibition." },
+        "actor": { "verdict": "ok", "reason": "'the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures notwithstanding scope, >6-month maximum exposure test (not imposed sentence), and paragraphs (a)-(c)." },
+        "conditions": { "verdict": "ok", "reason": "All four conditions match the chapeau and negative conjunction of (a)-(c)." },
+        "amounts": { "verdict": "ok", "reason": "['imprisonment threshold in months', 6, 1] matches 'six months' / 'six mois'." },
+        "formula": { "verdict": "ok", "reason": "No arithmetic formula; prose threshold rule." },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The two notwithstanding edges to 800(2) and 802(2) are properly placed and resolved. The 'unless' exception edge is properly placed on s. 802.1, but targets a prose self-description ('the default restriction on using an agent under section 802.1') with targetEncoded=false even though s. 802.1 is inside the slice; docs/rule-shape.md reserves targetEncoded=false for targets 'outside the slice'."
+        },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS; 'organization' appears only in paragraph (a), where CC-2-ORGANIZATION is properly linked." }
+      }
+    },
+    {
+      "rule": "CC-802.1-a",
+      "bilingual": "Versions agree: EN 'the defendant is an organization' and FR 'il est une organisation'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Exception branch permitting agent representation for an organization." },
+        "actor": { "verdict": "ok", "reason": "'the organization that is the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Properly preserves s. 800(3) and other requirements." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII, >6-month maximum, and defendant is an organization." },
+        "amounts": { "verdict": "ok", "reason": "No separate numeric amount in paragraph (a)." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "'unless' sits in s. 802.1 chapeau, not in paragraph (a)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-ORGANIZATION and CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-802.1-b",
+      "bilingual": "Versions agree; FR expressly says 'il comparaît par l’entremise d’un représentant pour demander un ajournement', properly noted in statement.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Exception branch permitting appearance by agent to request an adjournment." },
+        "actor": { "verdict": "ok", "reason": "'the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Properly narrows exception to adjournment request and notes FR express wording." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII, >6-month maximum, and appearing by agent to request an adjournment." },
+        "amounts": { "verdict": "ok", "reason": "No separate numeric amount in paragraph (b)." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-802.1-c",
+      "bilingual": "Versions agree: EN 'authorized to do so under a program approved — or criteria established — by the lieutenant governor in council of the province' and FR 'autorisé au titre d’un programme approuvé ou de critères établis par le lieutenant-gouverneur en conseil de la province'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Exception branch permitting authorized agent." },
+        "actor": { "verdict": "ok", "reason": "'the defendant' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves both 'program approved' and 'criteria established' alternatives and 'for the act in question'." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII, >6-month maximum, and agent authorization under provincial LGIC program or criteria." },
+        "amounts": { "verdict": "ok", "reason": "No separate numeric amount in paragraph (c)." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words in paragraph (c)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-PROCEEDINGS." }
+      }
+    },
+    {
+      "rule": "CC-803-1",
+      "bilingual": "Divergent wording properly noted and reserved: EN 'time and place ... in the presence of the parties or their counsel or agents' vs FR 'lieu et date ... en présence des parties et leurs avocats ou représentants respectifs'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may, in its discretion ... adjourn' is a court power." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures adjournment power and explicitly reserves the EN 'or'/time vs FR 'et'/date wording difference." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope and timing before or during trial." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, proceedings, and trial." }
+      }
+    },
+    {
+      "rule": "CC-803-1.1-JUSTICE",
+      "bilingual": "Versions agree: EN 'shall consider the interests of justice' and FR 'prend en considération l’intérêt de la justice'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'shall consider' / 'prend en considération' is a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "States mandatory interests-of-justice consideration and S.C. 2026, c. 19, s. 108 transitional note." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII and deciding whether to adjourn under s. 803(1)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, proceedings, and trial." }
+      }
+    },
+    {
+      "rule": "CC-803-1.1-VICTIM",
+      "bilingual": "Wording nuance properly noted and reserved: EN 'if information related to the victim’s interests is readily available' vs FR 'si les renseignements à ce sujet sont à sa disposition'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory inclusion within the s. 803(1.1) duty." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves victim-interests inclusion, EN/FR availability nuance, and S.C. 2026, c. 19, s. 108 transition note." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII, s. 803(1) adjournment decision, and readily available information condition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, proceedings, trial, and CC-2-VICTIM." }
+      }
+    },
+    {
+      "rule": "CC-803-2-a",
+      "bilingual": "Wording nuance properly noted and reserved: EN 'time and place' vs FR 'date, heure et lieu' for appointed trial notification.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may proceed ex parte' is a court power." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves alone/co-defendant scope, notification/resumption disjuncts, deeming, and EN/FR wording note." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII and both failure-to-appear branches match EN/FR." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Deeming edge with verbatim words 'as if they had appeared' and targetEncoded=false matches rule-shape.md convention for deeming edges." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, proceedings, and trial." }
+      }
+    },
+    {
+      "rule": "CC-803-2-b",
+      "bilingual": "Wording nuance properly noted and reserved: EN 'time and place' vs FR 'date, heure et lieu'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may, if it thinks fit, issue a warrant in Form 7' is a court power." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Preserves Form 7 warrant, adjournment to await appearance, co-defendant scope, and EN/FR notification note." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII, failure-to-appear branches, and 'thinks fit' discretion." },
+        "amounts": { "verdict": "ok", "reason": "Form 7 is a form identifier." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, proceedings, and trial." }
+      }
+    },
+    {
+      "rule": "CC-803-3",
+      "bilingual": "Versions agree: EN 'no proceedings under section 145 ... shall, without the consent of the Attorney General, be instituted or be proceeded with' and FR 'aucune procédure visée à l’article 145 ... ne peut être engagée ou continuée, sauf avec le consentement du procureur général'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Statutory bar on instituting/continuing s. 145 proceedings is a prohibition." },
+        "actor": { "verdict": "ok", "reason": "'the person instituting or continuing section 145 proceedings' faithfully handles the passive phrasing." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures ex parte trigger, same failure-to-appear nexus, and Attorney General consent exception." },
+        "conditions": { "verdict": "ok", "reason": "All four conditions (Part XXVII, s. 803(2)(a) ex parte, same failure to appear, absence of AG consent) match." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge with words 'without the consent of the Attorney General' sits on s. 803(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, proceedings, trial, CC-2-AG, and CC-2-PERSON." }
+      }
+    },
+    {
+      "rule": "CC-803-4",
+      "bilingual": "Versions agree in shared meaning: EN 'time and place' encompasses FR 'date, heure et lieu' in legal drafting (minor consistency note only compared to CC-803-2-a/b).",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "'may dismiss the information with or without costs' is a court power." },
+        "actor": { "verdict": "ok", "reason": "'the summary conviction court' matches EN/FR." },
+        "statement": { "verdict": "ok", "reason": "Accurately states dismissal power with or without costs when prosecutor fails to appear at resumption." },
+        "conditions": { "verdict": "ok", "reason": "Part XXVII scope and prosecutor non-appearance at resumption of adjourned trial." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, information, proceedings, prosecutor, and trial." }
+      }
+    }
+  ],
+  "gaps": [
+    {
+      "whatIsMissing": "Solemn affirmation equivalence to oath under s. 802(3)",
+      "whereItLives": "Canada Evidence Act s. 14 and Interpretation Act s. 35",
+      "limitsFields": ["CC-802-3 statement/conditions"]
+    },
+    {
+      "whatIsMissing": "Provincial programs/criteria authorizing agents under s. 802.1(c)",
+      "whereItLives": "Provincial lieutenant governor in council instruments (e.g., orders in council)",
+      "limitsFields": ["CC-802.1-c conditions"]
+    },
+    {
+      "whatIsMissing": "Local annual-act XML for S.C. 2026, c. 19 at pinned snapshot",
+      "whereItLives": "Parliamentary Royal Assent text / Annual Statutes 2026, c. 19 ss. 79, 96, 108, 205 (noted in source-packet.md)",
+      "limitsFields": ["CC-803-1.1-JUSTICE statement", "CC-803-1.1-VICTIM statement"]
+    },
+    {
+      "whatIsMissing": "Part XVIII preliminary-inquiry evidence provisions incorporated by reference under s. 801(3)",
+      "whereItLives": "Criminal Code Part XVIII (e.g., s. 540)",
+      "limitsFields": ["CC-801-3-EVIDENCE statement"]
+    }
+  ],
+  "escalations": [
+    {
+      "rule": "CC-798",
+      "field": "kind",
+      "question": "Should s. 798 territorial jurisdiction be classified as applicationGate or power (or definition)?",
+      "readingA": "applicationGate — s. 798 gates whether a summary conviction court's Part XXVII authority applies in a territorial division.",
+      "readingB": "power (or definition) — docs/rule-shape.md defines applicationGate as fixing when another rule applies with an exception/subjectTo edge, whereas s. 798 has overrides: [] and confers authority ('has jurisdiction to try, determine and adjudge').",
+      "whatTurnsOnIt": "Rule-kind taxonomy consistency across Part XXVII and jurisdiction-conferring provisions."
+    },
+    {
+      "rule": "CC-800-2-WARRANT",
+      "field": "conditions",
+      "question": "Must CC-800-2-WARRANT conditions explicitly require that the court requires personal appearance before issuing a Form 7 warrant?",
+      "readingA": "Current wording ('in connection with personal appearance') loosely captures the context, relying on statement for 'requiring'.",
+      "readingB": "EN 'may require the defendant to appear personally and may, if it thinks fit, issue a warrant in Form 7' / FR 'peut exiger ... et, si elle le juge à propos, décerner un mandat' links the warrant conjunctively to requiring personal appearance.",
+      "whatTurnsOnIt": "Whether the structured conditions field accurately restricts the Form 7 warrant power under s. 800(2)."
+    },
+    {
+      "rule": "CC-801-1-INFORMATION, CC-801-1-a, CC-801-1-b",
+      "field": "statement",
+      "question": "Should s. 801(1) rules carry the same bilingual reservation note as CC-800-1 for EN 'for the trial' vs FR 'comparaît'?",
+      "readingA": "No note needed because shared-meaning interpretation reads FR 'comparaît' in the trial context of s. 801.",
+      "readingB": "Note needed for internal parity because CC-800-1 in the same slice expressly reserves the identical EN 'for the trial' vs FR omission distinction.",
+      "whatTurnsOnIt": "Consistent bilingual reservation across ss. 800(1) and 801(1)."
+    },
+    {
+      "rule": "CC-802.1",
+      "field": "overrides",
+      "question": "Should the 'unless' exception edge on CC-802.1 target a prose self-description with targetEncoded=false?",
+      "readingA": "Acceptable convention to avoid self-edges while recording the verbatim 'unless' trigger.",
+      "readingB": "docs/rule-shape.md reserves targetEncoded=false for targets 'outside the slice', whereas s. 802.1 is encoded inside the slice.",
+      "whatTurnsOnIt": "Strict adherence to targetEncoded semantics in docs/rule-shape.md."
+    }
+  ]
+}

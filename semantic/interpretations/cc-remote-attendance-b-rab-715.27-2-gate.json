@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-remote-attendance-b-rab-715.27-2-gate-v1",
+  "provision": "C-46 715.27(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:715.27",
+      "language": "en",
+      "text": "Definition of prospective juror715.27(1)In this section, prospective juror means a person who has been summoned as a juror and who has not yet been sworn in accordance with Part XX.Participation by videoconference(2)The court may, with the consent of the prosecutor and the accused, allow or require any or all prospective jurors to participate in the jury selection process by videoconference if the court is of the opinion that it would be appropriate having regard to all the circumstances, including(a)the challenges related to the in-person participation of prospective jurors;(b)the nature of the participation;(c)the suitability of the location from where the prospective jurors will participate;(d)the privacy and security of the prospective jurors;(e)the accused’s right to a fair and public hearing; and(f)the nature and seriousness of the offence.Location provided(3)The court may require prospective jurors to participate by videoconference only if the court has approved a location that will be provided for their participation where the technology for videoconferencing is available.No location provided(4)The court shall give prospective jurors the option to participate in person if it allows for their participation by videoconference but no location approved by the court is provided for their participation by those means.2022, c. 17, s. 48",
+      "sha256": "359f2bd2fdffe5befc58870f7271348df41859de393fd25b83e174f1f89f40ec"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:715.27",
+      "language": "fr",
+      "text": "Définition de candidat-juré715.27(1)Au présent article, candidat-juré s’entend de toute personne qui a été assignée à titre de juré, mais qui n’a pas encore été assermentée en conformité avec la partie XX.Participation par vidéoconférence(2)Avec le consentement du poursuivant et de l’accusé, le tribunal peut permettre ou exiger la participation par vidéoconférence de tout candidat-juré ou de l’ensemble des candidats-jurés lors de la constitution du jury, s’il l’estime indiqué, eu égard aux circonstances, notamment :a)les difficultés liées à la participation en personne des candidats-jurés;b)la nature de la participation;c)le caractère approprié du lieu à partir duquel les candidats-jurés participeront;d)la vie privée et la sécurité des candidats-jurés;e)le droit de l’accusé à un procès public et équitable;f)la nature et la gravité de l’infraction.Mise à disposition d’un lieu(3)Le tribunal ne peut exiger la participation des candidats-jurés par vidéoconférence que s’il a approuvé un lieu qui sera mis à leur disposition pour leur participation et dans lequel la technologie de vidéoconférence est disponible.Aucune mise à disposition d’un lieu(4)S’il permet la participation des candidats-jurés par vidéoconférence mais qu’aucun lieu approuvé par lui n’est mis à leur disposition à cette fin, le tribunal leur donne la possibilité de participer à la constitution du jury en personne.2022, ch. 17, art. 48",
+      "sha256": "3af546a15e884b2fb909b08cd9130bf7a3fedd0f7c097f6a47d2497986077e73"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "With the consent of the prosecutor and accused, the court may allow or require any or all prospective jurors to participate in jury selection by video if it considers that appropriate in all the circumstances. Relevant factors include the challenges of in-person participation, the nature of the participation, the suitability of the remote location, prospective jurors’ privacy and security, the accused’s right to a fair and public hearing, and the nature and seriousness of the offence. French uses procès public et équitable. Cases turning on that wording are reserved. Any requirement is additionally subject to subsection (3).",
+    "formal_gate": "(x.prospectiveJurorSelection = true ∧ (x.method == some .video) = true ∧ (x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ x.courtFindsJuryVideoAppropriate = true) ∧ ((x.juryParticipationOrder == some .allow) = true ∨ ((x.juryParticipationOrder == some .require) = true ∧ (x.approvedJuryLocationWillBeProvided = true ∧ x.videoTechnologyAvailableAtApprovedLocation = true)))",
+    "scope": "Criminal Code 715.27(2) (RAB-715.27-2). Typed condition before overrides. Test (x.prospectiveJurorSelection = true ∧ (x.method == some .video) = true ∧ (x.prosecutorConsents = true ∧ x.accusedOrOffenderConsents = true) ∧ x.courtFindsJuryVideoAppropriate = true) ∧ ((x.juryParticipationOrder == some .allow) = true ∨ ((x.juryParticipationOrder == some .require) = true ∧ (x.approvedJuryLocationWillBeProvided = true ∧ x.videoTechnologyAvailableAtApprovedLocation = true)))."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

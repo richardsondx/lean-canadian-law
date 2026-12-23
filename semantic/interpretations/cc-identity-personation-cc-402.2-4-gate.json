@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-identity-personation-cc-402.2-4-gate-v1",
+  "provision": "C-46 402.2(4)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:402.2",
+      "language": "en",
+      "text": "Identity theft402.2(1)Every person commits an offence who obtains or possesses another person’s identity information with intent to use it to commit an indictable offence that includes fraud, deceit or falsehood as an element of the offence.Trafficking in identity information(2)Everyone commits an offence who transmits, makes available, distributes, sells or offers for sale another person’s identity information, or has it in their possession for any of those purposes, knowing that or being reckless as to whether the information will be used to commit an indictable offence that includes fraud, deceit or falsehood as an element of the offence.Clarification(3)For the purposes of subsections (1) and (2), an indictable offence referred to in either of those subsections includes an offence under any of the following sections:(a)section 57 (forgery of or uttering forged passport);(b)section 58 (fraudulent use of certificate of citizenship);(c)section 130 (personating peace officer);(d)section 131 (perjury);(e)section 342 (theft, forgery, etc., of credit card);(f)section 362 (false pretence or false statement);(g)section 366 (forgery);(h)section 368 (use, trafficking or possession of forged document);(i)section 380 (fraud); and(j)section 403 (identity fraud).Jurisdiction(4)An accused who is charged with an offence under subsection (1) or (2) may be tried and punished by any court having jurisdiction to try that offence in the place where the offence is alleged to have been committed or in the place where the accused is found, is arrested or is in custody. However, no proceeding in respect of the offence shall be commenced in a province without the consent of the Attorney General of that province if the offence is alleged to have been committed outside that province.Punishment(5)Everyone who commits an offence under subsection (1) or (2)(a)is guilty of an indictable offence and liable to imprisonment for a term of not more than five years; or(b)is guilty of an offence punishable on summary conviction.2009, c. 28, s. 10; 2018, c. 29, s. 45",
+      "sha256": "fe0aca02ed91646f258687f2bd34f90e2fd2fa0a2f2bbc5ee9cd5f1d71afc40f"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:402.2",
+      "language": "fr",
+      "text": "Vol d’identité402.2(1)Commet une infraction quiconque obtient ou a en sa possession des renseignements identificateurs sur une autre personne dans l’intention de les utiliser pour commettre un acte criminel dont l’un des éléments constitutifs est la fraude, la supercherie ou le mensonge.Trafic de renseignements identificateurs(2)Commet une infraction quiconque transmet, rend accessible, distribue, vend ou offre en vente, ou a en sa possession à une telle fin, des renseignements identificateurs sur une autre personne sachant qu’ils seront utilisés pour commettre un acte criminel dont l’un des éléments constitutifs est la fraude, la supercherie ou le mensonge ou ne se souciant pas de savoir si tel sera le cas.Clarification(3)Pour l’application des paragraphes (1) et (2), les actes criminels en question sont, notamment, ceux prévus aux articles suivants :a)l’article 57 (faux ou usage de faux en matière de passeport);b)l’article 58 (emploi frauduleux d’un certificat de citoyenneté);c)l’article 130 (prétendre faussement être un agent de la paix);d)l’article 131 (parjure);e)l’article 342 (vol, falsification, etc. de cartes de crédit);f)l’article 362 (escroquerie : faux semblant ou fausse déclaration);g)l’article 366 (faux);h)l’article 368 (emploi, possession ou trafic d’un document contrefait);i)l’article 380 (fraude);j)l’article 403 (fraude à l’identité).Compétence(4)Le prévenu qui est inculpé d’une infraction prévue aux paragraphes (1) ou (2) peut être jugé et puni par tout tribunal compétent au lieu où l’infraction est présumée avoir été commise ou au lieu où le prévenu est trouvé, arrêté ou gardé; toutefois, aucune procédure relative à l’infraction ne peut être engagée dans une province, sans le consentement du procureur général de cette province, si l’infraction est présumée avoir été commise à l’extérieur de cette province.Peine(5)Quiconque commet une infraction prévue aux paragraphes (1) ou (2) est coupable :a)soit d’un acte criminel passible d’un emprisonnement maximal de cinq ans;b)soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire.2009, ch. 28, art. 10; 2018, ch. 29, art. 45",
+      "sha256": "67cb372d8e3e15a06a6848e06a0e092873f6e953ef13c6a575cfc3ac8be2b04d"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "An accused charged under subsection 402.2(1) or (2) may be tried and punished by a court having jurisdiction at the place where the offence is alleged to have been committed or where the accused is found, arrested or in custody. If the offence is alleged to have been committed outside a province, no proceeding in respect of it may be commenced in that province without that province's Attorney General's consent.",
+    "formal_gate": "((x.chargedUnder == .theft) = true ∨ (x.chargedUnder == .trafficking) = true) ∧ x.courtCompetent = true ∧ (x.foundHere = true ∨ x.allegedOffencePlace = true ∨ x.arrestedHere = true ∨ x.inCustodyHere = true) ∧ (x.provincialAGConsent = true ∨ (x.allegedOutsideCommencingProvince == some false) = true)",
+    "scope": "Criminal Code 402.2(4) (CC-402.2-4). Typed condition before overrides. Test ((x.chargedUnder == .theft) = true ∨ (x.chargedUnder == .trafficking) = true) ∧ x.courtCompetent = true ∧ (x.foundHere = true ∨ x.allegedOffencePlace = true ∨ x.arrestedHere = true ∨ x.inCustodyHere = true) ∧ (x.provincialAGConsent = true ∨ (x.allegedOutsideCommencingProvince == some false) = true)."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

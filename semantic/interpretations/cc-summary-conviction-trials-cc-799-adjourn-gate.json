@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-summary-conviction-trials-cc-799-adjourn-gate-v1",
+  "provision": "C-46 799",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:799",
+      "language": "en",
+      "text": "Non-appearance of prosecutor799Where, in proceedings to which this Part applies, the defendant appears for the trial and the prosecutor, having had due notice, does not appear, the summary conviction court may dismiss the information or may adjourn the trial to some other time on such terms as it considers proper.R.S., c. C-34, s. 734",
+      "sha256": "7266d2703ae1a148a66bde98ddd6964268d1587646a2b61c161494bcfc729629"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:799",
+      "language": "fr",
+      "text": "Non-comparution du poursuivant799Lorsque, dans des procédures que vise la présente partie, le défendeur comparaît pour le procès et que le poursuivant, ayant été dûment avisé, ne comparaît pas, la cour des poursuites sommaires peut rejeter la dénonciation ou ajourner le procès aux conditions qu’elle estime opportunes.S.R., ch. C-34, art. 734",
+      "sha256": "ead49fca716580d96ad078eaa029e5438ee6c81f79bed96a84d3bff1c8adab1b"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "In a Part XXVII proceeding, if the defendant appears for trial and the duly notified prosecutor fails to appear, the summary conviction court may instead adjourn the trial to another time on terms it considers proper.",
+    "formal_gate": "x.partApplies = true ∧ (x.defendantAppears == some true) = true ∧ (x.prosecutorAppears == some false) = true ∧ x.prosecutorHadDueNotice = true",
+    "scope": "Criminal Code 799 (CC-799-ADJOURN). Typed condition before overrides. Test x.partApplies = true ∧ (x.defendantAppears == some true) = true ∧ (x.prosecutorAppears == some false) = true ∧ x.prosecutorHadDueNotice = true."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

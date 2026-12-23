@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-csfa-forgiveness-recovery-csfa-9.2-3-gate-v1",
+  "provision": "S-22.7 9.2(3)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:9.2",
+      "language": "en",
+      "text": "Portion of loan forgiven9.2(1)The Minister may forgive an amount in respect of a student loan to a borrower who meets the prescribed conditions and begins to work in an underserved rural or remote community as a(a)family physician;(b)nurse;(c)nurse practitioner;(d)early childhood educator;(e)dentist;(f)dental hygienist;(g)pharmacist;(h)midwife;(i)teacher;(j)social worker;(k)psychologist;(l)personal support worker; or(m)physiotherapist.Effective date of forgiveness(2)The forgiveness takes effect on the prescribed day.Agreement(3)For the purposes of subsection (1), the Minister may enter into an agreement with a lender for the purchase of a student loan made by the lender.2011, c. 24, s. 1532024, c. 17, s. 160",
+      "sha256": "55a640857fd2d768945da0da14dceb6993fde29120cdbbb420901dae20c8d240"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:9.2",
+      "language": "fr",
+      "text": "Dispense de remboursement9.2(1)Le ministre peut dispenser du remboursement d’une somme à l’égard de son prêt d’études l’emprunteur qui satisfait aux conditions réglementaires et qui commence à occuper, dans une collectivité rurale ou éloignée mal desservie, l’un des postes suivants :a)médecin de famille;b)infirmier;c)infirmier praticien;d)éducateur de la petite enfance;e)dentiste;f)hygiéniste dentaire;g)pharmacien;h)sage-femme;i)enseignant;j)travailleur social;k)psychologue;l)préposé aux services de soutien à la personne;m)physiothérapeute.Prise d’effet(2)La dispense prend effet le jour prévu par règlement.Accord(3)Le ministre peut, pour l’application du paragraphe (1), conclure avec tout prêteur un accord pour le rachat d’une créance correspondant à un prêt d’études.2011, ch. 24, art. 1532024, ch. 17, art. 160",
+      "sha256": "c7c5d2a2a68564b04f7d12f308375876140d9a84a9e5c461c0a1d1ce87c55207"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the agreement is for the purposes of subsection 9.2(1)",
+    "p2 = the counterparty is a lender",
+    "p3 = the agreement is for the purchase of a student loan made by that lender",
+    "The additional typed condition uses the existing StudentLoanCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "For the purposes of a forgiveness under subsection 9.2(1), the Minister may enter into an agreement with a lender to purchase a student loan that the lender made.",
+    "formal_gate": "actor & p1 & p2 & p3 & invoked & typed",
+    "scope": "csfa-forgiveness-recovery 9.2(3) (CSFA-9.2-3). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

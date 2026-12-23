@@ -1,0 +1,126 @@
+{
+  "block": "ita-international",
+  "layer": "adversarial",
+  "reviewer": {
+    "role": "Layer 5 adversarial bilingual verifier; targeted independent statutory adjudication",
+    "modelFamilyVersion": "OpenAI Codex GPT-6 Luna",
+    "date": "2026-12-21"
+  },
+  "sourceVersion": "Justice Canada Income Tax Act (I-3.3), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; lims pit-date 2026-06-18; English eng/acts/I-3.3.xml and French fra/lois/I-3.3.xml",
+  "statementHash": "stmt-db3056e9",
+  "scope": "Layer 5 adversarial review of all 37 rule records against applicable error-pattern classes and paired English/French provisions; disputed items adjudicated against both official languages. Targeted independent read on selected disputed records used only rules data, statutory text, and docs/rule-shape.md.",
+  "mechanical": {
+    "golden": "PASS: every golden expectation reproduced; 0 faults moved to table class.",
+    "counts": "PASS: counts.json agrees with every recountable CSV.",
+    "accounting": "37 rules, 131 unaccounted items. These include known section-wide scanning false positives on partial rule scopes, and substantive candidates requiring rule-owner review; this is not a clean pass.",
+    "comparators": "13 formula rules, 4 unaccounted items: the documented word-form false positives on ITA-113-1-A1 (one-half/une demie) and ITA-113-1-B (one/l'unité), in both languages.",
+    "boundary": "53 theorems over 13 formula rules. ITA-113-1-A1 excess(., 1/2) flip is value-inert on generated points; ITA-113-1-B flip is discriminated."
+  },
+  "findings": [
+    {
+      "rule": "ITA-113-1-C",
+      "field": "actor",
+      "verdict": "wrong",
+      "class": "Pattern 24: statutory condition narrowed beyond enacted text; Pattern 114: actor scope narrowed",
+      "evidence": {
+        "en": "the non-business-income tax paid by the corporation applicable to such portion of the dividend",
+        "fr": "l'impôt sur le revenu ne provenant pas d'une entreprise payé par la société et applicable à la partie du dividende"
+      },
+      "reason": "The encoded actor says it is paying 'foreign withholding tax', which narrows the statutory category 'non-business-income tax paid'. The same rule names the s. 126(7) definition as a gap, confirming this broader statutory term is not interchangeable with withholding tax. The formula arithmetic itself matches the lesser-of and excess structure in both languages.",
+      "needsSeparateFixPR": true
+    },
+    {
+      "rule": "ITA-212.1-1",
+      "field": "quote/overrides",
+      "verdict": "contestable",
+      "class": "Pattern 101: application gate target/edge; Pattern 24: operative scope omitted from review quote",
+      "evidence": {
+        "en": "Subsection (1.1) applies if a non-resident person disposes of shares ... with which the non-resident person does not (otherwise than because of a right referred to in paragraph 251(5)(b)) deal at arm's length and, immediately after the disposition, the subject corporation is connected ... with the purchaser corporation.",
+        "fr": "Le paragraphe (1.1) s'applique si une personne non-résidente dispose d'actions ... avec laquelle la personne non-résidente a un lien de dépendance — autrement qu'en vertu d'un droit visé à l'alinéa 251(5)b) — et que, immédiatement après la disposition, la société en cause est rattachée ... à la société acheteuse."
+      },
+      "reason": "The `applicationGate` kind is supported by the express 'applies if / s'applique si' language and the rule-shape convention. The encoded quote truncates before the arm's-length and connectedness limbs. The `subjectTo` edge is less clear: the text gates (1.1), but does not expressly state a subject-to or exception relation. Preserve this as a schema/edge question instead of silently accepting the edge.",
+      "needsSeparateFixPR": true
+    },
+    {
+      "rule": "ITA-92-1",
+      "field": "kind",
+      "verdict": "contestable",
+      "class": "Pattern 14: gate/computation kind classification",
+      "evidence": {
+        "en": "In computing ... the adjusted cost base ... there shall be added ... and ... is to be deducted",
+        "fr": "Dans le calcul ... du prix de base rajusté ... il est ajouté ... et ... est déduit"
+      },
+      "reason": "The rule-shape classifies computation provisions under `definition`; this provision directs additions and deductions in a computation rather than conduct by a taxpayer. The prior reading that calls it a duty captures mandatory wording but the kind convention points to `definition`; the paired texts support the computation reading.",
+      "needsSeparateFixPR": true
+    }
+  ],
+  "adjudications": [
+    {
+      "rule": "ITA-91-4",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "Both languages use statutory deductibility, not actual claiming: EN 'that was not deductible under this subsection in any previous year'; FR 'qui n'était pas déductible ... au cours d'une année antérieure'. No narrowing to amounts actually claimed is present in the rule."
+    },
+    {
+      "rule": "ITA-91-5",
+      "field": "statement",
+      "verdict": "ok",
+      "reason": "Both languages expressly make the paragraph 113(1)(b) comparator an amount 'deductible' / 'déductible'; the rule preserves that distinction and its excess structure."
+    },
+    {
+      "rule": "ITA-95-1-RTF",
+      "field": "statement/formula",
+      "verdict": "ok",
+      "reason": "The record identifies s. 123(1)(a), s. 123.4 and the corporate class carve-outs as dependencies, and labels the prose formula debt. EN defines factor as 1/(A-B) and FR as 1/(A-B); the references to external rates are disclosed rather than presented as values printed in s. 95(1)."
+    },
+    {
+      "rule": "ITA-95-1-FAPI",
+      "field": "statement/formula",
+      "verdict": "ok",
+      "reason": "The top-level formula is identical in EN and FR: (A + A.1 + A.2 + B + C) − (D + E + F + F.1 + G + H). The record states it as a partial summary and names unencoded components as gaps; the quoted passage does not itself print an amount-if-any floor."
+    },
+    {
+      "rule": "ITA-95-4-EP",
+      "field": "overrides",
+      "verdict": "ok",
+      "reason": "The Canadian-resident-corporation limitation is already accurately carried in the statement. EN says paragraph (b) is read as if it referred to a corporation other than one resident in Canada; FR says 'toute société autre qu'une société résidant au Canada'. No separate edge to another encoded rule is required."
+    },
+    {
+      "rule": "ITA-113-1-A1",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "EN and FR both provide one-half of the hybrid-surplus portion plus the lesser of (A) the UFT/RTF and NBIT/RTF products and (B) one-half of that portion. The value-inert comparator flip is a test coverage limit, not evidence the statutory formula is wrong."
+    },
+    {
+      "rule": "ITA-113-1-B",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Both languages say the RTF exceeds one and cap the product by the taxable-surplus dividend portion; encoded excess and lesser nodes match."
+    },
+    {
+      "rule": "ITA-113-1-C",
+      "field": "formula",
+      "verdict": "ok",
+      "reason": "Both languages cap the product of applicable non-business-income tax and RTF at the excess of the taxable-surplus dividend portion over the s. 113(1)(b) deduction; encoded lesser and excess nodes match."
+    }
+  ],
+  "againstPriorRuns": {
+    "disagreements": [
+      "ITA-91-4 statement: resolves prior contestable concern in favour of the encoded 'deductible' wording; quoted EN/FR both distinguish deductible from actual claiming.",
+      "ITA-92-1 kind: resolves prior contestable duty/definition concern toward definition under docs/rule-shape.md computation convention.",
+      "ITA-95-1-FAPI: prior finding that top-level formula lacked an encoded floor is not sustained for this quoted top-level formula; component-level amount-if-any phrases remain outside the partial formula encoding and need targeted accounting review.",
+      "ITA-113-1-C actor: sustains the concern; statutory 'non-business-income tax paid' is broader than encoded 'foreign withholding tax'.",
+      "ITA-212.1-1 gate: kind is supported; quote truncation is a defect candidate and edge-kind semantics remain contestable."
+    ]
+  },
+  "patternCoverage": {
+    "checked": "Reviewed the complete current error-pattern index against all 37 rules, emphasizing applicable ITA encoding classes: kind, paired limbs, scope/extent language, gate edges, statutory deductibility, definition links, override/deeming coverage, floors, comparator/threshold mutations, and bilingual divergence. Patterns depending on corpus indexing, reprint attribution, schedules, marginal notes, or non-ITA instruments are inapplicable to this law-rule packet.",
+    "knownMechanicalLimit": "The accounting tool selects broad subsection text for shared/partial rules, producing many unaccounted items that require phrase-by-phrase attribution. It is not appropriate to promote every scan item into a defect; the findings above are textually adjudicated candidates."
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure, including Income Tax Regulations Part LIX, treaties/MLI, and external ITA definitions/rates beyond the quoted dependencies",
+    "versions after the pinned date"
+  ]
+}

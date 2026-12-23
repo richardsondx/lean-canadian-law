@@ -1,0 +1,55 @@
+CC-445-1-a	c.keptForLawfulPurpose && c.wilful && c.noLawfulExcuse && c.listedDeathOrInjury445
+CC-445-1-b	c.keptForLawfulPurpose && c.wilful && c.noLawfulExcuse && c.placedListedHazard && c.readilyConsumable
+CC-445-2-a	c.convicted445 && c.indictment
+CC-445-2-b	c.convicted445 && c.summary
+CC-445.01-1-LAW-ENFORCEMENT	c.wilful && c.noLawfulExcuse && c.listedDeathOrInjury44501 && c.lawEnforcementAnimal && c.aidingOfficerOnDuty
+CC-445.01-1-MILITARY	c.wilful && c.noLawfulExcuse && c.listedDeathOrInjury44501 && c.militaryAnimal && c.aidingForcesMemberOnDuty
+CC-445.01-1-SERVICE	c.wilful && c.noLawfulExcuse && c.listedDeathOrInjury44501 && c.serviceAnimal
+CC-445.01-2-a-MAXIMUM	c.convicted44501 && c.indictment
+CC-445.01-2-a-MINIMUM	c.convicted44501 && c.indictment && c.lawEnforcementAnimalKilledInOffence
+CC-445.01-2-b	c.convicted44501 && c.summary
+CC-445.01-3	c.sentenced44501 && c.lawEnforcementAnimal && c.otherPunishmentSameFacts
+CC-445.01-4-LAW-ENFORCEMENT-ANIMAL	c.within44501
+CC-445.01-4-LAW-ENFORCEMENT-OFFICER	c.within44501
+CC-445.01-4-MILITARY-ANIMAL	c.within44501
+CC-445.01-4-SERVICE-ANIMAL	c.within44501 && c.disabilityAssistanceRequired && c.writtenTrainingCertificate
+CC-445.1-1-a	(c.unnecessaryPain || c.unnecessarySuffering || c.unnecessaryInjury) && (c.wilfullyCaused || (c.owner && c.wilfullyPermitted))
+CC-445.1-1-b-i	c.listedRole4451b && (c.fighting || c.baiting)
+CC-445.1-1-b-ii	c.listedRole4451b && (c.training || c.transport || c.breeding) && (c.fightingPurpose || c.baitingPurpose)
+CC-445.1-1-c-DIRECT	(c.domestic || c.captiveWild) && c.wilfullyAdministersListedSubstance && c.noReasonableExcuse
+CC-445.1-1-c-PERMISSION	(c.domestic || c.captiveWild) && c.owner && c.wilfullyPermitsListedAdministration && c.noReasonableExcuse
+CC-445.1-1-d	c.captiveBirdReleased && c.immediateShootingPurpose && c.listedRole4451d
+CC-445.1-1-e	(c.ownsPremises || c.occupies || c.inCharge) && c.permitsUseForCaptiveBirdShooting
+CC-445.1-2-a	c.convicted4451 && c.indictment
+CC-445.1-2-b	c.convicted4451 && c.summary
+CC-445.1-3	c.proceeding4451a && (c.lackOfReasonableCare || c.lackOfSupervision) && (c.causedPain || c.causedSuffering || c.causedInjury) && c.noContraryEvidence
+CC-445.1-4	c.proceeding4451b && (c.evidencePresentAtFight || c.evidencePresentAtBaiting) && c.noContraryEvidence
+CC-445.2-1	c.within4452
+CC-445.2-2	(c.charge4452a || c.charge4452b || c.charge4452c)
+CC-445.2-2-a	c.captiveCetacean && (c.owner || c.custody || c.control)
+CC-445.2-2-b	c.cetacean && (c.breeds || c.impregnates)
+CC-445.2-2-c	c.cetaceanReproductiveMaterial && (c.possesses || c.seeksToObtain)
+CC-445.2-2.1	c.gestating20190621 && c.sameCetacean && c.sameGestation
+CC-445.2-2.2	c.gestationIncludes20190621 && c.bornImmediatelyAfter
+CC-445.2-3	c.charge4452a && (c.continuousCaptivityException || c.rehabilitationException || c.welfareLicenceException)
+CC-445.2-3-a	c.charge4452a && (c.owner || c.custody || c.control) && c.captiveAtCommencement && c.continuouslyCaptive
+CC-445.2-3-b	c.charge4452a && (c.custody || c.control) && c.captiveCetacean && (c.assist || c.care || c.rehabilitate) && (c.followingInjury || c.followingDistress)
+CC-445.2-3-c	c.charge4452a && c.welfareCaptivityAuthorized && (c.provincialCabinetLicence || c.provincialDesigneeLicence)
+CC-445.2-3.1	c.scientificResearchLicensed && (c.provincialCabinetLicence || c.provincialDesigneeLicence)
+CC-445.2-4	(c.promotes || c.arranges || c.conducts || c.assists || c.receivesMoney || c.participates) && c.domesticEntertainment && c.captiveCetacean && c.noQualifyingPerformanceLicence
+CC-445.2-5	(c.convicted4452sub2 || c.convicted4452sub4)
+CC-446-1-a	(c.driven || c.conveyed) && c.wilfulNeglect && (c.causedDamage || c.causedInjury)
+CC-446-1-b-ABANDONMENT	(c.owner || c.custody || c.control) && (c.domestic || c.captiveWild) && c.abandonedInDistress
+CC-446-1-b-CARE	(c.owner || c.custody || c.control) && (c.domestic || c.captiveWild) && (c.wilfulNeglect || c.wilfulFailure) && (c.inadequateFood || c.inadequateWater || c.inadequateShelter || c.inadequateCare)
+CC-446-2-a	c.convicted446 && c.indictment
+CC-446-2-b	c.convicted446 && c.summary
+CC-446-3	c.proceeding446a && (c.lackOfReasonableCare || c.lackOfSupervision) && (c.causedDamage || c.causedInjury) && c.noContraryEvidence
+CC-447-1-ACTING	(c.ownsPremises || c.occupies) && (c.buildsArena || c.makesArena || c.maintainsArena || c.keepsArena) && c.animalFightingPurpose
+CC-447-1-ALLOWING	(c.ownsPremises || c.occupies) && (c.permitsBuildingArena || c.permitsMakingArena || c.permitsMaintainingArena || c.permitsKeepingArena) && c.animalFightingPurpose
+CC-447-2-a	c.convicted447 && c.indictment
+CC-447-2-b	c.convicted447 && c.summary
+CC-447.1-1-a-ORDER	c.sentencing && (c.convictionPunishable445 || c.convictionPunishable4451 || c.convictionPunishable446 || c.convictionPunishable447)
+CC-447.1-1-a-MINIMUM	c.sentencing && (c.convictionPunishable445 || c.convictionPunishable4451 || c.convictionPunishable446 || c.convictionPunishable447) && c.order4471a && c.priorQualifyingOffence
+CC-447.1-1-b	c.sentencing && (c.convictionPunishable445 || c.convictionPunishable4451 || c.convictionPunishable446 || c.convictionPunishable447) && (c.agApplies || c.ownMotion) && c.payeeProvidedCareDueToOffence && c.reasonableCosts && c.ascertainableCosts
+CC-447.1-2	c.order4471a && c.contravenesOrder
+CC-447.1-3	c.order4471b

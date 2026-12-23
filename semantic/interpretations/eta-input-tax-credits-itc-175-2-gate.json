@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-eta-input-tax-credits-itc-175-2-gate-v1",
+  "provision": "E-15 175(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:175",
+      "language": "en",
+      "text": "Employee, partner or volunteer reimbursement175(1)Where an employee of an employer, a member of a partnership or a volunteer who gives services to a charity or public institution acquires or imports property or a service or brings it into a participating province for consumption or use in relation to activities of the employer, partnership, charity or public institution (each of which is referred to in this subsection as the “person”), the employee, member or volunteer paid the tax payable in respect of that acquisition, importation or bringing in and the person pays an amount to the employee, member or volunteer as a reimbursement in respect of the property or service, for the purposes of this Part,(a)the person is deemed to have received a supply of the property or service;(b)any consumption or use of the property or service by the employee, member or volunteer in relation to activities of the person is deemed to be consumption or use by the person and not by the employee, member or volunteer; and(c)the person is deemed to have paid, at the time the reimbursement is paid, tax in respect of the supply equal to the amount determined by the formulaA × BwhereAis the tax paid by the employee, member or volunteer in respect of the acquisition, importation or bringing into a particular province of the property or service by the employee, member or volunteer, andBis the lesser of(i)the percentage of the cost to the employee, member or volunteer of the property or service that is reimbursed, and(ii)the extent (expressed as a percentage) to which the property or service was acquired, imported or brought into the province, as the case may be, by the employee, member or volunteer for consumption or use in relation to activities of the person.Exception(2)Subsection (1) does not apply to a reimbursement in respect of property or a service acquired, imported or brought into a participating province by a member of a partnership where paragraph 272.1(2)(b) applies to the acquisition, importation or bringing in, as the case may be, and the reimbursement is paid to the member after the member files with the Minister a return of the member under section 238 in which an input tax credit in respect of the property or service is claimed.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 1994, c. 9, s. 9; 1997, c. 10, ss. 24, 167",
+      "sha256": "85cf7bae0c25a8dc5bb1c26a0e05f437c8c5ce188b04105ebdf17fc1f7e4638a"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:175",
+      "language": "fr",
+      "text": "Remboursement aux salariés, associés ou bénévoles175(1)Dans le cas où une personne rembourse, relativement à un bien ou un service, un montant à l’un de ses salariés, à l’un de ses associés si elle est une société de personnes ou à l’un de ses bénévoles si elle est un organisme de bienfaisance ou une institution publique, qui a acquis ou importé le bien ou le service, ou l’a transféré dans une province participante, pour consommation ou utilisation dans le cadre des activités de la personne et payé la taxe applicable à l’acquisition, à l’importation ou au transfert, les présomptions suivantes s’appliquent dans le cadre de la présente partie :a)la personne est réputée avoir reçu une fourniture du bien ou du service;b)toute consommation ou utilisation du bien ou du service par le salarié, l’associé ou le bénévole dans le cadre des activités de la personne est réputée être celle de la personne et non celle de ceux-ci;c)la personne est réputée avoir payé, au moment du remboursement et relativement à la fourniture, une taxe égale au résultat du calcul suivant :A × Boù :Areprésente la taxe payée par le salarié, l’associé ou le bénévole relativement à l’acquisition, à l’importation ou au transfert dans une province participante du bien ou du service,Ble moins élevé des pourcentages suivants :(i)le pourcentage du coût du bien ou du service pour le salarié, l’associé ou le bénévole qui est remboursé,(ii)le pourcentage qui représente la mesure dans laquelle le bien ou le service a été acquis, importé ou transféré dans la province par le salarié, l’associé ou le bénévole pour consommation ou utilisation dans le cadre des activités de la personne.Exception(2)Le paragraphe (1) ne s’applique pas au remboursement relatif à un bien ou un service acquis, importé ou transféré dans une province participante par un associé d’une société de personnes si l’alinéa 272.1(2)b) s’applique à l’acquisition, à l’importation ou au transfert, selon le cas, et si le montant du remboursement est versé à l’associé après qu’il a présenté au ministre, en application de l’article 238, une déclaration dans laquelle il demande un crédit de taxe sur les intrants relatif au bien ou au service.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 1994, ch. 9, art. 9; 1997, ch. 10, art. 24 et 167",
+      "sha256": "fb3e76235656cc6844e9e9893beb5a67168ea8fb0efb4bfbe5c688f528d606eb"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = reimbursement for property or service acquired, imported, or brought into a participating province by a partnership member",
+    "p2 = paragraph 272.1(2)(b) applies to the acquisition, importation, or bringing in",
+    "p3 = reimbursement is paid to the member after the member files a s. 238 return claiming an ITC in respect of the property or service",
+    "clear1 excludes defeat by 175(1)",
+    "The additional typed condition uses the existing EtaItcEnv evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Subsection 175(1) does not apply to a reimbursement for property or a service acquired, imported, or brought into a participating province by a partnership member where paragraph 272.1(2)(b) (partner ITCs, outside this block) applies and the reimbursement is paid after the member files a s. 238 return claiming an ITC for it.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & candidate & typed",
+    "scope": "eta-input-tax-credits 175(2) (ITC-175-2). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

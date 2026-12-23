@@ -1,0 +1,728 @@
+{
+  "runHeader": {
+    "block": "cc-assaults",
+    "title": "Uttering threats and assault",
+    "act": "Criminal Code (C-46)",
+    "agentRole": "independent lawyer agent (second reading)",
+    "layer": "second-reading",
+    "layerReason": "docs/rules-blocks.json on main does not record the drafter's model family; per docs/judge-prompt.md, this run is filed as second-reading rather than cross-family-judge.",
+    "who": "independent lawyer agent; Google Gemini, Gemini Helium (Medium)",
+    "modelFamily": "Google Gemini",
+    "modelVersion": "Gemini Helium (Medium)",
+    "date": "2026-12-21",
+    "sourceVersion": "Justice Canada Criminal Code (C-46), consolidation 2026-07-22; LIMS pit-date 2026-07-18, current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "localXmlRepoCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+    "noteOnXmlHashes": "Local C-46 EN and FR XML files match SHA-256 hashes of snapshot 37bd482b1bbcff2da542853f6b14c7cf5b6f836f.",
+    "statementHashInRegistry": "stmt-fc509f1b",
+    "statementHashInBlockAgentTxt": "stmt-2004bbed",
+    "packetPath": "src-data/laws-lois-xml/eng/acts/C-46.xml and src-data/laws-lois-xml/fra/lois/C-46.xml paired with results/cc-assaults-rules.json",
+    "blindToPriorRawVerdicts": true
+  },
+  "mechanicalPrePass": {
+    "rulesChecker": "C-46 cc-assaults: 40 rules (15 definitions), 6 override edges (4 resolved inside the block, 2 marked unencoded), 39 defLinks, 3 combination theorems; all quote, override-words and section checks pass",
+    "goldenCheck": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced",
+    "countsCheck": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+    "sorryNativeDecide": "CLEAN: no sorry or native_decide in CaLaw/ or Rules/",
+    "accounting": "40 rules, 4 flags (CC-265-1, CC-265-2, CC-267, CC-270.01-1 inferring CC-270.1-2 weapon link outside s. 270.1(2)'s express scope 'For the purpose of subsection (1)'). All 4 confirmed as documented false positives; affected rules use CC-2-WPN.",
+    "comparators": "not-applicable (0 typed formulas)",
+    "boundary": "not-applicable (0 typed formulas)",
+    "properties": "not-applicable (0 typed formulas)"
+  },
+  "notChecked": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedNote": "All five fixed-menu items are listed per the run instructions. Targeted EN/FR XML comparisons were performed during judging and surfaced two bilingual wording divergences (s. 269.1(4) and s. 270.03), recorded below as escalations.",
+  "verdicts": [
+    {
+      "rule": "CC-2-BH",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "s. 2 defines the term 'bodily harm', which is correctly encoded as kind 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act' per docs/rule-shape.md." },
+        "statement": { "verdict": "ok", "reason": "Captures EN 'any hurt or injury to a person that interferes with the health or comfort of the person and that is more than merely transient or trifling in nature' and notes the FR 'blessure' and 'santé ou au bien-être' wording." },
+        "conditions": { "verdict": "ok", "reason": "No separate preconditions; elements are stated inside the definition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric thresholds or periods in this definition." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies to a qualitative definition." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words appear in the definition of 'bodily harm'." },
+        "defLinks": { "verdict": "ok", "reason": "No nested defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-2-COMP",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "s. 2 defines 'complainant', correctly encoded as 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Matches EN 'the victim of an alleged offence' and FR 'La victime de l’infraction présumée'." },
+        "conditions": { "verdict": "ok", "reason": "No preconditions attach." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Does not reference another encoded defined term; 'victim' is used in its ordinary/general s. 2 sense." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-2-PO",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "s. 2 sets out an inclusive statutory definition of 'peace officer'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately summarizes paragraphs (a) to (g) as an inclusive list and notes that external appointments, designations and aircraft qualifications refer to the named Acts." },
+        "conditions": { "verdict": "ok", "reason": "Role-specific limits (e.g., while performing duties, while aircraft is in flight) are referenced via the statement and verbatim quote." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear beyond statutory section citations." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words appear in the definition." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-CF ('Canadian Forces'), which is used in paragraph (g)." }
+      },
+      "gapCalls": [
+        { "what": "Referenced external statutes (Corrections and Conditional Release Act, Integrated Cross-border Law Enforcement Operations Act, Customs Act, Excise Act, Excise Act 2001, Immigration and Refugee Protection Act, Fisheries Act, Coastal Fisheries Protection Act, Aeronautics Act, National Defence Act)", "where": "s. 2 definition of 'peace officer'", "limits": "statement, defLinks" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-2-PUBO",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "s. 2 sets out an inclusive statutory definition of 'public officer'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects paragraphs (a) through (d) of the EN text and FR 'S’entend notamment'." },
+        "conditions": { "verdict": "ok", "reason": "Paragraph (d)'s 'while the officer is engaged in enforcing' qualifier is preserved in the statement." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-CF ('Canadian Forces'), used in paragraph (b)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-264.1-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates the offence of uttering threats; 'prohibition' is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every one' and FR 'quiconque'." },
+        "statement": { "verdict": "contestable", "reason": "Statement omits the operative phrase 'in any manner' ('de quelque façon'), which specifies that the means of uttering/conveying/causing receipt is unrestricted.", "anchor": "in any manner, knowingly utters, conveys or causes any person to receive a threat" },
+        "conditions": { "verdict": "ok", "reason": "Single prose condition summarizes the mens rea and three threat categories; prose condition debt is noted in statement." },
+        "amounts": { "verdict": "ok", "reason": "No numeric thresholds appear in subsection (1)." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words appear in s. 264.1(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-BH ('bodily harm') and CC-2-PROP ('property'), both used in paragraphs (a) and (b)/(c)." }
+      },
+      "gapCalls": [
+        { "what": "Case-law content of the mental element for 'knowingly' uttering/conveying a threat", "where": "s. 264.1(1)", "limits": "statement, conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-264.1-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the punishment for s. 264.1(1)(a); correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one who commits an offence under paragraph (1)(a)'." },
+        "statement": { "verdict": "ok", "reason": "States the 5-year indictable maximum and summary conviction option, matching EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Condition names commission of the paragraph 264.1(1)(a) offence." },
+        "amounts": { "verdict": "ok", "reason": "Records 5 years maximum on indictment, matching EN 'five years' and FR 'cinq ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies to a statutory maximum imprisonment term." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms require linking in this penalty clause." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-264.1-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the punishment for s. 264.1(1)(b) or (c); correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one who commits an offence under paragraph (1)(b) or (c)'." },
+        "statement": { "verdict": "ok", "reason": "States the 2-year indictable maximum and summary conviction option, matching EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Condition names commission of paragraph 264.1(1)(b) or (c)." },
+        "amounts": { "verdict": "ok", "reason": "Records 2 years maximum on indictment, matching EN 'two years' and FR 'deux ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-265-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines when a person commits the offence of assault; 'prohibition' is appropriate." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'A person' and FR 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Covers all three alternative modes (a), (b), and (c) faithfully against EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Separately lists modes (a), (b), and (c) with consent, present ability/reasonable grounds, and open carrying of weapon/imitation." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear in s. 265(1)." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 265(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-WPN (general s. 2 weapon definition). Accounting flag for CC-270.1-2 is a confirmed false positive because s. 270.1(2) applies only 'For the purpose of subsection (1)' of s. 270.1." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-265-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Carried as 'definition' under the documented scope-provision convention in docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Scope/definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Lists all forms of assault named in EN and FR and explicitly marks sexual assault offences as belonging to cc-sexual-offences." },
+        "conditions": { "verdict": "ok", "reason": "No preconditions attach to this scope clause." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear; 'applies to all forms of assault, including' extends reach without displacing another rule." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-WPN and CC-2-BH. Accounting flag for CC-270.1-2 is a confirmed false positive because s. 270.1(2) is scoped to s. 270.1(1) only." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-265-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deems consent absent in listed situations; 'definition' is the right kind." },
+        "actor": { "verdict": "ok", "reason": "Definition/deeming rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states all four grounds (a) to (d) and preserves 'For the purposes of s. 265'." },
+        "conditions": { "verdict": "ok", "reason": "Lists all four submission/non-resistance grounds cleanly." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Deeming edge on 'no consent is obtained where the complainant submits or does not resist by reason of' correctly targets the subject matter 'consent under section 265' with targetEncoded=false." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-COMP ('complainant')." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-265-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandates 'a judge ... shall instruct the jury'; correctly 'duty'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'a judge' and FR 'le juge'." },
+        "statement": { "verdict": "ok", "reason": "Closely tracks the statutory text including honesty of belief and presence or absence of reasonable grounds." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the accused's allegation of belief and the judge's air-of-reality gate (sufficient evidence that, if believed, would constitute a defence)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-COMP ('complainant')." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-266",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes punishment for simple assault; correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every one who commits an assault'." },
+        "statement": { "verdict": "ok", "reason": "Records 5-year indictable maximum and summary conviction option, naming s. 787 as an unencoded gap." },
+        "conditions": { "verdict": "ok", "reason": "The predicate (committing an assault under s. 265) is carried in actor and statement." },
+        "amounts": { "verdict": "ok", "reason": "Records 5 years maximum on indictment, matching EN 'five years' and FR 'cinq ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms appear in s. 266 itself." }
+      },
+      "gapCalls": [
+        { "what": "General summary conviction punishment measure (s. 787)", "where": "s. 266(b)", "limits": "statement, amounts" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-267",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates aggravated hybrid penalty for assault with weapon, bodily harm, or choking; 'penalty' is accurate (combines offence elements and penalty)." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every person' and FR 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Captures all three paragraphs (a) weapon/imitation, (b) bodily harm, and (c) choking/suffocating/strangling, plus 10-year maximum and summary option." },
+        "conditions": { "verdict": "ok", "reason": "Lists both committing an assault and the three aggravating modes." },
+        "amounts": { "verdict": "ok", "reason": "Records 10 years maximum on indictment, matching EN '10 years' and FR 'dix ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-WPN, CC-2-BH, and CC-2-COMP. Accounting flag for CC-270.1-2 is a confirmed false positive because s. 270.1(2) is restricted to s. 270.1(1)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-268-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines the offence of aggravated assault; 'prohibition' is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every one' and FR 'quiconque'." },
+        "statement": { "verdict": "contestable", "reason": "The named-gap sentence notes only the s. 268(3) extension of 'wounds' and 'maims' (CC-268-3), omitting the in-force s. 268.1(1) extension for sterilization procedures (2026, c. 10, s. 1, encoded as CC-268.1-1).", "anchor": "a sterilization procedure is an act that wounds or maims a person for the purposes of subsection 268(1)." },
+        "conditions": { "verdict": "ok", "reason": "Alternative modes (wounds, maims, disfigures, endangers life) are stated directly in statement." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear in s. 268(1)." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 268(1); incoming edges from CC-268-3, CC-268-4, and CC-268.1-1 sit on those provisions." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-COMP ('complainant')." }
+      },
+      "gapCalls": [
+        { "what": "Ordinary/case-law meanings of 'wounds', 'maims', 'disfigures', and 'endangers the life'", "where": "s. 268(1)", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-268-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes punishment for aggravated assault; correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one who commits an aggravated assault'." },
+        "statement": { "verdict": "ok", "reason": "Records straight indictable liability up to 14 years, matching EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Predicate carried in actor and statement." },
+        "amounts": { "verdict": "ok", "reason": "Records 14 years maximum on indictment, matching EN 'fourteen years' and FR 'quatorze ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms appear in s. 268(2)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-268-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Extends the statutory meaning of 'wounds' or 'maims'; correctly 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Covers the main rule and both exceptions (a) and (b) faithfully against EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Carries both exception (a) (qualified surgical procedure) and exception (b) (at least 18 years old and no resulting bodily harm)." },
+        "amounts": { "verdict": "ok", "reason": "Records minimum age 18 years for exception (b), matching EN 'at least eighteen years' and FR 'au moins dix-huit ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "'forGreaterCertainty' edge targeting 268(1) matches the statutory words 'For greater certainty, in this section' and resolves inside the block." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-BH ('bodily harm'), used in paragraph (b)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-268-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes the invalidity of consent to the listed acts for ss. 268 and 265; 'definition' is accurate." },
+        "actor": { "verdict": "ok", "reason": "Definition/consent-bar rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Matches EN and FR texts faithfully, including both exceptions (3)(a) and (b)." },
+        "conditions": { "verdict": "ok", "reason": "States the carve-out for ss. 268(3)(a) and (b)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Carries two exception edges targeting 268(1) (encoded) and 265 (unencoded whole-section target); direction and notes are clear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-BH via the referenced s. 268(3)(b) exception." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-268.1-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Clarifies that a sterilization procedure counts as wounding or maiming under s. 268(1); correctly 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the rule (omitting 'For greater certainty', which is preserved in the verbatim quote and override edge)." },
+        "conditions": { "verdict": "ok", "reason": "No preconditions attach." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "'forGreaterCertainty' edge targeting 268(1) matches EN 'For greater certainty' and FR 'il est entendu que', resolving inside the block." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-268.1-2 ('sterilization procedure')." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-268.1-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines 'sterilization procedure' for s. 268.1; correctly 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Captures the full EN/FR definition including Fallopian tubes, ovaries, uterus, permanent prevention of reproduction, and the reversibility irrelevance clause. (Note: the quote field carries only the final clause rather than the whole definition sentence.)" },
+        "conditions": { "verdict": "ok", "reason": "No preconditions attach." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No nested defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates the offence of unlawfully causing bodily harm; 'prohibition' is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every one' and FR 'Quiconque'." },
+        "statement": { "verdict": "ok", "reason": "States the offence accurately, points to CC-269-P for penalty, and names the gap for 'unlawfully' and mental element." },
+        "conditions": { "verdict": "ok", "reason": "No additional conditions appear in s. 269." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in the prohibition rule (penalty carried in CC-269-P)." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-BH ('bodily harm')." }
+      },
+      "gapCalls": [
+        { "what": "Meaning of 'unlawfully' and mental element required under s. 269", "where": "s. 269", "limits": "statement, conditions" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269-P",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes punishment for s. 269; correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Every one who unlawfully causes bodily harm'." },
+        "statement": { "verdict": "ok", "reason": "Records 10-year indictable maximum and summary conviction option, matching EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Predicate carried in actor and statement." },
+        "amounts": { "verdict": "ok", "reason": "Records 10 years maximum on indictment, matching EN 'ten years' and FR 'dix ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-BH ('bodily harm')." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269.01-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Directs that the court 'shall consider as an aggravating circumstance'; correctly 'duty'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'a court' / 'it' and FR 'Le tribunal'." },
+        "statement": { "verdict": "ok", "reason": "Accurately names s. 264.1(1)(a) and ss. 266 to 269, the victim being a public transit employee, and the 'engaged in the performance of his or her duty' requirement." },
+        "conditions": { "verdict": "ok", "reason": "Captures both sentencing for a listed offence and victim status/duty at the time of commission." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-269.01-EMPLOYEE and CC-2-VICTIM." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269.01-EMPLOYEE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines 'public transit employee' for s. 269.01; correctly 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects EN and notes the FR phrasing 'y compris à titre d’agent contractuel'." },
+        "conditions": { "verdict": "ok", "reason": "No preconditions attach." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-ORG ('organization')." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269.01-VEHICLE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines 'vehicle' inclusively in s. 269.01(2); correctly 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Accurately reproduces the full inclusive list of vehicle types (even though s. 269.01(1) no longer uses the word 'vehicle' after the 2026 amendment, 2026, c. 11, s. 6.1)." },
+        "conditions": { "verdict": "ok", "reason": "No preconditions attach." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No nested defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269.1-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates the indictable offence of torture; 'prohibition' is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every official, or every person acting at the instigation of or with the consent or acquiescence of an official'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully states the prohibition and points to CC-269.1-1P for the penalty." },
+        "conditions": { "verdict": "ok", "reason": "No additional preconditions beyond actor and inflicting torture." },
+        "amounts": { "verdict": "ok", "reason": "Penalty maximum carried in CC-269.1-1P." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 269.1(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-269.1-OFFICIAL and CC-269.1-TORTURE." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269.1-1P",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes punishment for torture; correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN actor wording verbatim." },
+        "statement": { "verdict": "ok", "reason": "Records straight indictable offence and 14-year maximum, matching EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "No extra preconditions." },
+        "amounts": { "verdict": "ok", "reason": "Records 14 years maximum on indictment, matching EN 'fourteen years' and FR 'quatorze ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-269.1-TORTURE and CC-269.1-OFFICIAL." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269.1-OFFICIAL",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines 'official' for s. 269.1; correctly 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Covers paragraphs (a) to (d) and the territorial clause 'in Canada or outside Canada' accurately." },
+        "conditions": { "verdict": "ok", "reason": "No extra preconditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PO, CC-2-PUBO, and CC-2-CF." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269.1-TORTURE",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines 'torture' for s. 269.1; correctly 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Captures severe physical or mental pain/suffering, intentional infliction, inclusive purpose list (a)(i)–(iii), discrimination ground (b), and lawful sanctions exclusion." },
+        "conditions": { "verdict": "ok", "reason": "Explicitly carries the lawful sanctions carve-out." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No nested encoded defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269.1-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Bars two defences to a charge under s. 269.1; 'prohibition' is acceptable under the pilot convention for defence exclusions." },
+        "actor": { "verdict": "ok", "reason": "Clearly identifies 'an accused charged under section 269.1 (the defence is not available to the accused)'." },
+        "statement": { "verdict": "ok", "reason": "Covers both excluded defences: superior/public-authority orders and exceptional circumstances (war, threat of war, internal political instability, or other public emergency)." },
+        "conditions": { "verdict": "ok", "reason": "No additional conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "contestable", "reason": "The single 'exception' edge's 'words' quotes only the superior-orders bar, stopping before the second independent bar ('or that the act or omission is alleged to have been justified by exceptional circumstances...').", "anchor": "or that the act or omission is alleged to have been justified by exceptional circumstances, including a state of war, a threat of war, internal political instability or any other public emergency." },
+        "defLinks": { "verdict": "ok", "reason": "No nested defined terms appear in s. 269.1(3)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-269.1-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Renders torture-obtained statements inadmissible in evidence; correctly 'prohibition'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'In any proceedings over which Parliament has jurisdiction'." },
+        "statement": { "verdict": "contestable", "reason": "Follows the English exception ('except as evidence that the statement was so obtained') without noting the divergent French exception ('sauf à titre de preuve de cette infraction' — except as evidence of that offence).", "anchor": "sauf à titre de preuve de cette infraction." },
+        "conditions": { "verdict": "ok", "reason": "Carries the English exception; bilingual divergence is flagged via statement and escalation." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override edge to another encoded rule is stated." },
+        "defLinks": { "verdict": "ok", "reason": "No nested defined terms appear." }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Bilingual divergence in s. 269.1(4): scope of the admissibility exception for a statement obtained as a result of torture.",
+          "readingA": "English text: admissible 'except as evidence that the statement was so obtained.'",
+          "readingB": "French text: admissible 'sauf à titre de preuve de cette infraction.' (except as evidence of that offence).",
+          "whatTurnsOnIt": "Whether the statement may be admitted only to prove it was obtained by torture, or more broadly as evidence of the torture offence itself."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates the offence of assaulting a peace officer and related assaults; correctly 'prohibition'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every one' and FR 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully covers all three paragraphs (a), (b), and (c)(i)–(ii) and cross-references CC-270-2." },
+        "conditions": { "verdict": "ok", "reason": "Lists all three modes; minor omission of 'of himself or another person' inside mode (b)'s condition string is covered by statement." },
+        "amounts": { "verdict": "ok", "reason": "Penalty carried in CC-270-2." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PO and CC-2-PUBO." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes punishment for s. 270(1); correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every one who commits an offence under subsection (1)'." },
+        "statement": { "verdict": "ok", "reason": "Records 5-year indictable maximum and summary option, matching EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Predicate carried in actor and statement." },
+        "amounts": { "verdict": "ok", "reason": "Records 5 years maximum on indictment, matching EN 'five years' and FR 'cinq ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms appear in s. 270(2)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270.01-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates the aggravated offence of assaulting under s. 270 with a weapon or causing bodily harm; correctly 'prohibition'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Everyone' and FR 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately says 'an assault referred to in s. 270' and covers both paragraphs (a) and (b)." },
+        "conditions": { "verdict": "ok", "reason": "Lists both s. 270 assault and the weapon/bodily-harm aggravator." },
+        "amounts": { "verdict": "ok", "reason": "Penalty carried in CC-270.01-2." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-WPN, CC-2-BH, and CC-2-COMP. Accounting flag for CC-270.1-2 is a confirmed false positive because s. 270.1(2) applies only to s. 270.1(1)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270.01-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes punishment for s. 270.01(1); correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Everyone who commits an offence under subsection (1)'." },
+        "statement": { "verdict": "ok", "reason": "Records 10-year indictable maximum and summary option, matching EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Predicate carried in actor and statement." },
+        "amounts": { "verdict": "ok", "reason": "Records 10 years maximum on indictment, matching EN '10 years' and FR 'dix ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms appear in s. 270.01(2)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270.02",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates the aggravated assault offence tied to s. 270; correctly 'prohibition'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Everyone' and FR 'Quiconque'." },
+        "statement": { "verdict": "contestable", "reason": "Calls the offence 'the aggravated assault of a peace officer under s. 270.02' (echoing the marginal note), which is narrower than the enacted text covering any 'assault referred to in section 270' (including public officers, persons acting in aid, lawful arrest/detention, and lawful process).", "anchor": "in committing an assault referred to in section 270, wounds, maims, disfigures or endangers the life of the complainant" },
+        "conditions": { "verdict": "ok", "reason": "Elements are clearly stated in statement." },
+        "amounts": { "verdict": "ok", "reason": "Penalty carried in CC-270.02-P." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "wrong", "reason": "Links CC-2-PO ('peace officer'), which does not appear in the enacted text of s. 270.02 (only in the marginal note and inside s. 270(1)(a)), while omitting CC-2-PUBO ('public officer') if linking through s. 270(1).", "anchor": "Everyone who, in committing an assault referred to in section 270, wounds, maims, disfigures or endangers the life of the complainant" }
+      },
+      "gapCalls": [
+        { "what": "Ordinary/case-law meanings of 'wounds', 'maims', 'disfigures', and 'endangers the life'", "where": "s. 270.02", "limits": "statement" }
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270.02-P",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes punishment for s. 270.02; correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches 'Everyone who commits the s. 270.02 offence'." },
+        "statement": { "verdict": "ok", "reason": "Records straight indictable liability up to 14 years, matching EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Predicate carried in actor and statement." },
+        "amounts": { "verdict": "ok", "reason": "Records 14 years maximum on indictment, matching EN '14 years' and FR 'quatorze ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "wrong", "reason": "Surplus definition link CC-2-PO ('peace officer') does not appear in the enacted text of s. 270.02; only the marginal note mentions 'peace officer', and s. 270(1) also covers public officers and non-officer victims.", "anchor": "is guilty of an indictable offence and liable to imprisonment for a term of not more than 14 years." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270.03",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandates consecutive sentencing; 'penalty' is accurate." },
+        "actor": { "verdict": "ok", "reason": "Identifies 'a court imposing a sentence'." },
+        "statement": { "verdict": "contestable", "reason": "Follows the English phrase 'arising out of the same event or series of events' without noting the divergent French wording 'basée sur les mêmes faits' (based on the same facts).", "anchor": "basée sur les mêmes faits." },
+        "conditions": { "verdict": "missing", "reason": "Qualifying conditions (committed against a law enforcement officer as defined in s. 445.01(4); another punishment imposed for an offence arising out of the same event or series of events) are omitted from the conditions list.", "anchor": "committed against a law enforcement officer, as defined in subsection 445.01(4), shall be served consecutively to any other punishment imposed on the person for an offence arising out of the same event or series of events." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No explicit override phrase appears." },
+        "defLinks": { "verdict": "ok", "reason": "Gap for s. 445.01(4) 'law enforcement officer' is explicitly named in statement." }
+      },
+      "gapCalls": [
+        { "what": "Definition of 'law enforcement officer' in s. 445.01(4)", "where": "s. 270.03", "limits": "conditions, defLinks" }
+      ],
+      "escalations": [
+        {
+          "question": "Bilingual divergence in s. 270.03: trigger connecting the other offence to the consecutive sentence.",
+          "readingA": "English text: 'arising out of the same event or series of events.'",
+          "readingB": "French text: 'basée sur les mêmes faits.' (based on the same facts).",
+          "whatTurnsOnIt": "A 'series of events' may sweep in temporally linked but factually distinct offences that are not 'basée sur les mêmes faits'."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270.1-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Creates the offence of disarming a peace officer; correctly 'prohibition'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every one' and FR 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully captures taking/attempting to take a weapon from a peace officer's possession without consent while executing duty." },
+        "conditions": { "verdict": "ok", "reason": "Both conditions accurately reflect s. 270.1(1)." },
+        "amounts": { "verdict": "ok", "reason": "Penalty carried in CC-270.1-3." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "Links both CC-2-PO and CC-270.1-2 (the subsection-specific 'weapon' definition)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270.1-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Defines 'weapon' for s. 270.1(1); correctly 'definition'." },
+        "actor": { "verdict": "ok", "reason": "Definition rules carry 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Preserves the express scope 'For the purpose of s. 270.1(1)' and captures injure, kill, or temporarily incapacitate." },
+        "conditions": { "verdict": "ok", "reason": "Scope limitation is stated in statement." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No nested defined terms require linking." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "CC-270.1-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Fixes punishment for s. 270.1(1); correctly 'penalty'." },
+        "actor": { "verdict": "ok", "reason": "Matches EN 'Every one who commits an offence under subsection (1)'." },
+        "statement": { "verdict": "ok", "reason": "Records 5-year indictable maximum and summary option, matching EN and FR." },
+        "conditions": { "verdict": "ok", "reason": "Condition references committing the s. 270.1(1) offence." },
+        "amounts": { "verdict": "ok", "reason": "Records 5 years maximum on indictment, matching EN 'five years' and FR 'cinq ans'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear." },
+        "defLinks": { "verdict": "ok", "reason": "No defined terms appear in s. 270.1(3)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ],
+  "summary": {
+    "rulesJudged": 40,
+    "fieldsJudged": 320,
+    "countsByVerdict": {
+      "ok": 311,
+      "contestable": 6,
+      "wrong": 2,
+      "missing": 1
+    },
+    "defectsByFieldAndClass": {
+      "statement": { "contestable": 5 },
+      "overrides": { "contestable": 1 },
+      "defLinks": { "wrong": 2 },
+      "conditions": { "missing": 1 }
+    },
+    "gapCallsCount": 7,
+    "escalationsCount": 2,
+    "disagreementsNote": "Pending comparison with prior runs after writing these blind verdicts."
+  }
+}

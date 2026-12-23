@@ -1,0 +1,53 @@
+# Shared conviction scope at 685. English reference to new hearing reserved.
+CC-679-1-a	c.convictionAppeal && (c.appealNotice || (c.leaveRequired && c.leaveNotice678))
+CC-679-1-b	c.sentenceOnlyAppeal && c.leaveGranted
+CC-679-1-c	(c.sccAppeal || c.sccLeave) && ((c.appealNoticeFiled && c.appealNoticeServed) || (c.leaveRequired && c.applicationFiled && c.applicationServed))
+CC-679-2	c.appliesAppealJudge && c.releasePendingAppeal
+CC-679-3	(c.appeal679a || c.appeal679c) && c.nonfrivolous && c.surrenderEstablished && c.noPublicInterestDetention
+CC-679-4	c.appeal679b && c.sufficientMerit && c.unnecessaryHardship && c.surrenderEstablished && c.noPublicInterestDetention
+CC-679-5	c.releaseApplication && c.notRefused
+CC-679-5.1	c.order679sub5 && c.compliance
+CC-679-6	c.proceedings679
+CC-679-7	c.ministerDirection696p3 || c.ministerReference696p3
+CC-679-7.1	c.appealCourtNewTrial || c.sccNewTrial
+CC-679-7.1-JUDGE	(c.appealCourtNewTrial || c.sccNewTrial) && (c.pending515 || c.pending522)
+CC-679-8	(c.sccLeave || c.sccAppeal) && c.summaryProceeding
+CC-679-10	(c.appealJudge && ((c.appellantApplies && c.noOrder679sub5) || c.cancels679)) || (c.sccJudge && c.appellantApplies && c.sccAppeal)
+CC-680-1-a	(c.chiefJusticeDirects || c.actingChiefDirects) && (c.decision522 || ((c.decision524sub3to5 || c.decision524sub6p1 || c.decision524sub6p2) && c.accused524sub1a) || c.appealJudge320p25 || c.appealJudge679) && c.notConfirmed
+CC-680-1-b	(c.chiefJusticeDirects || c.actingChiefDirects) && (c.decision522 || ((c.decision524sub3to5 || c.decision524sub6p1 || c.decision524sub6p2) && c.accused524sub1a) || c.appealJudge320p25 || c.appealJudge679) && c.notConfirmed
+CC-680-2	c.partiesConsent
+CC-680-3	c.varied680 || c.substituted680
+CC-682-1	(c.partXXIAppeal || c.partXXILeave) && (c.courtRequests || c.judgeRequests)
+CC-682-2	(c.partXXIAppeal || c.partXXILeave) && c.notDispensed
+CC-682-2-d	(c.partXXIAppeal || c.partXXILeave) && c.notDispensed && c.addressGround
+CC-682-2-DISPENSE	(c.partXXIAppeal || c.partXXILeave)
+CC-682-4	c.appealParty && (c.noFixedCharges || c.chargesPaid)
+CC-682-5	c.ministerRequests
+CC-683-1-a	c.partXXIAppeal && c.justiceInterests
+CC-683-1-b-i	c.partXXIAppeal && c.justiceInterests && c.compellableAtTrial
+CC-683-1-b-ii	c.partXXIAppeal && c.justiceInterests && c.compellableAtTrial
+CC-683-1-c	c.partXXIAppeal && c.justiceInterests && c.exam683bii
+CC-683-1-d	c.partXXIAppeal && c.justiceInterests && c.tendered && c.competent && c.notCompellable
+CC-683-1-e	c.partXXIAppeal && c.justiceInterests && c.questionOnAppeal && (c.prolongedWritings || c.prolongedAccounts || c.scientific || c.localInvestigation) && c.inconvenientBeforeCourt
+CC-683-1-f	c.partXXIAppeal && c.justiceInterests && c.commissioner683e
+CC-683-1-g	c.partXXIAppeal && c.justiceInterests && c.noMisleading && c.noPrejudice
+CC-683-2-EXAMINE	c.proceeding683
+CC-683-2-INQUIRY	c.inquiry683e
+CC-683-2.1	c.proceeding683 && c.satisfactoryTechnology
+CC-683-2.2	c.proceeding683 && (c.examination || c.crossExamination)
+CC-683-2.3	c.proceeding683
+CC-683-3	c.courtProceeding && c.outside683sub1 && c.civilAppealPower && c.necessaryEnforcement && c.noCosts
+CC-683-3-COSTS	c.partXXIAppeal || c.preliminary || c.incidental
+CC-683-4	c.appealCourtProcess683
+CC-683-5	(c.appealFiled || c.leaveFiled) && c.justiceInterests
+CC-683-5.1	c.aboutToOrder683e || c.aboutToOrder683f
+CC-683-6	c.order683sub5 && c.revocationJusticeInterests
+CC-683-7	c.release683sub5p1 && c.consideringSentenceVariation
+CC-684-1	(c.appealParty || c.preliminaryParty || c.incidentalParty) && c.legalAssistanceDesirable && c.insufficientMeans
+CC-684-2	c.assigned684 && c.noProvincialAid
+CC-684-3-a	c.assigned684 && c.noProvincialAid && (c.feeDispute || c.disbursementDispute)
+CC-684-3-b	c.assigned684 && c.noProvincialAid && (c.feeDispute || c.disbursementDispute) && (c.agAppliesRegistrar || c.counselAppliesRegistrar)
+CC-685-1-REFER	c.convictionAppeal && c.purportsLawAlone && c.registrarNoSubstantialGround
+CC-685-1-DISMISS	c.convictionAppeal && c.referred685sub1 && (c.frivolous || c.vexatious) && c.noFullHearingNeeded
+CC-685-2-REFER	c.registrarOtherCourt
+CC-685-2-DISMISS	c.referred685sub2 && c.wrongFilingCourt

@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-cpp-survivor-death-payment-cpp-75-2-b-gate-v1",
+  "provision": "C-8 75(2)(b)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:75",
+      "language": "en",
+      "text": "Payment of benefit75(1)If a disabled contributor’s child’s benefit is payable to a child of a disabled contributor or an orphan’s benefit is payable to an orphan of a contributor and the child or orphan has not reached 18 years of age, payment of the benefit must be made to the person or agency having decision-making responsibility for the child or orphan, or, if there is no person or agency having decision-making responsibility for the child or orphan, to any person or agency that the Minister may direct.Presumption — decision-making responsibility(2)For the purposes of this Part, in the absence of any evidence to the contrary, the following person is presumed to have decision-making responsibility for the child or orphan, as the case may be:(a)the contributor, in relation to a disabled contributor’s child, except if the contributor has less than 20% of the parenting time in respect of the child; and(b)the survivor, if any, of the contributor, in relation to an orphan, except if the survivor has less than 20% of the parenting time in respect of the orphan.R.S., 1985, c. C-8, s. 75; 2000, c. 12, s. 562024, c. 17, s. 193",
+      "sha256": "1440d32e7e197ff1c6f17dfd4b6de5753dd8a311b7999c684b1b953c374b7fcb"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:75",
+      "language": "fr",
+      "text": "Paiement des prestations75(1)Lorsqu’une prestation d’enfant de cotisant invalide est payable à un enfant d’un cotisant invalide ou qu’une prestation d’orphelin est payable à un orphelin d’un cotisant, le paiement doit en être fait, si l’enfant ou l’orphelin n’a pas atteint l’âge de dix-huit ans, à la personne ou à l’organisme qui a les responsabilités décisionnelles à l’égard de l’enfant ou de l’orphelin, ou, si aucune personne ou aucun organisme n’a ces responsabilités décisionnelles, à la personne ou à l’organisme que le ministre peut désigner.Présomption — responsabilités décisionnelles(2)Pour l’application de la présente partie, en l’absence de preuve contraire, la personne ci-après est présumée avoir les responsabilités décisionnelles à l’égard de l’enfant ou de l’orphelin, selon le cas :a)le cotisant, par rapport à un enfant de cotisant invalide, sauf si le cotisant a moins de vingt pour cent du temps parental à l’égard de l’enfant;b)le survivant, s’il en est, du cotisant, par rapport à un orphelin, sauf si le survivant a moins de vingt pour cent du temps parental à l’égard de l’orphelin.L.R. (1985), ch. C-8, art. 75; 2000, ch. 12, art. 562024, ch. 17, art. 193",
+      "sha256": "d685c5739a63a96f19aa1e97748534163749073240b5e1ee7a53d73bb968cb1f"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = there is no evidence to the contrary",
+    "p2 = the contributor has a survivor and the child is an orphan of the contributor",
+    "p3 = the survivor does not have less than 20% of the parenting time in respect of the orphan",
+    "The additional typed condition uses the existing CppSdpCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "For the purposes of Part II, in the absence of evidence to the contrary, the survivor of the contributor, if any, is presumed to have decision-making responsibility for an orphan of the contributor, unless the survivor has less than 20% of the parenting time for the orphan. Prose conditions marked debt (Design Plan v2).",
+    "formal_gate": "actor & p1 & p2 & p3 & candidate & typed",
+    "scope": "cpp-survivor-death-payment 75(2)(b) (CPP-75-2-B). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

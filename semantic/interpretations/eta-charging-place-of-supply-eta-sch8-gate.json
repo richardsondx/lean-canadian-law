@@ -1,0 +1,40 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-sch8-gate-v1",
+  "provision": "E-15 Sch. VIII",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:Sch. VIII",
+      "language": "en",
+      "text": "SCHEDULE VIII(Subsection 123(1))Participating Provinces and Applicable Tax RatesParticipating ProvinceTax Rate1Ontario8%2Nova Scotia8%3New Brunswick8%4[Repealed, 2012, c. 19, s. 44]5Newfoundland and Labrador8%6Nova Scotia offshore area8%7Newfoundland offshore area8%[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1997, c. 10, s. 254; 2009, c. 32, s. 44; 2012, c. 19, s. 44",
+      "sha256": "87934d19da4de8beca46cf00e319e5224d40bf17b7975b35b7520c4018d2b0fb"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:Sch. VIII",
+      "language": "fr",
+      "text": "ANNEXE VIII(paragraphe 123(1))Provinces participantes et taux de taxe applicablesProvince participanteTaux de taxe1Ontario8 %2Nouvelle-Écosse8 %3Nouveau-Brunswick8 %4[Abrogé, 2012, ch. 19, art. 44]5Terre-Neuve-et-Labrador8 %6Zone extracôtière de la Nouvelle-Écosse8 %7Zone extracôtière de Terre-Neuve8 %[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1997, ch. 10, art. 254; 2009, ch. 32, art. 44; 2012, ch. 19, art. 44",
+      "sha256": "915b13ac9b96df650c4d4f09f2fc6fea425bf22b0bc796b620f2d7af993a21df"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = every Schedule VIII rate below applies only in the absence of a prescribed rate under s. 123(1) 'tax rate' paras. (a)-(c)",
+    "p2 = item 1: Ontario = 8%",
+    "p3 = item 2: Nova Scotia = 8%",
+    "p4 = item 3: New Brunswick = 8%",
+    "p5 = item 5: Newfoundland and Labrador = 8%",
+    "p6 = item 6: Nova Scotia offshore area = 8% (participating only to the extent offshore activities are carried on)",
+    "p7 = item 7: Newfoundland offshore area = 8% (participating only to the extent offshore activities are carried on)",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Schedule VIII statutory participating provinces and default provincial tax rates: Ontario 8%, Nova Scotia 8%, New Brunswick 8%, Newfoundland and Labrador 8%, Nova Scotia offshore area 8%, and Newfoundland offshore area 8% (item 4 repealed, 2012, c. 19, s. 44). Under s. 123(1) 'tax rate' paras. (a), (b), and (c), EVERY Schedule VIII rate applies only in the absence of a rate prescribed for the participating province (including prescribed rates for agreement provinces under para. (a) and offshore areas under para. (b); prescribed regulatory rates are outside this block).",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & p5 & p6 & p7 & candidate & typed",
+    "scope": "eta-charging-place-of-supply Sch. VIII (ETA-SCH8). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & p5 & p6 & p7 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,763 @@
+{
+  "block": "cc-trial-re-election-consequences",
+  "title": "Trial re-election consequences",
+  "act": "Criminal Code (C-46)",
+  "scope": "Part XIX ss. 563, 563.1, 564 (repealed) and 565",
+  "layer": "second-reading",
+  "layerReason": "docs/rules-blocks.json on main does not record the drafter's model family as a drafter field (only holder 'djennings016' and a prior OpenAI Codex GPT-6 second-reading entry); per verification rules, filed as second-reading rather than cross-family-judge.",
+  "who": "OpenAI Codex independent lawyer agent (GPT-6)",
+  "modelFamily": "OpenAI Codex",
+  "modelVersion": "GPT-6",
+  "sameFamilyAsDrafter": "unknown (drafter model family not recorded on main)",
+  "date": "2026-12-21",
+  "statementHash": "stmt-4fa0e5e3",
+  "sourceVersion": "Justice Canada C-46 EN/FR, 855cdfc65207a6906c414e09a77d7f93267c5356, point-in-time 2026-07-18, current to 2026-07-21",
+  "xmlCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+  "xmlHashes": {
+    "eng/acts/C-46.xml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "fra/lois/C-46.xml": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+  },
+  "rulesFile": "results/cc-trial-re-election-consequences-rules.json",
+  "rulesExportSha256": "3c4793ccf21269f0344f4b717bef05033726d1fdd00f4298fe29b6c8dc12645e",
+  "mechanicalChecks": {
+    "checkGolden": "PASSED (committed-only; 0 faults)",
+    "checkCounts": "PASSED (counts.json agrees with every recountable CSV)",
+    "blockChecker": "PASSED (12 rules; 7 override edges; paired source, quote and definition checks pass)",
+    "accounting": "1 unaccounted item: CC-565-2-reelect [overrides/T1] trigger 'deemed' in provision text (rule-splitting false positive; both deemings in s. 565(2) are carried on sibling rules CC-565-2-deem and CC-565-2-deem-inquiry)",
+    "comparators": "0 formula rules, 0 unaccounted items",
+    "sorryNativeDecideGrep": "CLEAN (no sorry or native_decide in CaLaw or Rules)",
+    "leanSlice": "PASSED: LeanLawBar shim lake env lean CaLaw/Rules/CcTrialReElectionConsequences.lean exited 0"
+  },
+  "applicabilityPreflight": {
+    "ss563": "inforce-start-date 2003-01-01, lastAmendedDate 2019-09-19 (2019, c. 25, s. 258)",
+    "ss563_1": "inforce-start-date 2004-06-01, lastAmendedDate 2019-09-19 (2019, c. 25, s. 259)",
+    "s564": "Repealed, R.S., 1985, c. 27 (1st Supp.), s. 110 (tombstone; supplies no operative rule)",
+    "s565": "inforce-start-date 2008-05-29, lastAmendedDate 2019-12-18 (2019, c. 25, s. 260); s. 565(1.1) repealed 2019, c. 25, s. 260"
+  },
+  "aggregate": {
+    "rulesJudged": 12,
+    "fieldsJudged": 96,
+    "verdictCounts": {
+      "ok": 95,
+      "missing": 1,
+      "wrong": 0,
+      "contestable": 0
+    },
+    "defectsByFieldAndClass": {
+      "defLinks:missing": 1
+    },
+    "gapCallsCount": 5,
+    "escalationsCount": 0
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "frenchVersionChecked": true,
+  "verdicts": [
+    {
+      "rule": "CC-563-a",
+      "provision": "563(a)",
+      "bilingualCheck": "Versions agree. FR uses 'choisit' where EN uses 're-elects'; marginal note ('exercice d'un nouveau choix') and s. 561 cross-reference establish the shared meaning of re-election.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory direction ('shall be tried') imposes a duty governing trial proceedings on re-election.",
+          "quote": "the accused shall be tried on the information that was before the justice at the preliminary inquiry, if applicable"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names the presiding provincial court judge who tries the accused and may allow amendments.",
+          "quote": "the provincial court judge by whom the accused is tried"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves the s. 561 re-election trigger, the 'if applicable' qualifier, and the amendment carve-out.",
+          "quote": "Where an accused re-elects under section 561 to be tried by a provincial court judge,"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Records both the chapeau trigger (re-election under s. 561) and the 'if applicable' preliminary inquiry condition.",
+          "quote": "at the preliminary inquiry, if applicable"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Provision states no dollar amounts, percentages, or numeric thresholds.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Provision contains no mathematical formula.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries a subjectTo edge with verbatim words sitting on s. 563(a) pointing to the external amendment power.",
+          "quote": "subject to any amendments to the information that may be allowed by the provincial court judge by whom the accused is tried"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both s. 2 defined terms used in s. 563(a) (provincial court judge and justice) to landed provider IDs.",
+          "quote": "before the justice at the preliminary inquiry, if applicable, subject to any amendments to the information that may be allowed by the provincial court judge"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-563-b",
+      "provision": "563(b)",
+      "bilingualCheck": "Versions agree. FR uses 'choix' where EN uses 're-election'; shared meaning is anchored to the s. 561 re-election in the chapeau.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory 'shall endorse' establishes a duty.",
+          "quote": "the provincial court judge before whom the re-election is made shall endorse on the information a record of the re-election."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Exact match to the statutory actor.",
+          "quote": "the provincial court judge before whom the re-election is made"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states the chapeau trigger and endorsement duty.",
+          "quote": "shall endorse on the information a record of the re-election."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the sole chapeau prerequisite.",
+          "quote": "Where an accused re-elects under section 561 to be tried by a provincial court judge,"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in paragraph (b).",
+          "quote": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE.",
+          "quote": "the provincial court judge before whom the re-election is made"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-563.1-1-a",
+      "provision": "563.1(1)(a)",
+      "bilingualCheck": "Versions agree. FR omits repeating 'au titre de ce paragraphe' at the end of the chapeau, which carries over directly from 'au titre du paragraphe 536.1(3)'.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory 'shall be tried' imposes a duty.",
+          "quote": "the accused shall be tried on the information that was before the justice of the peace or judge at the preliminary inquiry, if applicable"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the presiding judge in Nunavut.",
+          "quote": "the judge by whom the accused is tried"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves Nunavut geographic scope, s. 561.1 re-election, disjunctive s. 536.1(3) condition, 'if applicable', and amendment carve-out.",
+          "quote": "If an accused re-elects under section 561.1 to be tried by a judge without a jury and does not request a preliminary inquiry under subsection 536.1(3) or is not entitled to make such a request under that subsection,"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All four structured conditions accurately reflect s. 563.1(2) scope, s. 561.1 re-election, disjunctive s. 536.1(3) prerequisite, and 'if applicable'.",
+          "quote": "does not request a preliminary inquiry under subsection 536.1(3) or is not entitled to make such a request under that subsection"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries subjectTo edge with verbatim words pointing to the external amendment power.",
+          "quote": "subject to any amendments that may be allowed by the judge by whom the accused is tried"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE for 'justice of the peace'; Part XIX s. 552 'judge' (CC-552-JUDGE) lives in cc-trial-jurisdiction outside this block's dependsOn (recorded as a gap call).",
+          "quote": "before the justice of the peace or judge at the preliminary inquiry"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part XIX definition of 'judge' (CC-552-JUDGE, Criminal Code s. 552)",
+          "where": "results/cc-trial-jurisdiction-rules.json (not in cc-trial-re-election-consequences dependsOn)",
+          "limits": "defLinks for CC-563.1-1-a"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-563.1-1-b",
+      "provision": "563.1(1)(b)",
+      "bilingualCheck": "Versions agree. Minor stylistic difference ('a record of the re-election' vs. 'celui-ci').",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory 'shall endorse' establishes a duty.",
+          "quote": "the judge before whom the re-election is made shall endorse on the information a record of the re-election."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Exact match to the statutory actor.",
+          "quote": "the judge before whom the re-election is made"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately incorporates the s. 563.1(1) chapeau and s. 563.1(2) Nunavut scope.",
+          "quote": "shall endorse on the information a record of the re-election."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three prerequisites match s. 563.1(1) and (2).",
+          "quote": "If an accused re-elects under section 561.1 to be tried by a judge without a jury"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in paragraph (b).",
+          "quote": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No in-scope dependsOn definition applies; Part XIX s. 552 'judge' (CC-552-JUDGE) is recorded as a gap call outside dependsOn.",
+          "quote": "the judge before whom the re-election is made"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part XIX definition of 'judge' (CC-552-JUDGE, Criminal Code s. 552)",
+          "where": "results/cc-trial-jurisdiction-rules.json (not in cc-trial-re-election-consequences dependsOn)",
+          "limits": "defLinks for CC-563.1-1-b"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-563.1-2",
+      "provision": "563.1(2)",
+      "bilingualCheck": "Versions agree ('and not section 563' / 'contrairement à l'article 563').",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes territorial application of s. 563.1 in place of s. 563; textbook applicationGate.",
+          "quote": "This section, and not section 563, applies in respect of criminal proceedings in Nunavut."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard actor 'the Act' for an applicationGate.",
+          "quote": "This section, and not section 563, applies"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Exact paraphrase of displacement of s. 563 in Nunavut.",
+          "quote": "This section, and not section 563, applies in respect of criminal proceedings in Nunavut."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the Nunavut territorial trigger.",
+          "quote": "in respect of criminal proceedings in Nunavut."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two encoded exception edges point correctly from s. 563.1(2) to 563(a) and 563(b) with verbatim words.",
+          "quote": "This section, and not section 563, applies in respect of criminal proceedings in Nunavut."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined term used in subsection (2).",
+          "quote": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-565-1",
+      "provision": "565(1)",
+      "bilingualCheck": "Versions agree. Minor phrasing nuance in (b): EN 'when put to an election under section 536 or 536.1' vs. FR 'en vertu des articles 536 ou 536.1'; shared meaning requires being put to an election under s. 536 or 536.1.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly classified as definition per docs/rule-shape.md.",
+          "quote": "be deemed to have elected to be tried by a court composed of a judge and jury"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard actor 'the Act' for deeming definition rules.",
+          "quote": "the accused shall, for the purposes of the provisions of this Part relating to election and re-election, be deemed"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Preserves the offence qualifier, Part XIX election/re-election scope, and both disjunctive paragraphs (a) and (b).",
+          "quote": "for an offence that, under this Part, may be tried by a judge without a jury"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the order-to-stand-trial prerequisite and the disjunctive (a)/(b) triggers.",
+          "quote": "declined to record the election or re-election of the accused under section 567 or subsection 567.1(1); or (b) the accused does not elect when put to an election under section 536 or 536.1."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single deeming edge with targetEncoded=false and verbatim words.",
+          "quote": "be deemed to have elected to be tried by a court composed of a judge and jury"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links both CC-2-JUSTICE and CC-2-PROVINCIAL-COURT-JUDGE.",
+          "quote": "the justice of the peace, provincial court judge or judge"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part XIX definition of 'judge' (CC-552-JUDGE, Criminal Code s. 552)",
+          "where": "results/cc-trial-jurisdiction-rules.json (not in cc-trial-re-election-consequences dependsOn)",
+          "limits": "defLinks for CC-565-1"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-565-2-deem",
+      "provision": "565(2)",
+      "bilingualCheck": "Versions agree. FR explicitly places 's'il avait droit de faire une telle demande' immediately before the second deeming ('ne pas avoir demandé la tenue d'une enquête préliminaire'), confirming it gates only the non-request deeming and not this jury-election deeming.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly classified as definition.",
+          "quote": "deemed to have elected to be tried by a court composed of a judge and jury"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard actor 'the Act' for deeming definition rules.",
+          "quote": "the accused is, for the purposes of the provisions of this Part relating to election and re-election, deemed"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the direct-indictment jury-election deeming and its Part XIX scope.",
+          "quote": "for the purposes of the provisions of this Part relating to election and re-election, deemed to have elected to be tried by a court composed of a judge and jury"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Properly conditions only on the s. 577 direct indictment, without attaching the preliminary-inquiry entitlement gate.",
+          "quote": "after an indictment has been preferred against the accused on the basis of a consent or order given under section 577"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single deeming edge with verbatim words and accurate note explaining scope.",
+          "quote": "deemed to have elected to be tried by a court composed of a judge and jury"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND.",
+          "quote": "an indictment has been preferred"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-565-2-deem-inquiry",
+      "provision": "565(2)",
+      "bilingualCheck": "Versions agree. FR confirms 's'il avait droit de faire une telle demande' gates this non-request deeming clause.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Deeming rule properly classified as definition.",
+          "quote": "not to have requested a preliminary inquiry under subsection 536(4) or 536.1(3), if they were entitled to make such a request"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard actor 'the Act' for deeming definition rules.",
+          "quote": "the accused is, for the purposes of the provisions of this Part relating to election and re-election, deemed"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately preserves Part XIX scope, s. 577 trigger, both subsection references (536(4) and 536.1(3)), and entitlement gate.",
+          "quote": "not to have requested a preliminary inquiry under subsection 536(4) or 536.1(3), if they were entitled to make such a request"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Properly includes both the s. 577 direct indictment and the preliminary-inquiry entitlement prerequisite.",
+          "quote": "if they were entitled to make such a request"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Single deeming edge with verbatim words and accurate note.",
+          "quote": "not to have requested a preliminary inquiry under subsection 536(4) or 536.1(3), if they were entitled to make such a request"
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND.",
+          "quote": "an indictment has been preferred"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-565-2-reelect",
+      "provision": "565(2)",
+      "bilingualCheck": "Versions agree ('and may re-elect to be tried by a judge without a jury without a preliminary inquiry.' / 'Il peut choisir de nouveau d'être jugé par un juge sans jury et sans enquête préliminaire.').",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permissive 'may re-elect' properly classified as permission.",
+          "quote": "and may re-elect to be tried by a judge without a jury without a preliminary inquiry."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Accused holds the permission to re-elect.",
+          "quote": "If an accused is to be tried after an indictment has been preferred"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the independent permission to re-elect for judge-alone trial without a preliminary inquiry.",
+          "quote": "and may re-elect to be tried by a judge without a jury without a preliminary inquiry."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Properly conditions on the s. 577 direct indictment, matching CC-565-2-deem.",
+          "quote": "after an indictment has been preferred against the accused on the basis of a consent or order given under section 577"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This split rule encodes only the permission clause. tools/accounting.py reports a false-positive [overrides/T1] trigger 'deemed' because it scans the whole shared s. 565(2) text; both deemings are carried by sibling rules CC-565-2-deem and CC-565-2-deem-inquiry.",
+          "quote": "and may re-elect to be tried by a judge without a jury without a preliminary inquiry."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-IND; Part XIX s. 552 'judge' (CC-552-JUDGE) is recorded as a gap call outside dependsOn.",
+          "quote": "an indictment has been preferred"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part XIX definition of 'judge' (CC-552-JUDGE, Criminal Code s. 552)",
+          "where": "results/cc-trial-jurisdiction-rules.json (not in cc-trial-re-election-consequences dependsOn)",
+          "limits": "defLinks for CC-565-2-reelect"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-565-3-notice",
+      "provision": "565(3)",
+      "bilingualCheck": "Versions agree ('give notice in writing' / 'donner un avis écrit de son intention de faire un nouveau choix').",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory 'shall give notice in writing' imposes a duty.",
+          "quote": "the accused shall give notice in writing to a judge or clerk of the court where the indictment has been filed or preferred."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Exact match to 'the accused'.",
+          "quote": "If an accused intends to re-elect under subsection (2), the accused shall give notice"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures written notice to a judge or clerk of the filing/preferral court.",
+          "quote": "to a judge or clerk of the court where the indictment has been filed or preferred."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the exact trigger.",
+          "quote": "If an accused intends to re-elect under subsection (2)"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in first sentence of s. 565(3).",
+          "quote": ""
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-CLERK and CC-2-IND.",
+          "quote": "a judge or clerk of the court where the indictment has been filed or preferred"
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-565-3-transmit",
+      "provision": "565(3)",
+      "bilingualCheck": "Versions agree with one minor phrasing divergence already noted in statement: EN 'given by or issued to the accused' vs. FR 'visant le prévenu'. FR 'leur faire parvenir' corresponds to EN 'send to that judge or clerk'.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory 'shall ... notify ... and send' imposes a duty.",
+          "quote": "The judge or clerk shall, on receipt of the notice, notify a judge having jurisdiction or clerk of the court"
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Clearly identifies the first-mentioned judge or clerk.",
+          "quote": "The judge or clerk shall, on receipt of the notice"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Enumerates all document classes and preserves both the FR 'visant le prévenu' note and the possession qualifier.",
+          "quote": "any indictment, appearance notice, undertaking or release order given by or issued to the accused, any summons or warrant issued under section 578 and any evidence taken before a coroner that is in the possession of the first-mentioned judge or clerk."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the receipt-of-notice trigger.",
+          "quote": "on receipt of the notice"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming language in second sentence of s. 565(3).",
+          "quote": ""
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Links CC-2-CLERK and CC-2-IND, but omits CC-2-RELEASE-ORDER (already encoded in results/cc-summary-appeal-procedure-rules.json) and does not link or name s. 2 defined terms 'appearance notice', 'undertaking', and 'summons' used in the operative transmission list (error pattern 18 class).",
+          "quote": "any indictment, appearance notice, undertaking or release order given by or issued to the accused, any summons or warrant issued under section 578"
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Criminal Code s. 2 definitions of 'appearance notice', 'undertaking', and 'summons' (not yet encoded in repo; 'release order' is encoded as CC-2-RELEASE-ORDER in results/cc-summary-appeal-procedure-rules.json outside this block's dependsOn)",
+          "where": "Criminal Code s. 2 (C-46.xml)",
+          "limits": "defLinks for CC-565-3-transmit"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-565-4",
+      "provision": "565(4)",
+      "bilingualCheck": "Versions agree, with minor phrasing difference accurately noted in statement: FR says 's'appliquent au nouveau choix' without repeating 'under subsection (3)'.",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes which procedural subsections apply to a s. 565(3) re-election; properly classified as applicationGate.",
+          "quote": "Subsections 561(6) and (7), or subsections 561.1(8) and (9), as the case may be, apply to a re-election made under subsection (3)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Standard actor 'the Act' for an applicationGate.",
+          "quote": "Subsections 561(6) and (7), or subsections 561.1(8) and (9), as the case may be, apply"
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully states the cross-application and documents the FR omission of the subsection (3) reference.",
+          "quote": "Subsections 561(6) and (7), or subsections 561.1(8) and (9), as the case may be, apply to a re-election made under subsection (3)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures the exact trigger.",
+          "quote": "to a re-election made under subsection (3)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amounts or thresholds in text.",
+          "quote": ""
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in text.",
+          "quote": ""
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Extends/applies ss. 561(6)-(7) and 561.1(8)-(9) (encoded in another slice, cc-trial-election-re-election) rather than overriding or displacing them; empty overrides is acceptable.",
+          "quote": "apply to a re-election made under subsection (3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No s. 2 defined term used in subsection (4).",
+          "quote": ""
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

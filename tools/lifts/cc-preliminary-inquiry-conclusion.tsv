@@ -1,0 +1,15 @@
+CC-548-1-a	c.allEvidenceTaken && (c.sufficientForCharge || c.sufficientForOtherIndictableSameTransaction)
+CC-548-1-b	c.allEvidenceTaken && c.insufficientOnWholeForCharge && c.insufficientOnWholeForOtherIndictableSameTransaction
+CC-548-2	(c.orderedTrialOtherIndictable || c.orderedTrialAdditionalIndictable)
+CC-548-2.1	c.orderedToStandTrial
+CC-548-3	c.orderedToStandTrial && (c.facialDefectOfFormInformation || c.facialDefectOfFormCharge)
+CC-549-1	c.inquiryUnderway && c.accusedConsents && c.prosecutorConsents
+CC-549-1.1	c.accusedAgrees5365 && c.prosecutorAgrees5365 && c.limitedToSpecificIssues
+CC-549-2-endorse	c.orderedTrial549
+CC-549-2-deem	c.orderedTrial549
+CC-550-1	c.orderedToStandTrial && c.inquiryJusticeFindsMaterial && c.inquiryJusticeFindsEssential
+CC-550-2	c.recognizanceEntered550
+CC-550-3	c.witnessEnteringRecognizance550 && c.justiceSatisfiedReason
+CC-550-4	((c.lawfulRequirement550sub1 && c.inquiryJusticeFindsMaterial && c.inquiryJusticeFindsEssential) || c.lawfulRequirement550sub3) && c.witnessFailsToComply
+CC-550-5	c.committed550sub4 && c.trialConcluded
+CC-551	c.orderedToStandTrial

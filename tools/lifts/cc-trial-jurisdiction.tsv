@@ -1,0 +1,41 @@
+# Section 553 assumes the charge identified in each rule. Shared reading excludes differences in alleged value and testamentary terminology.
+CC-553-a-i	c.chargedInInformation && c.notTestamentary && c.allegedValueKnown && decide (c.allegedValueCents ≤ 500000) && c.sharedReading
+CC-553-a-ii	c.chargedInInformation && c.notTestamentary && c.allegedValueKnown && decide (c.allegedValueCents ≤ 500000) && c.sharedReading
+CC-553-a-iii	c.chargedInInformation && c.notTestamentary && c.allegedValueKnown && decide (c.allegedValueCents ≤ 500000) && c.sharedReading
+CC-553-a-iv	c.chargedInInformation && c.notTestamentary && c.allegedValueKnown && decide (c.allegedValueCents ≤ 500000) && c.sharedReading
+CC-553-a-v	c.chargedInInformation && c.notTestamentary && c.allegedValueKnown && decide (c.allegedValueCents ≤ 500000) && c.sharedReading
+CC-553-b-i	c.chargedInInformation && c.notTestamentary && c.allegedValueKnown && decide (c.allegedValueCents ≤ 500000) && c.sharedReading
+CC-553-b-ii	c.chargedInInformation
+CC-553-c-i	c.chargedInInformation
+CC-553-c-ii	c.chargedInInformation
+CC-553-c-iii	c.chargedInInformation
+CC-553-c-iv	c.chargedInInformation
+CC-553-c-v	c.chargedInInformation
+CC-553-c-viii	c.chargedInInformation
+CC-553-c-viii.01	c.chargedInInformation
+CC-553-c-viii.02	c.chargedInInformation
+CC-553-c-viii.1	c.chargedInInformation
+CC-553-c-ix	c.chargedInInformation
+CC-553-c-x	c.chargedInInformation
+CC-554-1	c.chargedInInformation && c.indictable && c.outside469 && c.outside553 && c.electsProvincialJudge
+CC-554-2	c.chargedInInformation && c.indictable && c.outside469 && c.outside553 && c.electsJudgeAlone
+CC-555-1-DECLINE	c.partXIX && c.judgeFindsIndictmentWarranted && c.noDefenceEntered
+CC-555-1-NOTIFY	c.judgeDeclinesAdjudication
+CC-555-1.1	c.judgeDeclinesAdjudication
+CC-555-1.2	c.inquiryEntitled && (c.accusedRequests || c.prosecutorRequests)
+CC-555-2	c.beforeJudge && c.byIndictment && (c.charge553A || c.charge553Bi) && c.beforeAdjudication && (c.testamentaryProved || (c.provedValueKnown && decide (c.provedValueCents > 500000)))
+CC-555.1-1-DECLINE	c.partXIX && c.judgeFindsIndictmentWarranted && c.noDefenceEntered
+CC-555.1-1-NOTIFY	c.judgeDeclinesAdjudication
+CC-555.1-1.1	c.judgeDeclinesAdjudication
+CC-555.1-1.2	c.inquiryEntitled && (c.accusedRequests || c.prosecutorRequests)
+CC-555.1-2	c.beforeJudge && c.byIndictment && (c.charge553A || c.charge553Bi) && c.beforeAdjudication && (c.testamentaryProved || (c.provedValueKnown && decide (c.provedValueCents > 500000)))
+CC-555-3-a	(c.electionUnderOneOne || c.electionUnderTwo) && (c.electsJudgeAlone || c.electsJury || c.noElection)
+CC-555-3-b	(c.electionUnderOneOne || c.electionUnderTwo) && c.electsProvincialJudge
+CC-555.1-3	((c.electionUnderOneOne && c.noInquiry536OneThree) || c.electionUnderTwo) && (c.electsJudgeAlone || c.electsJury || c.noElection)
+CC-555.1-4	c.criminalProceeding && c.nunavut
+CC-556-2-a	c.organization && c.failedAppearance && c.serviceProved && c.absoluteJurisdiction
+CC-556-2-b	c.organization && c.failedAppearance && c.serviceProved && c.outsideAbsoluteJurisdiction
+CC-556-3	c.organization && c.appears && c.noInquiry536Four
+CC-556-4	c.organization && c.appears && c.noInquiry536OneThree
+CC-557	c.trialBeforeJudge && c.partXIX
+CC-558	c.indictable && c.outside469 && c.judgeAlone && (c.elect536 || c.elect536One || c.reelect561 || c.reelect561One)

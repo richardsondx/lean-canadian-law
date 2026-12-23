@@ -1,0 +1,575 @@
+{
+  "block": "cc-custody-sentence-calculation",
+  "title": "Custody sentence calculation",
+  "act": "Criminal Code (C-46)",
+  "layer": "second-reading",
+  "layerReason": "docs/rules-blocks.json on main does not record the drafter's model family (only holder 'richardsondx' and prior second-reading runs); per repo rules, filed as second-reading rather than cross-family-judge.",
+  "role": "independent lawyer agent (blind second reading, Google Gemini)",
+  "modelFamily": "Google Gemini",
+  "modelVersion": "Gemini Helium (Medium)",
+  "who": "independent lawyer agent, Google Gemini (Gemini Helium Medium); no human sign-off",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 EN and FR; lims:pit-date 2026-07-18; lims:current-date 2026-07-21",
+  "sourceFiles": {
+    "en": {
+      "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+      "pitDate": "2026-07-18",
+      "currentDate": "2026-07-21"
+    },
+    "fr": {
+      "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+      "pitDate": "2026-07-18",
+      "currentDate": "2026-07-21"
+    }
+  },
+  "statementHash": "stmt-eaea42af",
+  "statementHashNote": "Matches docs/rules-blocks.json on main (stmt-eaea42af). Live agent.txt endpoint reported stmt-8296fe85.",
+  "packetPath": "results/cc-custody-sentence-calculation-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml (ss. 743-744)",
+  "mechanicalChecks": {
+    "golden": "PASS: python3 tools/check_golden.py --committed-only",
+    "counts": "PASS: python3 tools/check_counts.py",
+    "blockChecker": "PASS: C-46 cc-custody-sentence-calculation: 26 rules {'applicationGate': 2, 'definition': 6, 'duty': 12, 'penalty': 3, 'power': 3}; 17 edges with 3 internal; 29 definition links; 54 prose conditions; 3 typed formulas; 3 Lean golden checks",
+    "accounting": "1 documented false positive: CC-743.1-5 [overrides/T1] trigger 'subject to' is an ordinary factual relation ('is subject to two or more terms of imprisonment'), not an override.",
+    "comparators": "6 documented warnings: CC-743.6-1, CC-743.6-1.1, CC-743.6-1.2 [en/C1 and fr/C1] literal 10-year cap not matched by dollar-oriented comparator detector.",
+    "leanSlice": "PASS: lake env lean CaLaw/Rules/CustodySentenceCalculation.lean",
+    "leanBoundary": "PASS: lake env lean tests/boundary/CustodySentenceCalculation.lean (15 theorems)",
+    "sorryNativeDecide": "CLEAN: no sorry or native_decide in CaLaw/ or Rules/"
+  },
+  "notChecked": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedNotes": "French statutory text WAS read directly from fra/lois/C-46.xml for all 9 sections (ss. 743-744); 'French version' is retained in the fixed menu only for external French-language sources outside the pinned C-46 XML (e.g. CCRA, YCJA, YOA). Case law, administrative/institutional guidance divergence, provisions outside the closure (including external CCRA, YCJA, YOA, and any s. 743.1(6) order), and amendments after 2026-07-18 were not checked.",
+  "aggregates": {
+    "rulesJudged": 26,
+    "fieldsPerRule": 8,
+    "fieldsJudged": 208,
+    "verdictCounts": {
+      "ok": 201,
+      "contestable": 2,
+      "missing": 5,
+      "wrong": 0
+    },
+    "defectsByField": {
+      "kind": {"contestable": 1},
+      "actor": {"contestable": 1},
+      "defLinks": {"missing": 5}
+    }
+  },
+  "rules": [
+    {
+      "rule": "CC-743",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Establishes the maximum punishment for an indictable offence with no specially provided punishment; penalty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'Every one who is convicted of an indictable offence for which no punishment is specially provided'."},
+        "statement": {"verdict": "ok", "reason": "Accurately paraphrases the five-year maximum imprisonment rule without narrowing or widening."},
+        "conditions": {"verdict": "ok", "reason": "Captures both prerequisites: indictable offence conviction and no specially provided punishment."},
+        "amounts": {"verdict": "ok", "reason": "Records the five-year maximum term."},
+        "formula": {"verdict": "ok", "reason": "No computation beyond a statutory ceiling; null is appropriate."},
+        "overrides": {"verdict": "ok", "reason": "Provision states no override or deeming edge."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PERSON and CC-2-IND."}
+      },
+      "bilingual": "EN and FR agree ('not exceeding five years' / 'emprisonnement maximal de cinq ans').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.1-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory penitentiary sentencing placement ('shall be sentenced to imprisonment in a penitentiary'); duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Passive 'shall be sentenced' imposes the placement duty on the sentencing court."},
+        "statement": {"verdict": "ok", "reason": "Captures life, two years or more, and consecutive sub-two-year terms aggregating to two years or more."},
+        "conditions": {"verdict": "ok", "reason": "Captures the exception and expressly records the French specification ('de la présente loi ou de toute autre loi fédérale')."},
+        "amounts": {"verdict": "ok", "reason": "Records the two-year penitentiary threshold."},
+        "formula": {"verdict": "ok", "reason": "No typed formula needed for qualitative placement thresholds."},
+        "overrides": {"verdict": "ok", "reason": "Captures 'Except where otherwise provided' as an exception edge targeting 'this Act or another federal Act'."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PERSON and CC-716-COURT."}
+      },
+      "bilingual": "FR expressly specifies 'de la présente loi ou de toute autre loi fédérale' where EN says 'Except where otherwise provided'; properly recorded in conditions and edge note.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.1-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory rule directing where a subsequent sub-two-year term is served; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the person shall serve that term in a penitentiary'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states both the general penitentiary-service rule and the set-aside fallback to subsection (3)."},
+        "conditions": {"verdict": "ok", "reason": "Captures both the prior penitentiary sentence and imposition before expiration."},
+        "amounts": {"verdict": "ok", "reason": "Records the two-year ceiling for the later term."},
+        "formula": {"verdict": "ok", "reason": "No typed formula needed."},
+        "overrides": {"verdict": "ok", "reason": "Exception edge quotes 'but if the previous sentence of imprisonment in a penitentiary is set aside' and notes redirect to subsection (3)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PERSON."}
+      },
+      "bilingual": "EN and FR agree ('is set aside' / 'est annulée').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.1-3",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Subsection 743.1(3) prescribes a mandatory default provincial-prison sentence ('shall, unless a special prison is prescribed by law, be sentenced...'), parallel to s. 743.1(1) which is encoded as duty. Under docs/rule-shape.md, applicationGate is for provisions that fix when another rule applies; while s. 743.1(3) functions as a residual tier outside ss. (1) and (2), its operative norm is a sentencing duty.",
+          "quote": "shall, unless a special prison is prescribed by law, be sentenced to imprisonment in a prison or other place of confinement, other than a penitentiary"
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Names the sentenced person rather than 'the sentencing court', inconsistent with sibling rules CC-743.1-1 and CC-743.1-3.1 which both assign the passive 'shall be sentenced' duty to the sentencing court.",
+          "quote": "A person who is sentenced to imprisonment and who is not required to be sentenced as provided in subsection (1) or (2) shall, unless a special prison is prescribed by law, be sentenced to imprisonment"
+        },
+        "statement": {"verdict": "ok", "reason": "Accurately states the residual provincial-prison placement rule, special-prison exception, and lawful-execution requirement."},
+        "conditions": {"verdict": "ok", "reason": "All four prerequisites from the text are explicitly captured."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear in subsection (3)."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "Includes exception edges to 743.1(1), 743.1(2) (both encoded), and 'a special prison prescribed by law'."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PERSON (though if actor is changed to the sentencing court, CC-716-COURT would also be needed)."}
+      },
+      "bilingual": "EN and FR agree ('à l’exclusion d’un pénitencier' / 'other than a penitentiary').",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-743.1-3 be classified as kind 'duty' with actor 'the sentencing court' (matching CC-743.1-1 and CC-743.1-3.1) or remain 'applicationGate'?",
+          "readingA": "Duty on the sentencing court: 'shall, unless a special prison is prescribed by law, be sentenced to imprisonment in a prison or other place of confinement' imposes a mandatory placement rule just like s. 743.1(1).",
+          "readingB": "ApplicationGate: subsection (3) applies only to persons 'not required to be sentenced as provided in subsection (1) or (2)', gating the residual tier.",
+          "whatTurnsOnIt": "Cross-subsection consistency in kind and actor classification across s. 743.1."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.1-3.1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory penitentiary sentence during Part XXIV long-term supervision; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Correctly identifies 'the sentencing court'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the override of subsection (3) for offenders under Part XXIV long-term supervision."},
+        "conditions": {"verdict": "ok", "reason": "Captures both supervision status and sentencing for another offence during that period."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "Notwithstanding edge targets encoded 743.1(3) with verbatim 'Despite subsection (3)'."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-716-COURT."}
+      },
+      "bilingual": "EN and FR agree ('Despite subsection (3)' / 'Malgré le paragraphe (3)').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.1-4",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory immediate transfer and service of unexpired and new terms in a penitentiary; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'that person shall ... be sent immediately to the penitentiary, and shall serve'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the immediate transfer, exception, and combined service requirement."},
+        "conditions": {"verdict": "ok", "reason": "Captures lawful non-penitentiary imprisonment and absence of contrary provision."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "Exception edge quotes 'except where otherwise provided'."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PERSON."}
+      },
+      "bilingual": "EN and FR agree ('sent immediately' / 'envoyée immédiatement').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.1-5",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory transfer to a penitentiary when aggregate unexpired portions reach two years; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Identifies the person serving consecutive non-penitentiary terms."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the transfer rule and 'at any time' / unexpired-portion threshold."},
+        "conditions": {"verdict": "ok", "reason": "Captures all three conditions."},
+        "amounts": {"verdict": "ok", "reason": "Records the two-year aggregate transfer threshold."},
+        "formula": {"verdict": "ok", "reason": "No typed formula needed."},
+        "overrides": {"verdict": "ok", "reason": "Empty list is correct; accounting T1 flag on 'is subject to two or more terms' is a confirmed false positive."},
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits CC-2-PERSON even though the provision uses 'a person who is imprisoned' and sibling rules CC-743.1-1 through CC-743.1-4 all link CC-2-PERSON.",
+          "quote": "a person who is imprisoned in a prison or place of confinement other than a penitentiary"
+        }
+      },
+      "bilingual": "Substantively agree; minor phrasing difference where EN uses 'at any time' and 'unexpired portions' and FR uses 'si la durée totale à purger est égale ou supérieure à deux ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.1-5-REDUCED",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Directs that subsection (3) governs service of remaining terms when reduction drops the transfer-date aggregate below two years; applicationGate is appropriate."},
+        "actor": {"verdict": "ok", "reason": "Matches 'that person shall serve that term or terms in accordance with subsection (3)'."},
+        "statement": {"verdict": "ok", "reason": "Accurately preserves the transfer-date valuation anchor."},
+        "conditions": {"verdict": "ok", "reason": "All three conditions are explicitly recorded."},
+        "amounts": {"verdict": "ok", "reason": "Records the two-year residual threshold."},
+        "formula": {"verdict": "ok", "reason": "No typed formula needed."},
+        "overrides": {"verdict": "ok", "reason": "Exception edge quotes 'but if any one or more of such terms is set aside or reduced'."},
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits CC-2-PERSON despite referring to 'that person' and sibling rules CC-743.1-1 through CC-743.1-4 linking CC-2-PERSON.",
+          "quote": "that person shall serve that term or terms in accordance with subsection (3)"
+        }
+      },
+      "bilingual": "Substantively agree; minor phrasing difference ('any one or more of such terms' / 'l’une des peines').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.1-6-PENITENTIARY",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Defines the temporary exclusion of the CCRA s. 15(2) facility from 'penitentiary' for subsection (3); definition is correct."},
+        "actor": {"verdict": "ok", "reason": "Definition rule carries 'the Act'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the subsection (3) scope, the CCRA s. 15(2) reference, and the Governor in Council order sunset."},
+        "conditions": {"verdict": "ok", "reason": "Both scope limit and order condition are recorded."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override edge required."},
+        "defLinks": {"verdict": "ok", "reason": "External CCRA s. 15(2) reference is a named gap."}
+      },
+      "bilingual": "EN and FR agree ('until a day to be fixed by order of the Governor in Council' / 'avant la date à fixer par décret du gouverneur en conseil').",
+      "gapCalls": [
+        {
+          "whatIsMissing": "Whether a Governor in Council order has fixed a day under s. 743.1(6) and full CCRA s. 15(2) text",
+          "whereItLives": "Corrections and Conditional Release Act s. 15(2) and Orders in Council",
+          "limitsFields": ["statement", "conditions"]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory forwarding duty on the sentencing/committing court; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A court that sentences or commits a person to penitentiary'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures reasons, recommendation, relevant reports, and other relevant administration information."},
+        "conditions": {"verdict": "ok", "reason": "Captures the trigger condition."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override words appear."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-716-COURT and CC-2-PERSON."}
+      },
+      "bilingual": "EN and FR agree (trivial singular/plural difference: 'recommendation' / 'recommandations').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.21-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Discretionary judicial authority to issue a non-communication order; power is correct."},
+        "actor": {"verdict": "ok", "reason": "Explicitly records both EN ('the sentencing judge') and FR ('le tribunal')."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the power, scope, conditions exception, and reserves the EN/FR judge-vs-court difference."},
+        "conditions": {"verdict": "ok", "reason": "Captures identification requirement and custodial-period limit."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "Exception edge quotes 'except in accordance with any conditions specified in the order'."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-VICTIM and CC-2-PERSON."}
+      },
+      "bilingual": "Divergence explicitly noted and reserved: EN 'The sentencing judge' vs FR 'Le tribunal' (the court).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.21-2-A",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Indictable offence and two-year maximum penalty for breach of a s. 743.21(1) order; penalty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'Every person who fails, without lawful excuse, to comply with the order'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures paragraph (a)."},
+        "conditions": {"verdict": "ok", "reason": "Captures non-compliance and absence of lawful excuse."},
+        "amounts": {"verdict": "ok", "reason": "Records the two-year maximum imprisonment."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override words appear."},
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits CC-2-PERSON and CC-2-IND, whereas CC-743 links both for the identical phrase 'Every ... person ... guilty of an indictable offence'.",
+          "quote": "Every person who fails, without lawful excuse, to comply with the order(a)is guilty of an indictable offence"
+        }
+      },
+      "bilingual": "EN and FR agree ('maximum' / 'maximal de deux ans').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.21-2-B",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Summary-conviction offence branch for breach of a s. 743.21(1) order; penalty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'Every person who fails, without lawful excuse, to comply with the order'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures paragraph (b)."},
+        "conditions": {"verdict": "ok", "reason": "Captures non-compliance and absence of lawful excuse."},
+        "amounts": {"verdict": "ok", "reason": "Summary penalty amount is outside this section."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override words appear."},
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits CC-2-PERSON despite using 'Every person' as in CC-743 and CC-743.1(1)-(4).",
+          "quote": "Every person who fails, without lawful excuse, to comply with the order"
+        }
+      },
+      "bilingual": "EN and FR agree ('punishable on summary conviction' / 'punissable sur déclaration de culpabilité par procédure sommaire').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.3",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory institutional governance rule; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Identifies the prisoner serving the sentence."},
+        "statement": {"verdict": "ok", "reason": "Accurately states service in accordance with enactments and rules governing the institution."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional general rule; empty conditions is accurate."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override words appear."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PERSON."}
+      },
+      "bilingual": "EN and FR agree ('enactments and rules' / 'dispositions et règles').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.5-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Deems remaining youth disposition/sentence to be treated as imposed under the Criminal Code; definition is correct."},
+        "actor": {"verdict": "ok", "reason": "Definition/deeming rule carries 'the Act'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures YOA paragraphs 20(1)(k)/(k.1), YCJA paragraphs 42(2)(n)/(o)/(q)/(r), and 'for all purposes'."},
+        "conditions": {"verdict": "ok", "reason": "Captures the exact timing and cited paragraphs."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "Deeming edge quotes 'as if it had been a sentence imposed under this Act'."},
+        "defLinks": {"verdict": "ok", "reason": "YOA/YCJA terms are external regime gaps."}
+      },
+      "bilingual": "Minor wording nuance: EN 'dealt with' is slightly broader than FR 'est purgée' (is served); otherwise EN and FR agree on the deeming.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.5-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Deems subsequent youth disposition/sentence imposed during an existing federal sentence to be treated as imposed under the Code; definition is correct."},
+        "actor": {"verdict": "ok", "reason": "Definition/deeming rule carries 'the Act'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the reverse ordering from subsection (1) and the 'other than the Youth Criminal Justice Act' exclusion."},
+        "conditions": {"verdict": "ok", "reason": "Captures both sequence and statutory exclusion."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "Deeming edge quotes 'as if it had been a sentence imposed under this Act'."},
+        "defLinks": {"verdict": "ok", "reason": "YOA/YCJA terms are external regime gaps."}
+      },
+      "bilingual": "Same minor wording nuance as subsection (1): EN 'dealt with' vs FR 'est purgée'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.5-3-A",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Clarifying deeming for CCRA s. 139; definition is correct."},
+        "actor": {"verdict": "ok", "reason": "Definition/deeming rule carries 'the Act'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the paragraph (a) pairing and CCRA s. 139 scope."},
+        "conditions": {"verdict": "ok", "reason": "Captures CCRA s. 139 scope, subsection (1) trigger, and paragraph (a) pairing."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "Deeming edge quotes 'are deemed to constitute one sentence of imprisonment'."},
+        "defLinks": {"verdict": "ok", "reason": "External CCRA/YOA/YCJA terms are named gaps."}
+      },
+      "bilingual": "EN and FR agree (minor pluralization: FR 'des décisions et des peines spécifiques' vs EN 'the youth sentence or disposition').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.5-3-B",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Clarifying deeming for CCRA s. 139; definition is correct."},
+        "actor": {"verdict": "ok", "reason": "Definition/deeming rule carries 'the Act'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the paragraph (b) pairing and CCRA s. 139 scope."},
+        "conditions": {"verdict": "ok", "reason": "Captures all four prerequisites accurately."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "Deeming edge quotes 'are deemed to constitute one sentence of imprisonment'."},
+        "defLinks": {"verdict": "ok", "reason": "External CCRA/YOA/YCJA terms are named gaps."}
+      },
+      "bilingual": "EN and FR agree (same minor pluralization nuance as paragraph (a)).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.6-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Discretionary judicial power to delay full parole ('the court may ... order'); power is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the court'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the rule, reserves both EN/FR divergences (release vs eligibility; specific/general deterrence vs deterrent effect of the order), and explicitly records the finite-term limit for life sentences."},
+        "conditions": {"verdict": "ok", "reason": "Captures date (on or after Nov 1, 1992), 2-year/non-minimum-life threshold, CCRA Schedule I/II indictable offence, and satisfaction test."},
+        "amounts": {"verdict": "ok", "reason": "Records 2-year threshold and 10-year cap."},
+        "formula": {"verdict": "ok", "reason": "lesser(1/2 * sentenceYears, 10) matches 'one half of the sentence or ten years, whichever is less' for finite terms; boundary suite passes (15 theorems)."},
+        "overrides": {"verdict": "ok", "reason": "Notwithstanding edge quotes CCRA s. 120(1) verbatim."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-716-COURT, CC-2-PERSON, and CC-2-IND."}
+      },
+      "bilingual": "Both divergences accurately reserved in statement: 'may be released' / 'admissible', and 'specific or general deterrence' / 'l’effet dissuasif de l’ordonnance'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.6-1.1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Discretionary judicial power for criminal organization offences; power is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the court'."},
+        "statement": {"verdict": "ok", "reason": "Accurately excludes ss. 467.11, 467.111, 467.12, and 467.13, reserves EN/FR release-vs-eligibility wording, and notes finite-term formula scope."},
+        "conditions": {"verdict": "ok", "reason": "Both conditions accurately stated."},
+        "amounts": {"verdict": "ok", "reason": "Records 2-year threshold and 10-year cap."},
+        "formula": {"verdict": "ok", "reason": "lesser(1/2 * sentenceYears, 10) matches the statutory text for finite terms."},
+        "overrides": {"verdict": "ok", "reason": "Notwithstanding edge quotes CCRA s. 120 verbatim."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-716-COURT and CC-2-ORGANIZATION."}
+      },
+      "bilingual": "Release vs eligibility divergence properly reserved.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.6-1.2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory order unless adequacy exception satisfied ('the court shall order ... unless'); duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the court'."},
+        "statement": {"verdict": "ok", "reason": "Preserves mandatory default, conjunctive 'denunciation and specific and general deterrence' exception, both bilingual divergences, and finite-term formula limit."},
+        "conditions": {"verdict": "ok", "reason": "All three conditions accurately captured, including the negative adequacy test."},
+        "amounts": {"verdict": "ok", "reason": "Records 2-year threshold and 10-year cap."},
+        "formula": {"verdict": "ok", "reason": "lesser(1/2 * sentenceYears, 10) matches the statutory text for finite terms."},
+        "overrides": {"verdict": "ok", "reason": "Carries both notwithstanding edge (CCRA s. 120) and exception edge ('unless the court is satisfied')."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-716-COURT and CC-2-ORGANIZATION."}
+      },
+      "bilingual": "Both divergences properly reserved (release vs eligibility; specific and general deterrence vs deterrent effect of the order).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-743.6-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Interpretive principle statement guiding s. 743.6; definition is correct per docs/rule-shape.md."},
+        "actor": {"verdict": "ok", "reason": "Definition/principle rule carries 'the Act'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states denunciation and deterrence are paramount and rehabilitation is subordinate in all cases, and reserves the EN/FR distinction."},
+        "conditions": {"verdict": "ok", "reason": "Scoped to section 743.6."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "Opening 'For greater certainty' introduces a general principle for s. 743.6 rather than overriding a specific provision."},
+        "defLinks": {"verdict": "ok", "reason": "No linked defined term used."}
+      },
+      "bilingual": "EN/FR nuance ('specific or general deterrence' vs 'l’effet dissuasif') explicitly reserved.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-744-ARREST",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory arrest duty when necessary to take person into custody; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'A peace officer or other person to whom a warrant of committal ... is directed'."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the necessity-limited arrest duty."},
+        "conditions": {"verdict": "ok", "reason": "Captures both warrant authorization and necessity."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override words appear."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PO, CC-2-PERSON, and CC-716-MANDAT."}
+      },
+      "bilingual": "EN and FR agree ('if it is necessary' / 'si nécessaire').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-744-CONVEY",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty to convey the person to the prison named in the warrant; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches the executing officer/other person."},
+        "statement": {"verdict": "ok", "reason": "Accurately states the conveyance duty."},
+        "conditions": {"verdict": "ok", "reason": "Captures warrant direction prerequisite."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override words appear."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PO, CC-2-PERSON, and CC-716-MANDAT."}
+      },
+      "bilingual": "EN and FR agree ('convey that person to the prison mentioned in the warrant' / 'la conduit à la prison mentionnée dans le mandat').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-744-DELIVER",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty to deliver prisoner and warrant to the prison keeper; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches the executing officer/other person."},
+        "statement": {"verdict": "ok", "reason": "Accurately states delivery of both prisoner and warrant."},
+        "conditions": {"verdict": "ok", "reason": "Captures warrant direction prerequisite."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override words appear."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PO, CC-2-PERSON, and CC-716-MANDAT."}
+      },
+      "bilingual": "EN and FR agree ('together with the warrant' / 'en même temps que le mandat').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-744-RECEIPT",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory duty on the prison keeper to issue a Form 43 receipt; duty is correct."},
+        "actor": {"verdict": "ok", "reason": "Matches 'the keeper of the prison'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures Form 43 receipt recording state and condition of prisoner on delivery."},
+        "conditions": {"verdict": "ok", "reason": "Captures delivery of prisoner and warrant."},
+        "amounts": {"verdict": "ok", "reason": "No numeric thresholds appear."},
+        "formula": {"verdict": "ok", "reason": "No formula applies."},
+        "overrides": {"verdict": "ok", "reason": "No override words appear."},
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Omits CC-2-PO, CC-2-PERSON, and CC-716-MANDAT even though the provision text requires delivery of the warrant by the peace officer or other person, and all three sibling rules (CC-744-ARREST, CC-744-CONVEY, CC-744-DELIVER) link them.",
+          "quote": "who shall thereupon give to the peace officer or other person who delivers the prisoner a receipt in Form 43"
+        }
+      },
+      "bilingual": "EN and FR agree ('a receipt in Form 43 setting out the state and condition of the prisoner' / 'un reçu, selon la formule 43, indiquant l’état et la condition du prisonnier').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

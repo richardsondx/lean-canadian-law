@@ -1,0 +1,15 @@
+# Completed years from the subsection (4) determination or conclusion. Vote counts use all jury members.
+CC-745-62-2	c.appeal74562One && c.beforeCourtOfAppeal
+CC-745-63-1	c.juryHearsApplication && c.empanelled74561Five
+CC-745-63-1-1	c.victimUnder74563OneD && c.providesInformation
+CC-745-63-3	c.jurySupportsReduction && c.unanimous
+CC-745-63-4-a	c.juryFindsAgainstReduction
+CC-745-63-4-b	c.juryConcludesNoUnanimity
+CC-745-63-4-c	c.reasonableDeliberation && c.presidingJudgeFindsNoUnanimity
+CC-745-63-5-a	c.jurySupportsReduction && c.unanimous && decide (c.juryMemberCount > 0) && decide (c.substitutionCount ≤ c.juryMemberCount) && decide (3 * c.substitutionCount ≥ 2 * c.juryMemberCount)
+CC-745-63-5-b	c.jurySupportsReduction && c.unanimous && decide (c.juryMemberCount > 0) && decide (c.terminationCount ≤ c.juryMemberCount) && decide (3 * c.terminationCount ≥ 2 * c.juryMemberCount)
+CC-745-63-6-a	c.periodNotReduced && c.dateSet && c.intervalKnown && decide (c.elapsedYears ≥ 5)
+CC-745-63-6-b	c.periodNotReduced
+CC-745-63-7	c.decisionUnderSixA || c.decisionUnderSixB
+CC-745-63-8	c.periodNotReduced && c.noDateSet && c.noFurtherApplicationBar && c.applicationMade && c.intervalKnown && decide (c.elapsedYears ≥ 5)
+CC-745-64-2	c.appropriateChiefJusticeDesignatesSuperiorCriminalJudge && (c.yukon || c.northwestTerritories || c.nunavut) && (c.judicialScreening || c.empanellingJury)

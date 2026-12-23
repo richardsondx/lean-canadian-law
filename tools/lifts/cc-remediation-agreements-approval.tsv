@@ -1,0 +1,11 @@
+# The surcharge gate covers the default and discretionary rate branches without computing the amount.
+CC-715-3-2-THIRD-PARTY	c.outsideSectionTwoTwo && c.courtAuthorizes && (c.victimRequests || c.prosecutorFindsAppropriate)
+CC-715-34-2	c.courtApproved && c.resultedFromAgreement && c.relatesToActOrOmission
+CC-715-36-1	c.organizationAcceptedOffer && c.compliedWithNotice
+CC-715-36-3	c.prosecutorElectsNoNotice && c.approvalApplication
+CC-715-37-1	c.prosecutorAgrees && c.organizationAgrees
+CC-715-37-5	c.penaltyUnder71534F && (!c.alternativeRateSelected || c.prosecutorDeemsRateAppropriate)
+CC-715-37-6	c.organizationCharged && c.coveredOffence && c.publicInterest && c.fairTerms && c.reasonableTerms && c.proportionateToGravity
+CC-715-37-7	c.courtApproved
+CC-715-37-8	c.agreementInForce
+CC-715-37-9	c.agreementInForce

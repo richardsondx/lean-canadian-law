@@ -24,7 +24,7 @@ def rule_ETA_326_1 : Rule :=
     overrides := [],
     quote := "Every person who fails to file or make a return as and when required by or under this Part or who fails to comply with subsection 286(2) or 291(2) or with an order made under subsection (2) is guilty of an offence and, in addition to any penalty otherwise provided, is liable on summary conviction to (a) a fine of not less than $1,000 and not more than $25,000; or (b) both a fine referred to in paragraph (a) and imprisonment for a term not exceeding twelve months.",
     formula := none,
-    amounts := [("maximum imprisonment for s. 326(1) offence, months", ⟨12, 1⟩)],
+    amounts := [("minimum fine for s. 326(1) offence, $", ⟨1000, 1⟩), ("maximum fine for s. 326(1) offence, $", ⟨25000, 1⟩), ("maximum imprisonment for s. 326(1) offence, months", ⟨12, 1⟩)],
     defLinks := [] }
 
 def rule_ETA_326_2 : Rule :=
@@ -68,7 +68,7 @@ def rule_ETA_327_1 : Rule :=
     overrides := [],
     quote := "Every person who has (a) made, or participated in, assented to or acquiesced in the making of, false or deceptive statements in a return, application, certificate, statement, document or answer filed or made as required by or under this Part or the regulations made under this Part, (b) for the purpose of evading payment or remittance of any tax or net tax payable under this Part, or obtaining a refund or rebate to which the person is not entitled under this Part, (i) destroyed, altered, mutilated, secreted or otherwise disposed of any documents of a person, or (ii) made, or assented to or acquiesced in the making of, false or deceptive entries, or omitted, or assented to or acquiesced in the omission, to enter a material particular in the documents of a person, (c) wilfully, in any manner, evaded or attempted to evade compliance with this Part or payment or remittance of tax or net tax imposed under this Part, (d) wilfully, in any manner, obtained or attempted to obtain a rebate or refund to which the person is not entitled under this Part, or (e) conspired with any person to commit an offence described in any of paragraphs (a) to (c), is guilty of an offence and, in addition to any penalty otherwise provided, is liable on summary conviction to (f) a fine of not less than 50%, and not more than 200%, of the amount of the tax or net tax that was sought to be evaded, or of the rebate or refund sought, or, where the amount that was sought to be evaded cannot be ascertained, a fine of not less than $1,000 and not more than $25,000, or (g) both a fine referred to in paragraph (f) and imprisonment for a term not exceeding two years.",
     formula := none,
-    amounts := [("maximum summary imprisonment for s. 327(1) offence, years", ⟨2, 1⟩)],
+    amounts := [("minimum summary fine rate for s. 327(1) offence, %", ⟨50, 100⟩), ("maximum summary fine rate for s. 327(1) offence, %", ⟨200, 100⟩), ("minimum fallback summary fine for s. 327(1) offence, $", ⟨1000, 1⟩), ("maximum fallback summary fine for s. 327(1) offence, $", ⟨25000, 1⟩), ("maximum summary imprisonment for s. 327(1) offence, years", ⟨2, 1⟩)],
     defLinks := [] }
 
 def rule_ETA_327_2 : Rule :=
@@ -82,7 +82,7 @@ def rule_ETA_327_2 : Rule :=
     overrides := [],
     quote := "Every person who is charged with an offence described in subsection (1) may, at the election of the Attorney General of Canada, be prosecuted on indictment and, if convicted, is, in addition to any penalty otherwise provided, liable to (a) a fine of not less than 100%, and not more than 200%, of the amount of the tax or net tax that was sought to be evaded, or of the rebate or refund sought, or, where the amount that was sought to be evaded cannot be ascertained, a fine of not less than $2,000 and not more than $25,000, or (b) both a fine referred to in paragraph (a) and imprisonment for a term not exceeding five years.",
     formula := none,
-    amounts := [("maximum indictable imprisonment for s. 327(2) offence, years", ⟨5, 1⟩)],
+    amounts := [("minimum indictable fine rate for s. 327(2) offence, %", ⟨100, 100⟩), ("maximum indictable fine rate for s. 327(2) offence, %", ⟨200, 100⟩), ("minimum fallback indictable fine for s. 327(2) offence, $", ⟨2000, 1⟩), ("maximum fallback indictable fine for s. 327(2) offence, $", ⟨25000, 1⟩), ("maximum indictable imprisonment for s. 327(2) offence, years", ⟨5, 1⟩)],
     defLinks := [] }
 
 def rule_ETA_327_3 : Rule :=
@@ -140,7 +140,7 @@ def rule_ETA_327_1_2 : Rule :=
     overrides := [],
     quote := "Every person that, without lawful excuse, the proof of which lies on the person, (a) uses an electronic suppression of sales device or a similar device or software in relation to records that are required to be kept by any person under section 286, (b) acquires or possesses an electronic suppression of sales device, or a right in respect of an electronic suppression of sales device, that is, or is intended to be, capable of being used in relation to records that are required to be kept by any person under section 286, (c) designs, develops, manufactures, possesses for sale, offers for sale, sells, transfers or otherwise makes available to another person an electronic suppression of sales device that is, or is intended to be, capable of being used in relation to records that are required to be kept by any person under section 286, (d) supplies installation, upgrade or maintenance services for an electronic suppression of sales device that is, or is intended to be, capable of being used in relation to records that are required to be kept by any person under section 286, or (e) participates in, assents to or acquiesces in the commission of, or conspires with any person to commit, an offence described in any of paragraphs (a) to (d), is guilty of an offence and, in addition to any penalty otherwise provided, is liable on summary conviction to a fine of not less than $10,000 and not more than $500,000 or to imprisonment for a term not exceeding two years, or to both.",
     formula := none,
-    amounts := [("maximum summary imprisonment for s. 327.1(2) offence, years", ⟨2, 1⟩)],
+    amounts := [("minimum summary fine for s. 327.1(2) offence, $", ⟨10000, 1⟩), ("maximum summary fine for s. 327.1(2) offence, $", ⟨500000, 1⟩), ("maximum summary imprisonment for s. 327.1(2) offence, years", ⟨2, 1⟩)],
     defLinks := ["ETA-327.1-1"] }
 
 def rule_ETA_327_1_3 : Rule :=
@@ -154,7 +154,7 @@ def rule_ETA_327_1_3 : Rule :=
     overrides := [],
     quote := "Every person that is charged with an offence described in subsection (2) may, at the election of the Attorney General of Canada, be prosecuted on indictment and, if convicted, is, in addition to any penalty otherwise provided, liable to a fine of not less than $50,000 and not more than $1,000,000 or to imprisonment for a term not exceeding five years, or to both.",
     formula := none,
-    amounts := [("maximum indictable imprisonment for s. 327.1(3) offence, years", ⟨5, 1⟩)],
+    amounts := [("minimum indictable fine for s. 327.1(3) offence, $", ⟨50000, 1⟩), ("maximum indictable fine for s. 327.1(3) offence, $", ⟨1000000, 1⟩), ("maximum indictable imprisonment for s. 327.1(3) offence, years", ⟨5, 1⟩)],
     defLinks := [] }
 
 def rule_ETA_327_1_4 : Rule :=
@@ -198,7 +198,7 @@ def rule_ETA_328_1 : Rule :=
     overrides := [],
     quote := "Every person who (a) contravenes subsection 295(2), or (b) knowingly contravenes an order made under subsection 295(5.1) is guilty of an offence and liable on summary conviction to a fine not exceeding $5,000 or to imprisonment for a term not exceeding twelve months, or to both.",
     formula := none,
-    amounts := [("maximum imprisonment for s. 328(1) offence, months", ⟨12, 1⟩)],
+    amounts := [("maximum fine for s. 328(1) offence, $", ⟨5000, 1⟩), ("maximum imprisonment for s. 328(1) offence, months", ⟨12, 1⟩)],
     defLinks := [] }
 
 def rule_ETA_328_2 : Rule :=
@@ -212,7 +212,7 @@ def rule_ETA_328_2 : Rule :=
     overrides := [],
     quote := "Every person (a) to whom confidential information has been provided for a particular purpose under paragraph 295(5)(b), (c), (g), (k), (l), (m) or (n), or (b) who is an official to whom confidential information has been provided for a particular purpose pursuant to paragraph 295(5)(a), (d), (e) or (h), and who for any other purpose knowingly uses, provides to any person, allows the provision to any person of, or allows any person access to, that information is guilty of an offence and liable on summary conviction to a fine not exceeding $5,000 or to imprisonment for a term not exceeding twelve months, or to both.",
     formula := none,
-    amounts := [("maximum imprisonment for s. 328(2) offence, months", ⟨12, 1⟩)],
+    amounts := [("maximum fine for s. 328(2) offence, $", ⟨5000, 1⟩), ("maximum imprisonment for s. 328(2) offence, months", ⟨12, 1⟩)],
     defLinks := ["ETA-328-3-OFF", "ETA-328-3-CI"] }
 
 def rule_ETA_328_3_OFF : Rule :=
@@ -254,7 +254,7 @@ def rule_ETA_329_1 : Rule :=
     overrides := [],
     quote := "Every person who wilfully fails to pay, collect or remit tax or net tax as and when required under this Part is guilty of an offence punishable on summary conviction and liable, in addition to any penalty or interest otherwise provided, to (a) a fine not exceeding the aggregate of $1,000 and an amount equal to 20% of the amount of tax or net tax that should have been paid, collected or remitted; or (b) both a fine referred to in paragraph (a) and imprisonment for a term not exceeding six months.",
     formula := none,
-    amounts := [("maximum imprisonment for s. 329(1) offence, months", ⟨6, 1⟩)],
+    amounts := [("fixed maximum fine component for s. 329(1) offence, $", ⟨1000, 1⟩), ("variable maximum fine rate for s. 329(1) offence, %", ⟨20, 100⟩), ("maximum imprisonment for s. 329(1) offence, months", ⟨6, 1⟩)],
     defLinks := [] }
 
 def rule_ETA_329_2 : Rule :=
@@ -268,7 +268,7 @@ def rule_ETA_329_2 : Rule :=
     overrides := [],
     quote := "Every person who fails to comply with any provision of this Part for which no other penalty is provided under this Subdivision is guilty of an offence punishable on summary conviction and liable to a fine not exceeding $1,000.",
     formula := none,
-    amounts := [],
+    amounts := [("maximum fine for s. 329(2) offence, $", ⟨1000, 1⟩)],
     defLinks := [] }
 
 def rule_ETA_330 : Rule :=
@@ -374,7 +374,7 @@ theorem combo_edge_1 : edgeExists rules "ETA-326-3" "sections 280.1, 280.11 and 
 theorem combo_edge_2 : edgeExists rules "ETA-331" "the Criminal Code or any other law" .notwithstanding = true := by decide
 theorem combo_edge_3 : edgeExists rules "ETA-332-1" "an information or complaint purporting to be laid under Part IX, deemed laid by a person authorized by the Minister" .deeming = true := by decide
 
-theorem golden_326_offence_and_exemption : (rule_ETA_326_1.kind == .prohibition && rule_ETA_326_1.amounts.map (·.2) == [⟨12, 1⟩] && rule_ETA_326_3.kind == .exemption) = true := by decide
+theorem golden_326_offence_and_exemption : (rule_ETA_326_1.kind == .prohibition && rule_ETA_326_1.amounts.map (·.2) == [⟨1000, 1⟩, ⟨25000, 1⟩, ⟨12, 1⟩] && rule_ETA_326_3.kind == .exemption) = true := by decide
 theorem golden_327_and_327_1_summary_and_indictable : (rule_ETA_327_1.kind == .prohibition && rule_ETA_327_2.kind == .penalty && rule_ETA_327_1_2.kind == .prohibition && rule_ETA_327_1_2.defLinks == ["ETA-327.1-1"] && rule_ETA_327_1_3.kind == .penalty) = true := by decide
 theorem golden_331_and_332_procedure : (rule_ETA_331.kind == .prohibition && edgeExists rules "ETA-331" "the Criminal Code or any other law" .notwithstanding && rule_ETA_332_4.kind == .applicationGate && rule_ETA_332_4.amounts.map (·.2) == [⟨8, 1⟩]) = true := by decide
 

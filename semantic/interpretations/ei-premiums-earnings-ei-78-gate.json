@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-ei-premiums-earnings-ei-78-gate-v1",
+  "provision": "E-5.6 78",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:78",
+      "language": "en",
+      "text": "Maximum amount that may be paid under Part II78The total amount that may be paid out by the Commission under section 61 and paragraph 63(1)(a) and charged to the Employment Insurance Operating Account under this Part in a fiscal year must not exceed 0.8% of the insurable earnings of all insured persons from which the prescribed amount is deducted under subsection 82(1) in that year as or on account of employee’s premiums, as estimated by the Commission and set out in the Main Estimates tabled in Parliament.1996, c. 23, s. 78; 2010, c. 12, s. 2194; 2015, c. 36, s. 157",
+      "sha256": "a21429ac7c6a276fbd90f80ddc506232da1fd49f3dc9fdb81dd2d8eddc0832b3"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:78",
+      "language": "fr",
+      "text": "Plafond78Le total des sommes pouvant être versées par la Commission en application de l’article 61 et de l’alinéa 63(1)a) et portées au débit du Compte des opérations de l’assurance-emploi en application de la présente partie, au cours d’un exercice, ne peut dépasser 0,8 % du montant que la Commission estime être la rémunération assurable de tous les assurés — sur lequel des retenues sont effectuées au titre du paragraphe 82(1), pour cet exercice, au titre des cotisations ouvrières — et qui est prévu au budget des dépenses déposé devant le Parlement.1996, ch. 23, art. 78; 2010, ch. 12, art. 2194; 2015, ch. 36, art. 157",
+      "sha256": "788b7b6ed138b283f600ebf4743b782e6f9b636ca3b370c6e076213f6b96152d"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Commission. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = combine section 61 and paragraph 63(1)(a) payments charged under this Part",
+    "p2 = base is qualifying insurable earnings as estimated by the Commission and in the Main Estimates",
+    "The additional typed condition uses the existing EiPremCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Total fiscal-year payments under section 61 and paragraph 63(1)(a) charged to the Employment Insurance Operating Account under Part III must not exceed 0.8% of insurable earnings on which a prescribed subsection 82(1) employee-premium deduction is made that year, as estimated by the Commission and stated in the Main Estimates.",
+    "formal_gate": "actor & p1 & p2 & performed & typed",
+    "scope": "ei-premiums-earnings 78 (EI-78). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

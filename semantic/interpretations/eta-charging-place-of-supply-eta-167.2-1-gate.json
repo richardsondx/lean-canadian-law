@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-167.2-1-gate-v1",
+  "provision": "E-15 167.2(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:167.2",
+      "language": "en",
+      "text": "Supplies to non-resident persons of admissions to conventions167.2(1)If a sponsor of a convention makes a taxable supply of an admission to the convention to a non-resident person, the following shall not be included in calculating the tax payable in respect of the supply:(a)that portion of the consideration for the admission that is reasonably attributable to the provision of the convention facility or related convention supplies other than property or services that are food or beverages or are supplied under a contract for catering; and(b)50% of that portion of the consideration for the admission that is reasonably attributable to the provision of related convention supplies that are food or beverages or are supplied under a contract for catering.Supplies to non-resident exhibitors(2)Where a sponsor of a convention makes a taxable supply by way of lease, licence or similar arrangement to a non-resident person of real property that is acquired by the person exclusively for use as a site for the promotion, at the convention, of property or services supplied by, or of a business of, the person, no tax is payable in respect of that supply to the person or in respect of any supply by the sponsor to the person of property or services that are acquired by the person for consumption or use as related convention supplies in respect of the convention.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1993, c. 27, s. 34; 2000, c. 30, s. 27",
+      "sha256": "084be622b51a30c05d73b5afa1d2729f4c3856f85befea908a6d9a0affa1a4cc"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:167.2",
+      "language": "fr",
+      "text": "Droit d’entrée à un congrès — non-résident167.2(1)Lorsque le promoteur d’un congrès effectue, au profit d’une personne non-résidente, la fourniture taxable d’un droit d’entrée au congrès, les montants suivants ne sont pas inclus dans le calcul de la taxe payable relativement à la fourniture :a)la partie de la contrepartie du droit d’entrée qu’il est raisonnable d’imputer à l’obtention du centre de congrès ou aux fournitures liées au congrès, à l’exclusion des aliments et boissons, et des biens ou services fournis aux termes d’un contrat visant un service de traiteur;b)le montant représentant 50 % de la partie de la contrepartie du droit d’entrée qu’il est raisonnable d’imputer aux fournitures liées au congrès qui constituent des aliments ou boissons, ou des biens et services fournis aux termes d’un contrat visant un service de traiteur.Fourniture à l’exposant non-résident(2)Aucune taxe n’est payable relativement à la fourniture d’un immeuble que le promoteur d’un congrès effectue par bail, licence ou accord semblable au profit d’une personne non-résidente qui acquiert l’immeuble pour utilisation exclusive comme lieu de promotion, lors du congrès, de son entreprise ou de biens ou de services qu’elle fournit. De plus, aucune taxe n’est alors payable relativement à la fourniture par le promoteur au profit de la personne de biens ou de services que celle-ci acquiert pour consommation ou utilisation à titre de fournitures liées au congrès.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1993, ch. 27, art. 34; 2000, ch. 30, art. 27",
+      "sha256": "1c7d62c68003b2023c3b453c3ace0aa2afc2b5d594a6cfa65e45fce22175029c"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a non-resident recipient of a convention admission. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = sponsor of a convention makes a taxable supply of an admission to the convention to a non-resident person",
+    "p2 = effect: excluded base equals (a) 100% of convention facility / non-food related convention supply consideration PLUS (b) 50% of food, beverage, or catering related convention supply consideration",
+    "clear1 excludes defeat by 165(1)",
+    "clear2 excludes defeat by 165(2)",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Non-resident convention admissions: where a convention sponsor makes a taxable supply of an admission to a non-resident, tax calculation excludes the sum of (a) 100% of consideration reasonably attributable to the convention facility or non-food/beverage/catering related convention supplies (`facilityAndOtherConsideration`), and (b) 50% of consideration reasonably attributable to related convention supplies that are food, beverages, or catering (`foodConsideration`). Both limbs are carried in the typed formula.",
+    "formal_gate": "actor & p1 & p2 & clear1 & clear2 & candidate & typed",
+    "scope": "eta-charging-place-of-supply 167.2(1) (ETA-167.2-1). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & clear2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

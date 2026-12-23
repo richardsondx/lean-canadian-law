@@ -1,0 +1,24 @@
+# Shared scope only. Destruction without occurrence reserved. Named act, device and exception classifications are supplied for 431.2.
+CC-431-OFFENCE	c.internationallyProtected && c.violentAttack && (c.premises || c.privateAccommodation || c.meansOfTransport) && (c.likelyDangerToLife || c.likelyDangerToLiberty)
+CC-431-PENALTY	c.internationallyProtected && c.violentAttack && (c.premises || c.privateAccommodation || c.meansOfTransport) && (c.likelyDangerToLife || c.likelyDangerToLiberty)
+CC-431.1-OFFENCE	(c.unPersonnel || c.associatedPersonnel) && c.violentAttack && (c.premises || c.privateAccommodation || c.meansOfTransport) && (c.likelyDangerToLife || c.likelyDangerToLiberty)
+CC-431.1-PENALTY	(c.unPersonnel || c.associatedPersonnel) && c.violentAttack && (c.premises || c.privateAccommodation || c.meansOfTransport) && (c.likelyDangerToLife || c.likelyDangerToLiberty)
+CC-431.2-1-DEVICE	c.for431Two && (c.explosive || c.incendiary || c.hazardousAgentMechanism) && (c.designedForDeath || c.designedForSeriousInjury || c.designedForSubstantialDamage || c.capableOfDeath || c.capableOfSeriousInjury || c.capableOfSubstantialDamage)
+CC-431.2-1-INFRASTRUCTURE	c.for431Two
+CC-431.2-1-MILITARY	c.for431Two
+CC-431.2-1-PUBLIC-USE	c.for431Two
+CC-431.2-1-PUBLIC-TRANSPORT	c.for431Two
+CC-431.2-2-HARM	c.statutoryDevice && c.namedAct && c.sharedLocationScope && (c.publicUse || c.governmentOrPublicFacility || c.publicTransport || c.infrastructure) && (c.intendsDeath || c.intendsSeriousInjury)
+CC-431.2-2-DESTRUCTION	c.statutoryDevice && c.namedAct && c.sharedLocationScope && (c.publicUse || c.governmentOrPublicFacility || c.publicTransport || c.infrastructure) && c.intendsExtensiveDestruction && c.destructionOccurred && (c.majorEconomicLoss || c.likelyMajorEconomicLoss)
+CC-431.2-2-PENALTY	c.offenceEstablished && c.under431TwoTwo
+CC-431.2-3-ARMED-CONFLICT	c.armedConflict && (c.accordsWithApplicableCustomaryLaw || c.accordsWithApplicableConventionalLaw)
+CC-431.2-3-OFFICIAL-DUTIES	c.stateMilitaryForces && c.officialDuties && c.governedByOtherInternationalLaw
+CC-432-1	c.inTheatre && c.theatreProjection && c.cinematographicWork && (c.recordsPerformance || c.recordsSoundtrack) && c.noManagerConsent
+CC-432-1-a	c.inTheatre && c.theatreProjection && c.cinematographicWork && (c.recordsPerformance || c.recordsSoundtrack) && c.noManagerConsent && c.indictment
+CC-432-1-b	c.inTheatre && c.theatreProjection && c.cinematographicWork && (c.recordsPerformance || c.recordsSoundtrack) && c.noManagerConsent && c.summaryProceeding
+CC-432-2	c.inTheatre && c.theatreProjection && c.cinematographicWork && (c.recordsPerformance || c.recordsSoundtrack) && c.noManagerConsent && (c.sale || c.rental || c.otherCommercialDistribution)
+CC-432-2-a	c.inTheatre && c.theatreProjection && c.cinematographicWork && (c.recordsPerformance || c.recordsSoundtrack) && c.noManagerConsent && (c.sale || c.rental || c.otherCommercialDistribution) && c.indictment
+CC-432-2-b	c.inTheatre && c.theatreProjection && c.cinematographicWork && (c.recordsPerformance || c.recordsSoundtrack) && c.noManagerConsent && (c.sale || c.rental || c.otherCommercialDistribution) && c.summaryProceeding
+CC-432-3-FORFEITURE	c.convicted432 && c.thingUsedInOffence
+CC-432-3-DISPOSAL	c.forfeited && c.under432Three
+CC-432-4	c.ownershipEstablished && c.ownerNotParty

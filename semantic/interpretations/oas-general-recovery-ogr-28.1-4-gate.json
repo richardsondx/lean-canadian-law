@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-oas-general-recovery-ogr-28.1-4-gate-v1",
+  "provision": "O-9 28.1(4)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:28.1",
+      "language": "en",
+      "text": "Incapacity when application actually made28.1(1)Where an application for a benefit is made on behalf of a person and the Minister is satisfied, on the basis of evidence provided by or on behalf of that person, that the person was incapable of forming or expressing an intention to make an application on the person’s own behalf on the day on which the application was actually made, the Minister may deem the application to have been made in the month preceding the first month in which the relevant benefit could have commenced to be paid or in the month that the Minister considers the person’s last relevant period of incapacity to have commenced, whichever is the later.Where previous incapacity(2)Where an application for a benefit is made by or on behalf of a person and the Minister is satisfied, on the basis of evidence provided by or on behalf of that person, that(a)the person was incapable of forming or expressing an intention to make an application before the day on which the application was actually made,(b)the person had ceased to be so incapable before that day, and(c)the application was made(i)within the period beginning on the day on which that person had ceased to be incapable and comprising the same number of days, not exceeding twelve months, as in the period of incapacity, or(ii)where the period referred to in subparagraph (i) comprises fewer than thirty days, not more than one month after the month in which that person ceased to be so incapable,the Minister may deem the application to have been made in the month preceding the first month in which the relevant benefit could have commenced to be paid or in the month that the Minister considers the person’s last relevant period of incapacity to have commenced, whichever is the later.Period of incapacity(3)For the purposes of subsections (1) and (2), a period of incapacity must be a continuous period, except as otherwise prescribed.Application(4)This section applies only to persons who were incapacitated on or after January 1, 1995.1995, c. 33, s. 17",
+      "sha256": "ba435c7aa43942261d230971d3e8d72e1913357bd1b229ce0f6f3d685441a6d6"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:28.1",
+      "language": "fr",
+      "text": "Incapacité28.1(1)Dans le cas où il est convaincu, sur preuve présentée par une personne ou quiconque de sa part, qu’à la date à laquelle une demande de prestation a été faite, la personne n’avait pas la capacité de former ou d’exprimer l’intention de faire une demande de prestation, le ministre peut réputer la demande faite au cours du mois précédant le premier mois au cours duquel le versement de la prestation en question aurait pu commencer ou, s’il est postérieur, le mois au cours duquel, selon le ministre, la dernière période pertinente d’incapacité de la personne a commencé.Incapacité antérieure(2)Le ministre peut réputer une demande de prestation faite au cours du mois précédant le premier mois au cours duquel le versement de la prestation en question aurait pu commencer ou, s’il est postérieur, le mois au cours duquel, selon le ministre, la dernière période pertinente d’incapacité de la personne a commencé, s’il est convaincu sur preuve présentée par la personne ou quiconque de sa part :a)que la personne n’avait pas la capacité de former ou d’exprimer l’intention de faire une demande de prestation avant la date à laquelle la demande a réellement été faite;b)que la période d’incapacité de la personne a cessé avant cette date;c)que la demande a été faite :(i)au cours de la période — égale au nombre de jours de la période d’incapacité mais ne pouvant dépasser douze mois — débutant à la date à laquelle la période d’incapacité de la personne a cessé,(ii)si la période visée au sous-alinéa (i) est inférieure à trente jours, au cours du mois qui suit celui au cours duquel la période d’incapacité de la personne a cessé.Période d’incapacité(3)Pour l’application des paragraphes (1) et (2), une période d’incapacité est continue, sous réserve des règlements.Application(4)Le présent article ne s’applique qu’aux personnes devenues incapables le 1er janvier 1995 ou après cette date.1995, ch. 33, art. 17",
+      "sha256": "7ff3b1c99b9200cd36eb23269bfa7e3e898f6c38b1009a528c4af9dcd54f5e58"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the person was incapacitated on or after January 1, 1995",
+    "clear1 excludes defeat by 28.1(1)",
+    "clear2 excludes defeat by 28.1(2)",
+    "The additional typed condition uses the existing OgrCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Section 28.1 applies only to persons who were incapacitated on or after January 1, 1995.",
+    "formal_gate": "actor & p1 & clear1 & clear2 & candidate & typed",
+    "scope": "oas-general-recovery 28.1(4) (OGR-28.1-4). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & clear2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

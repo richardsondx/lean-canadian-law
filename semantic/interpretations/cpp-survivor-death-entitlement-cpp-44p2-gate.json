@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-cpp-survivor-death-entitlement-cpp-44p2-gate-v1",
+  "provision": "C-8 44.2",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:44.2",
+      "language": "en",
+      "text": "Survivor’s pension not payable44.2Despite paragraph 44(1)(d), a survivor’s pension is not payable to an individual as a result of a contributor’s death if, on or after January 1, 2025, a division of unadjusted pensionable earnings has taken place under paragraph 55.1(1)(b) between the contributor and that individual unless, at the time of the contributor’s death, that individual had been cohabiting with the contributor in a new conjugal relationship for a continuous period of at least one year.2024, c. 17, s. 188",
+      "sha256": "501b18ae823e816b8f16fa4a47d3d3beaf7f6b415bf885a49ea3696cef08bce2"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:44.2",
+      "language": "fr",
+      "text": "Pension de survivant non payable44.2Malgré l’alinéa 44(1)d), aucune pension de survivant n’est payable à une personne par suite du décès d’un cotisant s’il y a eu partage des gains non ajustés ouvrant droit à pension en application de l’alinéa 55.1(1)b) le 1er janvier 2025 ou après cette date entre cette personne et le cotisant décédé sauf si, au moment du décès du cotisant, cette personne vivait avec le cotisant dans une nouvelle relation conjugale depuis au moins un an.2024, ch. 17, art. 188",
+      "sha256": "c46d7513b1258baf0ca8982f2b23b9ede5adc4c82baba1ea021afdb5ddc382c4"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Despite paragraph 44(1)(d)",
+    "p2 = On or after 1 January 2025, a division under paragraph 55.1(1)(b)",
+    "p3 = Unless, at the time of the contributor's death, the individual had been cohabiting with the contributor in a new conjugal relationship for a continuous period of at least one year",
+    "The additional typed condition uses the existing BenefitClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Credit-split bar: despite paragraph 44(1)(d), a survivor's pension is not payable by reason of the contributor's death if, on or after 1 January 2025, a division of unadjusted pensionable earnings has taken place under paragraph 55.1(1)(b) between the contributor and that individual, unless at the death they had been cohabiting in a new conjugal relationship for a continuous period of at least one year. Sections 55 to 55.3 are cpp-adjustments-admin (named gap). Prose conditions marked debt; the typed BenefitCond is the executable condition.",
+    "formal_gate": "actor & p1 & p2 & p3 & performed & typed",
+    "scope": "cpp-survivor-death-entitlement 44.2 (CPP-44p2). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

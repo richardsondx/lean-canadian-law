@@ -1,0 +1,14 @@
+# Account balances and payments use the same valuation instant and cents.
+CPP-108.1-1	c.noContraryAgreement111
+CPP-108.1-2	c.ministerNotifiedBoard && c.demandConformsToAgreements
+CPP-108.3-1	c.noContraryAgreement111
+CPP-108.3-2	c.ministerNotifiedBoard && c.demandConformsToAgreements
+CPP-110-1	c.paidUnder108Three && c.balanceKnown && decide (c.paymentCents > c.baseBalanceCents)
+CPP-110-2	c.paidUnder108TwoThree && c.balanceKnown && decide (c.paymentCents > c.additionalBalanceCents)
+CPP-111.1-1	c.termsSatisfactoryToMinister
+CPP-112-4	c.auditorGeneralFindsNecessaryForAnnualAudit
+CPP-113-1	c.provincePrescribedUnderThreeTwo && (!c.paragraphA || c.provincialLawAssumesLiabilities)
+CPP-113-1.1	c.financeMinisterNotifiedBoard && c.demandConformsToAgreements
+CPP-113-3	c.provincialWrittenNotice && c.governorInCouncilApproval
+#test	CPP-110-1	false	paidUnder108Three=true,balanceKnown=true,paymentCents=9,baseBalanceCents=9
+#test	CPP-110-1	true	paidUnder108Three=true,balanceKnown=true,paymentCents=10,baseBalanceCents=9

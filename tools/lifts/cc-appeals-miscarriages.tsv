@@ -1,0 +1,14 @@
+# Last two gates evaluate compliance. Elapsed months rounded upward at the reporting deadline. Ministerial handling refers to Part XXI.1.
+CC-696.1-1	((c.convicted && (c.federalAct || c.federalRegulation)) || (c.partXXIV && (c.dangerousFinding || c.longTermFinding))) && c.reviewExhausted && c.appealsExhausted
+CC-696.1-2	c.partXXIOneApplication && c.regulationsApply
+CC-696.2-1	c.partXXIOneApplication && c.ministerReceived && c.regulationsApply
+CC-696.2-2	c.investigation && c.relatesToPartXXIOneApplication
+CC-696.2-3	c.writtenDelegation && c.investigationPowersOnly && (c.provincialBarGoodStanding || c.retiredJudge || c.ministerFindsSimilarBackground || c.ministerFindsSimilarExperience)
+CC-696.3-2-REFER	c.ministerHandlingApplication && c.wantsCourtAssistance
+CC-696.3-2-OPINION	c.ministerRefersQuestion && c.forOpinion
+CC-696.3-3-a-i	c.ministerHandlingApplication && c.reasonableBasisForLikelyMiscarriage && (!c.newPartXXIVHearing || (c.partXXIV && (c.dangerousFinding || c.longTermFinding)))
+CC-696.3-3-a-ii	c.ministerHandlingApplication && c.reasonableBasisForLikelyMiscarriage
+CC-696.3-3-b	c.ministerHandlingApplication
+CC-696.3-4	c.decisionUnder696ThreeThree
+CC-696.4	c.makingDecisionUnder696ThreeThree && c.consideredNewSignificantMatters && c.consideredPriorReviews && c.consideredRelevance && c.consideredReliability && c.consideredExtraordinaryRemedy && c.consideredNotFurtherAppeal
+CC-696.5	c.afterFinancialYearEnd && c.intervalKnown && decide (c.elapsedMonths ≤ 6)

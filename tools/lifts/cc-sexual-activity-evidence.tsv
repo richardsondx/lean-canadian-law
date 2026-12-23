@@ -1,0 +1,38 @@
+# Material classifications are local to each publication ban. Evaluate with all exception facts known. Notice runs from later service or filing.
+CC-276-1	(c.listed276 || (c.federalOffence && (c.sexualNature || c.sexualPurpose))) && c.complainantActivityEvidence && (c.consentInference || c.credibilityInference)
+CC-276-2	(c.listed276 || (c.federalOffence && (c.sexualNature || c.sexualPurpose))) && c.complainantOtherActivityEvidence && !(c.determinationUnderListedProcedure && c.noProhibitedInference && c.relevantAtTrial && c.specificInstances && ((c.accused && c.significantProbativeValue && c.notSubstantiallyOutweighed) || (c.prosecutor && c.notOutweighed)))
+CC-276-3	c.determiningAdmissibility && c.under276Two
+CC-276.01-2	c.application && c.under276ZeroOne
+CC-276.01-3	c.application && c.under276ZeroOne
+CC-276.01-4	c.judgeSatisfiedApplicationComplies && c.copyGiven && c.filed && ((c.intervalKnown && decide (c.noticeDays ≥ 60)) || c.shorterAuthorizedIntervalMet) && c.capableOfAdmission
+CC-276.01-5	c.applicationGranted && c.hearingAgreed
+CC-276.02-1	c.hearing276ZeroTwo && c.determiningAdmissibility
+CC-276.02-2	c.hearing276ZeroTwo
+CC-276.02-3	c.hearing276ZeroTwo && c.complainantParticipates
+CC-276.02-4	c.hearing276ZeroTwo && c.concluded
+CC-276.02-5	c.reasonsProvided && c.under276ZeroTwoFour
+CC-276.03-1	(c.applicationContents || c.considerationMaterial || c.hearingMaterial || (c.applicationDecision && c.noPublicationOrder) || (c.determinationReasons && c.notAdmitted && c.noPublicationOrder)) && !((c.justiceAdministration && c.noCommunityDisclosurePurpose) || ((c.complainant || c.witness) && ((c.aboutSelf && c.noIntentionalOrRecklessOtherIdentification) || c.noPublicDisclosurePurpose)))
+CC-276.03-1.1	(c.justiceAdministration && c.noCommunityDisclosurePurpose) || ((c.complainant || c.witness) && ((c.aboutSelf && c.noIntentionalOrRecklessOtherIdentification) || c.noPublicDisclosurePurpose))
+CC-276.03-2	c.contravention && c.under276ZeroThreeOne
+CC-276.04	c.admittedAtTrial && c.basedOn276ZeroTwoFour
+CC-276.06-2	c.prosecutorApplies && c.under276ZeroSixOne
+CC-276.06-3	c.prosecutorApplies && c.under276ZeroSixOne
+CC-276.06-4	c.prosecutorApplies && c.under276ZeroSixOne
+CC-276.06-5	c.hearing && c.under276ZeroSix
+CC-276.06-6	c.hearing && c.under276ZeroSix
+CC-276.06-7	c.hearing && c.under276ZeroSix && c.concluded
+CC-276.06-8	c.reasonsProvided && c.under276ZeroSixSeven
+CC-276.07-1	(c.applicationContents || c.considerationMaterial || c.hearingMaterial || (c.determinationReasons && c.notAdmitted && c.noPublicationOrder)) && !((c.justiceAdministration && c.noCommunityDisclosurePurpose) || ((c.complainant || c.witness) && ((c.aboutSelf && c.noIntentionalOrRecklessOtherIdentification) || c.noPublicDisclosurePurpose)))
+CC-276.07-1.1	(c.justiceAdministration && c.noCommunityDisclosurePurpose) || ((c.complainant || c.witness) && ((c.aboutSelf && c.noIntentionalOrRecklessOtherIdentification) || c.noPublicDisclosurePurpose))
+CC-276.07-2	c.contravention && c.under276ZeroSevenOne
+CC-276.08	c.admittedAtTrial && c.basedOn276ZeroSixSeven
+CC-276.1-2	c.jointApplication && c.under276OneOne
+CC-276.1-3	c.jointApplication && c.under276OneOne
+CC-276.1-4	c.jointApplication && c.under276OneOne
+CC-276.1-5	c.jointApplication && c.consideredUnder276OneFour
+CC-276.1-6	c.activityEvidence && c.admittedUnder276One
+CC-276.11-1	(c.applicationContents || c.considerationMaterial || (c.determinationReasons && c.notAdmitted && c.noPublicationOrder)) && !((c.justiceAdministration && c.noCommunityDisclosurePurpose) || ((c.complainant || c.witness) && ((c.aboutSelf && c.noIntentionalOrRecklessOtherIdentification) || c.noPublicDisclosurePurpose)))
+CC-276.11-1.1	(c.justiceAdministration && c.noCommunityDisclosurePurpose) || ((c.complainant || c.witness) && ((c.aboutSelf && c.noIntentionalOrRecklessOtherIdentification) || c.noPublicDisclosurePurpose))
+CC-276.11-2	c.contravention && c.under276ElevenOne
+CC-276.12	c.admittedAtTrial && c.basedOn276OneFour
+CC-277	c.listed276 && c.sexualReputationEvidence && (c.challengeCredibility || c.supportCredibility)

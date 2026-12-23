@@ -1,0 +1,555 @@
+{
+  "block": "cc-part-xi-protected-premises-recording",
+  "title": "Protected premises and film recording",
+  "act": "Criminal Code (C-46)",
+  "scope": "Part XI, ss. 431, 431.1, 431.2 and 432",
+  "layer": "cross-family-judge",
+  "who": "Independent cross-family lawyer agent, Google Gemini (Gemini Helium Medium runner with isolated independent statutory advisor subagent)",
+  "modelFamily": "Google Gemini",
+  "sameFamilyAsDrafter": false,
+  "drafterModelFamily": "OpenAI Codex GPT-6 family (recorded in docs/rules-blocks.json on main under verifications[0].who: \"Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter\")",
+  "date": "2026-12-21",
+  "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356 (EN/FR pit-date 2026-07-18; inforce-start 2003-01-01 for ss. 431, 431.1, 431.2 and 2007-06-22 for s. 432)",
+  "sourceFiles": {
+    "en": {
+      "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+      "pitDate": "2026-07-18"
+    },
+    "fr": {
+      "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+      "pitDate": "2026-07-18"
+    }
+  },
+  "statementHash": "stmt-efec610f",
+  "claimStatementHash": "stmt-671411fd",
+  "packetSource": "results/cc-part-xi-protected-premises-recording-rules.json + official EN/FR C-46 XML (ss. 431, 431.1, 431.2, 432 and s. 2 references) + dependency defs (CC-2-PERSON, CC-2-AG, CC-2-PROP) + docs/rule-shape.md + docs/error-patterns.md",
+  "blindToPriorReasoning": true,
+  "applicableMenu": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "frenchVersionChecked": true,
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "mechanicalChecks": {
+    "checkGoldenCommittedOnly": "PASS",
+    "checkCounts": "PASS",
+    "blockChecker": "PASS (23 rules, 3 edges [2 resolved, 1 marked unencoded], 20 defLinks, 38 prose conditions, 3 combinations, 17 golden theorems; all quote, override-words and section checks pass)",
+    "lakeEnvLeanSlice": "PASS (exit 0)",
+    "sorryOrNativeDecideGrep": "PASS (none found in CaLaw/ or Rules/)",
+    "accountingVarsFile": "none (not present in tools/)",
+    "comparatorsAndBoundary": "not-applicable (no typed formulas)"
+  },
+  "summary": {
+    "rulesJudged": 23,
+    "fieldsPerRule": 8,
+    "totalFields": 184,
+    "verdictCounts": {
+      "ok": 176,
+      "contestable": 8,
+      "wrong": 0,
+      "missing": 0
+    },
+    "contestableByField": {
+      "statement": 3,
+      "conditions": 2,
+      "overrides": 3
+    },
+    "gapCallsCount": 8,
+    "escalationsCount": 5
+  },
+  "rules": [
+    {
+      "rule": "CC-431-OFFENCE",
+      "provision": "431",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition correctly matches the indictable offence created by 'Every one who commits a violent attack ... is guilty of an indictable offence'." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches EN 'Every one' and FR 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the violent attack offence against premises, private accommodation, or means of transport, cites s. 2 for 'internationally protected person', and explicitly reserves the EN 'such a person' vs FR 'cette personne' divergence." },
+        "conditions": { "verdict": "ok", "reason": "Covers all three statutory elements: internationally protected person status, violent attack on the specified premises/accommodation/transport, and likelihood of endangering that person's life or liberty." },
+        "amounts": { "verdict": "ok", "reason": "No amount in the offence element; the fourteen-year maximum is encoded on CC-431-PENALTY." },
+        "formula": { "verdict": "ok", "reason": "Prose criminal prohibition; no typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "Section 431 contains no override, exception, saving, or deeming wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'Every one'. 'internationally protected person' is defined in C-46 s. 2 outside the current dependency blocks and is logged as a gap call." }
+      },
+      "bilingualPass": "Versions diverge slightly: EN 'such a person' vs FR 'cette personne'. Shared narrower meaning is the same qualifying person whose premises/accommodation/transport is attacked; properly reserved in statement.",
+      "gapCalls": [
+        { "whatIsMissing": "Encoded definition of 'internationally protected person'", "whereItLives": "Criminal Code s. 2", "limitsFields": ["statement", "conditions", "defLinks"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431-PENALTY",
+      "provision": "431",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty correctly matches 'is guilty of an indictable offence and liable to imprisonment for a term of not more than fourteen years'." },
+        "actor": { "verdict": "ok", "reason": "'the sentencing court' accurately reflects who imposes imprisonment upon conviction." },
+        "statement": { "verdict": "ok", "reason": "Accurately states indictable mode and maximum of fourteen years' imprisonment, matching FR 'acte criminel passible d’un emprisonnement maximal de quatorze ans'." },
+        "conditions": { "verdict": "ok", "reason": "'The person commits the section 431 offence.' accurately gates the penalty." },
+        "amounts": { "verdict": "ok", "reason": "Prose penalty rule with no typed formula; maximum term 'fourteen years' is carried in statement per existing C-46 convention." },
+        "formula": { "verdict": "ok", "reason": "No typed computation." },
+        "overrides": { "verdict": "ok", "reason": "No override wording in s. 431." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined term required beyond the linked offence rule CC-431-OFFENCE." }
+      },
+      "bilingualPass": "Versions agree: EN 'not more than fourteen years' / FR 'emprisonnement maximal de quatorze ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.1-OFFENCE",
+      "provision": "431.1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition correctly encodes the offence created by s. 431.1." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches EN 'Every one' and FR 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the violent attack offence against premises, private accommodation, or means of transport of a member of United Nations personnel or associated personnel, cites s. 2, and reserves EN 'such a person' vs FR 'cette personne'." },
+        "conditions": { "verdict": "ok", "reason": "All three statutory elements (UN/associated personnel status, violent attack on specified targets, likely danger to life or liberty) are present." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount in the offence element; the fourteen-year maximum sits on CC-431.1-PENALTY." },
+        "formula": { "verdict": "ok", "reason": "Prose offence rule." },
+        "overrides": { "verdict": "ok", "reason": "No override wording in s. 431.1." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'Every one'. Unencoded s. 2 definitions 'United Nations personnel' and 'associated personnel' (and nested 'United Nations operation') are logged as gap calls." }
+      },
+      "bilingualPass": "Versions diverge slightly: EN 'such a person' vs FR 'cette personne'. Shared narrower meaning (the same qualifying member) is accurately reserved.",
+      "gapCalls": [
+        { "whatIsMissing": "Encoded definitions of 'United Nations personnel', 'associated personnel', and nested 'United Nations operation'", "whereItLives": "Criminal Code s. 2", "limitsFields": ["statement", "conditions", "defLinks"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.1-PENALTY",
+      "provision": "431.1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches 'is guilty of an indictable offence and liable to imprisonment for a term of not more than fourteen years'." },
+        "actor": { "verdict": "ok", "reason": "'the sentencing court' accurately names the sentencing actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately states indictable offence and fourteen-year maximum." },
+        "conditions": { "verdict": "ok", "reason": "'The person commits the section 431.1 offence.' is complete." },
+        "amounts": { "verdict": "ok", "reason": "Prose penalty rule; term carried in statement." },
+        "formula": { "verdict": "ok", "reason": "No typed computation." },
+        "overrides": { "verdict": "ok", "reason": "No override wording." },
+        "defLinks": { "verdict": "ok", "reason": "No unlinked encoded dependency." }
+      },
+      "bilingualPass": "Versions agree: EN 'not more than fourteen years' / FR 'emprisonnement maximal de quatorze ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-1-DEVICE",
+      "provision": "431.2(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition matches 'explosive or other lethal device means'." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches docs/rule-shape.md convention for definition rules." },
+        "statement": { "verdict": "contestable", "reason": "Paraphrasing paragraph (b) as 'a hazardous agent or material described in paragraph (b)' collapses the exhaustive list and causal verbs in 'through the release, dissemination or impact of toxic chemicals, biological agents or toxins or similar substances, or radiation or radioactive material' (FR: 'par l’émission, la dissémination ou l’impact de produits chimiques toxiques, d’agents biologiques ou toxines ou de substances analogues, ou de rayonnements ou de matières radioactives'). Notably, 'radiation' / 'rayonnements' is energy/emission rather than a 'material' or 'agent', and the omission should be named explicitly as a gap under docs/rule-shape.md or listed in full." },
+        "conditions": { "verdict": "ok", "reason": "Records the s. 431.2 scope limit ('The following definitions apply in this section.') and the disjunctive category + design/capability standard." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount in this definition." },
+        "formula": { "verdict": "ok", "reason": "No typed computation." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming wording." },
+        "defLinks": { "verdict": "ok", "reason": "No encoded dependency definition is used. C-46 s. 2 'weapon' is unencoded in dependsOn and noted as a gap call." }
+      },
+      "bilingualPass": "Versions agree on structure and categories; FR uses 'dommages corporels graves' / EN 'serious bodily injury', and 'rayonnements ou de matières radioactives' / EN 'radiation or radioactive material'.",
+      "gapCalls": [
+        { "whatIsMissing": "Encoded definition of 'weapon' (used in 'weapon or device') and clarification of undefined 'serious bodily injury' vs defined 'bodily harm'", "whereItLives": "Criminal Code s. 2", "limitsFields": ["statement", "defLinks"] }
+      ],
+      "escalations": [
+        {
+          "question": "Is summarizing s. 431.2(1)(b) as 'through the effects of a hazardous agent or material described in paragraph (b)' sufficient under Marked gaps?",
+          "readingA": "Acceptable cross-reference because it explicitly directs the reader to 'paragraph (b)' (no silent dropping).",
+          "readingB": "Insufficient paraphrase because paragraph (b) specifies three causal mechanisms ('release, dissemination or impact') and distinct categories including 'radiation' / 'rayonnements', which 'hazardous agent or material' obscures.",
+          "whatTurnsOnIt": "Completeness and precision of the encoded definition of 'explosive or other lethal device'."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-1-INFRASTRUCTURE",
+      "provision": "431.2(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition matches 'infrastructure facility means'." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches definition rule convention." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures publicly or privately owned facility providing/distributing services for public benefit, and correctly notes the listed categories (water, sewage, energy, fuel, communications) are illustrative." },
+        "conditions": { "verdict": "ok", "reason": "Carries the s. 431.2 section scope limit." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No overrides." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "bilingualPass": "Versions agree: EN 'including services relating to water, sewage, energy, fuel and communications' / FR 'tels que des services d’adduction d’eau, d’évacuation des eaux usées, d’énergie, de combustible ou de communication'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-1-MILITARY",
+      "provision": "431.2(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition matches 'military forces of a state means'." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches definition rule convention." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures armed forces organized, trained, and equipped under state law for primary purpose of national defence or security, plus supporting persons under formal command, control, and responsibility." },
+        "conditions": { "verdict": "ok", "reason": "Carries the s. 431.2 section scope limit." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No overrides." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'every person acting in support'." }
+      },
+      "bilingualPass": "Versions agree: EN 'formal command, control and responsibility' / FR 'officiellement sous leur commandement, leur autorité et leur responsabilité'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-1-PUBLIC-USE",
+      "provision": "431.2(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition matches 'place of public use means'." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches definition rule convention." },
+        "statement": { "verdict": "ok", "reason": "Accurately states parts of land, building, street, waterway or other location open/accessible to the public continuously, periodically or occasionally, and correctly notes the examples remain subject to that public-access criterion." },
+        "conditions": { "verdict": "ok", "reason": "Carries the s. 431.2 section scope limit." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No overrides." },
+        "defLinks": { "verdict": "ok", "reason": "Uses 'members of the public' rather than 'person'; no CC-2-PERSON link needed." }
+      },
+      "bilingualPass": "Versions agree on all substantive elements and illustrative place types.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-1-PUBLIC-TRANSPORT",
+      "provision": "431.2(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Definition matches 'public transportation system means'." },
+        "actor": { "verdict": "ok", "reason": "'the Act' matches definition rule convention." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures publicly or privately owned facility, conveyance or other thing used for publicly available services transporting persons or cargo. Minor note: EN 'used in connection with' / FR 'utilisé dans le cadre de' is slightly broader than 'used for'." },
+        "conditions": { "verdict": "ok", "reason": "Carries the s. 431.2 section scope limit." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No overrides." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'persons'; ordinary-sense contrary-intention note: in passenger transport, 'persons' refers to natural persons rather than Her Majesty or an organization." }
+      },
+      "bilingualPass": "Versions agree: EN 'transportation of persons or cargo' / FR 'le transport de personnes ou de marchandises'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-2-HARM",
+      "provision": "431.2(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition correctly encodes the first intent route of the s. 431.2(2) offence." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches EN 'Every one' and FR 'quiconque'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the personal-harm intent route and explicitly reserves both the EN 'public transportation system' vs FR 'système de transport' and EN 'to, into, in or against' vs FR 'dans ou contre' divergences." },
+        "conditions": { "verdict": "contestable", "reason": "OFFENCE_CONDUCT ('The actor engages in one of the acts named in subsection 431.2(2)') omits the four statutory actus reus verbs 'delivers, places, discharges or detonates' (FR: 'livre, pose, ou fait exploser ou détoner'). That silently omits a substantive bilingual difference: EN 'discharges' covers non-explosive dispersal/release of a para. (b) chemical, biological, or radiological device, whereas FR 'fait exploser ou détoner' connotes explosion or detonation." },
+        "amounts": { "verdict": "ok", "reason": "No amount in this offence route; life maximum is on CC-431.2-2-PENALTY." },
+        "formula": { "verdict": "ok", "reason": "Prose offence rule." },
+        "overrides": { "verdict": "ok", "reason": "Override edges sit on s. 431.2(3), which contains the 'does not apply' wording, per docs/rule-shape.md." },
+        "defLinks": { "verdict": "ok", "reason": "Links all 5 encoded definitions used: CC-2-PERSON, CC-431.2-1-DEVICE, CC-431.2-1-INFRASTRUCTURE, CC-431.2-1-PUBLIC-USE, CC-431.2-1-PUBLIC-TRANSPORT. Unencoded s. 2 'government or public facility' is logged as a gap call." }
+      },
+      "bilingualPass": "Versions diverge in three places: (1) EN 'delivers, places, discharges or detonates' vs FR 'livre, pose, ou fait exploser ou détoner' (NOT reserved in rule); (2) EN 'to, into, in or against' vs FR 'dans ou contre' (reserved); (3) EN 'public transportation system' vs FR 'système de transport' (reserved).",
+      "gapCalls": [
+        { "whatIsMissing": "Encoded definition of 'government or public facility'", "whereItLives": "Criminal Code s. 2", "limitsFields": ["conditions", "defLinks"] }
+      ],
+      "escalations": [
+        {
+          "question": "Should OFFENCE_CONDUCT enumerate the four s. 431.2(2) verbs and reserve EN 'discharges' vs FR 'fait exploser ou détoner'?",
+          "readingA": "Current cross-reference ('one of the acts named in subsection 431.2(2)') suffices without expanding the verb list.",
+          "readingB": "Because the rule reserves two other EN/FR divergences in s. 431.2(2), leaving out the actus reus verbs hides a third divergence affecting non-explosive dispersal devices.",
+          "whatTurnsOnIt": "Whether non-explosive discharge/release of a para. (b) device is visibly reserved or covered."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-2-DESTRUCTION",
+      "provision": "431.2(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition correctly encodes the second intent route of s. 431.2(2)." },
+        "actor": { "verdict": "ok", "reason": "'every person' matches EN 'Every one' and FR 'quiconque'." },
+        "statement": { "verdict": "contestable", "reason": "Reserving unrealized destruction is helpful, but stating 'of a kind resulting in or likely to result in major economic loss' leans slightly toward the prospective reading compared with the verbatim EN 'that results in or is likely to result in major economic loss' and FR 'dans le cas où la destruction entraîne ou risque d’entraîner des pertes économiques considérables'." },
+        "conditions": { "verdict": "contestable", "reason": "Shares OFFENCE_CONDUCT, which omits 'delivers, places, discharges or detonates' and the EN 'discharges' vs FR 'fait exploser ou détoner' difference (same issue as CC-431.2-2-HARM)." },
+        "amounts": { "verdict": "ok", "reason": "No amount in this offence route." },
+        "formula": { "verdict": "ok", "reason": "Prose offence rule." },
+        "overrides": { "verdict": "ok", "reason": "Non-application edges rightly sit on s. 431.2(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links all 5 encoded definitions used. Unencoded s. 2 'government or public facility' is logged as a gap call." }
+      },
+      "bilingualPass": "Same three s. 431.2(2) EN/FR divergences plus EN 'that results in or is likely to result in major economic loss' vs FR 'dans le cas où la destruction entraîne ou risque d’entraîner des pertes économiques considérables' (reserved).",
+      "gapCalls": [
+        { "whatIsMissing": "Encoded definition of 'government or public facility'", "whereItLives": "Criminal Code s. 2", "limitsFields": ["conditions", "defLinks"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-2-PENALTY",
+      "provision": "431.2(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches 'is guilty of an indictable offence and liable to imprisonment for life'." },
+        "actor": { "verdict": "ok", "reason": "'the sentencing court' accurately names the sentencing actor." },
+        "statement": { "verdict": "ok", "reason": "'up to life' correctly reflects 'liable to imprisonment for life' (maximum, not mandatory minimum) for both s. 431.2(2) routes." },
+        "conditions": { "verdict": "ok", "reason": "'The person commits the offence under subsection 431.2(2).' is accurate." },
+        "amounts": { "verdict": "ok", "reason": "Prose penalty rule." },
+        "formula": { "verdict": "ok", "reason": "No typed computation." },
+        "overrides": { "verdict": "ok", "reason": "No override wording." },
+        "defLinks": { "verdict": "ok", "reason": "No missing encoded definition link." }
+      },
+      "bilingualPass": "Versions agree: EN 'imprisonment for life' / FR 'emprisonnement à perpétuité'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-3-ARMED-CONFLICT",
+      "provision": "431.2(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "applicationGate accurately reflects that s. 431.2(3) fixes when s. 431.2(2) does not apply, consistent with docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "'the court determining guilt' accurately names the actor applying the gate." },
+        "statement": { "verdict": "ok", "reason": "Accurately states non-application to acts or omissions during armed conflict that accord at their time and place with applicable customary or conventional international law." },
+        "conditions": { "verdict": "ok", "reason": "Both cumulative prerequisites (armed conflict; time-and-place conformity with applicable customary or conventional international law) are present." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Target '431.2(2)' resolves cleanly (targetEncoded=true) and 'exception' matches 'does not apply', but the quoted trigger opens with 'For greater certainty, subsection (2) does not apply' (FR: 'Il est entendu que le paragraphe (2) ne s’applique pas'). No separate forGreaterCertainty edge is recorded and the edge note does not explain why exception was chosen over forGreaterCertainty." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined term required." }
+      },
+      "bilingualPass": "Versions agree: EN 'For greater certainty, subsection (2) does not apply to an act or omission...' / FR 'Il est entendu que le paragraphe (2) ne s’applique pas à l’acte — action ou omission — ...'.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should 'For greater certainty, subsection (2) does not apply' carry an additional forGreaterCertainty edge alongside exception?",
+          "readingA": "Single exception edge suffices because docs/rule-shape.md instructs applicationGate rules with 'does not apply' to use exception.",
+          "readingB": "The opening 'For greater certainty' / 'Il est entendu que' is an explicit OverrideKind.forGreaterCertainty trigger that should either have a second edge or be explained in the edge note.",
+          "whatTurnsOnIt": "Completeness of override-kind classification for dual-signal statutory clauses."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-431.2-3-OFFICIAL-DUTIES",
+      "provision": "431.2(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "applicationGate correctly matches the non-application clause for official military duties." },
+        "actor": { "verdict": "ok", "reason": "'the court determining guilt' is accurate." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves the extent limit 'to the extent that those activities are governed by other rules of international law'." },
+        "conditions": { "verdict": "ok", "reason": "Carries both official-duties and other-international-law conditions." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Same dual-signal trigger issue as CC-431.2-3-ARMED-CONFLICT: quotes 'For greater certainty, subsection (2) does not apply' with only an exception edge and no note explaining the omission of forGreaterCertainty." },
+        "defLinks": { "verdict": "ok", "reason": "Correctly links CC-431.2-1-MILITARY." }
+      },
+      "bilingualPass": "Versions agree: EN 'to the extent that those activities are governed by other rules of international law' / FR 'dans la mesure où ces activités sont régies par d’autres règles de droit international'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-432-1",
+      "provision": "432(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition correctly encodes the unauthorized recording offence." },
+        "actor": { "verdict": "ok", "reason": "'the person making the recording in a movie theatre' accurately matches the shared EN/FR case." },
+        "statement": { "verdict": "ok", "reason": "Accurately describes the offence, cites Copyright Act s. 2, and explicitly reserves the EN 'records in a movie theatre' vs FR 'projetée dans un cinéma' divergence." },
+        "conditions": { "verdict": "ok", "reason": "Carries both RECORDING (shared theatre-projection case) and NO_CONSENT conditions." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in offence element." },
+        "formula": { "verdict": "ok", "reason": "Prose offence rule." },
+        "overrides": { "verdict": "ok", "reason": "No override wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'A person'. External Copyright Act s. 2 'cinematographic work' is logged as a gap call." }
+      },
+      "bilingualPass": "Versions diverge on location anchor: EN 'records in a movie theatre' vs FR 'qui est projetée dans un cinéma'. Shared case (recording in theatre) properly encoded and outside-theatre recording reserved.",
+      "gapCalls": [
+        { "whatIsMissing": "Cross-Act definition of 'cinematographic work'", "whereItLives": "Copyright Act, s. 2", "limitsFields": ["statement", "conditions", "defLinks"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-432-1-a",
+      "provision": "432(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches 'is guilty of an indictable offence and liable to imprisonment for a term of not more than two years'." },
+        "actor": { "verdict": "ok", "reason": "'the sentencing court' is accurate." },
+        "statement": { "verdict": "ok", "reason": "Accurately states two-year maximum on indictment." },
+        "conditions": { "verdict": "ok", "reason": "Accurately conditions on committing s. 432(1) and prosecution by indictment." },
+        "amounts": { "verdict": "ok", "reason": "Prose penalty rule." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No overrides." },
+        "defLinks": { "verdict": "ok", "reason": "No missing encoded definition links." }
+      },
+      "bilingualPass": "Versions agree: EN 'not more than two years' / FR 'emprisonnement maximal de deux ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-432-1-b",
+      "provision": "432(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches 'is guilty of an offence punishable on summary conviction'." },
+        "actor": { "verdict": "ok", "reason": "'the sentencing court' is accurate." },
+        "statement": { "verdict": "ok", "reason": "Accurately states summary conviction mode." },
+        "conditions": { "verdict": "ok", "reason": "Accurately conditions on committing s. 432(1) and summary prosecution." },
+        "amounts": { "verdict": "ok", "reason": "No local amount; general summary conviction maximum lives in C-46 s. 787(1) outside this block." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No overrides." },
+        "defLinks": { "verdict": "ok", "reason": "No missing encoded definition links." }
+      },
+      "bilingualPass": "Versions agree: EN 'punishable on summary conviction' / FR 'punissable sur déclaration de culpabilité par procédure sommaire'.",
+      "gapCalls": [
+        { "whatIsMissing": "General summary conviction maximum penalty", "whereItLives": "Criminal Code s. 787(1)", "limitsFields": ["statement", "amounts"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-432-2",
+      "provision": "432(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition correctly encodes the commercial-purpose unauthorized recording offence." },
+        "actor": { "verdict": "ok", "reason": "'the person making the recording in a movie theatre' accurately matches the shared case." },
+        "statement": { "verdict": "ok", "reason": "Accurately includes commercial purpose (sale, rental or other commercial distribution) and reserves outside-theatre recording." },
+        "conditions": { "verdict": "ok", "reason": "Includes RECORDING, NO_CONSENT, and COMMERCIAL_PURPOSE." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in offence element." },
+        "formula": { "verdict": "ok", "reason": "Prose offence rule." },
+        "overrides": { "verdict": "ok", "reason": "No override wording." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'A person'. Copyright Act s. 2 'cinematographic work' is logged as a gap call." }
+      },
+      "bilingualPass": "Versions share the same location-anchor divergence as s. 432(1) (reserved); commercial-purpose phrase agrees between EN 'sale, rental or other commercial distribution' and FR 'de la vente, de la location ou de toute autre forme de distribution commerciale'.",
+      "gapCalls": [
+        { "whatIsMissing": "Cross-Act definition of 'cinematographic work'", "whereItLives": "Copyright Act, s. 2", "limitsFields": ["statement", "conditions", "defLinks"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-432-2-a",
+      "provision": "432(2)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches five-year maximum on indictment." },
+        "actor": { "verdict": "ok", "reason": "'the sentencing court' is accurate." },
+        "statement": { "verdict": "ok", "reason": "Accurately states five-year maximum on indictment." },
+        "conditions": { "verdict": "ok", "reason": "Accurately conditions on s. 432(2) and indictment." },
+        "amounts": { "verdict": "ok", "reason": "Prose penalty rule." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No overrides." },
+        "defLinks": { "verdict": "ok", "reason": "No missing encoded definition links." }
+      },
+      "bilingualPass": "Versions agree: EN 'not more than five years' / FR 'emprisonnement maximal de cinq ans'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-432-2-b",
+      "provision": "432(2)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Penalty matches summary conviction option." },
+        "actor": { "verdict": "ok", "reason": "'the sentencing court' is accurate." },
+        "statement": { "verdict": "ok", "reason": "Accurately states summary conviction mode." },
+        "conditions": { "verdict": "ok", "reason": "Accurately conditions on s. 432(2) and summary prosecution." },
+        "amounts": { "verdict": "ok", "reason": "General summary conviction maximum lives in C-46 s. 787(1) outside this block." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No overrides." },
+        "defLinks": { "verdict": "ok", "reason": "No missing encoded definition links." }
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        { "whatIsMissing": "General summary conviction maximum penalty", "whereItLives": "Criminal Code s. 787(1)", "limitsFields": ["statement", "amounts"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-432-3-FORFEITURE",
+      "provision": "432(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Power correctly matches 'the court may order that anything ... be forfeited'." },
+        "actor": { "verdict": "ok", "reason": "'the court dealing with the section 432 conviction' matches the statutory court." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures discretionary forfeiture in addition to punishment, reserves the EN 'where proceedings are taken' vs FR 'où la poursuite a été intentée' divergence, and notes s. 432(4)'s limitation." },
+        "conditions": { "verdict": "ok", "reason": "Both conviction under s. 432 and use in the commission of the offence are present." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Limitation edge rightly sits on s. 432(4)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'a person'." }
+      },
+      "bilingualPass": "Versions diverge on provincial recipient: EN 'in which the proceedings are taken' vs FR 'où la poursuite a été intentée'. Properly reserved for transferred proceedings.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-432-3-DISPOSAL",
+      "provision": "432(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Power correctly matches 'Anything that is forfeited may be disposed of as the Attorney General directs'." },
+        "actor": { "verdict": "ok", "reason": "'the Attorney General' matches EN 'Attorney General' and FR 'procureur général'." },
+        "statement": { "verdict": "contestable", "reason": "Minor drafting friction: the opening sentence 'Direct the disposal of a thing after its forfeiture under subsection 432(3).' reads like an imperative duty, even though the statute is permissive ('Anything that is forfeited may be disposed of as the Attorney General directs' / FR: 'après quoi il peut en être disposé conformément aux instructions du procureur général') and the second sentence restores 'may be disposed of'." },
+        "conditions": { "verdict": "ok", "reason": "'The thing is forfeited under subsection 432(3).' accurately gates disposal." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No overrides." },
+        "defLinks": { "verdict": "ok", "reason": "Correctly links CC-2-AG from cc-foundations-general." }
+      },
+      "bilingualPass": "Versions agree: EN 'may be disposed of as the Attorney General directs' / FR 'il peut en être disposé conformément aux instructions du procureur général'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-432-4",
+      "provision": "432(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition correctly matches 'No order may be made under subsection (3)'." },
+        "actor": { "verdict": "ok", "reason": "'the court considering a subsection 432(3) forfeiture order' accurately names the constrained actor." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the non-party forfeiture bar and explicitly reserves the EN 'not a party to the offence' vs FR 'n’a pas participé à l’infraction' divergence." },
+        "conditions": { "verdict": "ok", "reason": "Captures the shared case where the thing is owned by a person who is not a party to the offence." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "contestable", "reason": "Quote 'No order may be made under subsection (3)' accurately supports an exception edge, but setting target to prose 'power to order forfeiture under subsection 432(3)' leaves targetEncoded=false even though s. 432(3) is encoded in this slice (CC-432-3-FORFEITURE and CC-432-3-DISPOSAL). Because CaLaw.Rules matches OverrideEdge.target by provision rather than rule id, using '432(3)' with a note clarifying that it limits the forfeiture order (not disposal) would preserve kernel-checked edge resolution." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON for 'a person'. Omitting CC-2-PROP is defensible: FR says 'la propriété d’une personne' (ownership), not 'un bien' (the extended s. 2 defined term)." }
+      },
+      "bilingualPass": "Versions diverge: EN 'not a party to the offence' vs FR 'n’a pas participé à l’infraction' (properly reserved). Also FR 'la propriété d’une personne' confirms ordinary ownership sense rather than s. 2 'property'/'biens'.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Should CC-432-4's exception edge target '432(3)' (targetEncoded=true) rather than descriptive prose (targetEncoded=false)?",
+          "readingA": "Descriptive prose avoids falsely implying s. 432(4) constrains CC-432-3-DISPOSAL, which shares provision '432(3)'.",
+          "readingB": "Under docs/rule-shape.md, encoded targets use the provision designation so overridesResolve proves the link in Lean, with the forfeiture-only narrowing stated in edge.note.",
+          "whatTurnsOnIt": "Whether the kernel verifies the s. 432(4) -> s. 432(3) interaction as an encoded override edge."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

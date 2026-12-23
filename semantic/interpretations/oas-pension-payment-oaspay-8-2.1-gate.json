@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-oas-pension-payment-oaspay-8-2.1-gate-v1",
+  "provision": "O-9 8(2.1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:8",
+      "language": "en",
+      "text": "Commencement of pension8(1)Payment of pension to any person shall commence in the first month after the application therefor has been approved, but where an application is approved after the last day of the month in which it was received, the approval may be effective as of such earlier date, not prior to the day on which the application was received, as may be prescribed by regulation.Exception(2)Notwithstanding subsection (1), where a person who has applied to receive a pension attained the age of sixty-five years before the day on which the application was received, the approval of the application may be effective as of such earlier day, not before the later of(a)a day one year before the day on which the application was received, and(b)the day on which the applicant attained the age of sixty-five years,as may be prescribed by regulation.Incarcerated persons(2.1)Despite subsection (1), if the application by a person described in subsection 5(3) is approved while that person is incarcerated, payment of their pension shall commence in respect of the month in which they are released but only after they notify the Minister in writing before or after their release.Duration(3)Subject to this Act, the pension shall continue to be paid during the lifetime of the pensioner and shall cease with the payment for the month in which the pensioner dies.R.S., 1985, c. O-9, s. 8; 1995, c. 33, s. 3; 2010, c. 22, s. 4; 2012, c. 19, s. 452(F)",
+      "sha256": "f5c03c99e9d1a1f6c070d2cccaeadf728209eaab5ad6c43970f5054200cf4d7d"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:8",
+      "language": "fr",
+      "text": "Premier versement8(1)Le premier versement de la pension se fait au cours du mois qui suit l’agrément de la demande présentée à cette fin; si celle-ci est agréée après le dernier jour du mois de sa réception, l’effet de l’agrément peut être rétroactif au jour — non antérieur à celui de la réception de la demande — fixé par règlement.Exception(2)Toutefois, si le demandeur a déjà atteint l’âge de soixante-cinq ans au moment de la réception de la demande, l’effet de l’agrément peut être rétroactif à la date fixée par règlement, celle-ci ne pouvant être antérieure au jour où il atteint cet âge ni précéder de plus d’un an le jour de réception de la demande.Personnes incarcérées(2.1)Malgré le paragraphe (1), si la demande d’une personne visée au paragraphe 5(3) est agréée pendant qu’elle est incarcérée, le premier versement de la pension se fait à l’égard du mois pendant lequel elle est libérée, mais il ne peut se faire avant qu’elle n’avise le ministre par écrit de sa libération avant ou après celle-ci.Durée(3)Sous réserve des autres dispositions de la présente loi, la pension est viagère, le dernier versement en étant effectué pour le mois du décès.L.R. (1985), ch. O-9, art. 8; 1995, ch. 33, art. 3; 2010, ch. 22, art. 4; 2012, ch. 19, art. 452(F)",
+      "sha256": "76c09225fce005eff708e98204a311da7ac68784ad4a3191e2dd59db7aa856f7"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Crown. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the person is a person described in s. 5(3)",
+    "p2 = the person's application is approved while the person is incarcerated",
+    "p3 = the person is released",
+    "p4 = the person notifies the Minister in writing, before or after their release",
+    "The additional typed condition uses the existing OasPensionCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Despite s. 8(1), if the application of a person described in s. 5(3) (incarcerated) is approved while the person is incarcerated, payment of the pension begins in respect of the month in which the person is released, but only after the person notifies the Minister in writing, before or after release. Relied on by reference: the s. 5(3) incarceration rule (sibling block oas-pension-eligibility-amount, OASP-5-3). Prose conditions remain Design Plan v2 marked debt.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & omitted & typed",
+    "scope": "oas-pension-payment 8(2.1) (OASPAY-8-2.1). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

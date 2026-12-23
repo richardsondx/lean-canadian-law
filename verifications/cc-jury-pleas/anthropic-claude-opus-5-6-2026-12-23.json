@@ -1,0 +1,2150 @@
+{
+  "runHeader": {
+    "block": "cc-jury-pleas",
+    "title": "Pleas",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 17 December second-reading verification ('Separate Steward legal field reviewer, OpenAI Codex GPT-6, same model family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-0592509f",
+    "rulesExportSha256": "59938918363f1f5c4ab1e2dec80f146e9ecd3d12bcf597dcc068d63c7d39395a",
+    "packet": "results/cc-jury-pleas-rules.json; ss. 606 to 610 EN/FR and the s. 2 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and other definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the lift files, the mechanical output and each other.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-jury-pleas: 38 rules {'duty': 12, 'permission': 9, 'power': 3, 'prohibition': 10, 'saving': 4}; 7 edges with 0 internal; 44 definition links; 68 prose conditions; 2 combination and 13 Lean golden checks all bilingual designation, commencement, repeal, quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcJuryPleas succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-606-4-NOT-GUILTY [overrides/T1] trigger 'notwithstanding' in the provision text is not covered by any override edge's words: ...included or other offence (4) notwithstanding any other provision of this act, where an accused or defendant p... CC-606-4-GUILTY [overrides/T1] trigger 'notwithstanding' in the provision text is not covered by any override edge's words: ...included or other offence (4) notwithstanding any other provision of this act, where an accused or defendant p... CC-606-4-ENTER [overrides/T1] trigger 'notwithstanding' in the provision text is not covered by any override edge's words: ...included or other offence (4) notwithstanding any other provision of this act, where an accused or defendant p... accounting: 38 rules, 3 unaccounted items Adjudicated by the run agent as defects: the three items are the s. 606(4) notwithstanding clause, which governs the whole sentence but is carried only by CC-606-4. The blind reader found the same three independently (overrides, missing).",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 275,
+    "missing": 18,
+    "contestable": 11
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-606-1",
+      "provision": "606(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may plead\" / « peut s’avouer coupable ou nier sa culpabilité » allows the accused to act: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"An accused who is called on to plead\" is the person who may plead."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries all three routes: \"guilty or not guilty, or the special pleas authorized by this Part\". Section 606 sits in Part XX, so \"this Part\" is resolved correctly. The closing \"and no others\" is carried by CC-606-1-OTHER-PLEAS."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"called on to plead\" / « appelé à plaider » is the only trigger and is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The limits on particular special pleas sit in other provisions, for example s. 607(6)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition record is used. \"Accused\" is a s. 2 term but no record is listed for it."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English closes the whole list with \"and no others\"; French puts the restriction on the special pleas, « les seuls moyens de défense spéciaux qu’autorise la présente partie ». Both leave guilty, not guilty and the authorized special pleas as the available pleas.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-1-OTHER-PLEAS",
+      "provision": "606(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"and no others\" shuts out every other plea, which is something that \"may not happen\": prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the person whose choice of plea is limited."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "\"only the ordinary pleas and the special pleas authorized by Part XX\" states the closed list in \"guilty or not guilty, or the special pleas authorized by this Part and no others\". \"Ordinary pleas\" is a gloss for guilty and not guilty, spelled out in CC-606-1."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both the trigger (\"called on to plead\") and the excluded class (\"no others\") are recorded. Guilty and not guilty are themselves authorized by s. 606(1), within Part XX, so the second condition does not catch them."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"and no others\" completes the list in the same sentence; it does not cut back another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No term with an encoded definition record is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"and no others\" covers the whole list; French « les seuls moyens de défense spéciaux » expressly restricts the special pleas, with the closed character of the rest following from the list itself. Same result.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-1.1",
+      "provision": "606(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"A court may accept a plea of guilty only if\" is a conditional power. French frames it negatively (« ne peut accepter un plaidoyer de culpabilité que s’il est convaincu »), but the statement keeps \"only if\", so the limit is not lost."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"A court\" / « Le tribunal »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps \"only if\", the satisfaction standard and all three paragraphs; the three matters in paragraph (b) are pointed to and then spelled out in the conditions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Paragraphs (a), (b)(i), (b)(ii), (b)(iii) and (c) are each recorded with the \"satisfied\" standard, cumulatively, matching the \"and\" before (c)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 606(1.1). The saving in s. 606(1.2) carries its own edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-2-PROSECUTOR is used in (b)(iii), \"any agreement made between the accused and the prosecutor\". No other term has an encoded record."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: French uses « sait » for (b)(iii) where English has \"understands\", and « justifient l’accusation » for \"support the charge\"; no difference in result.",
+      "gapCalls": [
+        {
+          "what": "What a court must do to be \"satisfied\" and how much an accused must understand",
+          "where": "case law, not in the packet",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-1.2",
+      "provision": "606(1.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision preserves the validity of the plea despite a deficient inquiry; that is the saving kind in docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"The failure of the court\": the court is the only actor named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Limited, as the text is, to failure \"to fully inquire whether the conditions set out in subsection (1.1) are met\". It does not claim that a plea is valid where the conditions themselves were not met."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, failure to inquire fully, is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "An exception edge naming the preserved status is the documented form for a saving; the words are verbatim and a described subject matter is rightly marked not encoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « procéder à un examen approfondi pour vérifier la réalisation des conditions » matches \"fully inquire whether the conditions ... are met\".",
+      "gapCalls": [
+        {
+          "what": "Whether and how a plea can be set aside when the subsection (1.1) conditions were not in fact met",
+          "where": "case law, not in the packet",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-2",
+      "provision": "606(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the court shall order\" / « le tribunal ordonne »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court gives the order; the clerk only carries it out."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both triggers and the order to the clerk to enter a plea of not guilty."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"refuses to plead or does not answer directly\" is recorded as a disjunction."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule and the text use \"clerk of the court\", a s. 2 term (\"greffier du tribunal\"). An encoded record exists: CC-2-CLERK (cc-jury-qualifications-empanelling). The link list is empty.",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "order the clerk of the court to enter a plea of not guilty"
+            },
+            {
+              "lang": "fr",
+              "text": "le tribunal ordonne au greffier d’inscrire un plaidoyer de non-culpabilité"
+            }
+          ]
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: English \"does not answer directly\" covers silence as well as an evasive answer; French « réponse indirecte » literally needs an answer, but silence falls under « refus de plaider ». Same result.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-3",
+      "provision": "606(3)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "Reading A: a denied entitlement is something that may not happen, as with the pilot's \"no deduction\" rules, so prohibition. Reading B: the text bars no one from doing anything; it only states that no right exists, which fits a scope or principle statement (kind definition), and the court may still adjourn. The statement itself is accurate on either reading.",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "An accused is not entitled as of right to have his trial postponed"
+            },
+            {
+              "lang": "fr",
+              "text": "L’accusé n’est pas admis, de droit, à faire remettre son procès"
+            }
+          ]
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The accused is the person whose claim to postponement is denied."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps \"as of right\", which is what leaves room for the discretionary adjournment."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The first clause is unconditional; an empty list is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"but the court may\" introduces a separate power, encoded as CC-606-3-ADJOURN; it is not an override of another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « n’est pas admis, de droit » matches \"not entitled as of right\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-3-ADJOURN",
+      "provision": "606(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the court may ... adjourn\" / « peut ajourner »: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: the statement allows adjournment “to a subsequent session or sittings”. The English is “to the next of any subsequent session or sittings of the court”; the French is « à toute session subséquente ». Reading A: only the next session, the narrower meaning and within both texts, so the record is too wide. Reading B: any later session, as the French says and as the word “any” lends some support to. The record takes reading B without noting the difference. It also shortens “on such terms as the court considers proper” to “on proper terms”. The reader classed this wrong; it is contestable because the choice between the readings is itself the escalated question."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The grounds, \"allowed further time to plead, move to quash or prepare for his defence or for any other reason\", and the \"considers\" standard are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; it follows the first clause of the same subsection and does not displace it."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used."
+        }
+      },
+      "patterns": [
+        25,
+        65
+      ],
+      "bilingualPass": "diverge-escalate: English \"to the next of any subsequent session or sittings of the court\"; French « à toute session subséquente ». English points to the next session, French to any later one. Also, English \"move to quash\" against French « proposer l’arrêt des procédures », which makes no difference because of \"any other reason\" / « tout autre motif ».",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "May the court adjourn the trial past the next session or sittings to a later one?",
+          "readingA": "No, only to a later time in the current session or to the next one. Basis: \"to the next of any subsequent session or sittings of the court\". This is also the narrower meaning, and every \"next\" session is within « toute session subséquente ».",
+          "readingB": "Yes, to any later session. Basis: « à toute session subséquente ». The word \"any\" in the English phrase gives this some support.",
+          "whatTurnsOnIt": "Whether an adjournment that skips the next session or sittings is authorized by s. 606(3). The rule as published says it is, without recording the difference."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4",
+      "provision": "606(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the court may, with the consent of the prosecutor, accept that plea of guilty\": power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers the override, the split plea, the same-transaction link and consent. \"Whether or not it is an included offence\" is in the conditions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three requirements are recorded, for both \"an accused or defendant\" and with the included-offence clarification."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"Notwithstanding any other provision of this Act\" is quoted verbatim, with the right kind; the whole Act is not a single encoded rule, so not encoded is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-2-PROSECUTOR is right: \"with the consent of the prosecutor\". No record exists for \"defendant\"."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « se rapportant à la même affaire » and \"arising out of the same transaction\" are worded differently but nothing in the text points to a different result.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4-NOT-GUILTY",
+      "provision": "606(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the court shall\" / « le tribunal doit »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"find the accused or defendant not guilty of the offence charged\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"if the plea is accepted\" / « si ce plaidoyer est accepté » is the only further trigger; the earlier requirements come in through acceptance under s. 606(4)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The opening \"Notwithstanding any other provision of this Act\" governs the whole sentence, including \"and, if the plea is accepted, the court shall ...\". The subsection was split into four rules, but only CC-606-4 carries the notwithstanding edge. The same edge (target: other provisions of the Criminal Code, not encoded) belongs here.",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "Notwithstanding any other provision of this Act, where an accused or defendant pleads not guilty of the offence charged but guilty of any other offence"
+            },
+            {
+              "lang": "fr",
+              "text": "Nonobstant toute autre disposition de la présente loi, le tribunal peut"
+            }
+          ]
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The words this rule encodes use no term with an encoded definition record; the prosecutor's consent belongs to CC-606-4."
+        }
+      },
+      "patterns": [
+        49
+      ],
+      "bilingualPass": "agree: « doit déclarer l’accusé ou le défendeur non coupable de l’infraction dont il est inculpé » matches the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4-GUILTY",
+      "provision": "606(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the court shall\" / « le tribunal doit »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"find him guilty of the offence in respect of which the plea of guilty was accepted\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"if the plea is accepted\" / « si ce plaidoyer est accepté » is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The opening \"Notwithstanding any other provision of this Act\" governs the whole sentence, including \"and, if the plea is accepted, the court shall ...\". The subsection was split into four rules, but only CC-606-4 carries the notwithstanding edge. The same edge (target: other provisions of the Criminal Code, not encoded) belongs here.",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "Notwithstanding any other provision of this Act, where an accused or defendant pleads not guilty of the offence charged but guilty of any other offence"
+            },
+            {
+              "lang": "fr",
+              "text": "Nonobstant toute autre disposition de la présente loi, le tribunal peut"
+            }
+          ]
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The words this rule encodes use no term with an encoded definition record; the prosecutor's consent belongs to CC-606-4."
+        }
+      },
+      "patterns": [
+        49
+      ],
+      "bilingualPass": "agree: « coupable de l’infraction à l’égard de laquelle son plaidoyer de culpabilité a été accepté » matches the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4-ENTER",
+      "provision": "606(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the court shall\" / « le tribunal doit »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"enter those findings in the record of the court\", and \"both findings\" is right for \"those findings\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"if the plea is accepted\" / « si ce plaidoyer est accepté » is recorded; the two findings are named in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The opening \"Notwithstanding any other provision of this Act\" governs the whole sentence, including \"and, if the plea is accepted, the court shall ...\". The subsection was split into four rules, but only CC-606-4 carries the notwithstanding edge. The same edge (target: other provisions of the Criminal Code, not encoded) belongs here.",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "Notwithstanding any other provision of this Act, where an accused or defendant pleads not guilty of the offence charged but guilty of any other offence"
+            },
+            {
+              "lang": "fr",
+              "text": "Nonobstant toute autre disposition de la présente loi, le tribunal peut"
+            }
+          ]
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The words this rule encodes use no term with an encoded definition record; the prosecutor's consent belongs to CC-606-4."
+        }
+      },
+      "patterns": [
+        49
+      ],
+      "bilingualPass": "agree: « consigner ces déclarations au dossier du tribunal » matches the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4.1",
+      "provision": "606(4.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the court shall ... inquire\" / « le tribunal est tenu ... de s’enquérir »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court; the prosecutor is the person asked."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the inquiry, its timing (\"after accepting the plea of guilty\") and its subject. The charge and agreement are summarized as a \"route\", but the conditions give them in full."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Charge class, both forms of agreement (including \"whether or not it is an included offence\") and acceptance of the plea are all recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text uses \"serious personal injury offence\" expressly as defined in s. 752, and an encoded record exists: CC-752-SERIOUS (cc-dangerous-offenders). It is not linked. The other links are right: prosecutor, victim, and the s. 229 rules for \"the offence of murder\".",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "a serious personal injury offence, as that expression is defined in section 752"
+            },
+            {
+              "lang": "fr",
+              "text": "une infraction constituant des sévices graves à la personne au sens de l’article 752"
+            }
+          ]
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: both versions cover the same two charge classes, the same two forms of agreement and an inquiry after acceptance.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4.2",
+      "provision": "606(4.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the court shall, after accepting the plea of guilty, inquire\" / « est tenu »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The text asks whether a victim \"had advised the prosecutor of their desire to be informed\". The statement says \"had requested notice\" and does not say from whom; the conditions do not say it either. Reading A: because the question is put to the prosecutor, notice to the prosecutor is implied and the wording is a fair short form. Reading B: the recipient is an operative limit (a request made only to police is not one the text describes) and should be stated, as CC-606-4.2-FOLLOW-UP does.",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "whether any of the victims had advised the prosecutor of their desire to be informed if such an agreement were entered into"
+            },
+            {
+              "lang": "fr",
+              "text": "si une victime a avisé ce dernier de son désir d’être informée de la conclusion d’un tel accord"
+            }
+          ]
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The Canadian Victims Bill of Rights definition, the indictable class with its five-year maximum, the s. 606(4.1) exclusion, the agreement and acceptance are all recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Five years is the only number: \"imprisonment for five years or more\" / « cinq ans ou plus ». The condition reads \"at least five years\", the right direction."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"not an offence referred to in subsection (4.1)\" marks out the class; it does not displace s. 606(4.1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prosecutor and victim are used and linked. The s. 752 term is reached only through the reference to s. 606(4.1)."
+        }
+      },
+      "patterns": [
+        24
+      ],
+      "bilingualPass": "agree: « passible d’un emprisonnement maximal de cinq ans ou plus » matches \"maximum punishment is imprisonment for five years or more\".",
+      "gapCalls": [
+        {
+          "what": "\"Offence\" as defined in section 2 of the Canadian Victims Bill of Rights",
+          "where": "Canadian Victims Bill of Rights, s. 2, outside the Criminal Code",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4.2-FOLLOW-UP",
+      "provision": "606(4.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Second half of the same \"shall ... inquire\": duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"and, if so, whether reasonable steps were taken to inform that victim of the agreement\"; \"the specified advance request\" is spelled out in the fourth condition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Repeats the full trigger and adds that a victim had advised the prosecutor, which is the \"if so\" / « le cas échéant »."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The rule's own first condition turns on the five-year maximum, but amounts is empty. The sibling CC-606-4.2, with the identical condition, records it.",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "an indictable offence for which the maximum punishment is imprisonment for five years or more"
+            },
+            {
+              "lang": "fr",
+              "text": "un acte criminel passible d’un emprisonnement maximal de cinq ans ou plus"
+            }
+          ]
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prosecutor and victim are used and linked."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "agree: « si des mesures raisonnables ont été prises pour ce faire » refers back to informing the victim, as in English.",
+      "gapCalls": [
+        {
+          "what": "\"Offence\" as defined in section 2 of the Canadian Victims Bill of Rights",
+          "where": "Canadian Victims Bill of Rights, s. 2, outside the Criminal Code",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4.3",
+      "provision": "606(4.3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the prosecutor shall\" / « le poursuivant doit »: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The prosecutor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries \"as soon as feasible\", \"reasonable steps\" and both subjects, the agreement and the acceptance of the plea."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Either subsection applying, and no notice of the agreement before acceptance, are both recorded. It is not limited to victims who had asked to be told, which is right for \"any victim\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"If subsection (4.1) or (4.2) applies\" is a trigger, not an override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prosecutor and victim are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: « dans les meilleurs délais » matches \"as soon as feasible\", and both versions cover the agreement and the acceptance of the plea.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4.4-INQUIRY",
+      "provision": "606(4.4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Preserves the validity of the plea despite the omission: saving."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the failure of the court to inquire\": the court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the first limb. \"Guilty plea\" follows « plaidoyer de culpabilité »."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The omission is recorded; \"victim-notice inquiry\" fits both the s. 606(4.1) and (4.2) inquiries."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge naming the preserved status, the documented form for a saving; words verbatim and not encoded is right."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "CC-2-VICTIM is not linked. Reading A: the English words for this limb mention only the prosecutor, and \"victims\" belongs to the second limb, encoded in CC-606-4.4-NOTICE. Reading B: the French words for this same limb use « les victimes », and the rule's own condition speaks of the \"victim-notice inquiry\", so the term is used.",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "the failure of the court to inquire of the prosecutor"
+            },
+            {
+              "lang": "fr",
+              "text": "l’omission par le tribunal de s’enquérir auprès du poursuivant de la prise de mesures raisonnables pour informer les victimes de l’accord"
+            }
+          ]
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: French describes the inquiry as one about « la prise de mesures raisonnables pour informer les victimes de l’accord »; English says only \"to inquire of the prosecutor\", which also covers the first question in s. 606(4.2). A court that skips that first question also skips the second, so the result is the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-606-4.4-NOTICE",
+      "provision": "606(4.4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Preserves the validity of the plea despite the omission: saving."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The actor is \"the court\", but the only person who acts in this limb is the prosecutor. Reading A: a saving binds whoever must treat the plea as valid, which is the court. Reading B: the field should name the person whose omission is excused, the prosecutor; CC-606-1.2 and CC-606-4.4-INQUIRY name the court where the omission is the court's own.",
+          "quotes": [
+            {
+              "lang": "en",
+              "text": "the failure of the prosecutor to take reasonable steps to inform the victims of the agreement"
+            },
+            {
+              "lang": "fr",
+              "text": "l’omission par ce dernier de prendre de telles mesures"
+            }
+          ]
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the second limb."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prosecutor's omission is recorded, with \"reasonable steps\" and \"the agreement\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in the provision; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge naming the preserved status; words verbatim and not encoded is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prosecutor and victim are both used in this limb and linked."
+        }
+      },
+      "patterns": [
+        114
+      ],
+      "bilingualPass": "agree: « de telles mesures » refers back to reasonable steps to inform the victims of the agreement.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-607-1-a",
+      "provision": "607(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“An accused may plead the special pleas of” gives the accused an option: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names “An accused”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the chapeau verb “may plead” and the item “autrefois acquit” with nothing added."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau “An accused may plead the special pleas of” sets no trigger beyond being an accused, which the actor field carries. An empty list is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used here in its defined sense; empty list is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “An accused may plead the special pleas of” / “Un accusé peut invoquer les moyens de défense spéciaux”; “autrefois acquit” / “d’autrefois acquit”.",
+      "gapCalls": [
+        {
+          "what": "The common-law content of the plea",
+          "where": "Case law",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-607-1-b",
+      "provision": "607(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“An accused may plead the special pleas of” gives the accused an option: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names “An accused”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the chapeau verb “may plead” and the item “autrefois convict” with nothing added."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau “An accused may plead the special pleas of” sets no trigger beyond being an accused, which the actor field carries. An empty list is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used here in its defined sense; empty list is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “An accused may plead the special pleas of” / “Un accusé peut invoquer les moyens de défense spéciaux”; “autrefois convict” / “d’autrefois convict”.",
+      "gapCalls": [
+        {
+          "what": "The common-law content of the plea",
+          "where": "Case law",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Subsection 607(6) takes this plea away in defined foreign-trial cases. That limit belongs on CC-607-6 (see the overrides verdict there), not among the conditions of this rule."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-607-1-c",
+      "provision": "607(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“An accused may plead the special pleas of” gives the accused an option: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names “An accused”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the chapeau verb “may plead” and the item “pardon” with nothing added."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau “An accused may plead the special pleas of” sets no trigger beyond being an accused, which the actor field carries. An empty list is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used here in its defined sense; empty list is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “An accused may plead the special pleas of” / “Un accusé peut invoquer les moyens de défense spéciaux”; “pardon” / “de pardon”.",
+      "gapCalls": [
+        {
+          "what": "What counts as a pardon",
+          "where": "Royal prerogative, other Acts and case law",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The Code section 2 list in the packet has no definition of pardon; what counts as a pardon lies outside the packet."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-607-1-d",
+      "provision": "607(1)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“An accused may plead the special pleas of” gives the accused an option: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names “An accused”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the chapeau verb “may plead” and the item “an expungement order under the Expungement of Historically Unjust Convictions Act” with nothing added."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau “An accused may plead the special pleas of” sets no trigger beyond being an accused, which the actor field carries. An empty list is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used here in its defined sense; empty list is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “An accused may plead the special pleas of” / “Un accusé peut invoquer les moyens de défense spéciaux”; “an expungement order under the Expungement of Historically Unjust Convictions Act” / “relatif à une ordonnance de radiation rendue au titre de la Loi sur la radiation de condamnations constituant des injustices historiques”.",
+      "gapCalls": [
+        {
+          "what": "The Expungement of Historically Unjust Convictions Act",
+          "where": "Separate Act, outside the packet",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-607-2",
+      "provision": "607(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may plead in accordance with sections 611 and 612” is permissive."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“An accused who is charged with defamatory libel”: the accused, with the charge carried as a condition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Follows “may plead in accordance with sections 611 and 612” closely."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, “who is charged with defamatory libel”, is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-298-1 (defamatory libel) is the right link for “defamatory libel”. CC-298-2 only says how a libel may be expressed, so its absence is not a defect."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “may plead in accordance with sections 611 and 612” / “peut présenter des moyens de défense conformes aux articles 611 et 612”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-607-3",
+      "provision": "607(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall be disposed of by the judge without a jury” is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“by the judge” is the person who must dispose of the pleas."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the three operative parts: “disposed of by the judge”, “without a jury” and “before the accused is called on to plead further”. The four pleas are listed in the condition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All four pleas in “autrefois acquit, autrefois convict, pardon and an expungement order” are listed, correctly as alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used in its defined sense. CC-552-JUDGE is limited to Part XIX, so it is rightly not linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “shall be disposed of by the judge without a jury before the accused is called on to plead further” / “Le juge statue sans jury”, “avant que l’accusé soit appelé à plaider davantage”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The condition says ‘the named Act’ but this record does not name it; CC-607-1-d in the same block does. The Act is the Expungement of Historically Unjust Convictions Act. Clarity point only: no other expungement plea exists in the section."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-607-4",
+      "provision": "607(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“he may plead guilty or not guilty” is permissive."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the accused”, against whom the plea was decided."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the trigger “disposed of against the accused” and the result “may plead guilty or not guilty”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both parts of the trigger are recorded: a plea “referred to in subsection (3)” and its being “disposed of against the accused”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used here in its defined sense; empty list is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “disposed of against the accused” / “L’accusé contre lequel il a été statué sur les défenses mentionnées au paragraphe (3)”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The condition says ‘the named Act’ but this record does not name it; CC-607-1-d in the same block does. The Act is the Expungement of Historically Unjust Convictions Act. Clarity point only: no other expungement plea exists in the section.",
+        "The text is plural, “When the pleas referred to in subsection (3) are disposed of”; the record says ‘the plea’. If two special pleas are entered, both must be disposed of first. Singular and plural normally include each other, so this is not marked as a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-607-5",
+      "provision": "607(5)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The text is “it is sufficient if he” states and indicates two things. Reading A: a saving, because it protects a short-form plea from attack for want of detail. Reading B: not a saving, because the provision names no right, power or status that another rule would affect; it fixes what an adequate plea contains, which is a definition (or a permission to plead in short form)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“Where an accused pleads” and “if he”: the accused makes the statement."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both cumulative parts: “lawfully acquitted, convicted or discharged under subsection 730(1), as the case may be, of the offence charged in the count” and “the time and place”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both paragraphs are recorded cumulatively, matching “and” between (a) and (b), with the two-plea trigger. The French “la date et le lieu” is noted."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge quotes “it is sufficient if he”, which overrides, excepts or limits no other provision; its target is this rule’s own subject (‘pleading sufficiency when both statutory particulars are stated’). Reading A: allowed by the house convention that a saving carries an exception edge naming what it preserves. Reading B: a surplus edge, because nothing is displaced. This stands or falls with the kind. The false targetEncoded value is right either way."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“count” is defined in section 2 and encoded as CC-2-COUNT (cc-jury-qualifications-empanelling, the block already used for CC-2-IND). The provision uses it in “the offence charged in the count to which the plea relates”. Link CC-2-COUNT."
+        }
+      },
+      "patterns": [
+        18,
+        94,
+        103
+      ],
+      "bilingualPass": "diverge-shared-meaning: “the time and place of the acquittal” / “la date et le lieu de l’acquittement”. Both ask for enough to identify the earlier disposition; a date is the common element. The record notes the difference.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "A subsection 730(1) discharge is encoded as CC-730-1, a power in another block. It is a cross-reference, not a defined term, so no link is required."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-607-6",
+      "provision": "607(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may not plead autrefois convict” is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“A person who is alleged to have committed an act or omission outside Canada” and was tried there; ‘the person tried abroad’ identifies that person."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement limits the bar to ‘the count charging the same statutory offence’. That follows the English, “with respect to a count that charges that offence”. The French bars the plea “à l’égard d’un chef d’accusation relatif à cet acte ou cette omission”, a count relating to that act or omission. Reading A: the narrower English is the shared meaning, so the statement is right. Reading B: the bar reaches any count about the same act, including a different offence. The record notes a minor French difference (‘et’) but not this one."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "All prerequisites are present and cumulative. The last condition follows only the English, “the person was not punished in accordance with the sentence imposed on conviction”. The French is “la peine infligée à l’égard de l’acte ou du fait n’a pas été purgée”: the sentence has not been served. Reading A: same meaning, no punishment as imposed. Reading B: the French also covers a sentence still being served in the regular way, which the English may not. The difference is not recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "Both notwithstanding edges are right in words, targets and targetEncoded (7(6) is encoded only in cc-extraterritorial-jurisdiction). Missing: an exception edge to 607(1)(b), which is encoded in this block as CC-607-1-b. The words “may not plead autrefois convict” withdraw, for this class, the very plea that “An accused may plead the special pleas of” “autrefois convict” permits. Add kind exception, target 607(1)(b), targetEncoded true."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“count” is defined in section 2 and encoded as CC-2-COUNT (cc-jury-qualifications-empanelling, the block already used for CC-2-IND). The provision uses it in “with respect to a count that charges that offence”. Link CC-2-COUNT. The CC-2-PERSON link is right."
+        }
+      },
+      "patterns": [
+        18,
+        19,
+        25,
+        76,
+        124
+      ],
+      "bilingualPass": "diverge-escalate: “with respect to a count that charges that offence” / “à l’égard d’un chef d’accusation relatif à cet acte ou cette omission”; and “was not punished in accordance with the sentence imposed on conviction” / “n’a pas été purgée”. Two further differences share a meaning: “(3.1) or (3.7)” / “(3.1) et (3.7)”, and “to have been tried and convicted in Canada” / “avoir subi un procès et avoir été traitée au Canada”.",
+      "gapCalls": [
+        {
+          "what": "Crimes Against Humanity and War Crimes Act, including subsection 12(1)",
+          "where": "Separate Act, outside the packet",
+          "limits": "conditions, overrides"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the bar apply only to a count charging the same offence, or to any count relating to the same act or omission?",
+          "readingA": "Only a count charging that offence: “with respect to a count that charges that offence”. This is the narrower, common meaning.",
+          "readingB": "Any count about the act: “à l’égard d’un chef d’accusation relatif à cet acte ou cette omission”.",
+          "turnsOn": "Whether a person convicted abroad in absentia may plead autrefois convict to a count charging a different offence for the same act."
+        },
+        {
+          "question": "Is the bar still open while the foreign sentence is being served as imposed?",
+          "readingA": "No: the person is being “punished in accordance with the sentence imposed on conviction”.",
+          "readingB": "Yes: until the sentence is complete it “n’a pas été purgée”.",
+          "turnsOn": "Whether a person part-way through a foreign sentence may plead autrefois convict in Canada."
+        }
+      ],
+      "guidanceNotes": [
+        "The first condition (committed outside Canada) is applied to Crimes Against Humanity and War Crimes Act offences too. The English could be read otherwise, but the French sets “commis, à l’étranger,” ahead of both classes, so the record is right.",
+        "“counsel” is defined in section 2 (CC-2-COUNSEL) by reference to a barrister or solicitor authorized by the law of a province. Here it means counsel at a trial abroad, so the defined sense does not clearly fit and the absent link is not marked as a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-608",
+      "provision": "608",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“are admissible in evidence” allows the material to be received: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor; the court trying “an issue on a plea” is the body that admits evidence, a fair reading."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries “the evidence and adjudication and the notes of the judge and official stenographer on the former trial” and the two-way purpose “to prove or to disprove”. The section 551 record is split into CC-608-RECORD."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“Where an issue on a plea of autrefois acquit or autrefois convict is tried” and the purpose “to prove or to disprove the identity of the charges” are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used here in its defined sense; empty list is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “the evidence and adjudication and the notes of the judge and official stenographer on the former trial” / “la preuve et décision et les notes du juge et du sténographe officiel lors du procès antérieur”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-608-RECORD",
+      "provision": "608",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“are admissible in evidence” allows the record to be received: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor; the court before which the charge is pending admits the record."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries “the record transmitted to the court pursuant to section 551 on the charge that is pending before that court” and the purpose."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "“Where an issue on a plea of autrefois acquit or autrefois convict is tried” and the purpose “to prove or to disprove the identity of the charges” are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used. Section 551 is a cross-reference (CC-551 is a duty in another block), not a definition."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “the record transmitted to the court pursuant to section 551” / “le dossier transmis au tribunal conformément à l’article 551”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-609-1",
+      "provision": "609(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the judge shall give judgment” is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the judge”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both cumulative tests, “the same in whole or in part” and “convicted of all the offences of which he may be convicted on the count”, the amendment assumption, and the result limited to “that count”. The plea trigger is in the conditions."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The standard “it appears” governs both paragraphs: “it appears” “(a) that the matter” and “(b) that on the former trial” (French “qu’il paraît”). The record puts ‘It appears’ on the (a) condition only and states (b) as a fact. Reading A: the phrase carries over from one condition to the next. Reading B: each condition is read on its own, so (b) asks for more than the text does. The sibling rules CC-609-2-a and CC-609-2-b keep ‘It appears’."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“count” is defined in section 2 and encoded as CC-2-COUNT (cc-jury-qualifications-empanelling, the block already used for CC-2-IND). The provision uses it in “a plea of autrefois acquit or autrefois convict to a count” and “in respect of that count”. Link CC-2-COUNT."
+        }
+      },
+      "patterns": [
+        18,
+        31
+      ],
+      "bilingualPass": "diverge-shared-meaning: “the accused was given in charge on the former trial” / “l’accusé a été remis entre les mains de l’autorité compétente lors du procès antérieur”. Both point to the matter for which the accused was put on trial. The record notes the French wording. The rest agrees.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-609-2-a",
+      "provision": "609(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the judge shall direct” is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the judge”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the trigger and the full reach of the direction: “any offence of which he might have been convicted on the former trial”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau trigger “where an issue on a plea of autrefois acquit or autrefois convict is tried” and the paragraph trigger “it appears that the accused might on the former trial have been convicted” are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“count” is defined in section 2 and encoded as CC-2-COUNT (cc-jury-qualifications-empanelling, the block already used for CC-2-IND). The provision uses it in “an offence of which he may be convicted on the count in issue”. Link CC-2-COUNT."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “shall not be found guilty of any offence of which he might have been convicted on the former trial” / “ne soit pas déclaré coupable d’une infraction dont il aurait pu être convaincu lors du procès antérieur”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-609-2-b",
+      "provision": "609(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the accused shall plead guilty or not guilty” is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the accused shall plead”: the accused bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries “shall plead guilty or not guilty with respect to that offence”, limited to an offence “of which he could not have been convicted on the former trial”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau trigger and “it appears that the accused may be convicted on the count in issue of an offence of which he could not have been convicted on the former trial” are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“count” is defined in section 2 and encoded as CC-2-COUNT (cc-jury-qualifications-empanelling, the block already used for CC-2-IND). The provision uses it in “may be convicted on the count in issue”. Link CC-2-COUNT."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “the accused shall plead guilty or not guilty with respect to that offence” / “l’accusé doit s’avouer coupable ou nier sa culpabilité à l’égard de cette infraction”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-610-1",
+      "provision": "610(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“bars” means the later indictment may not proceed: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor (“bars”). The neutral wording ‘the authority applying the indictment bar’ does not contradict it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries “substantially the same offence”, the added “statement of intention or circumstances of aggravation tending, if proved, to increase the punishment”, and the bar."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text speaks of “an indictment on which an accused was previously convicted or acquitted”. The condition says only that a prior indictment ‘resulted in conviction or acquittal’, and neither it nor the statement mentions the accused. Reading A: harmless, since the text itself says “an accused” and the link to the present accused is understood. Reading B: a named party is dropped, so the record can be read as letting one person’s acquittal bar an indictment of someone else."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-2-IND is the right link for “indictment”. No other term with an encoded record is used."
+        }
+      },
+      "patterns": [
+        30,
+        114
+      ],
+      "bilingualPass": "agree: “tending, if proved, to increase the punishment, the previous conviction or acquittal bars the subsequent indictment” / “tendant, si elles sont prouvées, à accroître la peine”, “constitue une fin de non-recevoir contre l’acte d’accusation subséquent”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The actor wording is circular: it does not say whether the bar binds the prosecutor or the court. The text is silent, so this is a clarity point, not a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-610-2-FROM-MURDER",
+      "provision": "610(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“bars” means the later indictment may not proceed: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor (“bars”). The neutral wording ‘the authority applying the indictment bar’ does not contradict it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the first charge, the later charge and the limit “for the same homicide”: “A conviction or an acquittal on an indictment for murder” and “charging it as manslaughter or infanticide”. The other direction is a separate rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites are recorded: the earlier indictment ended in conviction or acquittal, and the later one charges the stated offence “for the same homicide”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“homicide” in “for the same homicide” is defined in subsection 222(1) and encoded as CC-222-1 (cc-homicide-causation). Link CC-222-1. The links to indictment (CC-2-IND), murder (CC-229-a-i, -a-ii, -b, -c), manslaughter (CC-234) and infanticide (CC-233) are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “charging it as manslaughter or infanticide” / “l’imputant comme homicide involontaire coupable ou infanticide”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The actor wording is circular: it does not say whether the bar binds the prosecutor or the court. The text is silent, so this is a clarity point, not a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-610-2-TO-MURDER",
+      "provision": "610(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“bars” means the later indictment may not proceed: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor (“bars”). The neutral wording ‘the authority applying the indictment bar’ does not contradict it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the first charge, the later charge and the limit “for the same homicide”: “a conviction or acquittal on an indictment for manslaughter or infanticide” and “charging it as murder”. The other direction is a separate rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites are recorded: the earlier indictment ended in conviction or acquittal, and the later one charges the stated offence “for the same homicide”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“homicide” in “for the same homicide” is defined in subsection 222(1) and encoded as CC-222-1 (cc-homicide-causation). Link CC-222-1. The links to indictment (CC-2-IND), murder (CC-229-a-i, -a-ii, -b, -c), manslaughter (CC-234) and infanticide (CC-233) are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “charging it as murder” / “l’imputant comme meurtre”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The actor wording is circular: it does not say whether the bar binds the prosecutor or the court. The text is silent, so this is a clarity point, not a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-610-3-FROM-FIRST",
+      "provision": "610(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“bars” means the later indictment may not proceed: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor (“bars”). The neutral wording ‘the authority applying the indictment bar’ does not contradict it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the first charge, the later charge and the limit “for the same homicide”: “A conviction or an acquittal on an indictment for first degree murder” and “charging it as second degree murder”. The other direction is a separate rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites are recorded: the earlier indictment ended in conviction or acquittal, and the later one charges the stated offence “for the same homicide”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“homicide” in “for the same homicide” is defined in subsection 222(1) and encoded as CC-222-1 (cc-homicide-causation). Link CC-222-1. Also missing: the records that say what each degree is. CC-231-1 only says murder has two degrees. First degree murder is set out in CC-231-2 and CC-231-4 to CC-231-6.2 (with CC-231-3), and second degree murder in CC-231-7, all in cc-murder-manslaughter. The provision uses “first degree murder” and “second degree murder” in those senses. The CC-2-IND and CC-231-1 links are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “charging it as second degree murder” / “l’imputant comme meurtre au deuxième degré”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The actor wording is circular: it does not say whether the bar binds the prosecutor or the court. The text is silent, so this is a clarity point, not a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-610-3-FROM-SECOND",
+      "provision": "610(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“bars” means the later indictment may not proceed: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor (“bars”). The neutral wording ‘the authority applying the indictment bar’ does not contradict it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the first charge, the later charge and the limit “for the same homicide”: “a conviction or acquittal on an indictment for second degree murder” and “charging it as first degree murder”. The other direction is a separate rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites are recorded: the earlier indictment ended in conviction or acquittal, and the later one charges the stated offence “for the same homicide”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“homicide” in “for the same homicide” is defined in subsection 222(1) and encoded as CC-222-1 (cc-homicide-causation). Link CC-222-1. Also missing: the records that say what each degree is. CC-231-1 only says murder has two degrees. First degree murder is set out in CC-231-2 and CC-231-4 to CC-231-6.2 (with CC-231-3), and second degree murder in CC-231-7, all in cc-murder-manslaughter. The provision uses “first degree murder” and “second degree murder” in those senses. The CC-2-IND and CC-231-1 links are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “charging it as first degree murder” / “l’imputant comme meurtre au premier degré”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The actor wording is circular: it does not say whether the bar binds the prosecutor or the court. The text is silent, so this is a clarity point, not a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-610-4-FROM-INFANTICIDE",
+      "provision": "610(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“bars” means the later indictment may not proceed: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor (“bars”). The neutral wording ‘the authority applying the indictment bar’ does not contradict it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the first charge, the later charge and the limit “for the same homicide”: “A conviction or an acquittal on an indictment for infanticide” and “charging it as manslaughter”. The other direction is a separate rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites are recorded: the earlier indictment ended in conviction or acquittal, and the later one charges the stated offence “for the same homicide”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“homicide” in “for the same homicide” is defined in subsection 222(1) and encoded as CC-222-1 (cc-homicide-causation). Link CC-222-1. The links to indictment (CC-2-IND), infanticide (CC-233) and manslaughter (CC-234) are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “charging it as manslaughter” / “l’imputant comme homicide involontaire coupable”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The actor wording is circular: it does not say whether the bar binds the prosecutor or the court. The text is silent, so this is a clarity point, not a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-610-4-FROM-MANSLAUGHTER",
+      "provision": "610(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“bars” means the later indictment may not proceed: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor (“bars”). The neutral wording ‘the authority applying the indictment bar’ does not contradict it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the first charge, the later charge and the limit “for the same homicide”: “a conviction or acquittal on an indictment for manslaughter” and “charging it as infanticide”. The other direction is a separate rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites are recorded: the earlier indictment ended in conviction or acquittal, and the later one charges the stated offence “for the same homicide”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, period or other quantity appears in this provision; section numbers are references. Empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception, saving or deeming words appear in this provision, so an empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "“homicide” in “for the same homicide” is defined in subsection 222(1) and encoded as CC-222-1 (cc-homicide-causation). Link CC-222-1. The links to indictment (CC-2-IND), infanticide (CC-233) and manslaughter (CC-234) are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: “charging it as infanticide” / “l’imputant comme infanticide”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The actor wording is circular: it does not say whether the bar binds the prosecutor or the court. The text is silent, so this is a clarity point, not a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

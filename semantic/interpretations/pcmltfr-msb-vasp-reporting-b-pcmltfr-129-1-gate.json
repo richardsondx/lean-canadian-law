@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-pcmltfr-msb-vasp-reporting-b-pcmltfr-129-1-gate-v1",
+  "provision": "SOR/2002-184 129(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:129",
+      "language": "en",
+      "text": "129(1)If a person or entity that is required under these Regulations to report the receipt from a person or entity of an amount in virtual currency or to keep a large virtual currency transaction record receives amounts in virtual currency that total $10,000 or more in two or more transactions that are made within 24 consecutive hours, those transactions are deemed to be a single transaction of $10,000 or more if that person or entity knows that(a)the transactions are conducted by the same person or entity;(b)the transactions are conducted on behalf of the same person or entity; or(c)the amounts are for the same beneficiary.(2)Paragraph (1)(c) does not apply if the beneficiary is(a)a public body;(b)a corporation or trust that has minimum net assets of $75 million on its last audited balance sheet, whose shares or units are traded on a Canadian stock exchange or a stock exchange designated under subsection 262(1) of the Income Tax Act and that operates in a country that is a member of the Financial Action Task Force; or(c)an administrator of a pension fund that is regulated under federal or provincial legislation.SOR/2019-240, s. 44",
+      "sha256": "cc31e1b27a616b837c7b49a1880f358db441739a220df568568249e67b09d4ae"
+    },
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:129",
+      "language": "fr",
+      "text": "129(1)Sont considérées comme une seule opération de 10 000 $ ou plus les réceptions de sommes en monnaie virtuelle totalisant 10 000 $ ou plus au cours d’une période de vingt-quatre heures consécutives, si la personne ou entité devant déclarer la réception, d’une personne ou entité, d’une somme en monnaie virtuelle ou tenir un relevé d’opération importante en monnaie virtuelle en application du présent règlement sait :a)soit que les opérations sont effectuées par la même personne ou entité;b)soit que les opérations sont effectuées pour le compte de la même personne ou entité;c)soit que les sommes sont pour le même bénéficiaire.(2)L’alinéa (1)c) ne s’applique pas si le bénéficiaire est :a)un organisme public;b)une personne morale ou une fiducie dont l’actif net, d’après son dernier bilan vérifié, est de 75 000 000 $ ou plus, dont les actions ou unités sont cotées dans une bourse de valeurs au Canada ou une bourse de valeurs désignée en vertu du paragraphe 262(1) de la Loi de l’impôt sur le revenu et qui exerce ses activités dans un pays membre du Groupe d’action financière;c)un administrateur d’un fonds de pension qui est régi par la législation fédérale ou provinciale.DORS/2019-240, art. 44",
+      "sha256": "ed2fe0a4d1b49cbab333d5d739f72a4824a8ae4698fc5efc4f7dda79c9b52106"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the recipient person or entity is required under SOR/2002-184 to report the receipt from a person or entity of an amount in virtual currency or to keep a large virtual currency transaction record",
+    "p2 = amounts in virtual currency received total $10,000 or more",
+    "p3 = the amounts are received in two or more transactions made within 24 consecutive hours",
+    "p4 = the recipient knows that (a) the transactions are conducted by the same person or entity, (b) the transactions are conducted on behalf of the same person or entity, or (c) the amounts are for the same beneficiary"
+  ],
+  "readings": {
+    "encoded_statement": "If a person or entity required under SOR/2002-184 to report the receipt of virtual currency or keep a large virtual currency transaction record receives virtual currency amounts totalling $10,000 or more in two or more transactions made within 24 consecutive hours, those transactions are deemed to be a single transaction of $10,000 or more if that person or entity knows they are conducted by the same person or entity, conducted on behalf of the same person or entity, or for the same beneficiary. English states 'in two or more transactions' while French uses the plural 'les réceptions de sommes en monnaie virtuelle'; under R. v. Daoust, two or more is the shared meaning. Window-aggregation machinery is future machinery (prose debt); beneficiary is an external named gap. Prose conditions are marked debt under Design Plan v2.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & candidate",
+    "scope": "pcmltfr-msb-vasp-reporting-b 129(1) (PCMLTFR-129-1). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

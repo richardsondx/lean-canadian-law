@@ -1,0 +1,32 @@
+# For the final fifth comparison use exact elapsed and total minutes on a common timeline. The last three calendar years are a separate calendar finding.
+CC-746	c.applicableVersion746 && (c.calculation745 || c.calculation745p1 || c.calculation745p4 || c.calculation745p5 || c.calculation745p52 || c.calculation745p6)
+CC-746-a	c.lifeImposedAfter19760725 && c.arrestedForOffence && c.takenIntoCustodyForOffence
+CC-746-b	(c.deathCommutedToLife || c.deathDeemedCommutedToLife) && c.arrestedForOffence && c.takenIntoCustodyForOffence
+CC-746.1-1	c.codeLifeSentence && c.specifiedIneligibility && c.notExpired && c.notTerminated
+CC-746.1-2	c.codeLifeSentence && c.specifiedIneligibility && c.outsideYouthMurderRule && c.finalWindowKnown && decide (c.asOfDays < c.finalThreeYearStartDays)
+CC-746.1-2-a	c.codeLifeSentence && c.specifiedIneligibility && c.outsideYouthMurderRule && c.finalWindowKnown && decide (c.asOfDays < c.finalThreeYearStartDays)
+CC-746.1-2-b	c.codeLifeSentence && c.specifiedIneligibility && c.outsideYouthMurderRule && c.finalWindowKnown && decide (c.asOfDays < c.finalThreeYearStartDays)
+CC-746.1-2-c	c.codeLifeSentence && c.specifiedIneligibility && c.outsideYouthMurderRule && c.finalWindowKnown && decide (c.asOfDays < c.finalThreeYearStartDays) && c.proposedEscortedAbsence && c.nonMedical && c.notJudicialProceeding && c.notCoronerInquest && c.noParoleBoardApproval
+CC-746.1-3	c.codeLifeSentence && c.specifiedIneligibility && (c.firstDegreeMurder || c.secondDegreeMurder) && c.ageKnown && decide (c.offenceAge < 18) && c.periodKnown && decide (5 * c.elapsedMinutes < 4 * c.periodMinutes)
+CC-746.1-3-a	c.codeLifeSentence && c.specifiedIneligibility && (c.firstDegreeMurder || c.secondDegreeMurder) && c.ageKnown && decide (c.offenceAge < 18) && c.periodKnown && decide (5 * c.elapsedMinutes < 4 * c.periodMinutes)
+CC-746.1-3-b	c.codeLifeSentence && c.specifiedIneligibility && (c.firstDegreeMurder || c.secondDegreeMurder) && c.ageKnown && decide (c.offenceAge < 18) && c.periodKnown && decide (5 * c.elapsedMinutes < 4 * c.periodMinutes)
+CC-746.1-3-c	c.codeLifeSentence && c.specifiedIneligibility && (c.firstDegreeMurder || c.secondDegreeMurder) && c.ageKnown && decide (c.offenceAge < 18) && c.periodKnown && decide (5 * c.elapsedMinutes < 4 * c.periodMinutes) && c.proposedEscortedAbsence && c.nonMedical && c.notJudicialProceeding && c.notCoronerInquest && c.noParoleBoardApproval
+CC-748-1	c.imprisonmentUnderFederalAct
+CC-748-2	c.convicted
+CC-748-3	c.governorInCouncilFreePardonForOffence
+CC-748-4	(c.freePardon || c.conditionalPardon) && c.laterConvictionForDifferentOffence
+CC-748.1-1	(c.fine || c.forfeiture) && c.imposedUnderFederalAct
+CC-748.1-2-PROCEEDING-COSTS	c.remissionOrder7481
+CC-748.1-2-PRIVATE-COSTS	c.remissionOrder7481 && c.privateProsecutorEntitled
+CC-750-1	(c.crownOfficeAtConviction || c.publicEmploymentAtConviction) && c.indictableConviction && c.termKnown && decide (c.termMonths ≥ 24)
+CC-750-2	(c.crownOfficeAtConviction || c.publicEmploymentAtConviction) && c.indictableConviction && c.termKnown && decide (c.termMonths ≥ 24) && c.punishmentOutstanding && c.noSovereignFreePardon && c.convictionNotSetAside
+CC-750-3	(c.conviction121 || c.conviction124 || c.conviction418 || c.conviction380AgainstSovereign || c.convictionFAA80d || c.convictionFAA80sub2 || c.convictionFAA15401)
+CC-750-3-a	(c.conviction121 || c.conviction124 || c.conviction418)
+CC-750-3-b	c.conviction380AgainstSovereign
+CC-750-3-c	(c.convictionFAA80d || c.convictionFAA80sub2 || c.convictionFAA15401)
+CC-750-4	c.restricted750sub3 && (c.beforeRecordSuspensionOrder || c.beforeTransitionalPardonOrder)
+CC-750-5	c.application750sub4
+CC-750-6	c.competentAuthoritySetAside
+CC-751	c.judgmentInFavour && c.indictment && c.defamatoryLibel
+CC-751.1-ENTRY	c.costsFixed751 && c.notPaidForthwith
+CC-751.1-ENFORCEMENT	c.judgmentEntered7511

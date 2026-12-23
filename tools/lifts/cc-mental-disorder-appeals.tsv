@@ -1,0 +1,27 @@
+CC-672.72-2-NOTICE	(c.appealingDisposition || c.appealingPlacement)
+CC-672.72-2-EXTEND	(c.appealingDisposition || c.appealingPlacement) && c.noticeTimeAtIssue
+CC-672.72-3	(c.appealingDisposition || c.appealingPlacement) && c.noticeGiven
+CC-672.73-1	(c.appealingCourtDisposition || c.appealingBoardDisposition || c.appealingBoardPlacement)
+CC-672.73-2	c.additionalEvidenceProcedure67273AtIssue
+CC-672.74-1	(c.appealingDisposition || c.appealingPlacement) && c.clerkReceivedNotice
+CC-672.74-2-TRANSMIT	(c.courtNotified67274 || c.boardNotified67274)
+CC-672.74-2-TIME	c.directionConcernsTransmission67274
+CC-672.74-3	c.materialsTransmitted67274
+CC-672.74-4	(c.courtEvidence || c.boardEvidence) && (c.stenographerRecorded || c.audioRecorded) && c.consistentWithAppealOrders && c.consistentWithRules
+CC-672.74-5	c.soleGroundNoncompliance67274 && c.breachByNonAppellant
+CC-672.75	c.noticeFiledAppeal67258 && c.appealPending
+CC-672.76-1	(c.appealingDisposition || c.appealingPlacement) && c.notifiedEveryOtherParty && c.prescribedTime && c.prescribedManner
+CC-672.76-2-a	c.applicationReceived67276 && c.judgeSatisfiedMentalConditionJustifies && c.appealing67258
+CC-672.76-2-a.1	c.applicationReceived67276 && c.judgeSatisfiedMentalConditionJustifies && c.appealing67254a
+CC-672.76-2-b	c.applicationReceived67276 && c.judgeSatisfiedMentalConditionJustifies && (c.appealingPlacement || c.appealing67254b || c.appealing67254c)
+CC-672.76-2-c	c.applicationReceived67276 && c.judgeSatisfiedMentalConditionJustifies && (c.dispositionSuspended67275 || c.dispositionSuspended67276b)
+CC-672.76-2-d	c.applicationReceived67276 && c.judgeSatisfiedMentalConditionJustifies && c.placementSuspended67276b
+CC-672.76-2-e	c.applicationReceived67276 && c.judgeSatisfiedMentalConditionJustifies
+CC-672.76-3	c.orderMade67276
+CC-672.77	(c.appealedDispositionSuspended || c.appealedPlacementSuspended)
+CC-672.78-1	(c.courtFindsGround67278a || c.courtFindsGround67278b || c.courtFindsGround67278c)
+CC-672.78-2-a	c.courtRejectsGround67278a && c.courtRejectsGround67278b && c.courtRejectsGround67278c
+CC-672.78-2-b	c.possibleGround67278b && c.courtFindsNoSubstantialWrong && c.courtFindsNoMiscarriage
+CC-672.78-3-a	(c.appealingDisposition || c.appealingPlacement) && c.appealAllowed
+CC-672.78-3-b	(c.appealingDisposition || c.appealingPlacement) && c.appealAllowed
+CC-672.78-3-c	(c.appealingDisposition || c.appealingPlacement) && c.appealAllowed

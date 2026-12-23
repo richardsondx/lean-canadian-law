@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ei-special-benefits-eia-21-3-gate-v1",
+  "provision": "E-5.6 21(3)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:21",
+      "language": "en",
+      "text": "Illness, etc. — minor attachment claimants21(1)A minor attachment claimant who ceases work because of illness, injury or quarantine is not entitled to receive benefits while unable to work for that reason.Limitation(2)If benefits are payable to a claimant as a result of illness, injury or quarantine and any allowances, money or other benefits are payable to the claimant for that illness, injury or quarantine under a provincial law, the benefits payable to the claimant under this Act shall be reduced or eliminated as prescribed.Deduction(3)Subject to subsection 19(3), if, as a result of illness, injury or quarantine, benefits are payable to a claimant for a week of unemployment, there shall be deducted from those benefits any allowances, money or other benefits payable to the claimant for that week under a plan that covers insured persons employed by an employer and in respect of which the employer’s premium has been reduced in accordance with regulations made under subsection 69(1).1996, c. 23, s. 21; 2012, c. 27, s. 16; 2018, c. 12, s. 2862021, c. 23, s. 308",
+      "sha256": "04c7e3b13db3a05d715fbf61308ee528d3b4ae86480a5dbf28a4d4f3401f48c7"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:21",
+      "language": "fr",
+      "text": "Maladie, blessure, etc. : prestataire de la deuxième catégorie21(1)Si la cessation d’emploi d’un prestataire de la deuxième catégorie résulte du fait qu’il est devenu incapable de travailler par suite d’une maladie, d’une blessure ou d’une mise en quarantaine, il n’est pas admissible au bénéfice des prestations tant qu’il est incapable de travailler pour cette raison.Restrictions(2)Lorsque des prestations doivent être payées au prestataire par suite d’une maladie, d’une blessure ou d’une mise en quarantaine et que des allocations, prestations ou autres sommes doivent être payées pour cette maladie, blessure ou mise en quarantaine en vertu d’une loi provinciale, les prestations qui doivent lui être payées en application de la présente loi sont réduites ou supprimées de la manière prévue par règlement.Déduction(3)Sous réserve du paragraphe 19(3), lorsqu’une prestation doit être payée à un prestataire à l’égard d’une semaine de chômage par suite d’une maladie, d’une blessure ou d’une mise en quarantaine, il est déduit de cette prestation toute allocation, prestation ou autre somme qui doivent lui être payées à l’égard de cette semaine en vertu d’un régime couvrant des assurés exerçant un emploi au service d’un employeur pour lequel ce dernier a obtenu une réduction du taux de cotisation patronale aux termes d’un règlement pris en application du paragraphe 69(1).1996, ch. 23, art. 21; 2012, ch. 27, art. 16; 2018, ch. 12, art. 2862021, ch. 23, art. 308",
+      "sha256": "c9526ef51bf37fd49784758951d8df6f79f7298adc56b1ba252bc0f75852c945"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Commission. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Subject to subsection 19(3)",
+    "p2 = Sickness benefits are payable for a week of unemployment and employer premium-reduced plan benefits are payable for that week",
+    "clear1 excludes defeat by 19(3)",
+    "The additional typed condition uses the existing EiSpecialClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Employer wage-loss plan deduction (sickness): subject to s. 19(3) (undeclared earnings, named gap), where sickness benefits are payable for a week of unemployment, any allowances, money, or other benefits payable for that week under an employer plan with a reduced employer premium under s. 69(1) regulations (ei-premiums-earnings, named gap) shall be deducted from those benefits (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & clear1 & omitted & typed",
+    "scope": "ei-special-benefits 21(3) (EIA-21-3). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

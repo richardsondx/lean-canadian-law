@@ -103,7 +103,130 @@ RULES = ("CanadaWorkersBenefit", "CanadaWorkersBenefitAdvances",
          "TheftDevicesMisappropriation",
          "TheftRobbery",
          "UndertakingsContinuity",
+         "Properties",
          "EiBenefitRepayment",
+         "GstHstCredit",
+         "Administration",
+         "AntiAvoidance",
+         "BiaClaimsPriorities",
+         "BiaDischarge",
+         "BiaPropertyExemptions",
+         "BiaProposals",
+         "BiaSurplusIncome",
+         "CanadaChildBenefit",
+         "CapitalCostAllowance",
+         "CapitalGains",
+         "CapitalGainsAcb",
+         "CapitalGainsDefinitions",
+         "CapitalGainsDispositions",
+         "CcCaseManagementJudge",
+         "CcContractIntimidation",
+         "CcDangerousOffenders",
+         "CcFraudSentencingOrders",
+         "CcIdentityPersonation",
+         "CcJuryChallengesReplacement",
+         "CcJuryCountsParticulars",
+         "CcJuryJoinderBenchWarrants",
+         "CcJuryLibellousPleasOrganizationRecords",
+         "CcJuryPleas",
+         "CcJuryPriorConvictionsJurisdiction",
+         "CcJuryQualificationsEmpanelling",
+         "CcJuryTrialContinuityPublication",
+         "CcJuryTrialEvidence",
+         "CcJuryTrialParticipationProcedure",
+         "CcJuryVenueAmendmentRecords",
+         "CcJuryVerdicts",
+         "CcMentalDisorderHearingProcedure",
+         "CcMineralsBooksProspectus",
+         "CcNunavutCourtOfJustice",
+         "CcPreliminaryInquiryConclusion",
+         "CcPreliminaryInquiryEvidenceRemand",
+         "CcPreliminaryInquiryPreparation",
+         "CcPublicMilitaryStores",
+         "CcRemediationAgreementsA",
+         "CcRemoteAttendanceB",
+         "CcSecretCommissionsRelatedOffences",
+         "CcSecuritiesMarketTradeSecrets",
+         "CcSummaryAppealInitiationRelease",
+         "CcSummaryAppealLawFees",
+         "CcSummaryAppealProcedure",
+         "CcSummaryAppealTranscript",
+         "CcSummaryConvictionAdjudication",
+         "CcSummaryConvictionInformationDefects",
+         "CcSummaryConvictionTrials",
+         "CcSummaryPeaceBondForcedMarriage",
+         "CcSummaryPeaceBondGeneral",
+         "CcSummaryPeaceBondIntimatePartner",
+         "CcSummaryPeaceBondPersonalInjury",
+         "CcSummaryPeaceBondTerrorism",
+         "CcSummaryRecognizanceAdministration",
+         "CcTitleReceiptCreditorFareFrauds",
+         "CcTrademarksWreck",
+         "CcTrialElectionReElection",
+         "CcTrialIndictmentRecords",
+         "CcTrialJurisdiction",
+         "CcTrialReElectionConsequences",
+         "CorpBasics",
+         "CppAdminCore",
+         "CppAdminFinance",
+         "CppAdminReview",
+         "CppContributions",
+         "CppDisability",
+         "CppPostRetirementSharing",
+         "CppRetirement",
+         "CppSurvivorDeathAmounts",
+         "CppSurvivorDeathEntitlement",
+         "CppSurvivorDeathPayment",
+         "CsfaForgivenessRecovery",
+         "CsfaLoansAgreements",
+         "CsfaLoansCertificatesLimits",
+         "CsfaRepayment",
+         "DividendsIntegration",
+         "EiAdminEnforcement",
+         "EiAdminReconsideration",
+         "EiFishingProvincialPlans",
+         "EiPremiumsEarnings",
+         "EiRegularBenefits",
+         "EiSelfEmployedBenefits",
+         "EiSpecialBenefits",
+         "EtaAdminAssessments",
+         "EtaAdminCollectionCore",
+         "EtaAdminCollectionLiability",
+         "EtaAdminGeneral",
+         "EtaAdminObjectionsAppeals",
+         "EtaAdminOffences",
+         "EtaAdminPenaltySpecialRegimes",
+         "EtaAdminPrivilegeConfidentiality",
+         "EtaAdminRecordsInspections",
+         "EtaAdminReliefDirectPenalties",
+         "EtaAdminReturnInterest",
+         "EtaAdminService",
+         "EtaChargingPlaceOfSupply",
+         "EtaImportGoods",
+         "EtaImportedTaxableSupplies",
+         "EtaInputTaxCredits",
+         "EtaInterprovincialImports",
+         "EtaRebates",
+         "EtaRegistrationFiling",
+         "GstHstCreditPayments",
+         "GstHstCreditStatus",
+         "GstHstCreditDefinitions",
+         "IncomeBasics",
+         "International",
+         "LossesCarryovers",
+         "NonRefundableCredits",
+         "OasAllowance",
+         "OasGeneralRecovery",
+         "OasGis",
+         "OasPensionPayment",
+         "ParoleIneligibilityOrders",
+         "PartnershipsTrusts",
+         "PcmltfrMsbVaspReportingA",
+         "PcmltfrMsbVaspReportingB",
+         "PreliminaryInquiryJurisdiction",
+         "RegisteredPlans",
+         "SeniorsFamilies",
+         "SredCredits",
          )
 
 
@@ -141,7 +264,7 @@ def resolve(semantic, revision):
         for span in bundle["spans"]:
             source, lang = span["source_id"], span["language"]
             raw = span["text"].encode("utf-8")
-            if (not re.fullmatch(r"laws-lois-xml:(?:[A-Z]-[0-9.]+:[0-9.()]+|C-46:XXV)", source)
+            if (not re.fullmatch(r"laws-lois-xml:(?:[A-Z]-[0-9.]+:[0-9.()]+|C-46:XXV|(?:SOR/2002-184|C\.R\.C\., c\. 945):[0-9.]+|E-15:Sch\. (?:VIII|IX, Part [IVX]+))", source)
                     or lang not in {"en", "fr"} or not re.fullmatch("[0-9a-f]{7}", revision)
                     or hashlib.sha256(raw).hexdigest() != span["sha256"]):
                 raise ValueError(f"{sid}: invalid source span")
@@ -161,7 +284,7 @@ def prepare(project):
     snapshots = resolve(SEM, revision)
     project.mkdir(parents=True, exist_ok=False)
     files = ["lean-toolchain", "lake-manifest.json", "semantica.toml",
-             "CaLawSemantics.lean", "CaLaw/Rules.lean", "Rules/CriminalCode.lean",
+             "CaLawSemantics.lean", "CaLaw/Rules.lean", "Rules/CriminalCode.lean", "Rules/IncomeTaxAct.lean",
              "semantic/bindings.json"]
     files.extend(f"CaLaw/Rules/{name}.lean" for name in RULES)
     for name in files:
@@ -172,11 +295,11 @@ def prepare(project):
     lake = (ROOT / "lakefile.toml").read_text()
     if lake.count('defaultTargets = ["CaLaw"]') != 1:
         raise ValueError("review changed Lake defaults")
-    # The generated F6 pilot uses global names also defined by other adapters.
+    # Each generated F6 pilot uses global names also defined by other adapters.
     # Build its proof as a separate target so those names never share an import.
     (project / "lakefile.toml").write_text(lake.replace(
         'defaultTargets = ["CaLaw"]',
-        'defaultTargets = ["CaLawSemantics", "CaLaw.Semantics.CriminalPilot"]',
+        'defaultTargets = ["CaLawSemantics", "CaLaw.Semantics.CriminalPilot", "CaLaw.Semantics.NextOtherIncomeTaxAct"]',
     ))
     for name, raw in snapshots.items():
         path = project / "semantic/sources" / name
@@ -205,16 +328,19 @@ def check_schema(package):
         raise ValueError("missing Semantica binding schema, install the complete pinned package")
 
 
-def replay(project, regenerate, jobs=1):
+def replay(project, regenerate, jobs=1, *, subset=None):
     from semantica.api import SemanticProject
 
     check_schema(files("semantica"))
     check_inputs(project)
-    expected = {sid + ".json" for sid in REQUIRED}
+    if subset is not None and (regenerate or not subset or not subset <= REQUIRED):
+        raise ValueError("only full verified sets can be regenerated")
+    expected = {sid + ".json" for sid in (REQUIRED if subset is None else subset)}
     issued = project / "semantic/certificates"
     committed = SEM / "certificates"
     for directory in ([issued] if regenerate else [issued, committed]):
-        if {p.name for p in directory.glob("*.json")} != expected:
+        inventory = {sid + ".json" for sid in REQUIRED} if directory == committed else expected
+        if {p.name for p in directory.glob("*.json")} != inventory:
             raise ValueError(f"{directory}: incomplete or unexpected certificate set")
     workspace = SemanticProject.open(project)
     envelopes = []

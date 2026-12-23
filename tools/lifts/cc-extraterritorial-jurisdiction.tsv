@@ -1,0 +1,38 @@
+# Section fields identify principal or predicate offence. Time windows inclusive.
+CC-7-1	c.indictable && c.inFlight && (((c.onAircraft || c.relatesAircraft) && (c.registeredAircraft || (c.dryLease && c.qualifiedOperator))) || (c.onAircraft && c.endsCanada))
+CC-7-2	c.abroad && (c.principal || c.conspiracy || c.attempt || c.accessoryAfter || c.counselling) && (((c.sec76 || c.sec77a) && c.onAircraft && c.inFlight) || ((c.sec77c || c.sec77d || c.sec77g) && c.aircraftInService) || (c.sec77e && c.internationalNavigationFacility) || ((c.sec77b || c.sec77f) && c.internationalAirport)) && c.laterInCanada
+CC-7-2.01	c.abroad && (c.principal || c.conspiracy || c.attempt || c.accessoryAfter || c.counselling) && (c.sec322 || c.sec341 || c.sec344 || c.sec380 || c.sec430 || c.sec434) && c.culturalProperty && (c.citizen || (c.stateless && c.ordinaryResident) || (c.permanentResident && c.laterInCanada))
+CC-7-2.1	c.abroad && c.sec78p1 && (c.principal || c.conspiracy || c.attempt || c.accessoryAfter || c.counselling) && (c.shelfPlatform || c.beyondSeaShip) && (c.canadianShelfPlatform || c.canadianShip || c.citizen || (c.stateless && c.ordinaryResident) || c.laterInCanada || (c.canadianTarget && (c.seizure || c.injury || c.killing || c.threat)) || c.attemptCompelCanada)
+CC-7-2.2	c.abroad && c.sec78p1 && (c.principal || c.conspiracy || c.attempt || c.accessoryAfter || c.counselling) && (c.canadianShip || c.citizen || (c.stateless && c.ordinaryResident) || c.laterInCanada || (c.canadianTarget && (c.seizure || c.injury || c.killing || c.threat)) || c.attemptCompelCanada) && c.foundOtherState && ((c.nonShelfPlatform && c.protocolParty) || (c.localShip && c.conventionParty))
+CC-7-2.21	c.abroad && (c.sec82p3 || c.sec82p4 || c.sec82p5 || c.sec82p6) && (c.principal || c.conspiracy || c.attempt || c.accessoryAfter || c.counselling) && (c.canadianShip || (c.registeredAircraft || (c.dryLease && c.qualifiedOperator)) || c.citizen || c.laterInCanada)
+CC-7-2.3	c.canadianCrew && c.abroad && c.spaceFlight && c.indictable && (c.stationElement || c.stationTransport)
+CC-7-2.31	c.partnerCrew && c.abroad && c.spaceFlight && c.indictable && (c.stationElement || c.stationTransport) && (c.threatCanadianCrew || c.canadianElement || c.damagesCanadianElement)
+CC-7-2.33	(c.proceeding2p3 || c.proceeding2p31) && c.noFederalAGConsent
+CC-7-2.34-CCM	c.stationCrew && (c.citizen || (c.thirdStateNational && c.canadaAuthorized))
+CC-7-2.34-CMPS	c.stationCrew && (c.partnerNational || (c.thirdStateNational && c.partnerAuthorized))
+CC-7-2.35	c.canadianCrew && c.abroad && c.spaceFlight && c.indictable && (c.gatewayElement || c.gatewayTransport || c.moonSurface)
+CC-7-2.36	c.partnerCrew && c.abroad && c.spaceFlight && c.indictable && (c.gatewayElement || c.gatewayTransport || c.moonSurface) && (c.threatCanadianCrew || c.canadianElement || c.damagesCanadianElement)
+CC-7-2.37	(c.proceeding2p35 || c.proceeding2p36) && c.noFederalAGConsent
+CC-7-2.38-CCM	c.gatewayCrew && (c.citizen || (c.thirdStateNational && c.canadaAuthorized))
+CC-7-2.38-CMPS	c.gatewayCrew && (c.partnerNational || (c.thirdStateNational && c.partnerAuthorized))
+CC-7-3	c.abroad && (c.protectedPerson || c.protectedProperty431) && (c.sec235 || c.sec236 || c.sec266 || c.sec267 || c.sec268 || c.sec269 || c.sec269p1 || c.sec271 || c.sec272 || c.sec273 || c.sec279 || c.sec279p1 || c.sec280 || c.sec281 || c.sec282 || c.sec283 || c.sec424 || c.sec431) && (c.canadianShip || (c.registeredAircraft || (c.dryLease && c.qualifiedOperator)) || c.citizen || c.laterInCanada || c.canadianFunction || c.qualifyingFamily)
+CC-7-3.1	c.abroad && c.sec279p1 && (c.canadianShip || (c.registeredAircraft || (c.dryLease && c.qualifiedOperator)) || c.citizen || c.laterInCanada || (c.stateless && c.ordinaryResident) || c.induceCrownCanada || c.induceProvince || c.canadianHostage)
+CC-7-3.7	c.abroad && c.sec269p1 && (c.principal || c.conspiracy || c.attempt || c.accessoryAfter || c.counselling) && (c.canadianShip || (c.registeredAircraft || (c.dryLease && c.qualifiedOperator)) || c.citizen || c.laterInCanada || c.canadianComplainant)
+CC-7-3.71	c.abroad && (c.unPersonnel || c.associatedPersonnel || c.property431p1) && (c.sec235 || c.sec236 || c.sec266 || c.sec267 || c.sec268 || c.sec269 || c.sec269p1 || c.sec271 || c.sec272 || c.sec273 || c.sec279 || c.sec279p1 || c.sec424p1 || c.sec431p1) && (c.principal || c.conspiracy || c.attempt || c.accessoryAfter || c.counselling) && (c.canadianShip || (c.registeredAircraft || (c.dryLease && c.qualifiedOperator)) || c.citizen || c.laterInCanada || (c.stateless && c.ordinaryResident) || c.canadianTarget || c.compelCanada || c.compelProvince)
+CC-7-3.72	c.abroad && c.sec431p2 && (c.principal || c.conspiracy || c.attempt || c.accessoryAfter || c.counselling) && (c.canadianShip || (c.registeredAircraft || (c.dryLease && c.qualifiedOperator)) || c.citizen || c.laterInCanada || c.federalAircraft || (c.stateless && c.ordinaryResident) || c.canadianTarget || c.compelCanada || c.compelProvince || c.canadianFacilityAbroad)
+CC-7-3.73	c.abroad && c.sec83p02 && (c.principal || c.conspiracy || c.attempt || c.accessoryAfter || c.counselling) && (c.canadianShip || (c.registeredAircraft || (c.dryLease && c.qualifiedOperator)) || c.citizen || c.laterInCanada || (c.stateless && c.ordinaryResident) || ((c.purpose83p02a || c.purpose83p02b) && (c.compelCanada || c.compelProvince || c.canadianFacilityAbroad || c.inCanada || c.canadianTarget)))
+CC-7-3.74	c.abroad && c.terrorism && c.outside83p02 && c.outside83p01a && (c.citizen || (c.stateless && c.ordinaryResident) || (c.permanentResident && c.laterInCanada))
+CC-7-3.75	c.abroad && c.indictable && c.terroristActivityB && (c.canadianTarget || c.canadianFacilityAbroad || c.compelCanada || c.compelProvince)
+CC-7-4	c.publicServiceEmployee && c.abroad && c.atEmploymentPlace && c.localOffence && c.indictable
+CC-7-4.1	c.abroad && c.ageKnown && decide (c.victimAge < 18) && (c.sec151 || c.sec152 || c.sec153 || c.sec155 || c.sec160sub2 || c.sec160sub3 || c.sec163p1 || c.sec170 || c.sec171 || c.sec171p1 || c.sec172p1 || c.sec172p2 || c.sec173 || c.sec271 || c.sec272 || c.sec273 || c.sec286p1sub2) && (c.citizen || c.permanentResident)
+CC-7-4.11	c.abroad && (c.sec279p01 || c.sec279p011 || c.sec279p02 || c.sec279p03) && (c.citizen || c.permanentResident)
+CC-7-4.2	c.abroad && c.sec240p1 && (c.citizen || c.permanentResident)
+CC-7-4.3	(c.deemed4p1 || c.deemed4p2) && c.noAGConsent
+CC-7-5	c.allegedSection7Offence
+CC-7-5.1	c.commencedDivisionSub5
+CC-7-6	c.allegedSection7Offence && c.foreignTrialAndDisposition && (c.acquitPlea || c.convictPlea || c.pardonPlea || c.expungementPlea)
+CC-7-7	c.nonCitizen && c.jurisdiction7 && c.noTimelyFederalConsent && decide (c.elapsedDays > 8)
+CC-7-8-INFLIGHT	c.doorsClosedAfterEmbarkation && (c.notPastDisembarkationOpening || (c.forcedLanding && c.controlLost && c.notPastControlRestoration))
+CC-7-9-INSERVICE	c.preparationBegun && (c.notPastPreflightCancellation || (c.landed && c.timeKnown && decide (c.minutesSinceLandingCount ≤ 1440)) || c.notPastFlightEnd)
+CC-7-10	c.codeProceedings && c.foreignAffairsCertificate && (c.unPersonnel || c.associatedPersonnel || c.protectedStatus) && c.noContraryEvidence
+CC-7-11	c.foreignAffairsCertificate && (c.conflictOrAlliance || c.treatyForceAndParty || c.agreementApplyInConflict)

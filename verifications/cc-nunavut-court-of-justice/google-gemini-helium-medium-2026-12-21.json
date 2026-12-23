@@ -1,0 +1,774 @@
+{
+  "header": {
+    "block": "cc-nunavut-court-of-justice",
+    "title": "Nunavut Court of Justice",
+    "act": "Criminal Code (C-46)",
+    "scope": "Part XIX.1 §§ 573, 573.1 and 573.2",
+    "statementHash": "stmt-2549595d",
+    "layer": "second-reading",
+    "layerBasis": "upstream/main docs/rules-blocks.json records holder 'chorlacher' and a Steward reader verification, but does not record the drafter's model family; therefore filed as second-reading per project rules.",
+    "agentRole": "Independent lawyer agent (second-reading), bilingual source-first",
+    "modelFamily": "Google Gemini",
+    "modelVersion": "Gemini Helium (Medium)",
+    "who": "Independent lawyer agent (second-reading), Google Gemini (Gemini Helium Medium), bilingual source-first",
+    "date": "2026-12-21",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; Criminal Code C-46 English and French; point-in-time 2026-07-18, XML current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "packetPath": "results/cc-nunavut-court-of-justice-rules.json; results/cc-nunavut-court-of-justice-golden.json; src-data/laws-lois-xml/eng/acts/C-46.xml; src-data/laws-lois-xml/fra/lois/C-46.xml; docs/rule-shape.md; docs/error-patterns.md",
+    "mechanicalChecks": {
+      "blockChecker": "cc-nunavut-court-of-justice: 37 rules ({'applicationGate': 20, 'definition': 1, 'duty': 1, 'permission': 3, 'power': 10, 'prohibition': 1, 'saving': 1}); 5 override edges (3 resolved inside the block, 2 marked unencoded); 14 definition links; 0 formulas; 5 combinations; 13 golden cases; 75 prose conditions; all quote, override-words and section checks pass",
+      "lakeEnvLean": "EXIT=0 (CaLaw/Rules/CcNunavutCourtOfJustice.lean)",
+      "sorryNativeDecide": "CLEAN (0 matches in CaLaw/ and Rules/)",
+      "checkGolden": "GOLDEN CHECK PASSED (committed-only)",
+      "checkCounts": "COUNTS CHECK PASSED",
+      "accounting": "4 known T1 false-positive flags for 'in the absence of' (evidentiary ground, not override edge) on CC-573.1-3 (twice), CC-573.1-3-B-II, and CC-573.1-3-F-II; documented in docs/rules-blocks.json",
+      "comparators": "not-applicable (0 typed formulas)",
+      "boundary": "not-applicable (0 typed formulas)",
+      "properties": "not-applicable (0 typed formulas)"
+    },
+    "notChecked": [
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "bilingualPass": "Completed for all 37 rules across ss. 573, 573.1, and 573.2 in EN and FR C-46.xml (point-in-time 2026-07-18)."
+  },
+  "aggregates": {
+    "rulesJudged": 37,
+    "fieldsJudged": 296,
+    "verdictCounts": {
+      "ok": 290,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 6
+    },
+    "defectsByField": {
+      "kind": 0,
+      "actor": 0,
+      "statement": 1,
+      "conditions": 0,
+      "amounts": 0,
+      "formula": 0,
+      "overrides": 0,
+      "defLinks": 5
+    },
+    "gapCallCount": 3,
+    "escalationCount": 3
+  },
+  "rules": [
+    {
+      "rule": "CC-573-1",
+      "provision": "573(1)",
+      "bilingual": "Versions agree: FR expressly glosses 'juges de paix au sens de l’article 2' (justice) alongside 'juges de paix' (justice of the peace).",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Conferral of authority ('may be exercised or performed by a judge of the Nunavut Court of Justice') is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Nunavut Court of Justice' (FR: 'Les juges de la Cour de justice du Nunavut')." },
+        "statement": { "verdict": "ok", "reason": "Faithfully enumerates all six statutory offices ('a court of criminal jurisdiction, a summary conviction court, a judge, a provincial court judge, a justice or a justice of the peace') and the powers, duties, and functions under this Act." },
+        "conditions": { "verdict": "ok", "reason": "Preserves the statutory scope limiting exercise to powers, duties, and functions assigned 'under this Act' to the six named offices." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear in s. 573(1)." },
+        "formula": { "verdict": "ok", "reason": "No computation formula appears in s. 573(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming language appears in s. 573(1)." },
+        "defLinks": { "verdict": "contestable", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-JUSTICE, and CC-785-SUMMARY-CONVICTION-COURT, which match s. 2 and Part XXVII terms, but omits 'court of criminal jurisdiction', which is defined in s. 2 ('court of criminal jurisdiction means (a) a court of general or quarter sessions of the peace...').", "anchor": "a court of criminal jurisdiction, a summary conviction court, a judge, a provincial court judge, a justice or a justice of the peace" }
+      },
+      "gapCalls": [
+        { "what": "Definition of 'court of criminal jurisdiction' (C-46 s. 2)", "where": "Outside this block's encoded dependencies", "limits": "CC-573-1 defLinks" }
+      ],
+      "escalations": [
+        { "question": "Should 'court of criminal jurisdiction' in s. 573(1) be encoded as a linked s. 2 definition?", "readingA": "Yes, under docs/rule-shape.md every relied-upon defined term should be linked or explicitly recorded as a gap ('court of criminal jurisdiction means...').", "readingB": "Acceptable as a documented dependency gap while no upstream slice encodes CC-2-COURT-OF-CRIMINAL-JURISDICTION.", "whatTurnsOnIt": "Completeness of the s. 573(1) definition closure." }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573-2",
+      "provision": "573(2)",
+      "bilingual": "Versions agree: EN 'as a judge of a superior court' and FR 'en leur qualité de juges de juridiction supérieure'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Characterizes judicial status when acting under s. 573(1); definition fits the rule-shape contract for status/characterization provisions." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act', matching rule-shape convention for definition rules." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects 'exercised or performed by that judge as a judge of a superior court' under subsection (1)." },
+        "conditions": { "verdict": "ok", "reason": "Properly conditions the status on acting 'under subsection 573(1)'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 573(2)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 573(2)." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 573(2)." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined term requires linking ('superior court' here is distinct from s. 2 'superior court of criminal jurisdiction')." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573-3",
+      "provision": "573(3)",
+      "bilingual": "Versions agree: EN 'does not authorize a judge of the Nunavut Court of Justice who is presiding at a preliminary inquiry to grant a remedy under section 24' matches FR 'n’autorise pas les juges, dans le cadre de l’enquête préliminaire qu’ils président, à accorder une réparation au titre de l’article 24'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Correctly classified as applicationGate because it restricts the scope of authority granted by s. 573(2)." },
+        "actor": { "verdict": "ok", "reason": "Correctly identifies 'a judge of the Nunavut Court of Justice presiding at a preliminary inquiry'." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves both the preliminary-inquiry setting and the Charter s. 24 remedy limit." },
+        "conditions": { "verdict": "ok", "reason": "Captures both prerequisites: presiding at a preliminary inquiry and claiming authority under s. 573(2)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 573(3)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 573(3)." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge targets 573(2) (encoded) with verbatim words 'Subsection (2) does not authorize'; direction matches text." },
+        "defLinks": { "verdict": "ok", "reason": "No additional s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-1",
+      "provision": "573.1(1)",
+      "bilingual": "Versions diverge on paragraph (d): EN 'publication or broadcasting of information' vs FR 'communication de renseignements' (materially broader). Also in (f), FR 'de biens au titre d’un mandat ou d’une ordonnance' omits 'seized'/'saisis' and uses 'biens' for 'any thing'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Right to apply for review ('may be made') is correctly classified as permission." },
+        "actor": { "verdict": "ok", "reason": "Lists all three standing categories: 'the Attorney General, the accused, or any person directly affected by the decision or order'." },
+        "statement": { "verdict": "contestable", "reason": "Faithfully paraphrases EN paragraphs (a)-(f), but in paragraph (d) silently adopts EN 'publication or broadcasting of information' without noting the materially broader FR text 'communication de renseignements', diverging from this block's own bilingual-reservation practice in CC-573.1-3-B-II, CC-573.1-3-F-II, and CC-573.1-4-F. Secondary note: (f) FR omits 'saisis' ('seized').", "anchor": "publication or broadcasting of information" },
+        "conditions": { "verdict": "ok", "reason": "Captures the NCJ decision/order requirement, paragraphs (a)-(f), and applicant standing." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 573.1(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 573.1(1)." },
+        "overrides": { "verdict": "ok", "reason": "No override words appear in s. 573.1(1)." },
+        "defLinks": { "verdict": "contestable", "reason": "CC-2-AG, CC-2-PERSON, and CC-2-IND match s. 2 terms, but CC-2-COURT-OF-APPEAL defines 'court of appeal' as 'means, in all provinces, the Court of Appeal' (FR: 'Dans chaque province, la Cour d’appel'), whereas s. 573.1(1) expressly names 'a judge of the Court of Appeal of Nunavut' (a territory). Linking CC-2-COURT-OF-APPEAL creates a scope-mismatch/surplus-link question.", "anchor": "to a judge of the Court of Appeal of Nunavut" }
+      },
+      "gapCalls": [
+        { "what": "Interpretation Act definition of 'province' (whether s. 2 'court of appeal' reaches Nunavut)", "where": "Outside C-46 packet", "limits": "CC-573.1-1, CC-573.1-7, CC-573.2-1, CC-573.2-2 defLinks" }
+      ],
+      "escalations": [
+        { "question": "Does s. 573.1(1)(d) cover non-broadcast communication of information?", "readingA": "EN 'publication or broadcasting of information' sets the narrower shared meaning under R. v. Daoust.", "readingB": "FR 'communication de renseignements' reads broader than publication/broadcasting and is unnoted in the rule.", "whatTurnsOnIt": "Reviewability of decisions concerning private/non-broadcast disclosure of information." },
+        { "question": "Should CC-2-COURT-OF-APPEAL be linked where Part XIX.1 explicitly names the Court of Appeal of Nunavut?", "readingA": "Remove link as surplus/scope-mismatched because s. 2 says 'in all provinces' and contrasts with s. 2 'superior court of criminal jurisdiction' which explicitly enumerates Nunavut.", "readingB": "Keep link if Interpretation Act treats Nunavut as a province for s. 2 purposes.", "whatTurnsOnIt": "Accuracy of defLinks closure on CC-573.1-1, CC-573.1-7, CC-573.2-1, and CC-573.2-2." }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-2",
+      "provision": "573.1(2)",
+      "bilingual": "Versions agree: EN 'may not be reviewed under this section if ... another statutory right of review is available' matches FR 'ne peut être révisée en vertu du présent article si ... la loi prévoit un autre recours en révision'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Categorically bars review ('may not be reviewed'); prohibition is accurate." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act' for a general statutory bar." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves both disjunctive exclusions (a) and (b)." },
+        "conditions": { "verdict": "ok", "reason": "Preserves the disjunction between paragraph (a) and paragraph (b)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 573.1(2)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 573.1(2)." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge targets 573.1(1) (encoded) with verbatim words 'may not be reviewed under this section'." },
+        "defLinks": { "verdict": "ok", "reason": "No upstream definition links required from current closure (s. 2 'superior court of criminal jurisdiction' and s. 552 'judge' are noted as unencoded cross-references)." }
+      },
+      "gapCalls": [
+        { "what": "Definitions of 'superior court of criminal jurisdiction' (s. 2) and 'judge' (s. 552)", "where": "Outside this block's encoded dependencies", "limits": "CC-573.1-2 and CC-573.2-1 context" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3",
+      "provision": "573.1(3)",
+      "bilingual": "Versions agree: EN 'may grant relief under subsection (4) only if the judge is satisfied that' matches FR 'ne peut être accordée que si le juge de la Cour d’appel estime que'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Threshold condition controlling access to s. 573.1(4) relief is correctly classified as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states that relief under subsection (4) requires at least one applicable ground in (3)(a)-(f) and that grounds are alternatives." },
+        "conditions": { "verdict": "ok", "reason": "Preserves subsection (1) scope and 'at least one applicable ground'." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in s. 573.1(3)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 573.1(3)." },
+        "overrides": { "verdict": "ok", "reason": "No override words; accounting.py T1 flags on 'in the absence of' are evidentiary-ground false positives in (b)(ii) and (f)(ii)." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-A-I",
+      "provision": "573.1(3)(a)(i)",
+      "bilingual": "Versions agree: EN natural justice / failed or refused to exercise jurisdiction matches FR 'manqué à un principe de justice naturelle ou a omis ou refusé d’exercer sa compétence'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects subparagraph (3)(a)(i) as an alternative ground for any s. 573.1(1) decision or order." },
+        "conditions": { "verdict": "ok", "reason": "Properly ties the ground to a s. 573.1(1) decision or order." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-A-II",
+      "provision": "573.1(3)(a)(ii)",
+      "bilingual": "Versions agree: EN 'irrelevant consideration or for an improper purpose' matches FR 'considérations non pertinentes ou à des fins irrégulières'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully tracks subparagraph (3)(a)(ii)." },
+        "conditions": { "verdict": "ok", "reason": "Properly anchored to s. 573.1(1)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-B-I",
+      "provision": "573.1(3)(b)(i)",
+      "bilingual": "Versions agree: EN 'failed to comply with a statutory requirement for the making of the decision or order' matches FR 'a enfreint une exigence législative quant à sa prise'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately identifies the NCJ judge who made the s. 573.1(1)(a) decision or order." },
+        "conditions": { "verdict": "ok", "reason": "Correctly scopes to s. 573.1(1)(a) (warrant or summons) and failure to comply with a statutory requirement." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-B-II",
+      "provision": "573.1(3)(b)(ii)",
+      "bilingual": "Versions diverge and divergence is explicitly recorded: EN 'evidence that a statutory requirement ... was met' vs FR 'preuve quant à l’existence d’une exigence législative la justifiant'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Explicitly states both EN ('was met') and FR ('existence of a statutory requirement justifying the decision or order') tests and reserves conflicts for bilingual interpretation. Minor note: uses definite 'the statutory requirement' vs indefinite 'a statutory requirement'/'une exigence législative'." },
+        "conditions": { "verdict": "ok", "reason": "Correctly scopes to s. 573.1(1)(a) and explicitly leaves unresolved which test governs if EN and FR diverge." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words; accounting.py T1 flag on 'in the absence of' is a known false positive for an evidentiary ground." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-B-III",
+      "provision": "573.1(3)(b)(iii)",
+      "bilingual": "Versions agree: EN reckless disregard/fraud/intentional misrepresentation/intentional omission matches FR 'sans souci de la vérité, par la fraude ou au moyen de fausses déclarations intentionnelles ou l’omission intentionnelle de déclarer des faits essentiels'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Verbatim-faithful list of all four misconduct bases for paragraph (1)(a)." },
+        "conditions": { "verdict": "ok", "reason": "Properly scoped to paragraph (1)(a) (warrant or summons)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-B-IV",
+      "provision": "573.1(3)(b)(iv)",
+      "bilingual": "Versions agree: EN 'so vague or lacking in particularity that it authorizes an unreasonable search' matches FR 'tellement vague ou présente tant de lacunes qu’il permet une fouille ou perquisition abusive'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately restricts to a warrant." },
+        "conditions": { "verdict": "ok", "reason": "Properly restricts to a warrant (not a summons) within paragraph (1)(a)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-B-V",
+      "provision": "573.1(3)(b)(v)",
+      "bilingual": "Versions agree: EN 'lacks a material term or condition that is required by law' matches FR 'il manque une condition pertinente requise en droit pour le mandat'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures the missing material legal term or condition." },
+        "conditions": { "verdict": "ok", "reason": "Properly restricts to a warrant within paragraph (1)(a)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-C-I",
+      "provision": "573.1(3)(c)(i)",
+      "bilingual": "Versions agree: EN 'failed to follow a mandatory provision of this Act relating to the conduct of a preliminary inquiry' matches FR 'n’a pas respecté une disposition obligatoire de la présente loi en matière d’enquête préliminaire'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects subparagraph (3)(c)(i)." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(b) (conduct of a preliminary inquiry)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-C-II",
+      "provision": "573.1(3)(c)(ii)",
+      "bilingual": "Versions agree: EN committal with 'no evidence adduced' matches FR 'renvoyé l’accusé à son procès sans preuve qui permette à un jury ayant reçu des instructions valables d’en arriver à un verdict de culpabilité'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves the properly instructed reasonable jury test." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(b)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-C-III",
+      "provision": "573.1(3)(c)(iii)",
+      "bilingual": "Versions agree: EN discharge with 'some evidence adduced' matches FR 'a libéré l’accusé alors qu’il y avait des éléments de preuve'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects discharge despite some evidence on which a properly instructed jury acting reasonably could convict." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(b)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-D",
+      "provision": "573.1(3)(d)",
+      "bilingual": "Versions agree: EN 'erred in law' matches FR 'a commis une erreur de droit'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately covers paragraphs (1)(c) and (d) on error of law." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(c) or (d)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-E-I",
+      "provision": "573.1(3)(e)(i)",
+      "bilingual": "Versions agree: EN 'failed to give the accused notice of the charge' matches FR 'ne permet pas à l’accusé de prendre connaissance de l’accusation'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects subparagraph (3)(e)(i)." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(e) (refusal to quash an information or indictment)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND, which matches 'indictment' in the provision." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-E-II",
+      "provision": "573.1(3)(e)(ii)",
+      "bilingual": "Routine statutory brevity: EN 'did not have jurisdiction to try the offence' vs FR 'n’avait pas compétence'. In context of (1)(e), EN supplies the shared specific meaning.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully tracks EN 'did not have jurisdiction to try the offence', which narrows FR elliptical 'n’avait pas compétence'." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(e)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND, matching paragraph (1)(e) 'information or indictment'." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-E-III",
+      "provision": "573.1(3)(e)(iii)",
+      "bilingual": "Versions agree: EN 'the provision creating the offence alleged to have been committed by the accused is unconstitutional' matches FR 'le texte créant l’infraction reprochée à l’accusé est inconstitutionnel'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects subparagraph (3)(e)(iii)." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(e)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-IND, matching paragraph (1)(e)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-F-I",
+      "provision": "573.1(3)(f)(i)",
+      "bilingual": "Versions agree: EN 'failed to comply with a statutory requirement for the making of the decision or order' matches FR 'a enfreint une exigence législative quant à sa prise'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately identifies the NCJ judge who made the paragraph (1)(f) decision or order." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(f) (detention, disposal or forfeiture of a thing seized)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-F-II",
+      "provision": "573.1(3)(f)(ii)",
+      "bilingual": "Versions diverge and divergence is explicitly recorded: EN 'evidence that a statutory requirement ... was met' vs FR 'preuve quant à l’existence d’une exigence législative la justifiant'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Explicitly states both EN and FR tests and reserves conflict for bilingual interpretation. Minor note: uses definite 'the statutory requirement' vs statutory 'a statutory requirement'." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(f) and explicitly leaves divergence unresolved." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words; accounting.py T1 flag on 'in the absence of' is a known false positive for an evidentiary ground." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-3-F-III",
+      "provision": "573.1(3)(f)(iii)",
+      "bilingual": "Versions agree: EN reckless disregard/fraud/intentional misrepresentation/intentional omission matches FR 'sans souci de la vérité, par la fraude ou au moyen de fausses déclarations intentionnelles ou l’omission intentionnelle de déclarer des faits essentiels'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Alternative grant-relief threshold; applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately enumerates all four misconduct bases for paragraph (1)(f)." },
+        "conditions": { "verdict": "ok", "reason": "Properly scopes to paragraph (1)(f)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-4-A",
+      "provision": "573.1(4)(a)",
+      "bilingual": "Versions agree: EN mandamus-style order matches FR 'ordonner à un juge de la Cour de justice d’accomplir tout acte que celui-ci ou un autre juge a omis ou refusé d’accomplir ou dont il a retardé l’exécution'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Remedial authority ('may') is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully preserves 'one or more of the things listed in its paragraphs' and the 'any other judge of that court' reach." },
+        "conditions": { "verdict": "ok", "reason": "Properly includes hearing prerequisite and s. 573.1(3) ground prerequisite." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-4-B",
+      "provision": "573.1(4)(b)",
+      "bilingual": "Versions agree: EN 'prohibit or restrain a decision, order or proceeding' matches FR 'prohiber ou encore restreindre toute mesure ou procédure'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Remedial authority is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the prohibition/restraint power." },
+        "conditions": { "verdict": "ok", "reason": "Includes hearing and s. 573.1(3) ground prerequisites." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-4-C",
+      "provision": "573.1(4)(c)",
+      "bilingual": "Versions agree: EN 'declare invalid or unlawful, quash or set aside, in whole or in part' matches FR 'la déclarer nulle ou illégale, ou l’infirmer en tout ou en partie'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Remedial authority is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects declaratory, quashing, and setting-aside relief in whole or in part." },
+        "conditions": { "verdict": "ok", "reason": "Includes hearing and s. 573.1(3) ground prerequisites." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-4-D",
+      "provision": "573.1(4)(d)",
+      "bilingual": "Versions agree: EN 'refer back for determination in accordance with any directions that the judge considers to be appropriate' matches FR 'la renvoyer pour décision, conformément aux instructions qu’il estime appropriées'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Remedial authority is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects remittal with directions." },
+        "conditions": { "verdict": "ok", "reason": "Includes hearing and s. 573.1(3) ground prerequisites." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-4-E",
+      "provision": "573.1(4)(e)",
+      "bilingual": "Versions agree: EN Charter s. 24(1) remedy matches FR 'accorder toute réparation au titre du paragraphe 24(1) de la Charte canadienne des droits et libertés'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Remedial authority is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Complete statement naming 'subsection 24(1) of the Canadian Charter of Rights and Freedoms' (quote ends before XML XRefExternal element)." },
+        "conditions": { "verdict": "ok", "reason": "Includes hearing and s. 573.1(3) ground prerequisites." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-4-F",
+      "provision": "573.1(4)(f)",
+      "bilingual": "Versions diverge and divergence is explicitly recorded: EN 'no substantial wrong' / 'determined' vs FR 'qu’aucun tort n’a été causé' (no harm) / 'examiné' (examined).",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary refusal authority is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both EN/FR divergences ('no substantial wrong' vs 'no harm'; 'determined' vs 'examined') and reserves conflicting outcomes for bilingual interpretation." },
+        "conditions": { "verdict": "ok", "reason": "Correctly sets out refusal criteria independently of proving a ground for relief, and reserves outcomes turning on EN/FR wording. Minor note: uses EN 'determined' without repeating FR 'examined', covered by its general bilingual reservation sentence." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-4-G",
+      "provision": "573.1(4)(g)",
+      "bilingual": "Versions agree: EN 'dismiss the application' matches FR 'rejeter la demande'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Authority to dismiss is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Properly clarifies dismissal does not require establishing a s. 573.1(3) ground for relief." },
+        "conditions": { "verdict": "ok", "reason": "Contains only the hearing condition, appropriately omitting the s. 573.1(3) grant-relief prerequisite." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-5",
+      "provision": "573.1(5)",
+      "bilingual": "Versions agree: EN interim order pending final disposition matches FR 'prendre les mesures provisoires qu’il estime indiquées avant la prise de la décision définitive'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Interim-order authority ('may make') is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects interim-order authority pending final disposition." },
+        "conditions": { "verdict": "ok", "reason": "Preserves both preconditions: application made and pending final disposition." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-6",
+      "provision": "573.1(6)",
+      "bilingual": "Versions agree: EN mandatory manner and rules-of-court period, subject to extension, matches FR 'doit être introduite de la manière et dans les délais, sous réserve de prorogation par un juge de la Cour d’appel, que les règles de cour peuvent prévoir'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory obligation ('shall do so') is correctly classified as duty." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a person who proposes to make an application for review'." },
+        "statement": { "verdict": "ok", "reason": "Preserves manner, rules-of-court period, and qualification by the extension power." },
+        "conditions": { "verdict": "ok", "reason": "Scopes duty to proposing an application under s. 573.1." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge quotes verbatim 'except that a judge of the Court of Appeal of Nunavut may at any time extend any period specified in the rules' targeting the unencoded rules-of-court period." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-6-EXT",
+      "provision": "573.1(6)",
+      "bilingual": "Versions agree: EN 'may at any time extend any period specified in the rules' matches FR 'sous réserve de prorogation par un juge de la Cour d’appel'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary extension authority ('may at any time extend') is correctly classified as power." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a judge of the Court of Appeal of Nunavut'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully limits extension to periods specified in the rules of court." },
+        "conditions": { "verdict": "ok", "reason": "Explicitly restricts extension to a period specified in applicable rules of court." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No additional edge needed; paired with the exception edge on CC-573.1-6." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.1-7",
+      "provision": "573.1(7)",
+      "bilingual": "Versions agree: EN appeal against s. 573.1(4) decision with Part XXI modifications matches FR 'Appel peut être interjeté ... la partie XXI s’appliquant, avec les adaptations nécessaires'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Right of appeal ('An appeal lies') is correctly classified as permission." },
+        "actor": { "verdict": "ok", "reason": "Reasonably identifies 'a person appealing a decision or order made under subsection 573.1(4)'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures both the appeal right and the modified application of Part XXI." },
+        "conditions": { "verdict": "ok", "reason": "Properly restricts to a decision or order made under subsection 573.1(4)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "contestable", "reason": "Links CC-2-COURT-OF-APPEAL ('in all provinces, the Court of Appeal'), whereas s. 573.1(7) expressly names 'the Court of Appeal of Nunavut'. Same scope-mismatch/surplus-link question as CC-573.1-1.", "anchor": "An appeal lies to the Court of Appeal of Nunavut" }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.2-1",
+      "provision": "573.2(1)",
+      "bilingual": "Versions agree: EN 'except where (a) ... (b) ...' matches FR 'sauf si, selon le cas : a) ... b) ...'.",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permission to bring habeas corpus proceedings ('may be brought') is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a person bringing habeas corpus proceedings'." },
+        "statement": { "verdict": "ok", "reason": "Accurately states the general rule, both exclusions (a) and (b), and cross-reference to s. 573.2(2)." },
+        "conditions": { "verdict": "ok", "reason": "Captures NCJ order/warrant requirement and exclusions unless s. 573.2(2) applies." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Exception edge quotes 'except where' targeting unencoded 573.2(1)(a) and (b)." },
+        "defLinks": { "verdict": "contestable", "reason": "Links CC-2-COURT-OF-APPEAL ('in all provinces, the Court of Appeal'), whereas s. 573.2(1) expressly names 'a judge of the Court of Appeal of Nunavut'. Same scope-mismatch/surplus-link question as CC-573.1-1.", "anchor": "before a judge of the Court of Appeal of Nunavut" }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.2-2",
+      "provision": "573.2(2)",
+      "bilingual": "Versions agree; FR expressly confirms causal link: 'la détention ou de l’incarcération qui en résulte' (resulting detention/confinement).",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Preserves habeas corpus proceedings notwithstanding s. 573.2(1) exclusions; saving is accurate." },
+        "actor": { "verdict": "ok", "reason": "Matches 'a person bringing habeas corpus proceedings'." },
+        "statement": { "verdict": "ok", "reason": "Accurately preserves 'resulting from that order or warrant' (confirmed by FR 'qui en résulte')." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the NCJ order/warrant and the causal constitutional-challenge requirement." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "Notwithstanding edge targets 573.2(1) (encoded) with verbatim words 'Despite subsection (1)'." },
+        "defLinks": { "verdict": "contestable", "reason": "CC-2-PERSON is properly linked, but CC-2-COURT-OF-APPEAL ('in all provinces, the Court of Appeal') raises the same territorial scope-mismatch/surplus-link question for 'the Court of Appeal of Nunavut'.", "anchor": "before a judge of the Court of Appeal of Nunavut" }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-573.2-3",
+      "provision": "573.2(3)",
+      "bilingual": "Versions agree: EN 'Subsections 784(2) to (6) apply in respect of any proceedings brought under subsection (1) or (2).' matches FR 'Les paragraphes 784(2) à (6) s’appliquent aux procédures visées aux paragraphes (1) et (2).'",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Extends s. 784(2)-(6) to proceedings under s. 573.2(1) or (2); applicationGate is accurate." },
+        "actor": { "verdict": "ok", "reason": "Uses 'the Act'." },
+        "statement": { "verdict": "ok", "reason": "Faithfully reflects s. 573.2(3)." },
+        "conditions": { "verdict": "ok", "reason": "Properly restricts to proceedings brought under subsection 573.2(1) or (2)." },
+        "amounts": { "verdict": "ok", "reason": "No amounts." },
+        "formula": { "verdict": "ok", "reason": "No formula." },
+        "overrides": { "verdict": "ok", "reason": "No override words." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 defined terms used." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

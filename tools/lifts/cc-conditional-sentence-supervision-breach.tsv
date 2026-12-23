@@ -1,0 +1,41 @@
+CC-742.6-1-a	c.proceeding7426
+CC-742.6-1-b	c.conditionalSentenceBreachAlleged
+CC-742.6-1-c	c.conditionalSentenceBreachAlleged && (c.warrantIssued || c.warrantlessArrest || c.appearanceCompelledUnderD)
+CC-742.6-1-c-i	c.conditionalSentenceBreachAlleged && c.warrantIssued
+CC-742.6-1-c-ii	c.conditionalSentenceBreachAlleged && c.warrantlessArrest
+CC-742.6-1-c-iii	c.conditionalSentenceBreachAlleged && c.appearanceCompelledUnderD
+CC-742.6-1-d	(c.alreadyDetained || c.beforeCourt)
+CC-742.6-1-e-RELEASE	c.arrestedForAllegedBreach
+CC-742.6-1-e-APPEARANCE	c.arrestedForAllegedBreach
+CC-742.6-1-f	c.conditionalSentenceBreachAlleged
+CC-742.6-1.1	c.warrantUnderF && c.dateKnown && decide (c.dateCount ≥ 20230114) && c.transitionPermits
+CC-742.6-2	c.detainedForAllegedBreach
+CC-742.6-3	c.conditionalSentenceBreachAlleged && (c.arrestedForAllegedBreach || c.appearanceCompelledUnderD)
+CC-742.6-3.1	c.conditionalSentenceBreachAlleged && c.jurisdictionInSpecifiedPlace
+CC-742.6-3.2	(c.foundOutsideProvince || c.arrestedOutsideProvince || c.heldOutsideProvince) && c.proceedingsInOtherPlace && c.noProvincialConsent && c.noQualifyingFederalConsent
+CC-742.6-3.3	c.breachHearingUnderway
+CC-742.6-4	c.conditionalSentenceBreachAlleged
+CC-742.6-5	c.intendsProduceReport && c.reasonableNoticeBeforeHearingToOffender && c.copyBeforeHearingToOffender
+CC-742.6-8	c.leaveGranted && (c.supervisorAttendance || c.attendanceOfWitnessWithSignedStatement)
+CC-742.6-9	c.breachEstablishedOnBalance && c.reasonableExcuseNotProved
+CC-742.6-9-a	c.breachEstablishedOnBalance && c.reasonableExcuseNotProved
+CC-742.6-9-b	c.breachEstablishedOnBalance && c.reasonableExcuseNotProved
+CC-742.6-9-c	c.breachEstablishedOnBalance && c.reasonableExcuseNotProved
+CC-742.6-9-c-i	c.suspensionAndCustodyChosen
+CC-742.6-9-c-ii	c.suspensionAndCustodyChosen
+CC-742.6-9-d	c.breachEstablishedOnBalance && c.reasonableExcuseNotProved
+CC-742.6-10	c.conditionalSentenceBreachAlleged && (c.warrantIssued || c.warrantlessArrest || c.appearanceCompelledUnderD)
+CC-742.6-11	c.periodUnderSub10 && c.notDetained
+CC-742.6-12	c.suspendedUnderSub10 && c.detentionOrdered515sub6
+CC-742.6-13	c.detained515sub6
+CC-742.6-14	c.unreasonableExecutionDelay && c.periodAppropriateForJustice && c.notDeemedServedSub15
+CC-742.6-15	(c.withdrawn || c.dismissed || c.reasonableExcuseFound)
+CC-742.6-16	c.breachEstablishedOnBalance && c.reasonableExcuseNotProved && c.exceptionalCase && c.servesJustice
+CC-742.6-17	c.discretionExercisedSub16
+CC-742.6-17-a	c.discretionExercisedSub16
+CC-742.6-17-b	c.discretionExercisedSub16
+CC-742.6-17-c	c.discretionExercisedSub16
+CC-742.7-1	c.conditionalSentenceOrder && c.imprisonedForOtherOffence
+CC-742.7-2	(c.custodyOrderedUnderC || c.custodyOrderedUnderD) && c.servingOtherImprisonmentAtOrder
+CC-742.7-3	c.servingSub2Custody && c.servingOtherImprisonment
+CC-742.7-4	c.communityPortionRemaining && (c.releasedOnParole || c.statutoryRelease || c.earnedRemission || c.sentenceExpiry)

@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-ei-admin-enforcement-ei-135-2-gate-v1",
+  "provision": "E-5.6 135(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:135",
+      "language": "en",
+      "text": "Offence135(1)Every person is guilty of an offence punishable on summary conviction who(a)in relation to a claim for benefits, makes a representation that the person knows to be false or misleading;(b)being required under this Act or the regulations to provide information, provides information or makes a representation the person knows to be false or misleading;(b.1)knowingly fails to declare to the Commission all or some of their earnings for a period determined under the regulations for which they claimed benefits;(c)makes a claim or declaration that the person knows is false or misleading because of the non-disclosure of facts;(d)being the payee of a special warrant, knowingly negotiates or attempts to negotiate it for benefits to which the person is not entitled;(e)knowingly fails to return a special warrant, or the amount or any excess amounts, as required by section 44;(f)imports or exports a document issued by the Commission, or has it imported or exported, for the purpose of defrauding or deceiving the Commission; or(g)participates in, assents to or acquiesces in an act or omission mentioned in paragraphs (a) to (f).Saving(2)No prosecution for an offence under this section shall be instituted if a penalty for that offence has been imposed under section 38, 39 or 65.1.Punishment(3)Every person who commits an offence under this section is liable to(a)a fine of not less than $200 and not more than $5,000 plus,(i)in a case mentioned in paragraph (1)(b.1), an amount of not more than double the total of the amount by which the person’s benefits were reduced under subsection 19(3) and the amount of the benefits that would have been paid to the claimant for the period mentioned in that paragraph if the benefits had not been reduced or the claimant had not been disentitled or disqualified from receiving benefits, or(ii)in any other appropriate case, an amount of not more than double the amount of any benefits that may have been paid as a result of committing the offence; or(b)both the fine and imprisonment for a term of not more than six months.",
+      "sha256": "633fbbff96652821552a3e87eb2efb06eac1d84a3f74409caf652e334fc49b54"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:135",
+      "language": "fr",
+      "text": "Infraction135(1)Commet une infraction punissable sur déclaration de culpabilité par procédure sommaire quiconque, selon le cas :a)à l’occasion d’une demande de prestations, fait sciemment une déclaration fausse ou trompeuse;b)étant requis en vertu de la présente loi ou des règlements de fournir des renseignements, fait une déclaration ou fournit un renseignement qu’il sait être faux ou trompeurs;b.1)omet sciemment de déclarer à la Commission tout ou partie de la rémunération reçue à l’égard de la période déterminée conformément aux règlements pour laquelle il demande des prestations;c)fait une demande ou une déclaration que, en raison de la dissimulation de certains faits, il sait être fausse ou trompeuse;d)sciemment, négocie ou tente de négocier un mandat spécial établi à son nom pour des prestations au bénéfice desquelles il n’est pas admissible;e)omet sciemment de renvoyer un mandat spécial ou d’en restituer le montant ou le trop-perçu comme le requiert l’article 44;f)dans le but de léser ou de tromper la Commission, importe ou exporte, ou fait importer ou exporter, un document délivré par elle;g)participe, consent ou acquiesce à la perpétration d’une infraction prévue à l’un ou l’autre des alinéas a) à f).Poursuite(2)Il ne peut être intenté de poursuite pour une infraction prévue au présent article si une pénalité a été infligée pour cette infraction en vertu de l’article 38, 39 ou 65.1.Peine(3)Quiconque commet une infraction prévue au présent article est passible, selon le cas :a)d’une amende de 200 $ à 5 000 $ plus :(i)lorsqu’il s’agit d’une infraction visée à l’alinéa (1)b.1), une somme ne dépassant pas le double de la somme des montants suivants :(A)le montant dont les prestations sont déduites au titre du paragraphe 19(3),(B)le montant des prestations auxquelles le prestataire aurait eu droit pour la période en cause, n’eût été la déduction faite au titre du paragraphe 19(3) ou l’inadmissibilité ou l’exclusion dont il a fait l’objet,(ii)dans tout autre cas où cela est indiqué, une somme ne dépassant pas le double des prestations qui peuvent avoir été versées par suite de l’infraction;b)d’une telle amende et d’un emprisonnement maximal de six mois.",
+      "sha256": "b781d7e0d021328bf8885b9c0a8698ddc3814f9e2e6c9a603fac8b9b65501ba2"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the matter is submitted for preservation. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = A penalty for that offence has been imposed under section 38, 39 or 65.1",
+    "clear1 excludes defeat by 135(1)"
+  ],
+  "readings": {
+    "encoded_statement": "No prosecution for an offence under s. 135 shall be instituted if an administrative penalty for that offence has been imposed under s. 38, s. 39, or s. 65.1.",
+    "formal_gate": "actor & p1 & clear1 & candidate",
+    "scope": "ei-admin-enforcement 135(2) (EI-135-2). Local saving disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

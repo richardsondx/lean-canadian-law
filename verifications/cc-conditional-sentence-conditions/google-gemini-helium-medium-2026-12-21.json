@@ -1,0 +1,477 @@
+{
+  "runHeader": {
+    "block": "cc-conditional-sentence-conditions",
+    "title": "Conditional sentence conditions",
+    "act": "Criminal Code (C-46)",
+    "scope": "Part XXIII: ss. 742.3 and 742.31",
+    "layer": "second-reading",
+    "role": "Independent lawyer agent (blind to prior runs' reasoning)",
+    "modelFamily": "Google Gemini",
+    "model": "google/gemini-helium-medium",
+    "date": "2026-12-21",
+    "statementHash": "stmt-eaea42af",
+    "statementHashNote": "Recorded from docs/rules-blocks.json on main (agent.txt listed stmt-54a3152d).",
+    "sourceVersion": {
+      "repo": "Justice Canada laws-lois-xml",
+      "commit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+      "acts": {
+        "C-46-eng": {
+          "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+          "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+          "pitDate": "2026-07-18",
+          "currentDate": "2026-07-21"
+        },
+        "C-46-fra": {
+          "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+          "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "pitDate": "2026-07-18",
+          "currentDate": "2026-07-21"
+        },
+        "SOR-2014-304-eng": {
+          "path": "src-data/laws-lois-xml/eng/regulations/SOR-2014-304.xml",
+          "sha256": "dee05360f4d9ec62b7f6a3743508a61f2572b64110057df6926f9e371e5377ba",
+          "pitDate": "2018-11-23"
+        },
+        "DORS-2014-304-fra": {
+          "path": "src-data/laws-lois-xml/fra/reglements/DORS-2014-304.xml",
+          "sha256": "f628473b7c263748321e305dad3510a2a38db8573905dce96242de1e18e48b76",
+          "pitDate": "2018-11-23"
+        }
+      }
+    },
+    "packetPath": "results/cc-conditional-sentence-conditions-rules.json",
+    "mechanicalChecks": {
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+      "blockChecker": "22 rules generated identically to committed files (CaLaw/Rules/CcConditionalSentenceConditions.lean and results/cc-conditional-sentence-conditions-rules.json)",
+      "accounting": "accounting: 22 rules, 0 unaccounted items",
+      "leanSlice": "lake env lean CaLaw/Rules/CcConditionalSentenceConditions.lean exited 0",
+      "sorryNativeDecide": "0 matches in CaLaw/Rules/CcConditionalSentenceConditions.lean",
+      "comparators": "not-applicable (no typed formulas)",
+      "boundary": "not-applicable (no typed formulas)"
+    },
+    "notChecked": [
+      "French version",
+      "case law",
+      "guidance divergence",
+      "provisions outside the closure",
+      "versions after the pinned date"
+    ],
+    "notCheckedNote": "The fixed 5-item menu is retained per run instructions. Targeted EN/FR XML comparison was performed on ss. 742.3, 742.31, and SOR/2014-304 s. 15, and the three EN/FR wording differences are recorded in escalations/notes; broader bilingual statutory harmonization outside the cited provisions and case-law resolution remain unchecked."
+  },
+  "summary": {
+    "rulesJudged": 22,
+    "fieldsJudged": 176,
+    "defectsByField": {},
+    "defectsByClass": {},
+    "totalDefects": 0,
+    "gapCalls": 3,
+    "escalations": 3,
+    "verdict": "pass"
+  },
+  "verdicts": [
+    {
+      "rule": "CC-742.3-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Compulsory phrasing \"The court shall prescribe\" establishes a mandatory duty." },
+        "actor": { "verdict": "ok", "reason": "Text places the duty to prescribe conditions on \"The court\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures paragraphs (a)-(e) and expressly reserves the EN/FR divergence between \"in advance\" and \"prévenir\"." },
+        "conditions": { "verdict": "ok", "reason": "Applies whenever \"The court makes a conditional sentence order.\"" },
+        "amounts": { "verdict": "ok", "reason": "Captures \"within two working days\" as [\"initial_reporting_working_days\", 2, 1]." },
+        "formula": { "verdict": "ok", "reason": "No mathematical formula is stated in s. 742.3(1)." },
+        "overrides": { "verdict": "ok", "reason": "Both internal exceptions (\"or such longer period as the court directs\" and \"unless written permission to go outside that jurisdiction is obtained from the court or the supervisor\") are recorded verbatim." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT and CC-742-SUPERVISOR; s. 2 \"offender\" is a known external closure gap." }
+      },
+      "gapCalls": [
+        { "what": "Definition of \"offender\"", "where": "Criminal Code s. 2 / external dependency", "limits": "actor/statement/conditions across s. 742.3 rules" }
+      ],
+      "escalations": [
+        {
+          "question": "Does change-of-name or change-of-address notification require strictly prior notice?",
+          "readingA": "English requires notice \"in advance of any change of name or address\".",
+          "readingB": "French uses \"de prévenir ... de ses changements d'adresse ou de nom\" without an express advance qualifier.",
+          "whatTurnsOnIt": "Timing of compliance for name/address changes; already reserved in the rule statement."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-2-a",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Chapeau \"The court may prescribe\" creates a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Actor is \"the court\" per the subsection (2) chapeau." },
+        "statement": { "verdict": "ok", "reason": "Matches \"abstain from the consumption of drugs except in accordance with a medical prescription, of alcohol or of any other intoxicating substance\"." },
+        "conditions": { "verdict": "ok", "reason": "Conditioned on making a conditional sentence order." },
+        "amounts": { "verdict": "ok", "reason": "No amounts in paragraph (2)(a)." },
+        "formula": { "verdict": "ok", "reason": "No formula in paragraph (2)(a)." },
+        "overrides": { "verdict": "ok", "reason": "Records \"except in accordance with a medical prescription\" as an exception limited to drugs." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-2-a.1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power under the subsection (2) chapeau (\"may prescribe\")." },
+        "actor": { "verdict": "ok", "reason": "Actor imposing the condition is \"the court\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures demand-makers (peace officer, supervisor, s. 742.3(7) designate), specified time/place/day, and reasonable grounds to suspect breach of an abstention condition." },
+        "conditions": { "verdict": "ok", "reason": "Imposition turns on making a conditional sentence order; operational demand trigger is properly stated." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in paragraph (2)(a.1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in paragraph (2)(a.1)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in paragraph (2)(a.1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT, CC-2-PO, CC-2-PERSON, CC-742-SUPERVISOR, and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [
+        { "what": "Prescribed bodily substances", "where": "SOR/2014-304", "limits": "scope of sample condition under s. 742.3(2)(a.1) and (a.2)" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-2-a.2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power under \"The court may prescribe\"." },
+        "actor": { "verdict": "ok", "reason": "Actor is \"the court\"." },
+        "statement": { "verdict": "ok", "reason": "Captures regular intervals specified by supervisor in Form 51 notice served on the offender, conditioned on an abstention condition." },
+        "conditions": { "verdict": "ok", "reason": "Records both making a conditional sentence order and existence of an abstention condition." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in paragraph (2)(a.2) itself (timing rules sit in subsection (5))." },
+        "formula": { "verdict": "ok", "reason": "No formula in paragraph (2)(a.2)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in paragraph (2)(a.2)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT, CC-742-SUPERVISOR, and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [
+        { "what": "Form 51 content and service rules", "where": "Criminal Code Part XXVIII (Form 51)", "limits": "procedural form requirements outside ss. 742.3-742.31" }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-2-a.3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power under the subsection (2) chapeau." },
+        "actor": { "verdict": "ok", "reason": "Imposing actor is \"the court\"." },
+        "statement": { "verdict": "ok", "reason": "Covers direct/indirect communication and place/area restrictions and expressly reserves the EN \"justice\" vs. FR \"le tribunal\" divergence." },
+        "conditions": { "verdict": "ok", "reason": "Applies when the court makes a conditional sentence order." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in paragraph (2)(a.3)." },
+        "formula": { "verdict": "ok", "reason": "No formula in paragraph (2)(a.3)." },
+        "overrides": { "verdict": "ok", "reason": "Records \"except in accordance with any specified conditions that the justice considers necessary\" verbatim with bilingual reservation note." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT, CC-2-VICTIM, CC-2-PERSON, and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Who determines the specified exception conditions under s. 742.3(2)(a.3)?",
+          "readingA": "English names \"the justice\".",
+          "readingB": "French names \"le tribunal\" (the court).",
+          "whatTurnsOnIt": "Identity of the decision-maker approving contact/area exceptions; already reserved in the rule statement."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-2-b",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power under \"The court may prescribe\"." },
+        "actor": { "verdict": "ok", "reason": "Actor is \"the court\"." },
+        "statement": { "verdict": "ok", "reason": "Verbatim match to \"abstain from owning, possessing or carrying a weapon\"." },
+        "conditions": { "verdict": "ok", "reason": "Conditioned on making a conditional sentence order." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in paragraph (2)(b)." },
+        "formula": { "verdict": "ok", "reason": "No formula in paragraph (2)(b)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in paragraph (2)(b)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT, CC-2-WPN, and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-2-c",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power under \"The court may prescribe\"." },
+        "actor": { "verdict": "ok", "reason": "Actor is \"the court\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately states EN \"support or care of dependants\" and expressly flags FR conjunctive \"prendre soin des personnes à sa charge et de subvenir à leurs besoins\"." },
+        "conditions": { "verdict": "ok", "reason": "Conditioned on making a conditional sentence order." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in paragraph (2)(c)." },
+        "formula": { "verdict": "ok", "reason": "No formula in paragraph (2)(c)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in paragraph (2)(c)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Is the dependants condition disjunctive (support or care) or conjunctive (care and support)?",
+          "readingA": "English uses \"support or care of dependants\" (disjunctive).",
+          "readingB": "French uses \"prendre soin des personnes à sa charge et de subvenir à leurs besoins\" (conjunctive).",
+          "whatTurnsOnIt": "Whether providing only one component satisfies the condition; already reserved in the rule statement."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-2-d",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power under \"The court may prescribe\"." },
+        "actor": { "verdict": "ok", "reason": "Actor is \"the court\"." },
+        "statement": { "verdict": "ok", "reason": "Matches \"perform up to 240 hours of community service over a period not exceeding eighteen months\"." },
+        "conditions": { "verdict": "ok", "reason": "Conditioned on making a conditional sentence order." },
+        "amounts": { "verdict": "ok", "reason": "Both numeric caps (240 hours, 18 months) are recorded accurately." },
+        "formula": { "verdict": "ok", "reason": "No formula in paragraph (2)(d)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in paragraph (2)(d)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-2-e",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power under \"The court may prescribe\"." },
+        "actor": { "verdict": "ok", "reason": "Actor is \"the court\"." },
+        "statement": { "verdict": "ok", "reason": "Matches \"attend a treatment program approved by the province\"." },
+        "conditions": { "verdict": "ok", "reason": "Captures both making the order and provincial approval of the program." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in paragraph (2)(e)." },
+        "formula": { "verdict": "ok", "reason": "No formula in paragraph (2)(e)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in paragraph (2)(e)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-2-f",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary residual power under \"The court may prescribe\"." },
+        "actor": { "verdict": "ok", "reason": "Actor is \"the court\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures reasonableness, desirability, s. 738(2) subordination, and the good-conduct/prevention purposes." },
+        "conditions": { "verdict": "ok", "reason": "Records both making the order and the court's desirability/purpose assessment." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in paragraph (2)(f)." },
+        "formula": { "verdict": "ok", "reason": "No formula in paragraph (2)(f)." },
+        "overrides": { "verdict": "ok", "reason": "Records \"subject to any regulations made under subsection 738(2)\" as subjectTo (targetEncoded: false)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory phrasing \"shall\" creates a court duty." },
+        "actor": { "verdict": "ok", "reason": "Actor is \"the court\" making an order under s. 742.3." },
+        "statement": { "verdict": "ok", "reason": "Accurately summarizes paragraphs (a)-(d): copy to offender and (on request) victim, explanation of ss. 742.3(1)/742.4/742.6, explanation of s. 742.4 change procedure, and reasonable measures to ensure understanding." },
+        "conditions": { "verdict": "ok", "reason": "Applies when \"The court makes an order under section 742.3.\"" },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in subsection (3)." },
+        "formula": { "verdict": "ok", "reason": "No formula in subsection (3)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in subsection (3) itself (saving sits on subsection (4))." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-716-COURT, CC-2-VICTIM, CC-742-CHANGE, and CC-742-OPTIONAL-CONDITIONS." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        { "field": "statement", "note": "Minor EN/FR wording nuance: EN \"take reasonable measures\" vs FR \"prend les mesures voulues\"." }
+      ],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Correctly classified as \"saving\" because it preserves the validity of the order despite non-compliance with subsection (3)." },
+        "actor": { "verdict": "ok", "reason": "Refers to the court's order and non-compliance with subsection (3)." },
+        "statement": { "verdict": "ok", "reason": "Matches \"For greater certainty, a failure to comply with subsection (3) does not affect the validity of the order.\"" },
+        "conditions": { "verdict": "ok", "reason": "Triggered by a failure to comply with subsection 742.3(3)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in subsection (4)." },
+        "formula": { "verdict": "ok", "reason": "No formula in subsection (4)." },
+        "overrides": { "verdict": "ok", "reason": "Records verbatim \"forGreaterCertainty\" edge with explanatory note that s. 742.3(3) duties still apply." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 or s. 716 defined term appears in subsection (4)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-5",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory phrasing \"must specify\" and \"may not be taken earlier than ... must be taken at\" establishes a duty." },
+        "actor": { "verdict": "ok", "reason": "Accurately names \"the supervisor and any person taking samples under paragraph 742.3(6)(a)\"." },
+        "statement": { "verdict": "ok", "reason": "Matches Form 51 notice contents, 24-hour minimum delay after service, and 7-day minimum regular interval." },
+        "conditions": { "verdict": "ok", "reason": "Captures Form 51 scheduling under s. 742.3(2)(a.2) and timing anchored to service of the notice." },
+        "amounts": { "verdict": "ok", "reason": "Both 24 hours and 7 days are recorded accurately." },
+        "formula": { "verdict": "ok", "reason": "No formula in subsection (5)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in subsection (5)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-742-SUPERVISOR and CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-6",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory \"shall\" establishes a duty on the provincial AG / territorial minister." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the Attorney General of a province or the minister of justice of a territory\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately lists all eight paragraphs (a)-(h) for designations and specifications." },
+        "conditions": { "verdict": "ok", "reason": "Scope matches \"For the purposes of paragraphs (2)(a.1) and (a.2) ... with respect to the province or territory\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in subsection (6)." },
+        "formula": { "verdict": "ok", "reason": "No formula in subsection (6)." },
+        "overrides": { "verdict": "ok", "reason": "Records \"subject to the regulations\" as subjectTo pointing to s. 742.3(10) regulations (targetEncoded: false)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-7",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Permissive \"may\" establishes a discretionary power." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the Attorney General of a province or the minister of justice of a territory\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately states designation of persons/classes to make a demand under paragraph (2)(a.1)." },
+        "conditions": { "verdict": "ok", "reason": "Scope matches \"For the purpose of paragraph (2)(a.1) ... with respect to the province or territory\"." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in subsection (7)." },
+        "formula": { "verdict": "ok", "reason": "No formula in subsection (7)." },
+        "overrides": { "verdict": "ok", "reason": "Records \"subject to the regulations\" as subjectTo pointing to s. 742.3(10) regulations (targetEncoded: false)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-8",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may not be ... except in accordance with\" establishes a prohibition." },
+        "actor": { "verdict": "ok", "reason": "Applies generally to \"any person\" handling samples or analysis result records." },
+        "statement": { "verdict": "ok", "reason": "Covers both samples (taken/analyzed/stored/handled/destroyed) and analysis result records (protected/destroyed)." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the sample/record scope and non-conformity with subsection (6) designations/specifications." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in subsection (8)." },
+        "formula": { "verdict": "ok", "reason": "No formula in subsection (8)." },
+        "overrides": { "verdict": "ok", "reason": "Records \"except in accordance with the designations and specifications made under subsection (6)\" verbatim." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 or s. 716 defined term appears in subsection (8)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-9",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory \"shall cause all samples ... to be destroyed\" establishes a duty." },
+        "actor": { "verdict": "ok", "reason": "Matches provincial AG, territorial minister, or authorized person." },
+        "statement": { "verdict": "ok", "reason": "Matches s. 742.3(9) and accurately cites SOR/2014-304 s. 15 (one year after the day the sample is provided), verified against EN and FR XML." },
+        "conditions": { "verdict": "ok", "reason": "Captures both provision under a CSO and absence of reasonable expectation of evidentiary use in s. 742.6 proceedings." },
+        "amounts": { "verdict": "ok", "reason": "No local numeric amount in s. 742.3(9) itself (one-year period lives in SOR/2014-304 s. 15)." },
+        "formula": { "verdict": "ok", "reason": "No formula in subsection (9)." },
+        "overrides": { "verdict": "ok", "reason": "Records \"unless the samples are reasonably expected to be used as evidence in proceedings under section 742.6\" verbatim." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-AG and CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.3-10",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may make regulations\" establishes a regulation-making power." },
+        "actor": { "verdict": "ok", "reason": "Matches \"the Governor in Council\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures all four paragraphs (a)-(d)." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional enabling power; empty conditions list is accurate." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in subsection (10)." },
+        "formula": { "verdict": "ok", "reason": "No formula in subsection (10)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in subsection (10)." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 or s. 716 defined term appears in subsection (10)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.31-1",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"No person shall use ... except\" establishes a prohibition." },
+        "actor": { "verdict": "ok", "reason": "Matches \"No person\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately confines permitted use of the bodily substance to checking compliance with that order's abstention condition." },
+        "conditions": { "verdict": "ok", "reason": "Captures both CSO provenance and use outside the permitted compliance-checking purpose." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.31(1)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 742.31(1)." },
+        "overrides": { "verdict": "ok", "reason": "Records the verbatim \"except for the purpose of determining...\" clause with explanatory note." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.31-2",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"no person shall use, disclose or allow the disclosure\" establishes a prohibition." },
+        "actor": { "verdict": "ok", "reason": "Matches \"no person\"." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures \"Subject to subsection (3)\" and the three prohibited acts on analysis results." },
+        "conditions": { "verdict": "ok", "reason": "Applies to results from analyzing a bodily substance provided under a conditional sentence order." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.31(2)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 742.31(2)." },
+        "overrides": { "verdict": "ok", "reason": "Records \"Subject to subsection (3)\" targeting encoded \"742.31(3)\" (targetEncoded: true)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.31-3",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"may be disclosed ... may also be used or disclosed\" establishes a permission." },
+        "actor": { "verdict": "ok", "reason": "Matches a person disclosing or using analysis results for a permitted purpose." },
+        "statement": { "verdict": "ok", "reason": "Accurately states all three permitted branches: offender disclosure, s. 742.6 proceedings, and anonymized statistical/other research." },
+        "conditions": { "verdict": "ok", "reason": "Captures both CSO sample provenance and all three disjunctive purpose/anonymization conditions." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts in s. 742.31(3)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 742.31(3)." },
+        "overrides": { "verdict": "ok", "reason": "Records all three separate exception edges pointing to encoded \"742.31(2)\" (targetEncoded: true)." },
+        "defLinks": { "verdict": "ok", "reason": "No s. 2 or s. 716 defined term appears in s. 742.31(3) (offender is external gap)." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-742.31-4",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "\"is guilty of an offence punishable on summary conviction\" establishes a penalty rule." },
+        "actor": { "verdict": "ok", "reason": "Matches \"Every person who contravenes subsection (1) or (2)\"." },
+        "statement": { "verdict": "ok", "reason": "Verbatim match to s. 742.31(4)." },
+        "conditions": { "verdict": "ok", "reason": "Triggered by contravening subsection 742.31(1) or (2)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric penalty amount in s. 742.31(4) (general summary-conviction maximum lives outside ss. 742.3-742.31)." },
+        "formula": { "verdict": "ok", "reason": "No formula in s. 742.31(4)." },
+        "overrides": { "verdict": "ok", "reason": "No override phrases in s. 742.31(4)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["French version", "case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-bia-proposals-bia-50.3-bankruptcy-gate-v1",
+  "provision": "B-3 50.3",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:50.3",
+      "language": "en",
+      "text": "Rights in bankruptcy50.3On the bankruptcy of an insolvent person who made a proposal to one or more secured creditors in respect of secured claims, any proof of secured claim filed pursuant to section 50.1 ceases to be valid or effective, and sections 112 and 127 to 134 apply in respect of a proof of claim filed by any secured creditor in the bankruptcy.1992, c. 27, s. 19",
+      "sha256": "d962e451f525af733e4b77a6ad660814c556eafa322be40f96959ddfbf33c0fb"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:50.3",
+      "language": "fr",
+      "text": "Droits en cas de faillite50.3En cas de faillite d’une personne insolvable ayant fait une proposition à un ou plusieurs créanciers garantis relativement à des réclamations garanties, les preuves de réclamations garanties déposées aux termes de l’article 50.1 sont sans effet, et les articles 112 et 127 à 134 s’appliquent aux preuves de réclamations déposées par des créanciers garantis dans le cadre de la faillite.1992, ch. 27, art. 19",
+      "sha256": "e94303c3b4ef8b786edd7e825aff2b9b02306d98f2a73d2b576e6fec42025932"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The insolvent person made a proposal to one or more secured creditors",
+    "p2 = The insolvent person becomes bankrupt",
+    "clear1 excludes defeat by sections 112 and 127 to 134"
+  ],
+  "readings": {
+    "encoded_statement": "On the bankruptcy of an insolvent person who made a proposal to secured creditors, any proof of secured claim filed under s. 50.1 ceases to be valid or effective, and ss. 112 and 127 to 134 apply to a proof of claim filed by any secured creditor in the bankruptcy. Those sections are encoded by block bia-claims-priorities.",
+    "formal_gate": "actor & p1 & p2 & clear1 & candidate",
+    "scope": "bia-proposals 50.3 (BIA-50.3-bankruptcy). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

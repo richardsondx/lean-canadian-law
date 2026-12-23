@@ -5,7 +5,7 @@ import sys
 import subprocess
 from pathlib import Path
 
-from source_provider import section_text, subsection_text, span
+from source_provider import relative_path, section_text, subsection_text, span
 
 root = Path(sys.argv[1])
 revision = Path("docs/source-commit.txt").read_text().strip()
@@ -19,12 +19,11 @@ for path in sorted(Path("semantic/interpretations").glob("*.json")):
     for record in bundle["spans"]:
         source, lang = record["source_id"], record["language"]
         prefix, act, label = source.split(":")
-        if prefix != "laws-lois-xml" or not re.fullmatch(r"[A-Z]-[0-9.]+", act):
+        if prefix != "laws-lois-xml":
             raise ValueError(f"unsupported source {source}")
-        directory = {"en": "eng/acts", "fr": "fra/lois"}[lang]
-        relative = f"{directory}/{act}.xml"
+        relative = relative_path(act, lang)
         if "--fetch" in sys.argv and relative not in downloaded:
-            (root / directory).mkdir(parents=True, exist_ok=True)
+            (root / relative).parent.mkdir(parents=True, exist_ok=True)
             url = f"https://raw.githubusercontent.com/justicecanada/laws-lois-xml/{revision}/{relative}"
             subprocess.run(["curl", "-fsSL", "--retry", "3", url, "-o", str(root / relative)], check=True)
             downloaded.add(relative)

@@ -1121,6 +1121,16 @@ only the edge to s. 112(2.2), omitting encoded
 named in the deeming provision's scope with the rule's override
 targets; the second reader checks this against the statutory text.
 
+### 65. A bilingual statutory divergence omitted from a rule
+
+A rule recorded one language's operative threshold without recording
+that the other official language uses a distinct statutory term and
+cutoff. Instance: BIA s. 110(1) uses “after the date of bankruptcy” in
+English and “après l’ouverture de la faillite” in French; s. 2 defines
+the latter by the initial bankruptcy event, which can precede the
+bankruptcy date. Check: compare the rule against both official language
+texts and their definitions, and record a substantive divergence in the
+rule statement where the cutoffs differ.
 
 ## Statutory rate versions
 
@@ -1707,6 +1717,18 @@ parenthetical qualifiers, and branch-specific actors or triggers, and
 ensure `(i)`/`(ii)` disjunctions keep limb-specific qualifiers (such as
 withholding) attached only to their own limb.
 
+
+### Eligibility conditions dropped from a cross-referenced alternative
+
+A statement preserved a cross-reference to an eligible estate gift
+while omitting two conditions of the alternative carrying it. In
+Income Tax Act clause 39(1)(a)(i.1)(B), the disposition must be
+deemed under section 70 and the institution must meet clause (A)
+at the time of the estate's gift. Instance: [finding #130](https://github.com/richardsondx/lean-canadian-law/issues/130).
+Check: trace each alternative from its chapeau through its own
+conditions and scope. Use a qualifying estate gift without a
+section 70 disposition and a gift made outside the institution's
+period of designation as separate controls.
 
 ### 92. Dollar amounts with scale words missed or matched as numeric prefixes
 
@@ -2327,3 +2349,88 @@ French "depuis au moins cinq ans". Check: no complete
 mechanical form; bilingual rule review compares temporal
 threshold wording in both official texts and records a
 divergence without deciding which version controls.
+
+### 121. An `unless` exception recorded as the prohibition trigger
+
+A prohibition that applies unless a statutory condition is met was
+recorded as though that condition itself triggered the prohibition,
+reversing the rule's direction. Instance: Excise Tax Act s. 229(2)
+(`RF-229-2`, Finding #500, fixed in PR #504): the net tax refund may
+be paid only if all known returns required by the person have been
+filed with the Minister, but the original condition said that all
+returns had been filed as the trigger for a `.prohibition`. Check:
+no complete mechanical form; second reading compares the logical
+direction of each `unless`/`ne ... que si` clause against its rule
+kind and encoded condition in both official languages, including the
+person and recipient qualifications.
+
+### 122. A statutory purpose limitation dropped from a category
+
+A category in the encoded statement was broader than the statutory
+category because the text limiting it by purpose was omitted.
+Instance: Bankruptcy and Insolvency Act s. 152(1)(a)(iv), where
+"money paid to persons related to the trustee" omitted that the
+disbursements must be "for services provided by" those persons.
+Check: compare every enumerated item and its qualifying phrases in
+the official English and French provision texts against the rule's
+statement; there is no complete mechanical form for checking that
+each qualifier survives the paraphrase, so the second reading is
+required.
+
+### 123. Statutory monetary fines and percentage fine rates omitted from `amounts` due to narrow unit validation
+
+A generator's local amount-in-quote validator only accepts
+`"{value:,} {unit}"` with denominator `1`, so dollar fines (`$N`)
+and percentage-of-tax fine rates (`N%`, denominator `100`) are
+rejected and omitted from `amounts` while imprisonment terms in the
+same offence and penalty rules are recorded. Instance: Excise Tax
+Act (`E-15`), Part IX, Subdivision F, `eta-admin-offences`
+(`ETA-326-1`, `ETA-327-1`, `ETA-327-2`, `ETA-327.1-2`, `ETA-327.1-3`,
+`ETA-328-1`, `ETA-328-2`, `ETA-329-1`, and `ETA-329-2`, Finding
+#1922, PR #1923), where all 19 statutory fine thresholds and
+percentage fine rates were missing from `amounts` (eight rules kept
+only their imprisonment term and `ETA-329-2` left `amounts` empty).
+Check: extend the block's amount-in-quote check to accept `$`
+amounts (`f"${value:,}"`, denominator `1`) and `%` rates
+(`f"{value}%"` / `f"{value:,} per cent"`, denominator `100`), and
+verify during review that every fine-bearing offence rule records
+every dollar threshold and percentage rate stated in the official
+English and French provisions.
+
+### 124. A prohibition restricting an encoded subsection's power or permission omits the `exception` edge
+
+A `prohibition` rule that limits an earlier encoded subsection's
+`power` or `permission` (for example, `"may not ... under subsection
+(1) unless ..."` / `"ne peut ... que s’il ..."`) carries `overrides := []`
+even though the target subsection is encoded in the same slice and
+sibling restriction rules record an `exception` edge back to it.
+Because the prohibition's `quote` and `statement` match the limiting
+words verbatim, Layer 0 quote checks and Layer 1 accounting pass
+without flagging the missing edge. Instance: Bankruptcy and Insolvency
+Act s. 65.11(2) (`BIA-65.11-2` in `bia-proposals`, Finding #1941, Fix
+`fix-bia-65.11-2-exception-edge`), where `BIA-65.11-2` had
+`overrides := []` despite EN `"they may not disclaim or resiliate an
+agreement under subsection (1) unless they are carrying on a business"`
+and FR `"Toutefois, lorsque le débiteur est une personne physique, il
+ne peut effectuer la résiliation que s’il exploite une entreprise"`,
+while encoded `BIA-65.11-1` (`65.11(1)`, `kind := .power`) sits in the
+same slice and siblings `BIA-50.6-2` and `BIA-64.2-3` record
+`exception` edges to `50.6(1)` and `64.2(1)`. Check: no complete
+mechanical form; scan `prohibition` rules whose `quote` or `statement`
+cross-references another encoded subsection (`under subsection (N)`,
+`may not ... unless`, or FR `ne peut ... que si`) and verify during
+second reading against both official texts that an `exception` edge
+targets the restricted provision (`docs/rule-shape.md`).
+
+### 125. A counterfactual exclusion omitted from both statement and conditions
+
+A rule summarizing a statutory counterfactual omits the provisions
+expressly excluded from the hypothetical calculation in both its
+`statement` and structured `conditions`, leaving the measurement
+baseline broader than the enacted text. Instance: Income Tax Act
+s. 111(5.3)(b)(i) (`ITA-111-5-3` in `ita-losses`, Finding #1944), where the maximum paragraph 20(1)(l) deduction is
+measured but for subsection 111(5.3), subsection 26(2), and 1952 ITA
+subsection 33(1), but neither field preserved those exclusions. Check:
+no complete mechanical form; for every counterfactual calculation,
+compare its full baseline and every named statutory exclusion in both
+official language texts with the rule's `statement` and `conditions`.

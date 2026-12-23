@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-32-1-gate-v1",
+  "provision": "E-5.6 32(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:32",
+      "language": "en",
+      "text": "Disentitlement — period of leave without just cause32(1)A claimant who voluntarily takes a period of leave from their employment without just cause is not entitled to receive benefits if, before or after the beginning of the period of leave,(a)the period of leave was authorized by the employer; and(b)the claimant and the employer agreed as to the day on which the claimant would resume employment.Duration of disentitlement(2)The disentitlement lasts until the claimant(a)resumes the employment;(b)loses or voluntarily leaves the employment; or(c)after the beginning of the period of leave, accumulates with another employer the number of hours of insurable employment required by section 7 or 7.1 to qualify to receive benefits.",
+      "sha256": "e8d503b0192fd95a38b964af37dcb43eb469bc8f2bc97cc85f3698e4ed15c4c1"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:32",
+      "language": "fr",
+      "text": "Inadmissibilité : période de congé sans justification32(1)Le prestataire qui prend volontairement une période de congé sans justification n’est pas admissible au bénéfice des prestations si, avant ou après le début de cette période :a)d’une part, cette période a été autorisée par l’employeur;b)d’autre part, l’employeur et lui ont convenu d’une date de reprise d’emploi.Durée de l’inadmissibilité(2)Cette inadmissibilité dure, selon le cas, jusqu’à :a)la reprise de son emploi;b)la perte de son emploi ou son départ volontaire;c)le cumul chez un autre employeur, depuis le début de la période de congé, du nombre d’heures d’emploi assurable exigé à l’article 7 ou 7.1.",
+      "sha256": "539cd30604fd9f9809cbbd65be577ebd8c08c490266aa0e3b0b7133ebf96dd12"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a claimant on authorized leave without just cause. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Claimant voluntarily takes leave without just cause",
+    "p2 = Before or after the leave begins, employer authorized the leave and agreed on a resumption day",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Disentitlement for leave without just cause: a claimant who voluntarily takes a period of leave without just cause is not entitled to benefits if, before or after the leave begins, (a) the employer authorized the leave and (b) employer and claimant agreed on a return date. Duration rules in s. 32(2) are a named gap (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & performed & typed",
+    "scope": "ei-regular-benefits 32(1) (EIA-32-1). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

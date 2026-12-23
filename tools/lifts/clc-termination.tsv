@@ -1,0 +1,8 @@
+# Pilot scope. Route validity uses the adjudicated notice, wages or combination schedule.
+CLC-230-1	(c.terminated || (c.laidOff && c.exceptionResolved && !c.exceptionApplies)) && decide (c.serviceMonths ≥ 3)
+CLC-230-1.1	decide (c.serviceMonths ≥ 3)
+CLC-230-2.2	(c.terminated || (c.laidOff && c.exceptionResolved && !c.exceptionApplies)) && decide (c.serviceMonths ≥ 3) && (c.validNotice || c.validWages || c.validCombination)
+CLC-230-3	c.terminated || (c.laidOff && c.exceptionResolved)
+#test	CLC-230-1	false	laidOff=true,serviceMonths=3
+#test	CLC-230-1	true	laidOff=true,exceptionResolved=true,serviceMonths=3
+#test	CLC-230-1.1	false	serviceMonths=2

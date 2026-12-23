@@ -1,0 +1,2598 @@
+{
+  "block": "cc-summary-peace-bond-personal-injury",
+  "title": "Summary personal injury and serious personal injury peace bonds",
+  "layer": "second-reading",
+  "layerReason": "docs/rules-blocks.json on upstream/main does not record the drafter's model family (only holder 'richardsondx' and prior second-reading reader 'Separate OpenAI Codex GPT-6 Steward reader'); per docs/judge-prompt.md, filed as second-reading rather than cross-family-judge.",
+  "agentRole": "independent lawyer agent (blind to prior raw verdicts during judging)",
+  "modelFamily": "Google Gemini",
+  "model": "google/gemini-helium-medium",
+  "date": "2026-12-21",
+  "statementHash": "stmt-0d539eb2",
+  "sourceVersion": "Justice Canada C-46 EN/FR, 855cdfc65207a6906c414e09a77d7f93267c5356, pit-date 2026-07-18, inforce-start-date 2018-12-18 (ss. 810.1 and 810.2 inforce 2015-03-31)",
+  "sourceDigests": {
+    "eng/acts/C-46.xml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "fra/lois/C-46.xml": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+  },
+  "packetPath": "results/cc-summary-peace-bond-personal-injury-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+  "mechanicalLayers": {
+    "check_golden": "GOLDEN CHECK PASSED (committed-only)",
+    "check_counts": "COUNTS CHECK PASSED",
+    "block_checker": "C-46 cc-summary-peace-bond-personal-injury: 49 rules {'applicationGate': 2, 'duty': 13, 'permission': 4, 'power': 30}; 2 edges with 2 internal; 74 definition links; 86 prose conditions; 2 combination and 14 Lean golden checks; all bilingual designation, commencement, repeal, quote, override-words and section checks pass",
+    "accounting": "accounting: 49 rules, 0 unaccounted items",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items",
+    "lake_env_lean": "exit 0 (clean)",
+    "sorry_native_decide_grep": "Clean: no sorry or native_decide"
+  },
+  "summary": {
+    "rulesJudged": 49,
+    "fieldsJudged": 392,
+    "verdictCounts": {
+      "ok": 386,
+      "wrong": 0,
+      "missing": 0,
+      "contestable": 6
+    },
+    "byField": {
+      "kind": {
+        "ok": 49,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "actor": {
+        "ok": 49,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "statement": {
+        "ok": 47,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 2
+      },
+      "conditions": {
+        "ok": 45,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 4
+      },
+      "amounts": {
+        "ok": 49,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "formula": {
+        "ok": 49,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "overrides": {
+        "ok": 49,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      },
+      "defLinks": {
+        "ok": 49,
+        "wrong": 0,
+        "missing": 0,
+        "contestable": 0
+      }
+    },
+    "defects": "0 wrong, 0 missing, 6 contestable (2 statement on CC-810.1-5/CC-810.2-8 citing R. v. Penunsi outside the XML text; 4 conditions on CC-810.1-3.02-h/i and CC-810.2-4.1-f/g where statutory 'if' triggers sit in statement only rather than structured conditions)."
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "bilingualPass": "EN and FR C-46.xml (ss. 810.1, 810.2, 810(4)–(5), 810.3(2)) read side by side; versions agree on all operative rules, durations, actors, and 24 predicate offence citations. Minor stylistic difference on s. 810.1(3.03)/810.2(5) ('any ... or all of those things' vs. 'ou l'un ou plusieurs de ces objets') carries the same shared meaning.",
+  "verdicts": [
+    {
+      "rule": "CC-810.1-1",
+      "provision": "810.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permissive standing to lay an information ('may lay an information before a provincial court judge') is properly classified as permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Actor 'the person laying the information' matches EN 'Any person who fears on reasonable grounds' and FR 'Quiconque a des motifs raisonnables de craindre'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures reasonable fear of a listed offence against one or more persons under 18, before a provincial court judge, whether or not potential victims are named."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All 24 statutory offence citations match both EN and FR C-46.xml verbatim, and the under-18 victim condition is included."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; the age-18 threshold is carried in statement and conditions per docs/rule-shape.md."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No statutory formula; null is appropriate."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 810.1(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON, CC-785-INFORMATION, and CC-2-PROVINCIAL-COURT-JUDGE from dependsOn."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "The 24 cross-referenced predicate offence provisions (ss. 151–286.3(2)) are outside this block.",
+          "where": "Criminal Code Parts V and VIII",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-1",
+      "provision": "810.2(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Permissive authority ('may, with the consent of the Attorney General, lay an information') is properly classified as permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'Any person who fears' and FR 'Quiconque a des motifs raisonnables'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately includes reasonable fear of a serious personal injury offence as defined in s. 752, Attorney General consent, provincial court judge, and unnamed potential victims."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the s. 752 reasonable-grounds fear and the Attorney General consent prerequisite."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration in s. 810.2(1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No statutory formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words in s. 810.2(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PERSON, CC-785-INFORMATION, CC-2-PROVINCIAL-COURT-JUDGE, and CC-2-AG."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definition of 'serious personal injury offence' in s. 752 (encoded in cc-dangerous-offenders as CC-752-SERIOUS, not in this block's dependsOn).",
+          "where": "Criminal Code s. 752",
+          "limits": [
+            "conditions",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-2",
+      "provision": "810.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial authority ('may cause the parties to appear') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'A provincial court judge who receives an information under subsection (1)' and FR 'Le juge qui reçoit la dénonciation'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases the power to cause parties to appear before a provincial court judge."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes receipt of an information under s. 810.1(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration in s. 810.1(2)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-785-INFORMATION and CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3",
+      "provision": "810.1(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority ('may order that the defendant enter into a recognizance') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the provincial court judge' and FR 'Le juge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 12-month peace and good behaviour recognizance and flags the external YCJA s. 14(2) youth forum rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures satisfaction by the evidence adduced that the informant has reasonable grounds for the fear."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; 12-month maximum is in statement and quote."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception sits on s. 810.1(3.01), which correctly points back here."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-785-INFORMANT."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "YCJA s. 14(2) exclusive youth justice court jurisdiction and adapted procedure.",
+          "where": "Youth Criminal Justice Act, s. 14(2)",
+          "limits": [
+            "actor",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.01",
+      "provision": "810.1(3.01)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary extended-duration authority ('may order ... for a period of not more than two years') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the provincial court judge' and FR 'le juge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the two-year ceiling upon prior-conviction finding and flags YCJA s. 14(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both the underlying reasonable-grounds fear finding and prior conviction of a sexual offence in respect of a person under 18."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; two-year ceiling and age-18 threshold are stated in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge targeting 810.1(3) with verbatim 'However, if the provincial court judge is also satisfied' pointing in the correct direction."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-785-INFORMANT."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "YCJA s. 14(2) youth forum rule and meaning of 'sexual offence' across prior convictions.",
+          "where": "YCJA s. 14(2); Criminal Code / case law",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.1",
+      "provision": "810.1(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary committal power ('may commit the defendant to prison') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The provincial court judge' and FR 'Le juge de la cour provinciale'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states up to 12 months' imprisonment for failure or refusal to enter and notes the separate YCJA ss. 14(2)/42(2) regime for young persons."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures failure or refusal to enter and the adult-Code scope limit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; twelve-month maximum is in statement and quote."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Separate youth sanctions for refusal to enter a recognizance.",
+          "where": "YCJA ss. 14(2) and 42(2)",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-4",
+      "provision": "810.1(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary power to vary ('may ... vary the conditions fixed in the recognizance') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'A provincial court judge' and FR 'Tout juge de la cour provinciale'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correctly lists only the informant or defendant (not the Attorney General, matching s. 810.1(4) unlike s. 810.2(7))."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures application by informant or defendant."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-785-INFORMANT and CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-5",
+      "provision": "810.1(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Incorporation provision ('Subsections 810(4) and (5) apply ...') is properly applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Generic 'the authority applying the recognizance procedure' accurately fits an incorporation gate."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statutory incorporation of ss. 810(4) and (5) is accurately stated, but the statement also asserts judicial interim release limits and cites 'R. v. Penunsi, 2019 SCC 39, paragraphs 48, 65–67 and 74–77', which is case law outside C-46.xml ss. 810.1(5) and 810(4)–(5).",
+          "anchor": "Subsections 810(4) and (5) apply, with such modifications as the circumstances require, to recognizances made under this section."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Properly gated to proceedings under s. 810.1."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Pure incorporation ('apply' / 's'appliquent') with no override words; ss. 810(4) and (5) sit in another block."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-785-PROCEEDINGS."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part XVI interim release provisions (incl. s. 499(3)), s. 795, and R. v. Penunsi, 2019 SCC 39 case-law interpretation.",
+          "where": "Criminal Code Part XVI, s. 795, and SCC jurisprudence",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should CC-810.1-5's prose statement assert Part XVI interim release doctrine citing R. v. Penunsi, 2019 SCC 39, which is outside C-46.xml ss. 810.1(5)/810.2(8)?",
+          "readingA": "Keep the citation as an interpretive cross-reference because s. 810(5) incorporates Part XXVII/s. 795/Part XVI.",
+          "readingB": "Keep the rule statement to the statutory text of ss. 810.1(5)/810.2(8) and move case-law interpretation into a marked note/gap call.",
+          "turnsOn": "Strict packet-only boundary between enacted statutory text and SCC case law."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-5-FORM-23",
+      "provision": "810.1(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Incorporated s. 810(4) uses permissive 'may be in Form 23' / 'peut être rédigé selon la formule 23'; permission is exact."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the authority issuing the committal warrant' accurately names the bearer of the Form 23 permission."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states that incorporated s. 810(4) permits Form 23 for failure or refusal to enter, with necessary modifications."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes order under s. 810.1, failure/refusal to enter, and adult Code applicability."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link required beyond the incorporated s. 810(4) text."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Text of Form 23 and YCJA s. 14(2) youth sanctions.",
+          "where": "Criminal Code Part XXVIII Form 23; YCJA s. 14(2)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-2",
+      "provision": "810.2(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary judicial power ('may cause the parties to appear') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'A provincial court judge who receives an information under subsection (1)' and FR 'Le juge qui reçoit la dénonciation'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the appearance power."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures receipt of an information under s. 810.2(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-785-INFORMATION and CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-3",
+      "provision": "810.2(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority ('may order that the defendant enter into a recognizance') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the provincial court judge' and FR 'Le juge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the 12-month recognizance and flags YCJA s. 14(2) youth forum."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures satisfaction by evidence adduced that the informant has reasonable grounds for the fear."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; 12-month ceiling stated in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge sits on s. 810.2(3.1) pointing to s. 810.2(3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-785-INFORMANT."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "YCJA s. 14(2) exclusive youth justice court jurisdiction.",
+          "where": "Youth Criminal Justice Act, s. 14(2)",
+          "limits": [
+            "actor",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-3.1",
+      "provision": "810.2(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary extended-duration authority ('may order ... for a period that does not exceed two years') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'the provincial court judge' and FR 'le juge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states the two-year ceiling and YCJA s. 14(2) note."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures both reasonable-grounds fear and prior conviction of an offence referred to in s. 810.2(1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; two-year ceiling stated in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Carries exception edge targeting 810.2(3) with verbatim 'However, if the provincial court judge is also satisfied'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-785-INFORMANT."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-4",
+      "provision": "810.2(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary committal power ('may commit the defendant to prison') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The provincial court judge' and FR 'Le juge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states 12-month maximum committal for refusal/failure to enter and flags YCJA ss. 14(2)/42(2)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures failure/refusal to enter and adult Code applicability."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; twelve-month ceiling stated in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Separate youth sanctions for refusal to enter a recognizance.",
+          "where": "YCJA ss. 14(2) and 42(2)",
+          "limits": [
+            "conditions",
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-7",
+      "provision": "810.2(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary variation authority ('may ... vary the conditions fixed in the recognizance') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'A provincial court judge' and FR 'Tout juge de la cour provinciale'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correctly lists informant, Attorney General, or defendant (unlike s. 810.1(4))."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Captures application by any of the three authorized applicants."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-785-INFORMANT, CC-2-AG, and CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-8",
+      "provision": "810.2(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Incorporation provision ('Subsections 810(4) and (5) apply ...') is properly applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Generic 'the authority applying the recognizance procedure' accurately fits the gate."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The incorporation of ss. 810(4) and (5) is accurately stated, but the statement also asserts judicial interim release limits and cites 'R. v. Penunsi, 2019 SCC 39, paragraphs 48, 65–67 and 74–77', which is case law outside C-46.xml ss. 810.2(8) and 810(4)–(5).",
+          "anchor": "Subsections 810(4) and (5) apply, with such modifications as the circumstances require, to recognizances made under this section."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Properly gated to proceedings under s. 810.2."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Pure incorporation ('apply' / 's'appliquent') with no override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-785-PROCEEDINGS."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Part XVI interim release provisions (incl. s. 499(3)), s. 795, and R. v. Penunsi, 2019 SCC 39 case-law interpretation.",
+          "where": "Criminal Code Part XVI, s. 795, and SCC jurisprudence",
+          "limits": [
+            "statement"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should CC-810.2-8's prose statement assert Part XVI interim release doctrine citing R. v. Penunsi, 2019 SCC 39, which is outside C-46.xml ss. 810.1(5)/810.2(8)?",
+          "readingA": "Keep the citation as an interpretive cross-reference because s. 810(5) incorporates Part XXVII/s. 795/Part XVI.",
+          "readingB": "Keep the rule statement to the statutory text of ss. 810.1(5)/810.2(8) and move case-law interpretation into a marked note/gap call.",
+          "turnsOn": "Strict packet-only boundary between enacted statutory text and SCC case law."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-8-FORM-23",
+      "provision": "810.2(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Incorporated s. 810(4) permits Form 23 ('may be in Form 23'); permission is exact."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the authority issuing the committal warrant' is accurate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately states Form 23 permission on refusal/failure to enter with necessary modifications."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Includes s. 810.2 order, failure/refusal, and adult Code scope."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition link required beyond incorporated s. 810(4)."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Text of Form 23 and YCJA s. 14(2) youth sanctions.",
+          "where": "Criminal Code Part XXVIII Form 23; YCJA s. 14(2)",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02",
+      "provision": "810.1(3.02)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary condition-imposition chapeau ('may add any reasonable conditions') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The provincial court judge' and FR 'Le juge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures reasonable conditions considered desirable to secure the defendant's good conduct."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "States s. 810.1 recognizance context plus reasonableness/desirability standard."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-4.1",
+      "provision": "810.2(4.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary condition-imposition chapeau ('may add any reasonable conditions') is properly power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches EN 'The provincial court judge' and FR 'Le juge'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithfully captures reasonable conditions desirable to secure the defendant's good conduct."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "States s. 810.2 recognizance context plus reasonableness/desirability standard."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-a",
+      "provision": "810.1(3.02)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to prohibit contact including communicating by any means with a person under 18, preserving the judge-approved supervision exception."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; age-18 threshold in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-PERSON."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-a.1",
+      "provision": "810.1(3.02)(a.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to prohibit Internet or digital network use, preserving the judge-set conditions carve-out."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-b",
+      "provision": "810.1(3.02)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to prohibit attending public parks/swimming areas where persons under 18 are present or can reasonably be expected to be present, daycare centres, schoolgrounds, or playgrounds."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Prose rule; age-18 threshold in prose."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-PERSON."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-b.1",
+      "provision": "810.1(3.02)(b.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to prohibit direct/indirect communication with an identified person or attendance at a specified place, preserving the necessary-conditions carve-out."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-PERSON."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-c",
+      "provision": "810.1(3.02)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require participation in a treatment program."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-d",
+      "provision": "810.1(3.02)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require wearing an electronic monitoring device if requested by the Attorney General; AG request is also explicitly recorded in conditions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability) plus the Attorney General request prerequisite."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-AG."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-e",
+      "provision": "810.1(3.02)(e)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require remaining within a specified geographic area unless written permission is obtained from the provincial court judge."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-f",
+      "provision": "810.1(3.02)(f)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require returning to and remaining at the defendant's residence at specified times."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-g",
+      "provision": "810.1(3.02)(g)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require abstention from drugs (except on medical prescription), alcohol, or other intoxicating substances."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-h",
+      "provision": "810.1(3.02)(h)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional condition under s. 810.1 chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge imposes the condition; the statement properly distinguishes the demanding officer/designate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures demand by a peace officer, probation officer, or person designated under para. 810.3(2)(a), place/time/day, reasonable grounds of breach of an abstinence condition, and analysis purpose."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the two parent chapeau conditions only, omitting the reasonable-grounds-of-breach / abstinence-condition trigger from structured conditions even though it is present in statement.",
+          "anchor": "if that person has reasonable grounds to believe that the defendant has breached a condition of the recognizance that requires them to abstain from the consumption of drugs, alcohol or any other intoxicating substance"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-PERSON, and CC-2-PO."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulations prescribing bodily substances and local designations under para. 810.3(2)(a).",
+          "where": "Bodily-substance regulations; provincial/territorial s. 810.3(2)(a) designations",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should CC-810.1-3.02-h's statutory trigger/prerequisite be encoded in structured conditions in addition to statement?",
+          "readingA": "Yes — consistent with CC-810.1-3.02-d / CC-810.2-4.1-b, every 'if' prerequisite should appear in structured conditions.",
+          "readingB": "No — statement preserves the condition while conditions holds only the parent chapeau prerequisites for optional conditions.",
+          "turnsOn": "Whether downstream consumers rely on structured conditions alone for the sampling condition prerequisites."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.02-i",
+      "provision": "810.1(3.02)(i)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional condition under s. 810.1 chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge imposes the condition; statement distinguishes the probation officer or s. 810.3(2)(b) designate serving Form 51."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures regular intervals specified in a Form 51 notice served on the defendant by a probation officer or para. 810.3(2)(b) designate, conditioned on an abstinence condition."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the two parent chapeau conditions only, omitting the statutory prerequisite that the recognizance require abstinence from drugs, alcohol, or other intoxicating substances (compare CC-810.1-3.02-d / CC-810.2-4.1-b, which record their 'if' prerequisite in conditions).",
+          "anchor": "if a condition of the recognizance requires the defendant to abstain from the consumption of drugs, alcohol or any other intoxicating substance"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-2-PERSON."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulations prescribing bodily substances, Form 51 text, and local designations under para. 810.3(2)(b).",
+          "where": "Bodily-substance regulations; Form 51; s. 810.3(2)(b) designations",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should CC-810.1-3.02-i's statutory trigger/prerequisite be encoded in structured conditions in addition to statement?",
+          "readingA": "Yes — consistent with CC-810.1-3.02-d / CC-810.2-4.1-b, every 'if' prerequisite should appear in structured conditions.",
+          "readingB": "No — statement preserves the condition while conditions holds only the parent chapeau prerequisites for optional conditions.",
+          "turnsOn": "Whether downstream consumers rely on structured conditions alone for the sampling condition prerequisites."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-4.1-a",
+      "provision": "810.2(4.1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require participation in a treatment program."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-4.1-b",
+      "provision": "810.2(4.1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require wearing an electronic monitoring device if requested by the Attorney General; AG request is also explicitly recorded in conditions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability) plus the Attorney General request prerequisite."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-AG."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-4.1-c",
+      "provision": "810.2(4.1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require remaining within a specified geographic area unless written permission is obtained from the provincial court judge."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-4.1-d",
+      "provision": "810.2(4.1)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require returning to and remaining at the defendant's residence at specified times."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-4.1-e",
+      "provision": "810.2(4.1)(e)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional recognizance condition under the judge's discretionary chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge acting under the parent subsection chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately paraphrases EN and FR text to require abstention from drugs (except on medical prescription), alcohol, or other intoxicating substances."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Inherits both parent chapeau conditions (recognizance context, reasonableness/desirability); any internal carve-out is preserved in statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-4.1-f",
+      "provision": "810.2(4.1)(f)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional condition under s. 810.2 chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge imposes the condition; the statement properly distinguishes the demanding officer/designate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures demand by a peace officer, probation officer, or person designated under para. 810.3(2)(a), place/time/day, reasonable grounds of breach of an abstinence condition, and analysis purpose."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the two parent chapeau conditions only, omitting the reasonable-grounds-of-breach / abstinence-condition trigger from structured conditions even though it is present in statement.",
+          "anchor": "if that person has reasonable grounds to believe that the defendant has breached a condition of the recognizance that requires them to abstain from the consumption of drugs, alcohol or any other intoxicating substance"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-PERSON, and CC-2-PO."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulations prescribing bodily substances and local designations under para. 810.3(2)(a).",
+          "where": "Bodily-substance regulations; provincial/territorial s. 810.3(2)(a) designations",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should CC-810.2-4.1-f's statutory trigger/prerequisite be encoded in structured conditions in addition to statement?",
+          "readingA": "Yes — consistent with CC-810.1-3.02-d / CC-810.2-4.1-b, every 'if' prerequisite should appear in structured conditions.",
+          "readingB": "No — statement preserves the condition while conditions holds only the parent chapeau prerequisites for optional conditions.",
+          "turnsOn": "Whether downstream consumers rely on structured conditions alone for the sampling condition prerequisites."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-4.1-g",
+      "provision": "810.2(4.1)(g)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Optional condition under s. 810.2 chapeau is properly classified as power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge imposes the condition; statement distinguishes the probation officer or s. 810.3(2)(b) designate serving Form 51."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures regular intervals specified in a Form 51 notice served on the defendant by a probation officer or para. 810.3(2)(b) designate, conditioned on an abstinence condition."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the two parent chapeau conditions only, omitting the statutory prerequisite that the recognizance require abstinence from drugs, alcohol, or other intoxicating substances (compare CC-810.1-3.02-d / CC-810.2-4.1-b, which record their 'if' prerequisite in conditions).",
+          "anchor": "if a condition of the recognizance requires the defendant to abstain from the consumption of drugs, alcohol or any other intoxicating substance"
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE and CC-2-PERSON."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Regulations prescribing bodily substances, Form 51 text, and local designations under para. 810.3(2)(b).",
+          "where": "Bodily-substance regulations; Form 51; s. 810.3(2)(b) designations",
+          "limits": [
+            "statement",
+            "conditions"
+          ]
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Should CC-810.2-4.1-g's statutory trigger/prerequisite be encoded in structured conditions in addition to statement?",
+          "readingA": "Yes — consistent with CC-810.1-3.02-d / CC-810.2-4.1-b, every 'if' prerequisite should appear in structured conditions.",
+          "readingB": "No — statement preserves the condition while conditions holds only the parent chapeau prerequisites for optional conditions.",
+          "turnsOn": "Whether downstream consumers rely on structured conditions alone for the sampling condition prerequisites."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.03",
+      "provision": "810.1(3.03)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory consideration of safety-based firearm/weapon/explosive possession prohibition ('shall consider' / 'doit décider'))."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory consideration of safety-based firearm/weapon/explosive possession prohibition ('shall consider' / 'doit décider'); lists all nine EN/FR item categories accurately."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-PERSON."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of firearm, cross-bow, prohibited/restricted weapon, prohibited device, firearm part, ammunition, and explosive substance.",
+          "where": "Criminal Code ss. 2 and 84(1)",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.03-ADD",
+      "provision": "810.1(3.03)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory addition of the possession prohibition and its period on a positive safety determination ('shall add' / 'doit assortir'))."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory addition of the possession prohibition and its period on a positive safety determination ('shall add' / 'doit assortir')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.04",
+      "provision": "810.1(3.04)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory specification of how the s. 810.1(3.03) things are surrendered, disposed of, detained, stored, or dealt with ('shall specify' / 'prévoit'))."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory specification of how the s. 810.1(3.03) things are surrendered, disposed of, detained, stored, or dealt with ('shall specify' / 'prévoit')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.04-DOCUMENTS",
+      "provision": "810.1(3.04)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory specification of how authorizations, licences, and registration certificates held by the defendant are surrendered)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory specification of how authorizations, licences, and registration certificates held by the defendant are surrendered."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.05",
+      "provision": "810.1(3.05)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory consideration of reporting to a provincial correctional authority or appropriate police authority)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory consideration of reporting to a provincial correctional authority or appropriate police authority."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.1-3.05-ADD",
+      "provision": "810.1(3.05)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory addition of the reporting condition on a positive determination)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory addition of the reporting condition on a positive determination."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-5",
+      "provision": "810.2(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory consideration of safety-based firearm/weapon/explosive possession prohibition ('shall consider' / 'doit décider'))."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory consideration of safety-based firearm/weapon/explosive possession prohibition ('shall consider' / 'doit décider'); lists all nine EN/FR item categories accurately."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE, CC-2-PERSON."
+        }
+      },
+      "gapCalls": [
+        {
+          "what": "Definitions of firearm, cross-bow, prohibited/restricted weapon, prohibited device, firearm part, ammunition, and explosive substance.",
+          "where": "Criminal Code ss. 2 and 84(1)",
+          "limits": [
+            "statement",
+            "defLinks"
+          ]
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-5-ADD",
+      "provision": "810.2(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory addition of the possession prohibition and its period on a positive safety determination)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory addition of the possession prohibition and its period on a positive safety determination."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-5.1",
+      "provision": "810.2(5.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory specification of how the s. 810.2(5) things are surrendered, disposed of, detained, stored, or dealt with)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory specification of how the s. 810.2(5) things are surrendered, disposed of, detained, stored, or dealt with."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-5.1-DOCUMENTS",
+      "provision": "810.2(5.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory specification of how authorizations, licences, and registration certificates held by the defendant are surrendered)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory specification of how authorizations, licences, and registration certificates held by the defendant are surrendered."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-6",
+      "provision": "810.2(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory consideration of reporting to a provincial correctional authority or appropriate police authority)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory consideration of reporting to a provincial correctional authority or appropriate police authority."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-6-ADD",
+      "provision": "810.2(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory addition of the reporting condition on a positive determination)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory addition of the reporting condition on a positive determination."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.2-5.2",
+      "provision": "810.2(5.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory judicial obligation is properly classified as duty (mandatory statement of reasons on the record when omitting the s. 810.2(5) firearm possession condition ('shall include in the record' / 'est tenu de donner ses motifs, qui sont consignés au dossier'))."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches the provincial court judge in both EN and FR."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Accurately captures mandatory statement of reasons on the record when omitting the s. 810.2(5) firearm possession condition ('shall include in the record' / 'est tenu de donner ses motifs, qui sont consignés au dossier')."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Explicitly records the statutory trigger condition(s) matching EN and FR."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."
+        }
+      },
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

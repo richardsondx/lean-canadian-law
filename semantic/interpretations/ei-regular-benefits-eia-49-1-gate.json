@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-49-1-gate-v1",
+  "provision": "E-5.6 49(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:49",
+      "language": "en",
+      "text": "Proof required49(1)A person is not entitled to receive benefits for a week of unemployment until the person makes a claim for benefits for that week in accordance with section 50 and the regulations and proves that(a)the person meets the requirements for receiving benefits; and(b)no circumstances or conditions exist that have the effect of disentitling or disqualifying the person from receiving benefits.Benefit of the doubt(2)The Commission shall give the benefit of the doubt to the claimant on the issue of whether any circumstances or conditions exist that have the effect of disqualifying the claimant under section 30 or disentitling the claimant under section 31, 32 or 33, if the evidence on each side of the issue is equally balanced.Notification(3)On receiving a claim for benefits, the Commission shall decide whether benefits are payable to the claimant for that week and notify the claimant of its decision.",
+      "sha256": "17d2e69855e560e644d9244b477d2944b101b99cd5595f6da3280c200f34923a"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:49",
+      "language": "fr",
+      "text": "Preuve requise49(1)Nul n’est admissible au bénéfice des prestations pour une semaine de chômage avant d’avoir présenté une demande de prestations pour cette semaine conformément à l’article 50 et aux règlements et prouvé que :a)d’une part, il remplit les conditions requises pour recevoir des prestations;b)d’autre part, il n’existe aucune circonstance ou condition ayant pour effet de l’exclure du bénéfice des prestations ou de le rendre inadmissible à celui-ci.Règles régissant la preuve(2)La Commission accorde le bénéfice du doute au prestataire dans la détermination de l’existence de circonstances ou de conditions ayant pour effet de le rendre inadmissible au bénéfice des prestations aux termes des articles 31, 32 ou 33, ou de l’en exclure aux termes de l’article 30, si les éléments de preuve présentés de part et d’autre à cet égard sont équivalents.Notification(3)Sur réception d’une demande de prestations, la Commission décide si des prestations sont payables ou non au prestataire pour la semaine en cause et lui notifie sa décision.",
+      "sha256": "1ea76fbb89fa1d0ba78156fcc08139c1b641cbd83e4a9cf04b68427efb93f595"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a person claiming weekly benefits. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Person makes a claim for the week under section 50 and the regulations",
+    "p2 = Person proves eligibility requirements and absence of disentitlement/disqualification",
+    "clear1 excludes defeat by 12(1)",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Weekly claim and proof required: a person is not entitled to benefits for a week of unemployment until they make a claim in accordance with section 50 and the regulations and prove (a) requirements are met and (b) no disentitling or disqualifying circumstances exist (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & clear1 & candidate & typed",
+    "scope": "ei-regular-benefits 49(1) (EIA-49-1). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

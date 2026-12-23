@@ -1,0 +1,17 @@
+# The Commission's belief concerns the same payment and debtor throughout.
+EI-126-4	(c.commissionKnows || c.commissionSuspects) && (c.currentDebt || c.imminentDebt || c.paymentLiability || c.imminentPaymentLiability) && (c.partOne || c.partTwo || c.partSevenOne || c.subsection126Seven)
+EI-126-5	c.commissionRequiredEmployerRemittance && c.remunerationDueToCoveredPerson
+EI-126-11	c.dwellingHouse
+EI-126-12	c.reasonableGroundsCoveredDwelling && c.entryNecessaryOutsidePartFour && (c.entryRefused || c.reasonableGroundsRefusalExpected)
+EI-126-13	c.judgeUnsatisfiedOfNecessity
+EI-126-16	c.unnamedTargetAscertainable && c.verifyComplianceOutsidePartFour
+EI-126-17	c.authorizationUnder126Sixteen
+EI-130	(c.failureToComply || c.neglectToComply) && c.causedOtherClaimLoss
+EI-131-1	c.legalProceedings && c.sectionNinetyQuestion
+EI-131-2	c.appealUnder91 || c.appealUnder103
+EI-132-1	c.legalProceedings && c.commissionDecidableQuestion
+EI-132-2	c.appealPendingOnQuestion && (c.commissionDecision || c.authorizedPersonDecision)
+EI-135-2	c.sameOffence && (c.penalty38 || c.penalty39 || c.penalty65One)
+EI-139	c.assignedSIN && c.nameChanged && c.otherAuthorizedRecipientNotInformed
+EI-140	c.governorInCouncilApproval
+#test	EI-126-12	true	reasonableGroundsCoveredDwelling=true,entryNecessaryOutsidePartFour=true,entryRefused=true

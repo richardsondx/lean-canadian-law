@@ -1,0 +1,22 @@
+# Durations are measured to the specified event. Six-month limit uses the supplied calendar deadline.
+APC-293-2	c.lawyerProsecutedFor289 && c.reasonablePrivilegeBelief && c.refusalCommunicated && c.namedClientClaim && (c.toMinister || c.toAuthorizedPerson)
+APC-293-3	c.seizureImminent290 && c.lawyerPossession && c.namedClientClaim
+APC-293-4	((c.inspectionImminent288 && c.lawyerPossession) || c.productionRequired289) && c.namedClientClaim
+APC-293-5	(c.custody293Three || c.retained293Four) && c.applicationMade && c.noticeGiven && decide (c.applicationDays ≤ 14) && decide (c.clearNoticeDays ≥ 3) && c.served && c.expensesPaid && decide (c.serviceDays ≤ 6) && decide (c.paymentDays ≤ 6)
+APC-293-6	c.applicationFiveC
+APC-293-7	(c.custody293Three || c.retained293Four) && c.federalAGApplied && c.judgeSatisfied && (c.neitherAppliedFiveA || (c.appliedFiveA && c.neitherAppliedFiveC))
+APC-293-9	c.priorFiveAJudge && c.unableToActFiveC
+APC-293-11	c.proceduralQuestion293 && c.outsideTwoThreeFour && c.noExpressDirection
+APC-293-14	c.custody293 && c.lawyerExParteApplication
+APC-293-15	c.namedClientClaim && (c.purposeTwo || c.purposeThree || c.purposeFour)
+APC-294	c.corporation && (c.residentInCanada || c.businessInCanada || c.commercialActivityInCanada) && c.nonArmLengthNonresidentInYear && c.filed && c.calendarDeadlineKnown && decide (c.filingDays ≤ c.sixMonthDeadlineDays)
+APC-295-4.1	c.confidential && c.imminentDanger && (c.death || c.physicalInjury)
+APC-295-5.01	c.proposedUnderFiveJ && c.governmentProgramActivityOrService
+APC-295-5.03	c.providedUnderFiveJ && c.governmentRepresentative && c.usesBusinessNumberAsIdentifier
+APC-295-5.04	c.officialReasonableEvidenceBelief && (c.seriousOffenceI || c.seriousOffenceII || c.seriousOffenceIII)
+APC-295-5.05	c.reasonableSuspicionOfRelevance && (c.investigationI || c.investigationII)
+APC-295-6	c.paragraphB && c.subjectConsent
+APC-295-6.1	c.specifiedInformation && c.onePersonIdentified && c.numberProvided
+APC-295-7	c.courtOrderOrDirection && (c.official || c.governmentRepresentative) && c.confidentialEvidenceRequired && c.allInterestedPartiesServed
+APC-295-9	c.appealUnderSeven
+#test	APC-293-5	true	custody293Three=true,applicationMade=true,noticeGiven=true,clearNoticeDays=3,applicationDays=14,served=true,expensesPaid=true,serviceDays=6,paymentDays=6

@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-oas-general-recovery-ogr-36-3-gate-v1",
+  "provision": "O-9 36(3)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:36",
+      "language": "en",
+      "text": "Benefit not assignable36(1)A benefit shall not be assigned, charged, attached, anticipated or given as security, and any transaction purporting to assign, charge, attach, anticipate or give as security a benefit is void.Benefit not subject to seizure or execution(1.1)A benefit is exempt from seizure and execution, either at law or in equity.Exception(2)Despite subsections (1) and (1.1), if a provincial authority or a municipal authority in a province pays a person any advance or assistance or welfare payment for a month or a portion of a month that would not be paid if a benefit under this Act had been paid for that period and subsequently a benefit becomes payable or payment of a benefit may be made under this Act to that person for that period, the Minister may, in accordance with any terms and conditions that may be prescribed, deduct from the benefit and pay to the provincial authority or municipal authority, as the case may be, an amount not more than the amount of the advance or assistance or welfare payment paid.Reimbursement of Department of Veterans Affairs(3)Notwithstanding subsections (1) and (1.1), where any benefit is received for a month or any portion of a month after this subsection comes into force under any Act of Parliament that is administered by the Minister of Veterans Affairs, that would not have been received if a benefit under this Act had been paid for that period and subsequently a benefit becomes payable or payment of a benefit may be made under this Act to that person for that period, the Minister may deduct from the benefit and pay to the Department of Veterans Affairs an amount not exceeding the amount of the benefit if that person had, on or before receiving the benefit from the Department of Veterans Affairs, consented in writing to the deduction and payment by the Minister.R.S., 1985, c. O-9, s. 36; 1995, c. 33, s. 22; 1997, c. 40, s. 104; 2000, c. 34, s. 94(F)",
+      "sha256": "5352b579efb47f792c8a9150b2dfc7d87aa4a9be251b0fffe2158bff765d1e0c"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:36",
+      "language": "fr",
+      "text": "Incessibilité36(1)Les prestations sont incessibles et insaisissables et ne peuvent être ni grevées ni données pour sûreté; il est également interdit d’en disposer par avance. Toute opération contraire à la présente disposition est nulle.Prestations exemptes(1.1)Les prestations sont, en droit ou en equity, exemptes d’exécution de saisie et de saisie-arrêt.Exception(2)Dans les cas où une autorité provinciale ou municipale verse, pour un mois ou une fraction de mois, une avance ou une prestation d’aide sociale — qui ne sont données qu’en l’absence des prestations prévues par la présente loi — , le ministre peut, en conformité avec les modalités réglementaires et malgré les paragraphes (1) et (1.1), retenir sur le montant des prestations qui deviendraient payables à l’intéressé pour cette période le montant de l’avance ou du paiement; les sommes retenues sont versées à l’autorité provinciale ou municipale selon le cas.Remboursement au ministère des Anciens Combattants(3)Dans les cas où, après l’entrée en vigueur du présent paragraphe, une personne reçoit, pour un mois ou une fraction de mois, une prestation sous le régime d’une loi fédérale qui relève du ministre des Anciens Combattants — qui n’est reçue qu’en l’absence des prestations prévues par la présente loi — , le ministre peut, malgré les paragraphes (1) et (1.1), retenir sur cette prestation qui deviendrait payable à l’intéressé pour cette période le montant de l’avance ou du paiement et payer au ministère des Anciens Combattants une somme non supérieure à celle de la prestation reçue; cette retenue est subordonnée au consentement de l’intéressé, qui doit être donné par écrit au moment du versement de la prestation ou antérieurement au versement.L.R. (1985), ch. O-9, art. 36; 1995, ch. 33, art. 22; 1997, ch. 40, art. 104; 2000, ch. 34, art. 94(F)",
+      "sha256": "316630bc423eb3b265df54f89627ae0145ad0667c0a89b26e7b12000020f03e5"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = a benefit under an Act administered by the Minister of Veterans Affairs was received for a month or portion of a month after s. 36(3) came into force that would not have been received had an OAS benefit been paid",
+    "p2 = an OAS benefit subsequently becomes payable or may be paid for that period",
+    "p3 = the person consented in writing on or before receiving the DVA benefit to the deduction and payment by the Minister",
+    "p4 = amount deducted does not exceed the DVA benefit amount",
+    "The additional typed condition uses the existing OgrCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Notwithstanding subsections 36(1) and (1.1), if a benefit administered by the Minister of Veterans Affairs was received for a period after this subsection came into force that would not have been received had an OAS benefit been paid, and an OAS benefit subsequently becomes payable for that period, the Minister may deduct and pay to the Department of Veterans Affairs up to the DVA benefit amount, provided the person consented in writing on or before receiving the DVA benefit.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & invoked & typed",
+    "scope": "oas-general-recovery 36(3) (OGR-36-3). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

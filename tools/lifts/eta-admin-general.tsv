@@ -1,0 +1,13 @@
+# For 277(2) evaluate retroactivity only. Supply dates as days from one common epoch.
+ETA-275-4	c.partIXEmployment && c.ministerDesignated && c.administrativeOrIncidentalPurpose
+ETA-276-1	c.partIXPurpose && c.ministerFindsInquiryNecessary
+ETA-276-2	c.authorizedInquiry
+ETA-276-3	c.authorizedInquiry && c.appointedHearingOfficer
+ETA-276-4-A	c.appointedHearingOfficer && c.inquirerFindsExerciseAppropriate
+ETA-276-4-B	(c.noJudicialCertification || c.noticeOmitted || (c.noticeGiven && decide (c.noticeHours < 24) && c.shorterNoticeNotApproved))
+ETA-276-5	c.authorizedInquiry && c.witness && (!c.transcriptRequested || c.requestToMinister)
+ETA-276-6	c.authorizedInquiry && c.affairsInvestigated && c.noPrejudiceExclusionOrder
+ETA-277-2	c.providesOtherwise && (c.relievingOnly || c.correctsDefectContraryToObjects || c.consequentialOnPriorAmendment || (c.implementsAnnouncement && c.datesKnown && decide (c.effectiveDays ≥ c.announcementDays)))
+ETA-277.1-5	c.partIXRegulation && c.newHarmonizedSystem && c.expressOverride && c.conflict
+#test	ETA-277-2	false	providesOtherwise=true,implementsAnnouncement=true,datesKnown=true,effectiveDays=9,announcementDays=10
+#test	ETA-277-2	true	providesOtherwise=true,implementsAnnouncement=true,datesKnown=true,effectiveDays=10,announcementDays=10

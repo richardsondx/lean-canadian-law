@@ -1,0 +1,19 @@
+# Day counts share an epoch. Refund includes rebate where applicable. The no-excuse finding is external.
+ETA-326-1	c.returnFailure || c.breach286Two || c.breach291Two || c.breachOrder326Two
+ETA-326-2	c.convicted326One && (c.partIXBreach || c.regulationBreach)
+ETA-326-3	c.convicted326 && (c.partIXBreach || c.regulationBreach) && c.noPriorAssessmentNotice
+ETA-327-1	c.falseStatementParticipation || (c.documentTampering && (c.evasionPurpose || c.improperRefundPurpose)) || c.wilfulEvasionOrAttempt || c.wilfulImproperRefundOrAttempt || c.conspiracyABC
+ETA-327-2	c.charged327One && c.federalAGElectsIndictment && c.convicted
+ETA-327-3	c.convicted327 && c.noPriorAssessmentNotice
+ETA-327-4	c.partIXAppeal && c.prosecution327 && c.substantiallySameFacts
+ETA-327.1-2	c.noLawfulExcuse && c.salesSuppressionDevice && c.records286 && (c.uses || c.acquires || c.possesses || c.designs || c.manufactures || c.sells || c.transfers || c.installation || c.upgrade || c.maintenance || c.participates || c.assents || c.acquiesces || c.conspires)
+ETA-327.1-3	c.charged327OneTwo && c.federalAGElectsIndictment && c.convicted
+ETA-327.1-4	c.convicted327PointOne && c.noPriorAssessmentNotice
+ETA-327.1-5	c.partIXAppeal && c.prosecution327PointOne && c.substantiallySameFacts
+ETA-328-1	c.breach295Two || (c.knowingly && c.breachOrder295FiveOne)
+ETA-328-2	c.confidentialInformationUnderListedParagraph && c.differentPurpose && c.knowingly && (c.uses || c.provides || c.allowsProvision || c.allowsAccess)
+ETA-329-1	c.wilful && (c.tax || c.netTax) && (c.failureToPay || c.failureToCollect || c.failureToRemit)
+ETA-329-2	c.partIXBreach && c.noOtherSubdivisionFPenalty
+ETA-330	c.nonIndividualGuilty && (c.officer || c.director || c.agent) && (c.directed || c.authorized || c.assented || c.acquiesced || c.participated)
+ETA-332-3	c.residentHere || c.commercialActivityHere || c.foundHere || c.apprehendedHere || c.custodyHere
+ETA-332-4	(c.informationLaid || c.complaintMade) && c.datesKnown && decide (c.filingDayCount ≤ c.eighthAnniversaryDayCount)

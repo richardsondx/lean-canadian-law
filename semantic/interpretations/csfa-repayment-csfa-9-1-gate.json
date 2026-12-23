@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-csfa-repayment-csfa-9-1-gate-v1",
+  "provision": "S-22.7 9(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:9",
+      "language": "en",
+      "text": "Agreement to pay interest9(1)The Minister may enter into an agreement with a lender respecting the payment of interest, or a province respecting the payment of interest on provincial student loans, by borrowers who are referred to in a regulation that is made under paragraph 15(1)(k.2).Payment on behalf of reservist(2)If there is no agreement, the Minister may pay the interest on behalf of those borrowers.1994, c. 28, s. 9; 1998, c. 21, s. 99; 2008, c. 15, s. 22022, c. 19, s. 157",
+      "sha256": "43f1f5e18e1fa446c895d10e8acbd3a127d0f50c8eb0d925b6f38c64ba4d526b"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:9",
+      "language": "fr",
+      "text": "Accords9(1)Le ministre peut conclure avec tout prêteur un accord régissant le paiement des intérêts — ou avec toute province un accord régissant le paiement des intérêts sur les prêts d’études provinciaux — par les emprunteurs visés par les règlements pris en vertu de l’alinéa 15(1)k.2).Paiement par le ministre(2)À défaut d’accord, le ministre peut payer les intérêts au nom des emprunteurs.1994, ch. 28, art. 9; 1998, ch. 21, art. 99; 2008, ch. 15, art. 22022, ch. 19, art. 157",
+      "sha256": "6b748d47ae8372918064e120f94f13550b2f6172b7a5ea6414942c005ffc7122"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Minister. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the actor seeks to exercise the power. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the agreement is with a lender respecting the payment of interest, or with a province respecting the payment of interest on provincial student loans",
+    "p2 = the borrowers are referred to in a regulation that is made under paragraph 15(1)(k.2)",
+    "The additional typed condition uses the existing CsfaRepayCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "The Minister may enter into an agreement with a lender respecting the payment of interest, or a province respecting the payment of interest on provincial student loans, by borrowers who are referred to in a regulation that is made under paragraph 15(1)(k.2). The marginal note says reservists and the operative text does not, so the rule follows the operative text. Paragraph 15(1)(k.2) is not encoded in this block.",
+    "formal_gate": "actor & p1 & p2 & invoked & typed",
+    "scope": "csfa-repayment 9(1) (CSFA-9-1). Local power disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

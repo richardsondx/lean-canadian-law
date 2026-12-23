@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-csfa-forgiveness-recovery-csfa-10.1-2-gate-v1",
+  "provision": "S-22.7 10.1(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:10.1",
+      "language": "en",
+      "text": "Death of borrower — section 6.1 loan10.1(1)All obligations of a borrower in respect of a loan made under an agreement entered into under section 6.1 terminate if the borrower dies.Death of borrower before this section in force(2)If a borrower dies before this section comes into force, then all obligations of that borrower in respect of such a loan terminate on the day on which this section comes into force.2005, c. 30, s. 110",
+      "sha256": "249d4303d6b05976903b46b4409ab1ac296df68629069a104a340a7fd3dc2a12"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:10.1",
+      "language": "fr",
+      "text": "Décès : prêt consenti sous le régime de l’article 6.110.1(1)Dans le cas d’un prêt consenti sous le régime de l’article 6.1, les obligations de l’emprunteur s’éteignent lorsque celui-ci décède.Décès avant l’entrée en vigueur du paragraphe (1)(2)Toutefois, si le décès survient avant la date d’entrée en vigueur du paragraphe (1), les obligations de l’emprunteur s’éteignent à cette date.2005, ch. 30, art. 110",
+      "sha256": "05ad9a32efbec485f86204a3a87b0e8e7e24c14e3dffc5d1af1ea412748ea6da"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a borrower who died before section 10.1 came into force. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the borrower died before section 10.1 came into force",
+    "p2 = the loan is such a loan as subsection 10.1(1) describes",
+    "p3 = termination takes effect on the day section 10.1 comes into force",
+    "The additional typed condition uses the existing StudentLoanCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "If a borrower died before section 10.1 came into force, all of that borrower's obligations in respect of such a loan (one made under a section 6.1 agreement) terminate on the day section 10.1 came into force. The coming-into-force day is not stated in the provision's text and is not encoded, nor is section 6.1.",
+    "formal_gate": "actor & p1 & p2 & p3 & candidate & typed",
+    "scope": "csfa-forgiveness-recovery 10.1(2) (CSFA-10.1-2). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

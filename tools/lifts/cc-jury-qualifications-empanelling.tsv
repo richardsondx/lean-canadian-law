@@ -1,0 +1,13 @@
+CC-630	c.challenge629
+CC-630-NEW-PANEL	c.challenge629 && c.judgeSatisfiedGroundTrue
+CC-631-2.1	(c.oneAlternateAdvisableInInterestsOfJustice || c.twoAlternatesAdvisableInInterestsOfJustice)
+CC-631-2.2	c.orderAdvisableInInterestsOfJustice
+CC-631-3	(c.unchallengedArray || c.challengedWithoutNewPanel)
+CC-631-3.1	c.trialJudgeSatisfiedNecessaryForProperAdministration
+CC-631-5	c.countsKnown && decide (c.answeringCount < c.fullJuryCount + c.orderedAlternateCount)
+CC-631-6-a	(c.prosecutorApplies || c.ownMotion) && c.necessaryForProperAdministration
+CC-631-6-b	(c.prosecutorApplies || c.ownMotion) && c.necessaryForProperAdministration
+CC-631.1	c.randomSelectionUnder631
+CC-632	c.trialNotStarted && (c.personalInterest || c.relationshipToListedParticipant || ((c.personalHardship || c.otherReasonableCause) && c.judgeFindsExcusalWarranted))
+CC-633	(c.called631sub3 || c.called631sub3p1) && (c.personalHardship || c.publicConfidenceNeed || c.otherReasonableCause)
+CC-635-2	c.jointTrial && decide (c.accusedCount ≥ 2) && (c.indictmentOrder || c.agreedOrder)

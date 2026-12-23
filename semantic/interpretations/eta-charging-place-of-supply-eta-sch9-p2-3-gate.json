@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-sch9-p2-3-gate-v1",
+  "provision": "E-15 Sch. IX, Part II(3)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:Sch. IX, Part II",
+      "language": "en",
+      "text": "PART IITangible Personal Property1Subject to section 3 of Part VI, a supply by way of sale of tangible personal property is made in a province if the supplier delivers the property or makes it available in the province to the recipient of the supply.2A supply of tangible personal property otherwise than by way of sale is made in a province if(a)in the case of a supply made under an agreement under which continuous possession or use of the property is provided for a period of no more than three months, the supplier delivers the property or makes it available in the province to the recipient of the supply; and(b)in any other case,(i)where the property is a specified motor vehicle, it is required, at the time the supply is made, to be registered under the laws of the province relating to the registration of motor vehicles, and(ii)where the property is not a specified motor vehicle, the ordinary location of the property, as determined at the time the supply is made, is in the province.3For the purposes of this Part and Part VII, property is deemed to be delivered in a particular province by a supplier and is deemed not to be delivered in any other province by the supplier where the supplier(a)ships the property to a destination in the particular province that is specified in the contract for carriage of the property or transfers possession of the property to a common carrier or consignee that the supplier has retained on behalf of the recipient to ship the property to such a destination; or(b)sends the property by mail or courier to an address in the particular province.4If(a)a supply of tangible personal property is made by way of lease, licence or similar arrangement under which continuous possession or use of the property is provided for a period of no more than three months,(b)because of paragraph 136.1(1)(a) of the Act, there is deemed to be more than one supply of the property under that arrangement, and(c)in the absence of that paragraph, the supply of the property under that arrangement would be made in a province,all the supplies of the property that are, because of that paragraph, deemed to be made under that arrangement are made in that province.",
+      "sha256": "01b1fd20c2dc9e2d4b9025a4732104a81d3cafa0b98088184a15865de550ceeb"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:Sch. IX, Part II",
+      "language": "fr",
+      "text": "PARTIE IIBiens meubles corporels1Sous réserve de l’article 3 de la partie VI, la fourniture par vente d’un bien meuble corporel est effectuée dans une province si le fournisseur le livre à l’acquéreur dans la province ou l’y met à sa disposition.2La fourniture d’un bien meuble corporel autrement que par vente est effectuée dans une province si :a)dans le cas où le bien est fourni dans le cadre d’une convention selon laquelle la possession ou l’utilisation continues du bien est transférée pendant une période maximale de trois mois, le fournisseur livre le bien à l’acquéreur dans la province ou l’y met à sa disposition;b)dans les autres cas :(i)lorsque le bien est un véhicule à moteur déterminé, il doit être immatriculé, au moment où la fourniture est effectuée, aux termes de la législation provinciale sur l’immatriculation des véhicules à moteur,(ii)lorsque le bien n’est pas un véhicule à moteur déterminé, son emplacement habituel, déterminé au moment où la fourniture est effectuée, se trouve dans la province.3Pour l’application de la présente partie et de la partie VII, un fournisseur est réputé livrer un bien dans une province donnée et ne pas le livrer dans une autre province si, selon le cas :a)il expédie le bien à une destination dans la province donnée, précisée dans le contrat de factage visant le bien, ou en transfère la possession à un transporteur public ou un consignataire qu’il a chargé, pour le compte de l’acquéreur, d’expédier le bien à une telle destination;b)il envoie le bien par courrier ou messagerie à une adresse dans la province donnée.4Dans le cas où les conditions suivantes sont réunies :a)la fourniture d’un bien meuble corporel est effectuée par bail, licence ou accord semblable qui prévoit la possession ou l’utilisation continues du bien pendant une durée maximale de trois mois,b)le bien est réputé, par l’effet de l’alinéa 136.1(1)a) de la loi, faire l’objet de plus d’une fourniture aux termes de l’accord,c)en l’absence de cet alinéa, la fourniture du bien aux termes de l’accord serait effectuée dans une province,l’ensemble des fournitures du bien qui sont réputées, par l’effet de cet alinéa, être effectuées aux termes de l’accord sont effectuées dans cette province.",
+      "sha256": "ecbfc0a42b1251b55ab826c89632f6f29ab4f479ee5ee2ada9c8b5e1fa47aa79"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = (a) ships to destination in the province specified in carriage contract, or transfers to common carrier/consignee retained by supplier on recipient's behalf for that destination",
+    "p2 = (b) sends by mail or courier (Sch. IX Part I s. 5 disapplies s. 123(1) 'courier') to an address in the province",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Delivery by shipping, carrier, mail, or courier: for Parts II and VII, property is deemed delivered in a particular province and deemed not delivered in any other province where the supplier (a) ships it to a destination in that province specified in the contract for carriage (FR 'contrat de factage') or transfers possession to a common carrier/consignee retained by the supplier on the recipient's behalf to ship there, or (b) sends it by mail or courier (note: Sch. IX Part I s. 5 disapplies the s. 123(1) Customs Act definition of 'courier') to an address in that province.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "eta-charging-place-of-supply Sch. IX, Part II(3) (ETA-SCH9-P2-3). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,33 @@
+{
+  "interpretation_bundle_id": "interp-ei-premiums-earnings-ei-105-gate-v1",
+  "provision": "E-5.6 105",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:105",
+      "language": "en",
+      "text": "Decision final105The decision of the Tax Court of Canada under section 103 is final and, except for an appeal under the Federal Courts Act, is not subject to appeal to or review by any court.1996, c. 23, s. 105; 2002, c. 8, s. 182; 2006, c. 11, s. 19",
+      "sha256": "71f457c7b6fda80a9627936b08030ac030fbb34a0571c44ee5edf2c336fd134a"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:105",
+      "language": "fr",
+      "text": "Décision définitive105La décision rendue par la Cour canadienne de l’impôt en vertu de l’article 103 est définitive. Elle est cependant susceptible d’appel en vertu de la Loi sur les Cours fédérales.1996, ch. 23, art. 105; 2002, ch. 8, art. 182; 2006, ch. 11, art. 19",
+      "sha256": "18926e6ccbd7a9846697ef9c23c8a1adf5b8af85b46ff3afb59d42f6b53990c9"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a party seeking further appeal or review. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "clear1 excludes defeat by Federal Courts Act appeal"
+  ],
+  "readings": {
+    "encoded_statement": "The Tax Court’s s. 103 decision is final and cannot be appealed or reviewed in any court except for an appeal under the Federal Courts Act, whose procedure is outside this slice.",
+    "formal_gate": "actor & clear1 & performed",
+    "scope": "ei-premiums-earnings 105 (EI-105). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & clear1 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

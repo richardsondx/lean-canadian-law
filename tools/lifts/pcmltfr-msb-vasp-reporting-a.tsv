@@ -1,0 +1,43 @@
+# Monetary inputs use Canadian cents. Test reports for completeness separately from receipt and exception gates.
+PCMLTFR-D-CLIENT	c.financialTransactionWithAnother
+PCMLTFR-D-CPS	c.platformProvided && c.platformMaintained && c.forOthers && (c.raiseFunds || c.raiseVirtualCurrency) && (c.forUsers || c.forDesignatedBeneficiaries)
+PCMLTFR-D-EFT	c.electronicTransferInstructions && (!c.swift || c.mt103 || c.mt103Equivalent) && !c.excludedCardTransfer && !c.cashWithdrawal && !c.directDeposit && !c.preauthorizedDebit && !c.chequeImagingPresentment && !c.clearingBetweenParties && !(c.coveredEndpoint && c.internalTreasury && (c.parentSubsidiary || c.commonParent))
+PCMLTFR-D-ENTITY	c.bodyCorporate || c.trust || c.partnership || c.fund || c.unincorporatedAssociationOrOrganization
+PCMLTFR-D-FINAL-RECEIPT	c.recipientToRemitToBeneficiary
+PCMLTFR-D-FINANCIAL-ENTITY	c.listedFinancialEntity || c.financialCoop || ((c.lifeInsurer || c.lifeBrokerOrAgentEntity) && (c.publicLoan || c.publicPrepaid || c.relatedAccount) && !(c.policyholderLoan && ((c.terminalIllnessShorteningLife && c.policySecured) || c.solelyPolicyFunding)) && !c.entitledAdvance) || (c.creditUnionCentral && (c.servesIndividual || c.servesNonmemberEntity)) || (c.governmentDepartmentOrAgent && c.activity76)
+PCMLTFR-D-FMSB	c.actFiveHOne
+PCMLTFR-D-INITIATION	c.firstTransmissionOfTransferInstructions
+PCMLTFR-D-IEFT	c.electronicTransfer && c.notWithinCanada
+PCMLTFR-D-LARGE-CASH-RECORD	c.cashReceipt && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.receiptDate && c.counterpartiesNamedAndLocated && c.occupationsOrBusinesses && c.birthDatesWhereRequired && c.affectedAccountDetails && c.referenceNumbers && (!c.preciousDealerSale || (c.itemType && (!c.differentValue || c.itemValue) && c.wholesaleValue)) && (!c.deposit || (c.accountNumber && c.holderNames && (c.timeRecorded || c.afterHoursNightBox))) && c.fiatTypesAndAmounts && c.receiptMethod && (!c.exchangeUsed || c.ratesAndSources) && c.purpose && c.remittanceMethod && ((c.fundsRemitted && c.fundTypesAndAmounts) || (c.nonfundsRemitted && c.remittanceType && (!c.differentRemittanceValue || c.remittanceValue))) && c.remittanceNamesAndIdentifiers
+PCMLTFR-D-LARGE-VC-RECORD	c.virtualReceipt && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.receiptDate && c.counterpartiesNamedAndLocated && c.occupationsOrBusinesses && c.birthDatesWhereRequired && c.affectedAccountDetails && c.referenceNumbers && (!c.preciousDealerSale || (c.itemType && (!c.differentValue || c.itemValue) && c.wholesaleValue)) && (!c.deposit || c.holderNames) && c.virtualTypesAndAmounts && c.ratesAndSources && c.transactionIdentifiers && c.sendingAndReceivingAddresses
+PCMLTFR-D-MSB	c.actFiveH
+PCMLTFR-D-PERSON	c.individual
+PCMLTFR-D-PRESCRIBED	c.governorInCouncilRegulation
+PCMLTFR-D-PUBLIC-BODY	c.governmentDepartmentOrAgent || c.incorporatedCanadianMunicipalBody || c.canadianMunicipalAgent || ((c.publicHospitalOperator || c.itsAgent) && c.operatorDesignatedHospitalAuthority)
+PCMLTFR-D-VIRTUAL-CURRENCY	(c.digitalValue && (c.paymentUse || c.investmentUse) && c.nonFiat && (c.exchangeableForFunds || c.exchangeableForLiquidVirtualCurrency)) || c.keyAccessToQualifyingValue
+PCMLTFR-30-1A	c.cashReceipt && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.scheduleOne
+PCMLTFR-30-1B	c.initiates && c.requested && c.internationalEFT && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.scheduleTwo
+PCMLTFR-30-1C	c.finalReceipt && c.internationalEFT && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.scheduleThree
+PCMLTFR-30-1D	c.initiates && c.requested && c.internationalEFT && c.singleTransaction && decide (c.amountCents ≥ 1000000) && (c.finalReceipt || c.futureFinalReceipt) && c.scheduleTwo
+PCMLTFR-30-1E	c.finalReceipt && c.internationalEFT && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.initiates && c.scheduleThree
+PCMLTFR-30-1F	c.virtualReceipt && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.scheduleFour
+PCMLTFR-30-2	(c.financialSource || c.publicSource || (c.actingForClient && (c.financialClient || c.publicClient)))
+PCMLTFR-31	c.cashReceipt && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.sourceStatusKnown && !(c.financialSource || c.publicSource || (c.actingForClient && (c.financialClient || c.publicClient)))
+PCMLTFR-32	c.virtualReceipt && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.sourceStatusKnown && !(c.financialSource || c.publicSource || (c.actingForClient && (c.financialClient || c.publicClient)))
+PCMLTFR-32.1-A	(c.cash || c.virtualCurrency) && c.transportOnly && c.sectionFiveEndpoint && c.sectionFiveRequest && c.undeclared && c.notReadilyDeterminable
+PCMLTFR-32.1-B	(c.cash || c.virtualCurrency) && c.transportOnly && c.bankOfCanadaAndCanadianParty
+PCMLTFR-32.1-C	(c.cash || c.virtualCurrency) && c.transportOnly && c.sameBusinessSites && c.sectionFiveOwner && c.ownerRequest
+PCMLTFR-33-1A	c.cashReceipt && c.sourceInCanada && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.scheduleOne
+PCMLTFR-33-1B	c.initiates && c.requested && c.requesterInCanada && c.electronicTransfer && (c.sentAcrossCountries || c.toSendAcrossCountries) && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.scheduleTwo
+PCMLTFR-33-1C	c.finalReceipt && c.beneficiaryInCanada && c.electronicTransfer && c.sentAcrossCountries && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.scheduleThree
+PCMLTFR-33-1D	c.initiates && c.requested && c.requesterInCanada && c.internationalEFT && c.singleTransaction && decide (c.amountCents ≥ 1000000) && (c.finalReceipt || c.futureFinalReceipt) && c.scheduleTwo
+PCMLTFR-33-1E	c.finalReceipt && c.beneficiaryInCanada && c.internationalEFT && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.initiates && c.scheduleThree
+PCMLTFR-33-1F	c.virtualReceipt && c.sourceInCanada && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.scheduleFour
+PCMLTFR-33-2	(c.financialSource || c.publicSource || (c.actingForClient && (c.financialClient || c.publicClient)))
+PCMLTFR-34	c.cashReceipt && c.sourceInCanada && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.sourceStatusKnown && !(c.financialSource || c.publicSource || (c.actingForClient && (c.financialClient || c.publicClient)))
+PCMLTFR-35	c.virtualReceipt && c.sourceInCanada && c.singleTransaction && decide (c.amountCents ≥ 1000000) && c.sourceStatusKnown && !(c.financialSource || c.publicSource || (c.actingForClient && (c.financialClient || c.publicClient)))
+PCMLTFR-35.1-A	(c.cash || c.virtualCurrency) && c.transportOnly && c.sectionFiveEndpoint && c.sectionFiveRequest && c.undeclared && c.notReadilyDeterminable
+PCMLTFR-35.1-B	(c.cash || c.virtualCurrency) && c.transportOnly && c.bankOfCanadaAndCanadianParty
+PCMLTFR-35.1-C	(c.cash || c.virtualCurrency) && c.transportOnly && c.sameBusinessSites && c.sectionFiveOwner && c.ownerRequest
+#test	PCMLTFR-30-1A	true	singleTransaction=true,amountCents=1000000,cashReceipt=true,scheduleOne=true
+#test	PCMLTFR-30-1A	false	singleTransaction=true,amountCents=999999,cashReceipt=true,scheduleOne=true

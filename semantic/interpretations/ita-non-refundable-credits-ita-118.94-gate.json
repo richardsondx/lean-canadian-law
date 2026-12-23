@@ -1,0 +1,41 @@
+{
+  "interpretation_bundle_id": "interp-ita-non-refundable-credits-ita-118.94-gate-v1",
+  "provision": "I-3.3 118.94",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:118.94",
+      "language": "en",
+      "text": "Tax payable by non-residents (credits restricted)118.94Sections 118 to 118.07 and 118.2, subsections 118.3(2) and (3) and sections 118.8 and 118.9 do not apply for the purpose of computing the tax payable under this Part for a taxation year by an individual who at no time in the year is resident in Canada unless all or substantially all the individual’s income for the year is included in computing the individual’s taxable income earned in Canada for the year.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] R.S., 1985, c. 1 (5th Supp.), s. 118.94; 1994, c. 7, Sch. II, s. 96; 2006, c. 4, s. 68; 2007, c. 2, s. 29; 2009, c. 31, s. 11; 2011, c. 24, s. 35; 2014, c. 20, s. 16; 2016, c. 7, s. 23",
+      "sha256": "257c6bf24f331be6445936a5d6103fa9de86d76785873c587e481e5c3963d37e"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:118.94",
+      "language": "fr",
+      "text": "Impôt payable par les non-résidents118.94Les articles 118 à 118.07 et 118.2, les paragraphes 118.3(2) et (3) et les articles 118.8 et 118.9 ne s’appliquent pas aux fins du calcul de l’impôt payable en vertu de la présente partie pour une année d’imposition par un particulier qui ne réside au Canada à aucun moment de l’année, sauf si la totalité ou la presque totalité de son revenu pour l’année est incluse dans le calcul de son revenu imposable gagné au Canada pour l’année.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] L.R. (1985), ch. 1 (5e suppl.), art. 118.94; 1994, ch. 7, ann. II, art. 96; 2006, ch. 4, art. 68; 2007, ch. 2, art. 29; 2009, ch. 31, art. 11; 2011, ch. 24, art. 35; 2014, ch. 20, art. 16; 2016, ch. 7, art. 23",
+      "sha256": "9cf18979c2ee9325b34e05ff5f2af2010ddd8d42850c20ebf96f58a3d7cd24a0"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = an individual who at no time in a taxation year is resident in Canada. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the individual at no time in the taxation year is resident in Canada",
+    "p2 = the credits do not apply unless all or substantially all of the individual's income for the year is included in computing the individual's taxable income earned in Canada for the year",
+    "p3 = the sections that do not apply: 118 to 118.07, 118.2, subsections 118.3(2) and (3), and 118.8 and 118.9",
+    "clear1 excludes defeat by 118(10)",
+    "clear2 excludes defeat by 118(11)",
+    "clear3 excludes defeat by 118.3(2)",
+    "clear4 excludes defeat by 118.3(3)",
+    "clear5 excludes defeat by sections 118 to 118.07 and 118.2",
+    "clear6 excludes defeat by sections 118.8 and 118.9"
+  ],
+  "readings": {
+    "encoded_statement": "Non-residents: ss. 118 to 118.07 and 118.2, subsections 118.3(2) and (3) and ss. 118.8 and 118.9 do not apply in computing tax payable under Part I for a year by an individual who at no time in the year is resident in Canada, unless all or substantially all of the individual's income for the year is included in computing taxable income earned in Canada for the year. The test of all or substantially all is a judgment on the facts and is not typed; taxable income earned in Canada (s. 115) is not encoded. Resolved edges name only 118(10), 118(11), 118.3(2) and 118.3(3); every other provision of the named sections is covered by the range edge.",
+    "formal_gate": "actor & p1 & p2 & p3 & clear1 & clear2 & clear3 & clear4 & clear5 & clear6 & candidate",
+    "scope": "ita-non-refundable-credits 118.94 (ITA-118.94). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & clear1 & clear2 & clear3 & clear4 & clear5 & clear6 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

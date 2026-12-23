@@ -1,0 +1,43 @@
+# Local conditions only. Actor and conduct are supplied by the cited rule.
+CC-810-1	c.reasonableGrounds && ((c.fearSelfInjury || c.fearPartnerInjury || c.fearChildInjury || c.fearPropertyDamage) || c.fear162One)
+CC-810-1-a	c.reasonableGrounds && (c.fearSelfInjury || c.fearPartnerInjury || c.fearChildInjury || c.fearPropertyDamage)
+CC-810-1-b	c.reasonableGrounds && c.fear162One
+CC-810-2	c.justiceReceives && c.information810One
+CC-810-3	c.adjudicatorSatisfiedReasonableGrounds && ((c.fearSelfInjury || c.fearPartnerInjury || c.fearChildInjury || c.fearPropertyDamage) || c.fear162One)
+CC-810-3.01	(c.failsToEnter || c.refusesToEnter) && c.codeRouteAfterYouthRules
+CC-810-3.02	c.desirableForGoodConduct
+CC-810-3.02-a	c.desirableForGoodConduct
+CC-810-3.02-b	c.desirableForGoodConduct && c.abstinence && (c.drugs || c.alcohol || c.otherIntoxicants) && c.authorizedDemander && c.reasonableBreachGrounds
+CC-810-3.02-c	c.desirableForGoodConduct && c.abstinence && (c.drugs || c.alcohol || c.otherIntoxicants) && c.form51Served && c.regularIntervalsSpecified
+CC-810-3.1	c.makingOrder810Three
+CC-810-3.1-ADD-CONDITION	c.makingOrder810Three && (c.desirableForSelfSafety || c.desirableForOtherSafety)
+CC-810-3.11	c.conditionAdded && c.under810ThreeOne
+CC-810-3.11-a	c.conditionAdded && c.under810ThreeOne
+CC-810-3.11-b	c.conditionAdded && c.under810ThreeOne
+CC-810-3.12	c.recognizanceOrder && c.noCondition810ThreeOne
+CC-810-3.2	c.makingOrder810Three
+CC-810-3.2-a	c.consideredUnderThreeTwo && c.locationCondition
+CC-810-3.2-b	c.consideredUnderThreeTwo && c.contactCondition
+CC-810-4	c.warrant810Three && (c.failsToEnter || c.refusesToEnter)
+CC-810-4.1	(c.informant || c.defendant) && c.variationRequested
+CC-810-5	c.proceeding && c.under810
+CC-810.01-1	c.reasonableGrounds && (c.fear423One || c.fearOrganizationOffence) && c.attorneyGeneralConsent
+CC-810.01-2	c.judgeReceives && c.information810ZeroOne
+CC-810.01-3	c.judgeSatisfiedReasonableFear && (c.fear423One || c.fearOrganizationOffence)
+CC-810.01-3.1	c.judgeSatisfiedReasonableFear && (c.fear423One || c.fearOrganizationOffence) && c.judgeSatisfiedPriorListedConviction
+CC-810.01-4	(c.failsToEnter || c.refusesToEnter) && c.codeRouteAfterYouthRules
+CC-810.01-4.1	c.judgeFindsDesirableForPrevention
+CC-810.01-4.1-a	c.judgeFindsDesirableForPrevention
+CC-810.01-4.1-b	c.judgeFindsDesirableForPrevention && c.attorneyGeneralRequestsMonitoring
+CC-810.01-4.1-c	c.judgeFindsDesirableForPrevention
+CC-810.01-4.1-d	c.judgeFindsDesirableForPrevention
+CC-810.01-4.1-e	c.judgeFindsDesirableForPrevention
+CC-810.01-4.1-f	c.judgeFindsDesirableForPrevention && c.abstinence && (c.drugs || c.alcohol || c.otherIntoxicants) && c.authorizedDemander && c.reasonableBreachGrounds
+CC-810.01-4.1-g	c.judgeFindsDesirableForPrevention && c.abstinence && (c.drugs || c.alcohol || c.otherIntoxicants) && c.form51Served && c.regularIntervalsSpecified
+CC-810.01-5	c.makingRecognizance && c.under810ZeroOne
+CC-810.01-5-ADD-CONDITION	c.desirableForSelfSafety || c.desirableForOtherSafety
+CC-810.01-5.1	c.conditionAdded && c.under810ZeroOneFive
+CC-810.01-5.2	c.recognizanceMade && c.noCondition810ZeroOneFive
+CC-810.01-6	(c.informant || c.attorneyGeneral || c.defendant) && c.variationRequested
+CC-810.01-7	c.recognizanceMade && c.under810ZeroOne
+CC-810.01-8-AG	c.proceeding && c.under810ZeroOne

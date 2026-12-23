@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-oas-pension-payment-oaspay-9.3-2-b-gate-v1",
+  "provision": "O-9 9.3(2)(b)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:9.3",
+      "language": "en",
+      "text": "Request to cancel pension9.3(1)A pensioner may, in the prescribed manner and within the prescribed time after payment of a pension has commenced, request cancellation of that pension.Effect of cancellation(2)If the request is granted and the amount of any pension and related supplement and allowance is repaid within the prescribed time,(a)the application for that pension is deemed never to have been made; and(b)the pension is deemed for the purposes of this Act not to have been payable during the period in question.2012, c. 19, s. 453",
+      "sha256": "c05c020e278f0a064c98d167a665a0c4db06f69e72bf039ee798d6568f452d05"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:9.3",
+      "language": "fr",
+      "text": "Demande d’annulation du service de la pension9.3(1)Durant la période et selon les modalités prévues par règlement, le pensionné peut, après le début du service de la pension, en demander l’annulation.Effet de l’annulation(2)Si la demande est agréée et que les sommes versées au titre de la pension, du supplément et de l’allocation sont remboursées dans le délai prévu par règlement :a)la demande de pension est réputée n’avoir jamais été présentée;b)la pension est, pour l’application de la présente loi, réputée ne pas avoir été à payer pendant la période en cause.2012, ch. 19, art. 453",
+      "sha256": "c273ddf28060f3a448bfcb85f829414d57af613380f34800879955ba2c651f6f"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the request under s. 9.3(1) is granted",
+    "p2 = the amount of any pension and related supplement and allowance is repaid within the prescribed time",
+    "The additional typed condition uses the existing OasPensionCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "If a cancellation request is granted and the amounts are repaid within the prescribed time, the pension is deemed, for the purposes of the Act, not to have been payable during the period in question. Prose conditions remain Design Plan v2 marked debt.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "oas-pension-payment 9.3(2)(b) (OASPAY-9.3-2-b). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

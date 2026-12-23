@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-csfa-repayment-csfa-9.3-a-gate-v1",
+  "provision": "S-22.7 9.3(a)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:S-22.7:9.3",
+      "language": "en",
+      "text": "Suspension of interest and payments9.3During the period that begins on March 30, 2020 and ends on September 30, 2020,(a)no interest is payable by a borrower on a student loan prescribed by regulations made under paragraph 15(1)(j); and(b)no amount on account of principal and interest in respect of a student loan prescribed by regulations made under paragraph 15(1)(j) is required to be paid by the borrower.2020, c. 5, s. 54",
+      "sha256": "6398adc8938d366571c6ab06cd5dffd3000cac9b011094e6ef568136b9323297"
+    },
+    {
+      "source_id": "laws-lois-xml:S-22.7:9.3",
+      "language": "fr",
+      "text": "Suspension des intérêts et des paiements9.3Au cours de la période commençant le 30 mars 2020 et se terminant le 30 septembre 2020 :a)les prêts d’études visés par les règlements pris en vertu de l’alinéa 15(1)j) ne portent pas intérêt pour l’emprunteur;b)le paiement du principal et des intérêts d’un prêt d’études visé par les règlements pris en vertu de l’alinéa 15(1)j) peut être différé.2020, ch. 5, art. 54",
+      "sha256": "c474edbe3e790eddea95321e5b57ec784027a75a45d14e1c756a45fa82ba9f6e"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a borrower on a student loan prescribed by regulations made under paragraph 15(1)(j). Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the day falls in the period that begins on March 30, 2020 and ends on September 30, 2020",
+    "p2 = the amount would otherwise be interest payable by a borrower on a student loan prescribed by regulations made under paragraph 15(1)(j)",
+    "The additional typed condition uses the existing CsfaRepayCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "During the period that begins on March 30, 2020 and ends on September 30, 2020, no interest is payable by a borrower on a student loan prescribed by regulations made under paragraph 15(1)(j). This is a closed historical suspension, not subsection 7(1). Paragraph 15(1)(j) and the regulations under it are not encoded in this block.",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "csfa-repayment 9.3(a) (CSFA-9.3-A). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

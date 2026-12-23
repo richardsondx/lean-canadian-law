@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-trademarks-wreck-cc-411-gate-v1",
+  "provision": "C-46 411",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:411",
+      "language": "en",
+      "text": "Used goods sold without disclosure411Every one commits an offence who sells, exposes or has in his possession for sale, or advertises for sale, goods that have been used, reconditioned or remade and that bear the trademark or the trade-name of another person, without making full disclosure that the goods have been reconditioned, rebuilt or remade for sale and that they are not then in the condition in which they were originally made or produced.R.S., 1985, c. C-46, s. 4112014, c. 20, s. 366(E)",
+      "sha256": "c7b12072f92af1a210294e2cbc480163a3602c9cb4b0f07649d4bac9bfee2430"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:411",
+      "language": "fr",
+      "text": "Vente de marchandises utilisées sans indication411Commet une infraction quiconque vend, expose ou a en sa possession pour la vente, ou annonce en vente, des marchandises qui ont été utilisées, reconditionnées ou refaites et qui portent la marque de commerce ou le nom commercial d’une autre personne, sans pleinement divulguer que les marchandises ont été reconditionnées, reconstruites ou refaites pour la vente et qu’elles ne sont pas alors dans l’état où elles ont été originairement faites ou produites.L.R. (1985), ch. C-46, art. 4112014, ch. 20, art. 366(A)",
+      "sha256": "a6d1c90b1cb64ff849a15896f34f1717dc5695ec41b18b974773afd43be87c85"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "A person commits an offence by selling, exposing or possessing for sale, or advertising for sale, used, reconditioned or remade goods bearing another person's trademark or trade-name without full disclosure of reconditioning, rebuilding or remaking for sale and of the change from original condition.",
+    "formal_gate": "(x.contains .used = true ∨ x.contains .reconditioned = true ∨ x.contains .remade = true) ∧ (x.contains .anotherTrademark = true ∨ x.contains .anotherTradeName = true) ∧ (x.contains .sell = true ∨ x.contains .exposeForSale = true ∨ x.contains .possessForSale = true ∨ x.contains .advertiseForSale = true) ∧ (x.contains .incompleteDisclosureOfWork = true ∨ x.contains .incompleteDisclosureOfChange = true)",
+    "scope": "Criminal Code 411 (CC-411). Typed condition before overrides. Test (x.contains .used = true ∨ x.contains .reconditioned = true ∨ x.contains .remade = true) ∧ (x.contains .anotherTrademark = true ∨ x.contains .anotherTradeName = true) ∧ (x.contains .sell = true ∨ x.contains .exposeForSale = true ∨ x.contains .possessForSale = true ∨ x.contains .advertiseForSale = true) ∧ (x.contains .incompleteDisclosureOfWork = true ∨ x.contains .incompleteDisclosureOfChange = true)."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

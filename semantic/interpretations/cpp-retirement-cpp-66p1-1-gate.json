@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-cpp-retirement-cpp-66p1-1-gate-v1",
+  "provision": "C-8 66.1(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-8:66.1",
+      "language": "en",
+      "text": "Request to cancel benefit66.1(1)A beneficiary may, in prescribed manner and within the prescribed time interval after payment of a benefit has commenced, request cancellation of that benefit.Exception(1.1)Subsection (1) does not apply to the cancellation of a retirement pension in favour of a disability benefit where an applicant for a disability benefit under this Act or under a provincial pension plan is in receipt of a retirement pension and the applicant is deemed to have become disabled for the purposes of entitlement to the disability benefit in or after the month for which the retirement pension first became payable.Effect of cancellation(2)Where a request made under subsection (1) or under a substantially similar provision of a provincial pension plan is granted and the amount of the benefits paid is repaid within the prescribed time or, in the case of a provincial pension plan, the time provided thereunder, that benefit shall be deemed for all purposes of this Act not to have been payable during the period in question.R.S., 1985, c. 30 (2nd Supp.), s. 35; 1997, c. 40, s. 81",
+      "sha256": "c02fd832b5bbfdfade83c53dcbbd618e2290f170ccf22220bc2e3efee0519f5c"
+    },
+    {
+      "source_id": "laws-lois-xml:C-8:66.1",
+      "language": "fr",
+      "text": "Demande de cessation de prestation66.1(1)Un bénéficiaire peut demander la cessation d’une prestation s’il le fait de la manière prescrite et, après que le paiement de la prestation a commencé, durant la période de temps prescrite à cet égard.Exception(1.1)Toutefois, le bénéficiaire d’une prestation de retraite ne peut remplacer cette prestation par une prestation d’invalidité si le requérant est réputé être devenu invalide, en vertu de la présente loi ou aux termes d’un régime provincial de pensions, au cours du mois où il a commencé à toucher sa prestation de retraite ou par la suite.Effet de la cessation(2)Dans les cas où est acceptée une demande prévue au paragraphe (1) ou aux termes d’une disposition en substance semblable d’un régime provincial de pensions et que le montant de la prestation versée est retourné dans le délai prescrit à cet égard ou dans le délai que prévoit le régime provincial de pensions, la prestation est, pour l’application de la présente loi, réputée ne pas avoir été payable pour la période concernée.L.R. (1985), ch. 30 (2e suppl.), art. 35; 1997, ch. 40, art. 81",
+      "sha256": "0eff66bf655a38635e90ad2f36b635a99fc9d412a0e97cf0e7d6d4a3d8e076a8"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a beneficiary. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Request is made in prescribed manner and within the prescribed time interval after payment has commenced",
+    "The additional typed condition uses the existing BenefitClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Request to cancel benefit: a beneficiary may, in prescribed manner and within the prescribed time interval (CPP Regulations: 6 months, named gap) after payment commences, request cancellation of that benefit (ss. 66.1(1.1)-(2) are named gaps; prose conditions marked debt).",
+    "formal_gate": "actor & p1 & invoked & typed",
+    "scope": "cpp-retirement 66.1(1) (CPP-66p1-1). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

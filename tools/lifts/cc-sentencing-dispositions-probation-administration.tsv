@@ -1,0 +1,43 @@
+# Shared appeal and change tests. Dual transfer triggers and overlapping delayed commencement reserved.
+CC-732.11-1	c.probationSample && c.purposeOutsideAbstentionCheck
+CC-732.11-2	c.probationAnalysisResults
+CC-732.11-3-OFFENDER	c.probationAnalysisResults && c.recipientSubject
+CC-732.11-3-PROCEEDING	c.probationAnalysisResults && (c.investigation733p1 || c.proceedings733p1)
+CC-732.11-3-RESEARCH	c.probationAnalysisResults && c.anonymous && (c.statistical || c.otherResearch)
+CC-732.11-4	c.breach732p11sub1 || c.breach732p11sub2
+CC-732.2-1	c.orderMade && c.singleCommencementBranch
+CC-732.2-1-A	c.orderMade && c.noPrisonDelay && c.noConditionalDelay
+CC-732.2-1-B-RELEASE	(c.imprisoned731b || c.priorOtherImprisonment) && c.unconditionalRelease
+CC-732.2-1-B-EXPIRY	(c.imprisoned731b || c.priorOtherImprisonment) && c.conditionalRelease
+CC-732.2-1-C	c.conditionalSentence
+CC-732.2-2	c.continuedForce || c.durationIssue
+CC-732.2-2-A	c.bound && (c.convicted || c.fineDefaultImprisonment731b)
+CC-732.2-2-B	c.periodFromCommencement
+CC-732.2-3-APPEAR	c.issuingCourt && (c.offenderApplies || c.officerApplies || c.prosecutorApplies)
+CC-732.2-3-A	c.issuingCourt && (c.offenderApplies || c.officerApplies || c.prosecutorApplies) && c.hearsOffender && (c.hearsOfficer || c.hearsProsecutor) && c.courtDesiresOptionalChange && c.changeAfterPrescription && c.changeAfterOrder
+CC-732.2-3-B	c.issuingCourt && (c.offenderApplies || c.officerApplies || c.prosecutorApplies) && c.hearsOffender && (c.hearsOfficer || c.hearsProsecutor)
+CC-732.2-3-C	c.issuingCourt && (c.offenderApplies || c.officerApplies || c.prosecutorApplies) && c.hearsOffender && (c.hearsOfficer || c.hearsProsecutor)
+CC-732.2-3-ENDORSE	c.actsSub3a || c.actsSub3b || c.actsSub3c
+CC-732.2-3-INFORM	c.changesOptionalSub3
+CC-732.2-4	c.functionSub3
+CC-732.2-5-APPEAR	c.bound && c.convicted && ((c.periodExpired && c.noAppeal) || (c.appealed && c.dismissed) || (c.writtenNoticeConvictingCourt && (c.noAppealElection || (c.abandoned && c.electedAbandonment)))) && c.prosecutorApplies && c.issuingCourt
+CC-732.2-5-A	c.bound && c.convicted && (c.periodExpired && c.noAppeal)
+CC-732.2-5-B	c.bound && c.convicted && (c.appealed && c.dismissed)
+CC-732.2-5-C	c.bound && c.convicted && (c.writtenNoticeConvictingCourt && (c.noAppealElection || (c.abandoned && c.electedAbandonment)))
+CC-732.2-5-D	c.bound && c.convicted && ((c.periodExpired && c.noAppeal) || (c.appealed && c.dismissed) || (c.writtenNoticeConvictingCourt && (c.noAppealElection || (c.abandoned && c.electedAbandonment)))) && c.prosecutorApplies && c.issuingCourt && c.hearsProsecutor && c.hearsOffender && c.order731a
+CC-732.2-5-E-CHANGE	c.bound && c.convicted && ((c.periodExpired && c.noAppeal) || (c.appealed && c.dismissed) || (c.writtenNoticeConvictingCourt && (c.noAppealElection || (c.abandoned && c.electedAbandonment)))) && c.prosecutorApplies && c.issuingCourt && c.hearsProsecutor && c.hearsOffender && c.changesDesirable
+CC-732.2-5-E-EXTEND	c.bound && c.convicted && ((c.periodExpired && c.noAppeal) || (c.appealed && c.dismissed) || (c.writtenNoticeConvictingCourt && (c.noAppealElection || (c.abandoned && c.electedAbandonment)))) && c.prosecutorApplies && c.issuingCourt && c.hearsProsecutor && c.hearsOffender && c.extensionDesirable && c.durationKnown && decide (c.extensionMonths ≤ 12)
+CC-732.2-5-ENDORSE	c.actsSub5d || c.actsSub5e
+CC-732.2-5-INFORM	c.optionalChangeSub5 || c.extensionSub5
+CC-732.2-6	(c.proceedingSub3 || c.proceedingSub5) && c.compellingAppearance && (c.partXVI || c.partXVIII)
+CC-733-1-TRANSFER	c.bound && (c.newResidence || c.convictedThere || c.dischargedThere730) && c.otherDivision && c.officerApplies && c.hypotheticalJurisdiction
+CC-733-1-ENFORCE	c.transferred733sub1
+CC-733-11	c.transferProposed && ((c.sameProvince && c.nonFederal) || (c.interprovincial && c.nonFederal && c.consentA) || (c.sameProvince && c.federal && c.consentB))
+CC-733-11-A	c.transferProposed && c.interprovincial && c.nonFederal
+CC-733-11-B	c.transferProposed && c.federal && c.sameProvince
+CC-733-2	(c.issuerUnable || c.transfereeUnable) && c.equivalentJurisdiction && c.sameProvince
+CC-733.1-1	c.bound && (c.failure || c.refusal) && c.noReasonableExcuse
+CC-733.1-1-A	c.bound && (c.failure || c.refusal) && c.noReasonableExcuse && c.indictment
+CC-733.1-1-B	c.bound && (c.failure || c.refusal) && c.noReasonableExcuse && c.summary
+CC-733.1-2-VENUE	c.charged733p1 && c.jurisdiction && (c.allegedPlace || ((c.found || c.arrested || c.inCustody) && (c.sameProvince || c.consentOutside)))
+CC-733.1-2-CONSENT	c.propose733p1 && (c.found || c.arrested || c.inCustody) && c.interprovincial

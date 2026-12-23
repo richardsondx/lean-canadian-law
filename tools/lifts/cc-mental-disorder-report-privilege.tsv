@@ -1,0 +1,15 @@
+# English statement and recipient scope. French disputes reserved.
+CC-672.2-1	c.assessmentOrderMade
+CC-672.2-2	c.orderedAssessmentReport
+CC-672.2-3	c.reportFiledCourtSub2
+CC-672.2-4	c.reportFiledCourtSub2 || c.reportFiledBoardSub2
+CC-672.21-1	c.accusedStatement && ((c.duringAssessment && c.forAssessment) || (c.duringTreatment && c.forTreatment && c.directedByDisposition)) && (c.specifiedRecipient || c.underSpecifiedDirection)
+CC-672.21-2	(c.accusedProtectedStatement || c.evidenceRefersToProtectedStatement) && c.noConsent && c.jurisdictionCompelEvidence
+CC-672.21-3	c.protectedStatementEvidence && (c.fitnessPurpose || (c.dispositionPurpose || c.placementPurpose) || (c.boardReferral67284 || c.superiorCourtRevocation67284) || (c.femaleAccused && c.chargeFromOwnNewbornDeath && c.mentalBalanceAtOffencePurpose) || ((c.automatismAtOffence || c.mentalDisorderAtOffence) && c.issue16sub1 && (c.accusedRaisesCapacity || c.prosecutorRaisesAfterVerdict)) || (c.accusedTestifies && c.materialConflict && c.challengeCredibility) || (c.perjuryChargeForProceedingStatement && c.establishPerjury))
+CC-672.21-3-a	c.protectedStatementEvidence && c.fitnessPurpose
+CC-672.21-3-b	c.protectedStatementEvidence && (c.dispositionPurpose || c.placementPurpose)
+CC-672.21-3-c	c.protectedStatementEvidence && (c.boardReferral67284 || c.superiorCourtRevocation67284)
+CC-672.21-3-d	c.protectedStatementEvidence && (c.femaleAccused && c.chargeFromOwnNewbornDeath && c.mentalBalanceAtOffencePurpose)
+CC-672.21-3-e	c.protectedStatementEvidence && ((c.automatismAtOffence || c.mentalDisorderAtOffence) && c.issue16sub1 && (c.accusedRaisesCapacity || c.prosecutorRaisesAfterVerdict))
+CC-672.21-3-f	c.protectedStatementEvidence && (c.accusedTestifies && c.materialConflict && c.challengeCredibility)
+CC-672.21-3-g	c.protectedStatementEvidence && (c.perjuryChargeForProceedingStatement && c.establishPerjury)

@@ -1,0 +1,24 @@
+# Local conditions only. Actor and conduct are supplied by the cited rule.
+CC-672.81-1	c.boardDisposition && c.remainsInForce && c.notAbsoluteDischarge
+CC-672.81-1.1	c.represented && c.accusedConsents && c.attorneyGeneralConsents
+CC-672.81-1.2	c.hearing67281 && c.concluded && c.boardDispositionAtHearing && c.ncrMentalDisorder && c.seriousPersonalInjuryOffence && c.dispositionC && c.dispositionInformation && c.assessmentReportA && c.boardFindsImprovementUnlikely && c.detentionNecessaryThroughout
+CC-672.81-1.31	c.highRisk && c.represented && c.accusedConsents && c.attorneyGeneralConsents
+CC-672.81-1.32	c.highRisk && (c.hearing67247Four || c.hearing67281) && c.concluded && c.boardDispositionAtHearing && c.dispositionInformation && c.assessmentReportC && c.boardFindsImprovementUnlikely && c.detentionNecessaryThroughout
+CC-672.81-1.4	c.extensionOneTwo || c.extensionOneThirtyTwo
+CC-672.81-1.5	c.extensionOneTwo || c.extensionOneThirtyTwo
+CC-672.81-2	(c.dispositionB || c.dispositionC) && c.boardReceivesNotice && c.personInChargeRequestsReview
+CC-672.81-2.1	c.significantRestrictionIncreaseDecision && c.notice67256TwoReceived
+CC-672.81-3	c.detained && c.dispositionC && c.laterImprisonment && c.anotherOffence && c.boardReceivesNotice
+CC-672.82-1.1	c.hearing67282 && c.ownMotion
+CC-672.82-2	c.appellant67272 && c.requestedReview67282 && c.reviewBegun
+CC-672.83-1	(c.hearing67281 || c.hearing67282) && c.noFitnessFinding67248One
+CC-672.84-1	(c.hearing67281 || c.hearing67282) && c.highRisk && c.dispositionInformation && c.assessmentReportC && c.boardSatisfiedNoSubstantialLikelihoodOfDangerousViolence
+CC-672.84-2	(c.hearing67281 || c.hearing67282) && c.highRisk && c.dispositionInformation && c.assessmentReportC && c.boardNotSatisfiedNoSubstantialLikelihoodOfDangerousViolence
+CC-672.84-3-REVOKE	c.boardReferredHighRiskFinding && c.courtSatisfiedNoSubstantialLikelihoodOfDangerousViolence
+CC-672.84-3-DISPOSITION	c.superiorCourtRevoked && c.under67284Three
+CC-672.84-4	c.disposition && c.under67284Three
+CC-672.84-5-SEND	c.superiorCourtReferralDecision && c.highRiskFindingMaintained
+CC-672.84-5-REVIEW	c.superiorCourtReferralDecision && c.highRiskFindingMaintained
+CC-672.84-6	c.referralDecision67284One || c.revocationDecision67284Three
+CC-672.85-a	c.boardHearingScheduled && c.inCustody
+CC-672.85-b	c.boardHearingScheduled && c.outsideCustody

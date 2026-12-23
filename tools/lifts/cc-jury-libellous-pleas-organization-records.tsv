@@ -1,0 +1,25 @@
+# Local conditions only. Actor and conduct are supplied by the cited rule.
+CC-611-1	c.chargedPublication && c.defamatoryLibel
+CC-611-2	c.justificationPlea && c.under611
+CC-611-2-SEPARATE-SENSES	c.justificationPlea && c.under611
+CC-611-3	c.justificationPlea && c.under611
+CC-611-3-FACTS	c.justificationPlea && c.under611
+CC-611-4	c.justificationPlea && c.under611
+CC-612-1	c.no611Plea && c.noKnowingFalsePublicationCharge
+CC-612-1-KNOWLEDGE	c.knowingFalsePublicationCharge && c.evidenceAddressesKnowledge
+CC-612-2	c.justificationPlea && c.under611
+CC-612-2-JOINT-HEARING	c.justificationPlea && c.under611 && c.notGuiltyPlea
+CC-612-3	c.justificationPlea && c.convicted
+CC-613	c.noSpecialPlea && c.defenceReliedOn && c.notGuiltyPlea
+CC-620	c.indictmentFiled && c.organization
+CC-621-1	c.indictmentFiled && c.organization
+CC-621-2	c.indictmentNotice && c.under621One
+CC-621-2-WARNING	c.indictmentNotice && c.under621One
+CC-622	c.service621Proved && c.failedToAppear && c.failedToComply
+CC-622-EFFECT	c.notGuiltyPlea && c.judgeOrder622
+CC-623	(c.organizationAppears && c.pleadsToIndictment) || (c.notGuiltyPlea && c.judgeOrder622)
+CC-623-SENTENCING	((c.organizationAppears && c.pleadsToIndictment) || (c.notGuiltyPlea && c.judgeOrder622)) && c.convicted
+CC-624-1	c.onIndictment && (c.conviction || c.acquittal)
+CC-625	c.formalRecordRequired && c.indictmentAmended
+CC-625.1-1	(c.prosecutorApplies || c.accusedApplies || c.ownMotion) && (c.trialCourt || c.judgeOfTrialCourt || c.presidingJudge || c.presidingProvincialJudge || c.presidingJustice)
+CC-625.1-2	c.trialScheduled && c.juryTrial

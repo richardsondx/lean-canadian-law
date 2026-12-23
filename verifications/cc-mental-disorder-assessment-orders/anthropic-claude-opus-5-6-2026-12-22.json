@@ -1,0 +1,2162 @@
+{
+  "runHeader": {
+    "block": "cc-mental-disorder-assessment-orders",
+    "title": "Assessment orders",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter's family in its 16 December second-reading verification ('Separate blind Steward reviewer, OpenAI Codex GPT-6 family, same family as drafter'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-1ef89170",
+    "rulesExportSha256": "0402c0374bef4b6086ac788c5cbab73c45d7a8abffaba2afa210c8c5627e452f",
+    "packet": "results/cc-mental-disorder-assessment-orders-rules.json; ss. 672.11 to 672.191 EN/FR and the s. 672.1 definitions from the Body of the pinned C-46 XML (full XML available); a list of encoded s. 2 and Part XX.1 definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files, the registry, the generator, the mechanical output and each other.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-mental-disorder-assessment-orders: 41 rules {'applicationGate': 20, 'duty': 6, 'permission': 2, 'power': 6, 'prohibition': 7}; 14 edges (8 resolved, 6 marked unencoded); 166 definition links; 78 prose conditions; 14 combinations; 19 golden theorems all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcMentalDisorderAssessmentOrders succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-672.16-1.1-a [overrides/T1] trigger 'subject to' in the provision text is not covered by any override edge's words: ...(a) the accused is currently subject to a disposition made under paragraph 672.54(c);... accounting: 41 rules, 1 unaccounted items Adjudicated by the run agent, not a defect: “currently subject to a disposition” in s. 672.16(1.1)(a) describes the accused's status, not a displaced provision.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 301,
+    "contestable": 18,
+    "missing": 9
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-672.11",
+      "provision": "672.11",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary authority: “may order an assessment of the mental condition of the accused” / “peut rendre une ordonnance portant évaluation”. Power is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Matches “A court having jurisdiction over an accused in respect of an offence”. The French omits the last words, and the statement says so."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the chapeau: the power, the reasonable-grounds test, the necessity test and the closed list (a) to (e) including (d.1). The note on “in respect of an offence” against “compétence à l’égard d’un accusé” is accurate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both chapeau conditions are present: jurisdiction, and “reasonable grounds to believe that such evidence is necessary to determine” a listed purpose. The list is a disjunction and is referred to as one purpose from the list."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity in the chapeau or paragraphs; section numbers only."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The section has no override or deeming words. The limits in s. 672.12(2) and (3) are attached by the words of s. 672.12(1), not here."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused and assessment are the defined terms of the chapeau, and all three are linked. Terms used only in the paragraphs are linked on the paragraph rules."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English “having jurisdiction over an accused in respect of an offence”; French “qui a compétence à l’égard d’un accusé”. In Part XX.1 an accused is before the court on a charge, so both describe the court seized of the accused. The record notes the difference.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.11-a",
+      "provision": "672.11(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph fixes one purpose for which the chapeau power is available, so applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Taken from the chapeau, including “in respect of an offence”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Fitness as a permitted purpose is what “whether the accused is unfit to stand trial” provides. The pointer to s. 672.12(2) is correct: that subsection restricts the prosecutor’s application for an offence “prosecuted by way of summary conviction”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the inherited reasonable-grounds and necessity test and the fitness purpose. Jurisdiction is carried by the actor."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the paragraph."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused, assessment and unfit to stand trial are all used and linked. Nothing surplus."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “whether the accused is unfit to stand trial” / “déterminer l’aptitude de l’accusé à subir son procès” put the same question from opposite sides.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.11-b",
+      "provision": "672.11(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a second purpose for the chapeau power; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Chapeau actor correctly carried."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the timing (“at the time of the commission of the alleged offence”), the mental disorder and the link to subsection 16(1). The pointer to s. 672.12(3) is correct."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The inherited evidence test and the subsection 16(1) inquiry at the time of the alleged offence are both there."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the paragraph."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Mental disorder is used in its s. 2 sense and linked, with court, accused and assessment. Unfit to stand trial is rightly absent."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “so as to be exempt from criminal responsibility by virtue of subsection 16(1)” / “de nature à ne pas engager sa responsabilité criminelle en application du paragraphe 16(1)”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.11-c",
+      "provision": "672.11(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a third purpose for the chapeau power; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Chapeau actor correctly carried."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the disturbed balance of mind, the time of the offence, the female accused and the charge “arising out of the death of her newly-born child”. The under-one-year gloss is the s. 2 definition."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The evidence test and the status and charge condition are present. The purpose itself is in the statement, which the first condition points to."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no quantity. The one-year age belongs to the s. 2 definition, so it is rightly not recorded as a local amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the paragraph."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Adjudicated: the link to CC-2-PERSON. Reading A: the English uses the defined word, “a female person charged with an offence arising out of the death of her newly-born child”, so the link is allowed. Reading B: the definition only extends 'person' to Her Majesty and organizations, a sense that cannot apply here, and the French says « l’accusée inculpée », so the link is surplus. The other links are right."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "agree: “the balance of the mind of the accused was disturbed” / “était mentalement déséquilibrée”, with the same charge and timing limits.",
+      "gapCalls": [
+        {
+          "what": "No encoded record for the s. 2 definition of newly-born child (a person under the age of one year)",
+          "where": "Criminal Code, s. 2",
+          "limits": "defLinks; the statement restates the definition without a link"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.11-d",
+      "provision": "672.11(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a purpose for the chapeau power; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Chapeau actor correctly carried."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers “the appropriate disposition to be made” and both verdicts. NCR is a plain abbreviation of the defined verdict, which is linked."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The evidence test and the prior-verdict trigger (“where a verdict of not criminally responsible on account of mental disorder or unfit to stand trial has been rendered”) are both present, with the disjunction kept."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the paragraph."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition, the NCR verdict and unfit to stand trial are all used in their defined senses and linked, with the three chapeau terms."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “the appropriate disposition to be made” / “déterminer la décision qui devrait être prise”, after either verdict.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.11-d.1",
+      "provision": "672.11(d.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a purpose for the chapeau power; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Chapeau actor correctly carried."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches “whether a finding that the accused is a high-risk accused should be revoked under subsection 672.84(3)”, including the correct subsection."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The evidence test and the revocation inquiry are both present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the paragraph; s. 672.84(3) is referred to, not displaced."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "High-risk accused is linked, with court, accused and assessment."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “should be revoked under subsection 672.84(3)” / “devrait être révoquée en application du paragraphe 672.84(3)”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.11-e",
+      "provision": "672.11(e)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a purpose for the chapeau power; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Chapeau actor correctly carried."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers the stay question under section 672.851 and limits it to an unfit verdict, as the text does. It does not extend to the NCR verdict."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The evidence test and “where a verdict of unfit to stand trial has been rendered against the accused” are both present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; s. 672.851 is referred to, not displaced."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Unfit to stand trial, court, accused and assessment are the defined terms used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “for a stay of proceedings” / “ordonnance de suspension d’instance”, limited in both to an unfit verdict.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.12-1",
+      "provision": "672.12(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“The court may make an assessment order” / “Le tribunal peut rendre une ordonnance d’évaluation”: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court, as the text says. This section does not reach the Review Board."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Has all three initiation routes and the timing (“at any stage of proceedings”), and attaches the limits in subsections (2) and (3) to the prosecutor’s route only, as the text does."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Proceedings exist, and one of three initiators acts; the alternatives are stated as alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two subjectTo edges on “subject to subsections (2) and (3)”, one for each named subsection. The words sit in this provision, the direction is right and both targets are rules in this block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused, assessment and prosecutor are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: both versions attach the reservation only to the prosecutor: “subject to subsections (2) and (3), on application of the prosecutor” / “sous réserve des paragraphes (2) et (3), à la demande du poursuivant”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.12-2",
+      "provision": "672.12(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Subsection (1) makes the prosecutor’s route subject to this one, and this one fixes when that route opens (“the court may only order the assessment if”). applicationGate fits. A prohibition reading was considered, but the text conditions a power given in subsection (1) and sets no freestanding bar."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court dealing with the prosecutor’s application; matches “Where the prosecutor applies”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps every limit: prosecutor’s application, fitness purpose, summary conviction prosecution, and the two alternatives."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The two triggers are joined, and paragraphs (a) and (b) are kept as alternatives. The reasonable-grounds-to-doubt threshold is kept."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subject-to words are in subsection (1) and the edge sits there. This subsection has none of its own."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused, assessment, prosecutor and unfit to stand trial are all used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: French “à la demande du poursuivant que si l’accusé a soulevé la question ou si le poursuivant lui démontre” carries the same applicant limit and the same two alternatives.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.12-3",
+      "provision": "672.12(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Conditions the prosecutor’s route opened by subsection (1); applicationGate fits, as for subsection (2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Neutral wording (the court considering a criminal-responsibility assessment) covers both language versions."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement leaves own-motion and accused-application cases open because subsection (3) differs: “Where the prosecutor applies for an assessment” against “Le tribunal ne peut rendre une ordonnance d’évaluation en vue de déterminer”. Reading A: the French sentence is general on its face, so the reservation is fair. Reading B: the French subsection (1) settles it, since “sous réserve des paragraphes (2) et (3), à la demande du poursuivant” subjects only the prosecutor’s route to subsection (3), so both versions share the narrower English scope and the asserted uncertainty is not real. I prefer B."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The prosecutor’s application, the responsibility purpose and both alternatives are present as alternatives. The phrase ‘In the shared covered case’ is awkward but does not change the test."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subject-to words are in subsection (1) and the edge sits there. This subsection has none of its own."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused, assessment, prosecutor and mental disorder are used and linked."
+        }
+      },
+      "patterns": [
+        112
+      ],
+      "bilingualPass": "diverge-shared-meaning: English opens “Where the prosecutor applies for an assessment”; French has no such words in subsection (3). French subsection (1) ties subsection (3) to “à la demande du poursuivant”, so the shared meaning is the prosecutor’s application. The two alternatives match in both versions.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.121",
+      "provision": "672.121",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may order an assessment” / “peut”: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board with jurisdiction over the accused, as the text says."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Power, purposes (a) to (c), reasonable grounds and necessity are all stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries jurisdiction, the NCR or unfit finding, the three initiation routes and the evidence test for a listed purpose. No chapeau limit is missing."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The chapeau has no quantity; the twelve months is in subparagraph (b)(ii), which has its own rule."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the section."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused, assessment, NCR verdict, unfit to stand trial and prosecutor are all used in the chapeau and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “of its own motion or on application of the prosecutor or the accused” / “de sa propre initiative ou à la demande de l’accusé ou du poursuivant”, with the same finding and evidence test.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.121-a",
+      "provision": "672.121(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a purpose for which the Board’s power is available; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board, from the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Correct subsection, and the English/French difference is recorded accurately. The remark that no duty to recommend arises here is right: the paragraph only names a purpose."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the evidence test and the recommendation purpose, but not the other chapeau limit, that the accused was “found not criminally responsible on account of mental disorder or unfit to stand trial” / “déclaré inapte à subir son procès ou non responsable criminellement pour cause de troubles mentaux”. Reading A: the actor phrase ‘the accused in section 672.121’ brings that status in by reference and the parent rule states it. Reading B: a nested rule should state each inherited limit in its own conditions, and this one repeats the evidence limit but drops the status limit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; s. 672.851(1) is referred to, not displaced."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused, assessment and court (“make a recommendation to the court”, French “tribunal”) are used in their defined senses."
+        }
+      },
+      "patterns": [
+        31
+      ],
+      "bilingualPass": "diverge-shared-meaning: “make a recommendation to the court” / “déterminer s’il y a lieu de faire une recommandation au tribunal”. Section 672.851(1)(b) treats an assessment under this paragraph as material for forming the opinion behind a recommendation, so the English also covers deciding whether to make one. The record notes the difference.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.121-b",
+      "provision": "672.121(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a purpose, with qualifying circumstances, for the Board’s power; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board, from the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the section 672.54 purpose and the need for one of the three circumstances, which the conditions set out."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the evidence test and the disposition purpose with (i), (ii) and (iii) correctly kept as alternatives, but not the other chapeau limit, that the accused was “found not criminally responsible on account of mental disorder or unfit to stand trial” / “déclaré inapte à subir son procès ou non responsable criminellement pour cause de troubles mentaux”. Reading A: the actor phrase ‘the accused in section 672.121’ brings that status in by reference and the parent rule states it. Reading B: a nested rule should state each inherited limit in its own conditions, and this one repeats the evidence limit but drops the status limit."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The rule relies on “in the last twelve months” / “au cours des douze derniers mois” in its third condition, but amounts is empty. The field is for quantity constants, including counts of time; it should carry 12 months. Same root as CC-672.121-b-ii."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed; the look-back is a time window, not an arithmetic result."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the paragraph."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition, Review Board, accused and assessment are used and linked. Assessment report has no definition record."
+        }
+      },
+      "patterns": [
+        31,
+        38
+      ],
+      "bilingualPass": "agree: “in one of the following circumstances” / “dans les cas suivants”, with the same three alternatives.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.121-b-i",
+      "provision": "672.121(b)(i)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "One qualifying circumstance for the Board’s disposition-purpose assessment; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board, from the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches “no assessment report on the mental condition of the accused is available”, and says it is one of several circumstances."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the evidence test and both the disposition purpose and the missing report, but not the other chapeau limit, that the accused was “found not criminally responsible on account of mental disorder or unfit to stand trial” / “déclaré inapte à subir son procès ou non responsable criminellement pour cause de troubles mentaux”. Reading A: the actor phrase ‘the accused in section 672.121’ brings that status in by reference and the parent rule states it. Reading B: a nested rule should state each inherited limit in its own conditions, and this one repeats the evidence limit but drops the status limit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition comes from paragraph (b), which the rule restates; Review Board, accused and assessment are used."
+        }
+      },
+      "patterns": [
+        31
+      ],
+      "bilingualPass": "agree: “no assessment report on the mental condition of the accused is available” / “aucun rapport d’évaluation de l’état mental de l’accusé n’est disponible”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.121-b-ii",
+      "provision": "672.121(b)(ii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "One qualifying circumstance for the Board’s disposition-purpose assessment; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board, from the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the absence of an assessment and the twelve-month look-back."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the evidence test and both the disposition purpose and the twelve-month look-back, but not the other chapeau limit, that the accused was “found not criminally responsible on account of mental disorder or unfit to stand trial” / “déclaré inapte à subir son procès ou non responsable criminellement pour cause de troubles mentaux”. Reading A: the actor phrase ‘the accused in section 672.121’ brings that status in by reference and the parent rule states it. Reading B: a nested rule should state each inherited limit in its own conditions, and this one repeats the evidence limit but drops the status limit."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The provision’s only number, “in the last twelve months” / “au cours des douze derniers mois”, is not recorded; amounts is empty and should carry 12 months."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition comes from paragraph (b); Review Board, accused and assessment are used."
+        }
+      },
+      "patterns": [
+        31,
+        38
+      ],
+      "bilingualPass": "agree: “has been conducted in the last twelve months” / “n’a été faite au cours des douze derniers mois”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.121-b-iii",
+      "provision": "672.121(b)(iii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "One qualifying circumstance for the Board’s disposition-purpose assessment; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board, from the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches “the accused has been transferred from another province under section 672.86”."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the evidence test and both the disposition purpose and the transfer, but not the other chapeau limit, that the accused was “found not criminally responsible on account of mental disorder or unfit to stand trial” / “déclaré inapte à subir son procès ou non responsable criminellement pour cause de troubles mentaux”. Reading A: the actor phrase ‘the accused in section 672.121’ brings that status in by reference and the parent rule states it. Reading B: a nested rule should state each inherited limit in its own conditions, and this one repeats the evidence limit but drops the status limit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; s. 672.86 is referred to, not displaced."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition comes from paragraph (b); Review Board, accused and assessment are used."
+        }
+      },
+      "patterns": [
+        31
+      ],
+      "bilingualPass": "agree: “transferred from another province under section 672.86” / “transfèrement interprovincial en vertu de l’article 672.86”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.121-c",
+      "provision": "672.121(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes a purpose for the Board’s power; applicationGate fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board, from the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the referral question and the correct subsection, 672.84(1)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Carries the evidence test and the referral purpose, but not the other chapeau limit, that the accused was “found not criminally responsible on account of mental disorder or unfit to stand trial” / “déclaré inapte à subir son procès ou non responsable criminellement pour cause de troubles mentaux”. Reading A: the actor phrase ‘the accused in section 672.121’ brings that status in by reference and the parent rule states it. Reading B: a nested rule should state each inherited limit in its own conditions, and this one repeats the evidence limit but drops the status limit."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; s. 672.84(1) is referred to, not displaced."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The link to CC-672.1-COURT is doubtful. Reading A: the English uses the defined word, “refer to the court for review under subsection 672.84(1)”, and that definition is inclusive. Reading B: the French says “renvoyer l’affaire à la cour”, not the defined French term tribunal, and s. 672.84(1) names the superior court of criminal jurisdiction, so the wide Part XX.1 definition (which takes in a justice and a summary conviction court) is not the sense used. On B the link is surplus and CC-2-SUPERIOR-CRIMINAL-COURT is the closer record. The other four links are right."
+        }
+      },
+      "patterns": [
+        20,
+        31
+      ],
+      "bilingualPass": "agree: “determine whether to refer to the court for review” / “déterminer s’il y a lieu de renvoyer l’affaire à la cour pour révision”. The French word cour confirms that the superior court in s. 672.84(1) is meant.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.13-1-a",
+      "provision": "672.13(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“An assessment order must specify” / “désigne”: a content requirement on whoever makes the order, so a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both makers of assessment orders under ss. 672.11 and 672.121. The text speaks of the order; naming its maker is a fair reading."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the alternatives: the service or person, or the hospital."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies whenever an assessment order is made; the text adds no other trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Assessment and hospital are used in their Part XX.1 senses. Person is used without anything shutting out the s. 2 meaning, so that link is acceptable. Court and Review Board support the actor."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “the service that or the person who is to make the assessment, or the hospital where it is to be made” / “la personne ou le service chargé de l’évaluation ou l’hôpital où celle-ci doit être faite”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.13-1-b",
+      "provision": "672.13(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory content of the order (“must specify”); a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board, the makers of the order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States that the order must say whether there is custody, without turning that into a power to detain, and points rightly to section 672.16 for the authority."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies whenever an assessment order is made; nothing else is required."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the reference to s. 672.16 is explanatory."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused and assessment are used; court and Review Board support the actor."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “is to be detained in custody while the order is in force” / “doit demeurer sous garde pendant que l’ordonnance est en cours de validité”. The French verb is noted in the record and does not change the content requirement.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.13-1-c",
+      "provision": "672.13(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory content of the order (“must specify” / “fixe”); a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board, the makers of the order."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The English is stated correctly, but a wording difference is not recorded. English fixes “the period that the order is to be in force”; French fixes “la période durant laquelle l’évaluation doit avoir lieu”. Reading A: both mean one period, since each includes assessment and travel time, so no note is needed. Reading B: the period of force and the period in which the assessment must happen can differ, and the statement should say so, as this block does for smaller differences in ss. 672.11, 672.13(1)(b) and 672.14(3)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies whenever an assessment order is made. The included assessment and travel time is in the statement as part of the content, not as a trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No quantity; the maximum periods are in s. 672.14."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused and assessment are used; court and Review Board support the actor."
+        }
+      },
+      "patterns": [
+        65
+      ],
+      "bilingualPass": "diverge-shared-meaning: “the period that the order is to be in force” / “la période durant laquelle l’évaluation doit avoir lieu”. Both include assessment and travel time, and French s. 672.14(1) limits how long the order is “en vigueur”, so the shared meaning is the order’s period, set to cover assessment and travel. Not recorded in the rule.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.13-2",
+      "provision": "672.13(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may be in Form 48 or 48.1” / “peut être rendue selon les formules 48 ou 48.1”: optional forms, so a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board, the makers of the order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches the text. It does not say the forms are mandatory."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies whenever an assessment order is made."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Form numbers are labels, not quantities."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Assessment is used; court and Review Board support the actor."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “may be in Form 48 or 48.1” / “peut être rendue selon les formules 48 ou 48.1”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "By their titles in Part XXVIII, Form 48 is the assessment order of the court and Form 48.1 that of the Review Board. The subsection does not say so and the record need not."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.14-1",
+      "provision": "672.14(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall not be in force for more than thirty days” / “ne peut être en vigueur pendant plus de trente jours”: a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text regulates the order; naming the court or Review Board that sets its period is a fair reading."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States an inclusive thirty-day maximum, which is right for “for more than thirty days”, and describes subsections (2) and (3) correctly."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Applies to any assessment order. The subsection has no trigger or carve-out of its own."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The provision’s only number, “thirty days” / “trente jours”, is not recorded; amounts is empty and should carry a 30-day maximum. The field is for quantity constants, including counts of days."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A fixed cap; nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words here. The derogation is in subsection (3), and its edge sits there."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Assessment is used; court and Review Board support the actor."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "agree: “shall not be in force for more than thirty days” / “ne peut être en vigueur pendant plus de trente jours”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.14-2",
+      "provision": "672.14(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“No assessment order” of this kind “shall be in force for more than five days”: a prohibition with an internal exception."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court or Review Board that sets the period; a fair reading of a rule about the order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Complete: five days, the exclusion of holidays and travel, agreement by both the accused and the prosecutor, and the thirty-day ceiling on the agreed period."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the fitness purpose is recorded. The carve-out “unless the accused and the prosecutor agree to a longer period not exceeding thirty days” and the counting limit “excluding holidays and the time required for the accused to travel” (“compte non tenu des jours fériés”) are not in conditions, although docs/rule-shape.md puts extent limits and internal carve-outs there. The statement carries both and the edge carries the agreement, but pattern 35 says that does not fill the field."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Two numbers are not recorded: “five days” / “cinq jours” and “not exceeding thirty days” / “trente jours”. Amounts is empty and should carry 5 days and 30 days."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Caps only; nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The exception edge quotes the unless clause in place. Its target is the rule’s own five-day limit in words, so targetEncoded false is right, and the note keeps the thirty-day ceiling. Subsection (3)’s derogation sits on subsection (3)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, assessment, unfit to stand trial and prosecutor are used and linked; court and Review Board support the actor."
+        }
+      },
+      "patterns": [
+        35,
+        38
+      ],
+      "bilingualPass": "agree: “unless the accused and the prosecutor agree to a longer period not exceeding thirty days” / “que si l’accusé et le poursuivant consentent à une période plus longue, celle-ci ne pouvant toutefois jamais être supérieure à trente jours”; same exclusions.",
+      "gapCalls": [
+        {
+          "what": "Which days count as holidays",
+          "where": "Interpretation Act, s. 35(1) (holiday)",
+          "limits": "statement and conditions: the five-day count"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.14-3",
+      "provision": "672.14(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“a court or Review Board may make an assessment order that remains in force for sixty days”: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Court or Review Board, in terms."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the sixty-day order and the satisfaction test, and records accurately that the English and French thresholds are worded differently."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The satisfaction test is present, with the maker of the order as the one to be satisfied. It is in the English wording; the French threshold is recorded in the statement."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The provision’s only number, “sixty days” / “soixante jours”, is not recorded; amounts is empty and should carry 60 days."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "A fixed period; nothing is computed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Two notwithstanding edges on “Despite subsections (1) and (2)”, one for each named subsection. Direction is right, and both targets are rules in this block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Assessment, court and Review Board are used and linked."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "diverge-escalate: “compelling circumstances exist that warrant it” / “des circonstances exceptionnelles l’exigent”. French asks for exceptional circumstances that require sixty days; English asks for compelling ones that warrant it. The record reserves the point.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "What threshold must be met for a sixty-day assessment order under s. 672.14(3)?",
+          "readingA": "Compelling reasons are enough even if they are common, because the English says “compelling circumstances exist that warrant it”.",
+          "readingB": "The circumstances must be out of the ordinary and must require the longer period, because the French says “des circonstances exceptionnelles l’exigent”.",
+          "whatTurnsOnIt": "Whether a pressing but routine reason, such as an ordinary shortage of assessment beds, can support a sixty-day order."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.15-1",
+      "provision": "672.15(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretion to act: “may extend an assessment order” / “peut, d’office ou à la demande”."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text names “a court or Review Board”."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Own-motion and application routes, the timing words on the application, and the subsection (2) caps are all carried. The decision-maker’s-opinion test (“in its opinion”) is left to the first condition, which states it."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "First condition carries “that is required, in its opinion, to complete the assessment”; second carries the two routes as a disjunction and ties “made during or at the end of the period” to the application only, as both texts do."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in subsection (1)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation, so none is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“Subject to subsection (2)” gives a subjectTo edge to 672.15(2), which is encoded in this block (CC-672.15-2)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, Review Board, accused, assessment and prosecutor all appear in the text; nothing surplus."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “présentée pendant que l’ordonnance est en cours de validité ou à la fin de la période de validité” attaches to the demande, as the English timing words attach to the application; “qu’il juge nécessaire” matches “in its opinion”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Whether an own-motion extension can be made after the order has expired is not settled by the words; the record names this as reserved."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.15-2",
+      "provision": "672.15(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“No extension of an assessment order shall exceed thirty days” / “ne peut dépasser trente jours” is a bar."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The limit is on the body granting the extension, the court or Review Board of subsection (1)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both caps are stated with the right scope: thirty days per extension, sixty days for “the period of the initial order together with all extensions”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is an extension under subsection (1), which is recorded."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "Adjudicated: “thirty days” and “sixty days” are not in amounts. Both numbers are right in the statement, so this is a recording gap; classed the same way as the day limits in CC-672.14-1, -14-2 and -14-3."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Two fixed caps, no computed amount; a prose form is acceptable."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The subsection contains no override words. The edge between the two subsections correctly sits on 672.15(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Assessment is used in the text; court and Review Board are used by the rule’s actor and condition. No missing link."
+        }
+      },
+      "patterns": [
+        38,
+        123
+      ],
+      "bilingualPass": "agree: “l’ensemble de l’ordonnance et de ses prolongations, soixante jours” gives the same cumulative cap.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-1",
+      "provision": "672.16(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall not be detained in custody” is a bar, and is correctly not an exemption."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; the bar binds the court whose order it is (“an assessment order of a court”)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the bar with the three alternative exits as “one of paragraphs (a) through (c)” and mentions subsection (3) separately. Direction is right."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The “unless” list is correctly negated (“None of the custody circumstances”), so the exits do not read as triggers of the bar."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the chapeau."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“Subject to subsection (3)” gives the subjectTo edge to 672.16(3), encoded here. The internal “unless” is an exception edge described in words, the form the project uses for a rule’s own exceptions, so targetEncoded false fits that form."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused and assessment are used. Terms used only in the paragraphs are linked on the paragraph rules."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “n’est détenu en conformité avec une ordonnance d’évaluation rendue par le tribunal que dans les cas suivants” is the same bar with the same exits.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-1-a",
+      "provision": "672.16(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The paragraph fixes when the bar in the chapeau stops applying; it orders no custody itself, so a gate is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the court is satisfied” identifies the court making the order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the two limbs apart: custody “necessary to assess the accused” on the evidence, or “desirable to assess the accused” on medical evidence with consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Consent is attached only to the desirability limb, as in “custody is desirable to assess the accused and the accused consents to custody”. The two limbs stay alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The gated rule 672.16(1) is encoded, but this gate has no edge to it. Reading A: a gate should carry an edge to the rule it lifts (patterns 40, 101, 113), here an exception to 672.16(1) resting on “shall not be detained in custody under an assessment order of a court unless”. Reading B: those words sit in the chapeau, docs/rule-shape.md puts the edge where the words are, and CC-672.16-1 already has an exception edge naming paragraph (a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Medical practitioner is a defined term used in the paragraph and is linked; court, accused and assessment also used."
+        }
+      },
+      "patterns": [
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "agree: “la détention est souhaitable pour évaluer l’état mental de l’accusé et que l’accusé y consent” places consent on the same limb.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-1-b",
+      "provision": "672.16(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An exit from the chapeau’s bar, so a gate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court making the assessment order, from the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both sources of custody are kept, another matter or another Criminal Code provision, and the statement does not treat the paragraph as itself authorizing custody."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The second condition keeps the disjunction in “in respect of any other matter or by virtue of any other provision of this Act”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The gated rule 672.16(1) is encoded, but this gate has no edge to it. Reading A: a gate should carry an edge to the rule it lifts (patterns 40, 101, 113), here an exception to 672.16(1) resting on “shall not be detained in custody under an assessment order of a court unless”. Reading B: those words sit in the chapeau, docs/rule-shape.md puts the edge where the words are, and CC-672.16-1 already has an exception edge naming paragraph (b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused and assessment come from the chapeau; the paragraph uses no other defined term."
+        }
+      },
+      "patterns": [
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "diverge-shared-meaning: English “any other matter”, French “une autre raison”. The French “raison” is looser, but custody required in another matter satisfies both, and the record uses that narrower sense. The record does not mention the difference; it would matter only for custody required for another reason inside the same matter.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-1-c",
+      "provision": "672.16(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An exit from the chapeau’s bar, so a gate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The rule is about the court’s order; the prosecutor, who bears the showing, is named in the statement and condition."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the reasonable opportunity and the burden on the prosecutor. It openly records that English “either of the grounds” does not fit the three grounds now in subsection 515(10), which I confirmed in the pinned XML, and that French has no such qualifier."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Reasonable opportunity and the showing are both required, matching “having been given a reasonable opportunity to do so, shows that detention”. The limit to the shared scope is stated."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The paragraph states no numeric amount; the count implied by “either” is dealt with in the statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The gated rule 672.16(1) is encoded, but this gate has no edge to it. Reading A: a gate should carry an edge to the rule it lifts (patterns 40, 101, 113), here an exception to 672.16(1) resting on “shall not be detained in custody under an assessment order of a court unless”. Reading B: those words sit in the chapeau, docs/rule-shape.md puts the edge where the words are, and CC-672.16-1 already has an exception edge naming paragraph (c)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Prosecutor is used and linked to a section 2 record; court, accused and assessment come from the chapeau."
+        }
+      },
+      "patterns": [
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "diverge-escalate: English “justified on either of the grounds set out in subsection 515(10)” against French “justifiée au sens du paragraphe 515(10)”. The French takes in all three present grounds; the English word “either” points to two. The record states this and reserves the affected cases.",
+      "gapCalls": [
+        {
+          "what": "Whether paragraph 515(10)(c) can support custody under an assessment order",
+          "where": "Case law and the amendment history of subsection 515(10)",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Can the prosecutor rely only on paragraph 515(10)(c), confidence in the administration of justice?",
+          "readingA": "No, or at least unclear: “either of the grounds” speaks of two grounds.",
+          "readingB": "Yes: “justifiée au sens du paragraphe 515(10)” adopts that subsection as it stands, with all three grounds.",
+          "turnsOn": "Custody where the third ground is the only one shown. Already reserved in the record."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-1.1",
+      "provision": "672.16(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the accused shall not be detained in custody under the order unless” is a bar."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“If the Review Board makes an order for an assessment of an accused under section 672.121” identifies the Board."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the bar and the three alternative exits, with the right direction."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the section 672.121 trigger and the negated list of exits."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number to record in the chapeau."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The “unless” is recorded as an exception edge described in words, the project’s form for a rule’s own exceptions. Subsection (1.1) has no “subject to” words, so the absence of an edge to 672.16(3) is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused and assessment are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “n’est détenu en conformité avec une ordonnance d’évaluation rendue par la commission d’examen en vertu de l’article 672.121 que dans les cas suivants”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-1.1-a",
+      "provision": "672.16(1.1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An exit from the Board-order bar, so a gate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board making the order, from the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Limits the exit to a current disposition under paragraph 672.54(c), as the text does."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Keeps the time element in “currently subject to a disposition made under paragraph 672.54(c)”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Only a provision number appears, not an amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The gated rule 672.16(1.1) is encoded, but this gate has no edge to it. Reading A: a gate should carry an edge to the rule it lifts (patterns 40, 101, 113), here an exception to 672.16(1.1) resting on “the accused shall not be detained in custody under the order unless”. Reading B: those words sit in the chapeau, docs/rule-shape.md puts the edge where the words are, and CC-672.16-1.1 already has an exception edge naming paragraph (a)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition is a defined term used here and is linked, with Review Board, accused and assessment."
+        }
+      },
+      "patterns": [
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "agree: “il fait l’objet d’une décision rendue en vertu de l’alinéa 672.54c)”; the present tense carries “currently”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-1.1-b",
+      "provision": "672.16(1.1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An exit from the Board-order bar, so a gate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“the Review Board is satisfied” names the actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Necessity on the evidence, or desirability on medical evidence with consent, are kept as separate limbs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Consent is attached only to desirability, as in “custody is desirable to assess the accused and the accused consents to custody”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The gated rule 672.16(1.1) is encoded, but this gate has no edge to it. Reading A: a gate should carry an edge to the rule it lifts (patterns 40, 101, 113), here an exception to 672.16(1.1) resting on “the accused shall not be detained in custody under the order unless”. Reading B: those words sit in the chapeau, docs/rule-shape.md puts the edge where the words are, and CC-672.16-1.1 already has an exception edge naming paragraph (b)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Medical practitioner is used and linked, with Review Board, accused and assessment."
+        }
+      },
+      "patterns": [
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "agree: “la détention est souhaitable à cette fin et l’accusé y consent” matches the English second limb.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-1.1-c",
+      "provision": "672.16(1.1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An exit from the Board-order bar, so a gate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Review Board making the order, from the chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps both alternatives and refers to the Board’s order, not the court’s."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Second condition carries “in respect of any other matter or by virtue of any other provision of this Act” as a disjunction."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the paragraph."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The gated rule 672.16(1.1) is encoded, but this gate has no edge to it. Reading A: a gate should carry an edge to the rule it lifts (patterns 40, 101, 113), here an exception to 672.16(1.1) resting on “the accused shall not be detained in custody under the order unless”. Reading B: those words sit in the chapeau, docs/rule-shape.md puts the edge where the words are, and CC-672.16-1.1 already has an exception edge naming paragraph (c)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Review Board, accused and assessment come from the chapeau; no other defined term is used."
+        }
+      },
+      "patterns": [
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "diverge-shared-meaning: “any other matter” against “une autre raison”, as in paragraph (1)(b). The record keeps the narrower shared sense but does not mention the difference.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-1.2",
+      "provision": "672.16(1.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall require the accused to reside at the same place” is mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The order is one “ordered under section 672.121”, so the Board is the body that must include the term."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the paragraph 672.54(b) disposition, the residence requirement and both custody exceptions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers are present: a section 672.121 order and a disposition “that requires the accused to reside at a specified place”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“Subject to paragraphs (1.1)(b) and (c)” names two targets, and each has its own subjectTo edge; both are encoded here."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Disposition, Review Board, accused and assessment are all used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “requiert qu’il continue de résider au même endroit” is the same duty; the statement’s “continue residing” follows the French.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-2",
+      "provision": "672.16(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“may be received in the form of a report in writing” permits a form of evidence."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The receiving body is the court for (1)(a) and the Board for (1.1)(b); both are named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the written form, the two purposes and the agreement of both sides."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limits are recorded: “For the purposes of paragraphs (1)(a) and (1.1)(b)” and “if the prosecutor and the accused agree”."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No amount in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The opening words limit scope and override nothing, so no edge is needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Medical practitioner, prosecutor and accused are in the text; court and Review Board are used by the actor. The subsection does not use assessment, and it is rightly not linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “si l’accusé et le poursuivant y consentent, être présenté sous la forme d’un rapport écrit”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.16-3",
+      "provision": "672.16(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall order that the accused be detained in custody” is a duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "Reading A: “An assessment order made in respect of an accused” is unqualified, so it reaches Review Board orders and the recorded “court or Review Board” is right. Reading B: only subsection (1), on orders “of a court”, is “Subject to subsection (3)”; subsection (1.1) bars custody under a Board order with no such words, so the duty is the court’s alone. The record takes reading A without noting the point."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the custody duty, the burden on the accused and the English/French difference on existing detention. It says “require custody” without saying that this is done in an assessment order; I count that omission once, under conditions."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The trigger is “An assessment order made in respect of an accused who is detained under subsection 515(6) or 522(2)”. The conditions record the detention and the failed showing, but not that a court or Board is making an assessment order, although the sibling rules CC-672.16-1 and CC-672.16-1.1 state it. The statement does not supply it either."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Only provision numbers appear."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“unless the accused shows that custody is not justified under the terms of that subsection” is recorded as the rule’s own exception, in the project’s form. The link from subsection (1) correctly sits on 672.16(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused and assessment are used; Review Board follows the actor field. No other encoded term is used in its defined sense."
+        }
+      },
+      "patterns": [
+        31,
+        34
+      ],
+      "bilingualPass": "diverge-escalate: English covers an accused “who is detained under subsection 515(6) or 522(2)”; French says “doit être détenu en conformité avec une ordonnance d’évaluation dans les cas et sous réserve des conditions énumérés aux paragraphes 515(6) ou 522(2)”, which can be read to apply without an existing detention order. The record states this and reserves those cases.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does subsection (3) apply to an accused who falls within the cases listed in 515(6) or 522(2) but has not yet been ordered detained?",
+          "readingA": "No: “who is detained under subsection 515(6) or 522(2)” needs existing detention.",
+          "readingB": "Yes: “dans les cas et sous réserve des conditions énumérés” refers to the listed cases, not to an order already made.",
+          "turnsOn": "Whether subsection (1) or the reverse onus in subsection (3) governs that accused. Already reserved in the record."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.17",
+      "provision": "672.17",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“no order for the interim release or detention of the accused may be made” is a bar on making orders."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; whoever could act under Part XVI or section 679 is the right description."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the period, the court-made order, both kinds of order barred, and the same or included offence."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Order in force, accused charged with an offence, and “in respect of that offence or an included offence” are all present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Only provision numbers appear."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "“by virtue of Part XVI or section 679” names two sources of power, and each has an exception edge. Neither is in this block, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused and assessment are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: “aucune ordonnance de mise en liberté provisoire ou de détention de l’accusé ne peut être rendue en vertu de la partie XVI ou de l’article 679”.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.18",
+      "provision": "672.18",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“the court may vary the terms of the order” is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The section covers orders “made by a court” only, and the actor is so limited."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Limits variation to interim release or detention terms and keeps the court’s discretion. It records that French asks for necessity to be shown and reserves cases turning on that."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Order in force and the showing by “the prosecutor or an accused” are both recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The section contains no override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court, accused, assessment and prosecutor are used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English “shows cause”, French “Lorsque la nécessité lui en est démontrée”. A showing that the change is necessary satisfies both, so that narrower case is the shared one. The record states the difference and reserves the rest.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.19",
+      "provision": "672.19",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“No assessment order may direct” is a bar on the content of an order."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Either body can make an assessment order, and the section is not limited to one."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "The statement records the French consent words but not a second difference. English bars an order that would “direct that psychiatric or any other treatment of the accused be carried out”; French bars one that would authorize it: “ne peut autoriser le traitement, notamment le traitement psychiatrique, de l’accusé”. An order that permits treatment without directing it is caught by the French words and not expressly by the English. The statement says only “Both prohibit those directions”."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers both directions, carrying out treatment and submitting to it, and limits the shared bar to cases without consent, from “sans son consentement”. The authorize/direct gap is counted once, under statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The section contains no override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Court and Review Board follow the actor; accused and assessment are used. No encoded record defines treatment."
+        }
+      },
+      "patterns": [
+        65,
+        76
+      ],
+      "bilingualPass": "diverge-escalate: two differences. Consent: “sans son consentement” is in the French only (recorded). Verb: “direct that psychiatric or any other treatment of the accused be carried out” against “ne peut autoriser le traitement” (not recorded).",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "May an assessment order direct treatment to which the accused consents?",
+          "readingA": "No: the English bar has no consent exception.",
+          "readingB": "Yes: French bars it only “sans son consentement”.",
+          "turnsOn": "Consensual treatment terms. Already reserved in the record."
+        },
+        {
+          "question": "May an assessment order authorize, without directing, treatment the accused has not consented to?",
+          "readingA": "The English does not expressly bar it: “may direct”.",
+          "readingB": "No: “ne peut autoriser le traitement”.",
+          "turnsOn": "Permissive treatment terms. Not noted in the record."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-672.191",
+      "provision": "672.191",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "“shall appear before the court or Review Board” / “doit comparaître” is a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "“An accused in respect of whom an assessment order is made” is the person bound."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both time limits, the body that made the order, and the English/French difference between the last day and expiry."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The second condition makes completion of the assessment a precondition of the whole duty. Reading A: that is right, since the appearance is “as soon as practicable after the assessment is completed” and the last day only caps that. Reading B: “and not later than the last day of the period that the order is to be in force” is an outer limit that holds even if the assessment is unfinished; read with the other condition, the recorded one would remove the duty in that case."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount; the outer limit is set by the order."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The section contains no override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Accused, court, Review Board and assessment are used and linked."
+        }
+      },
+      "patterns": [
+        29,
+        111
+      ],
+      "bilingualPass": "diverge-shared-meaning: “not later than the last day of the period” against “avant l’expiration de la période de validité de l’ordonnance”. Appearing before the period expires satisfies both. The record states the difference and reserves cases turning on it.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

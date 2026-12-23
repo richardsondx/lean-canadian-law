@@ -1,0 +1,36 @@
+# Local conditions only. Actor and conduct are supplied by the cited rule.
+CC-734-1-a	c.convicted && c.naturalPerson && c.noMinimumImprisonment
+CC-734-1-b	c.convicted && c.naturalPerson && c.minimumImprisonment
+CC-734-2	c.proposedFine734 && c.noMinimumFine && c.notReplacingForfeiture && c.courtNotSatisfiedAbleToPay && c.courtNotSatisfiedAbleToDischarge
+CC-734-4	c.fined734
+CC-734-5	c.fined734 && c.deemedDefaultImprisonment
+CC-734-6	c.fined734 && c.possessedAtArrest && c.courtSatisfiedNoOtherClaimantDispute
+CC-734-8	c.fine && c.federalAct
+CC-734-8-EXC	c.fine && c.otherFederalAct && (c.differentMethod || c.minimumTerm || c.maximumTerm)
+CC-734.1	c.fined734
+CC-734.2-1	c.order && c.under734One
+CC-734.2-2	c.courtFailure && c.under734TwoOne
+CC-734.3-CHANGE	(c.offenderApplies || c.representativeApplies) && c.nonAmountTerm
+CC-734.3-READ	(c.reference734 || c.reference734One || c.reference734Two || c.reference734Three || c.reference734Six) && c.changedUnder734Three
+CC-734.4-1-BELONG	(c.fine || c.forfeiture || (c.undertakingForfeited || c.releaseOrderForfeited || c.recognizanceForfeited)) && c.noOtherAllocation
+CC-734.4-1-PAY	c.provincialProceeds && c.received
+CC-734.4-2-BELONG	c.noOtherAllocation && (((c.fine || c.forfeiture) && (c.federalRevenueLaw || (c.federalEmployeeOrOfficer && (c.breachOfDuty || c.malfeasance)) || (c.federalInitiation && c.federalProsecutionCosts))) || ((c.undertakingForfeited || c.releaseOrderForfeited || c.recognizanceForfeited) && c.connectedToTwoA))
+CC-734.4-2-PAY	c.federalProceeds && c.received
+CC-734.4-3-a	(c.provincialAuthority || c.municipalAuthority || c.localAuthority) && c.bearsAdministrationExpense && c.provincialProceeds
+CC-734.4-3-b	(c.provincialAuthority || c.municipalAuthority || c.localAuthority) && c.bearsAdministrationExpense && c.federalProceeds
+CC-734.5-a	c.fineDefault && c.provincialProceeds
+CC-734.5-b	c.fineDefault && c.federalProceeds
+CC-734.5-c	c.fineDefault && c.federalProceeds
+CC-734.6-1-c	(c.fineDefault || c.unpaidForfeiture) && c.provincialProceeds
+CC-734.6-1-d	(c.fineDefault || c.unpaidForfeiture) && c.federalProceeds
+CC-734.6-2	c.enteredAsJudgment && c.under734Six
+CC-734.7-1	c.timeAllowed && (c.beforeExpiry || (c.courtNotSatisfiedMechanismsInappropriate && c.courtNotSatisfiedUnexcusedRefusal))
+CC-734.7-2	c.noTimeAllowed && c.defaultCommittalWarrantIssued
+CC-734.7-2.1	c.warrantIssued && (c.under734SevenOne || c.under734SevenTwo)
+CC-734.7-3	c.proceedings && c.under734SevenOneB
+CC-734.7-4	c.imprisoned && c.fineDefault
+CC-734.8-2	c.partialPayment && (c.beforeExecution || c.afterExecution)
+CC-734.8-3-a	c.partialPaymentOffered && c.afterExecution && c.noWholeDayReduction
+CC-734.8-3-b	c.partialPaymentOffered && c.afterExecution && c.warrantFeeDue && c.unpaid
+CC-734.8-4	c.payment734Eight && (!c.toCustodian || c.imprisoned)
+CC-734.8-5	c.payment734Eight

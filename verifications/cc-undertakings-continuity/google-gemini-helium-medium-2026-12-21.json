@@ -1,0 +1,772 @@
+{
+ "block": "cc-undertakings-continuity",
+ "title": "Undertakings and release continuity",
+ "act": "Criminal Code (C-46)",
+ "scope": "Part XXV, ss. 762-769 including s. 767.1, with the Part XXV schedule through s. 762; Steward-approved split on retained claim #1403, from cc-undertakings-remedies under #975",
+ "layer": "cross-family-judge",
+ "sameFamilyAsDrafter": false,
+ "drafterFamilyOnMain": "OpenAI Codex GPT-6 family (recorded in docs/rules-blocks.json verifications[0].who on main)",
+ "who": "Independent cross-family lawyer agent, Google Gemini (Gemini Helium Medium; advisor second reading in isolated fresh subagent)",
+ "modelFamily": "Google Gemini",
+ "modelVersion": "Gemini Helium Medium",
+ "date": "2026-12-21",
+ "sourceVersion": "855cdfc65207a6906c414e09a77d7f93267c5356",
+ "sourceFiles": {
+  "en": {
+   "path": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+   "sha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+   "pitDate": "2026-07-18",
+   "currentDate": "2026-07-21",
+   "lastAmendedDate": "2026-07-18"
+  },
+  "fr": {
+   "path": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+   "sha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+   "pitDate": "2026-07-18",
+   "currentDate": "2026-07-21",
+   "lastAmendedDate": "2026-07-18"
+  }
+ },
+ "statementHash": {
+  "rulesBlocksJson": "stmt-18be3d27",
+  "publicAgentBrief": "stmt-9d86b29c"
+ },
+ "packetPath": "scratch/packets.json (session artifact directory; assembled from EN/FR C-46.xml at 855cdfc65207a6906c414e09a77d7f93267c5356)",
+ "rulesFile": "results/cc-undertakings-continuity-rules.json",
+ "mechanicalLayers": {
+  "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+  "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV",
+  "accounting": "accounting: 40 rules, 4 unaccounted items (all 4 known T1 false positives from status phrasing 'a person who is subject to a release order or recognizance' in CC-766-1-APPLICATION, CC-766-1-ORDER, CC-767-RENDER, CC-767-COMMIT)",
+  "comparators": "not-applicable (0 typed formulas, 0 amounts)",
+  "boundary": "not-applicable (0 typed formulas)",
+  "properties": "not-applicable (0 typed formulas)",
+  "substringCheck": "missing quotes=0, missing override words=0 across all 40 rules",
+  "sorryAndNativeDecide": "none found in CaLaw/ or Rules/",
+  "leanCheck": "lake env lean CaLaw/Rules/UndertakingsContinuity.lean exited 0"
+ },
+ "summary": {
+  "rulesJudged": 40,
+  "fieldsJudged": 320,
+  "counts": {
+   "ok": 315,
+   "wrong": 1,
+   "missing": 3,
+   "contestable": 1
+  },
+  "byField": {
+   "kind": {"ok": 39, "wrong": 1, "missing": 0, "contestable": 0},
+   "actor": {"ok": 40, "wrong": 0, "missing": 0, "contestable": 0},
+   "statement": {"ok": 39, "wrong": 0, "missing": 0, "contestable": 1},
+   "conditions": {"ok": 40, "wrong": 0, "missing": 0, "contestable": 0},
+   "amounts": {"ok": 40, "wrong": 0, "missing": 0, "contestable": 0},
+   "formula": {"ok": 40, "wrong": 0, "missing": 0, "contestable": 0},
+   "overrides": {"ok": 40, "wrong": 0, "missing": 0, "contestable": 0},
+   "defLinks": {"ok": 37, "wrong": 0, "missing": 3, "contestable": 0}
+  }
+ },
+ "verdicts": [
+  {
+   "rule": "CC-762-1",
+   "fields": {
+    "kind": {"verdict": "wrong", "reason": "Under docs/rule-shape.md, applicationGate is for provisions that fix when another rule applies (typically with an exception or subjectTo edge). EN s. 762(1) says \"must be made to the courts designated in column II of the schedule\" (FR: \"sont adressées aux tribunaux, désignés dans la colonne II de l’annexe\"), which imposes a mandatory forum duty rather than gating rule applicability; kind should be duty."},
+    "actor": {"verdict": "ok", "reason": "EN/FR s. 762(1) uses passive voice for applications for forfeiture; \"the person applying for forfeiture\" accurately names the bearer of the forum rule."},
+    "statement": {"verdict": "ok", "reason": "EN/FR agree that applications must be made to the court in column II of the schedule for the corresponding column I jurisdiction; no operative phrase dropped."},
+    "conditions": {"verdict": "ok", "reason": "Captures the sole operative trigger: \"forfeiture of an amount set out in an undertaking, release order or recognizance\" (FR: \"confiscation de sommes prévues dans des promesses, ordonnances de mise en liberté ou engagements\")."},
+    "amounts": {"verdict": "ok", "reason": "Prose rule; s. 762(1) states no numeric thresholds or dollar amounts."},
+    "formula": {"verdict": "ok", "reason": "Prose rule; no computation formula in s. 762(1)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases appear in EN or FR s. 762(1)."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE for \"schedule\". Terms \"undertaking\", \"release order\", \"recognizance\", and \"province\" (Interpretation Act s. 35(1)) lie outside the encoded closure and are recorded in gapCalls."}
+   },
+   "gapCalls": [
+    {"what": "Definitions of \"undertaking\", \"release order\", \"recognizance\", and \"province\" (including territories under Interpretation Act s. 35(1))", "where": "Criminal Code s. 2 / Interpretation Act s. 35(1)", "fields": ["defLinks"]}
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-762-2-CLERK",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Definition rule in s. 762(2): \"clerk of the court means the officer designated in column III of the schedule\" (FR: \"greffier du tribunal Le fonctionnaire désigné dans la colonne III de l’annexe\")."},
+    "actor": {"verdict": "ok", "reason": "Definition rules carry \"the Act\" under docs/rule-shape.md."},
+    "statement": {"verdict": "ok", "reason": "Preserves Part XXV scope and the column III officer-for-column-II-court mapping in both EN and FR."},
+    "conditions": {"verdict": "ok", "reason": "No conditional prerequisites beyond the Part XXV scope recorded in statement."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 762(2)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 762(2)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming words in s. 762(2)."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE for \"schedule\"."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-762-2-SCHEDULE",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Definition rule in s. 762(2): \"schedule means the schedule to this Part.\" (FR: \"annexe L’annexe à la présente partie.\")."},
+    "actor": {"verdict": "ok", "reason": "Definition rules carry \"the Act\" under docs/rule-shape.md."},
+    "statement": {"verdict": "ok", "reason": "Exact match to both EN and FR text, including the Part XXV scope."},
+    "conditions": {"verdict": "ok", "reason": "No additional conditions attach to this definition."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 762(2)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 762(2)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming words in s. 762(2)."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded defined term used inside this definition."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-763-1",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Continuing obligation: \"continue to be bound by the undertaking, release order or recognizance\" (FR: \"continuent d’être liées\")."},
+    "actor": {"verdict": "ok", "reason": "EN \"that person and their sureties\" / FR \"cette personne et ses cautions\" match exactly."},
+    "statement": {"verdict": "ok", "reason": "Captures the deeming continuation for resumed proceedings or changed trial venue and preserves FR \"date, heure et lieu\" (\"date, time and place\") alongside EN \"time and place\"."},
+    "conditions": {"verdict": "ok", "reason": "Captures both appearance-instrument obligation (for any purpose before a court, provincial court judge or justice) and adjournment or change-of-place-of-trial triggers."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 763(1)."},
+    "formula": {"verdict": "ok", "reason": "No computation formula in s. 763(1)."},
+    "overrides": {"verdict": "ok", "reason": "Carries the deeming edge verbatim: \"as if it had been entered into or issued with respect to the resumed proceedings or the trial\" (targetEncoded: false, subject-matter target)."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE. Unencoded terms \"justice\" and the three release instruments are noted in gapCalls."}
+   },
+   "gapCalls": [
+    {"what": "Definitions of \"justice\", \"undertaking\", \"release order\", and \"recognizance\"", "where": "Criminal Code s. 2", "fields": ["defLinks"]}
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-763-2",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Mandatory endorsement requirement: \"must be set out\" / \"doit figurer\"."},
+    "actor": {"verdict": "ok", "reason": "Passive voice in EN/FR; \"the person responsible for preparing the instrument\" accurately reflects the unstated drafter."},
+    "statement": {"verdict": "ok", "reason": "Exact match: summary of s. 763 in any undertaking, release order or recognizance."},
+    "conditions": {"verdict": "ok", "reason": "Unconditional across all three instruments."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 763(2)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 763(2)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming words."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used in s. 763(2)."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-764-1",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Preserves instrument continuity upon arraignment or conviction (saving)."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"them and their sureties\" / FR \"le lier ainsi que ses cautions\"."},
+    "statement": {"verdict": "ok", "reason": "Preserves both non-cancellation on arraignment/conviction and continuation \"until the accused is discharged or sentenced, as the case may be\" (FR: \"jusqu’à ce qu’il soit élargi ou condamné, selon le cas\")."},
+    "conditions": {"verdict": "ok", "reason": "Accurately limits scope to undertaking or release order (not recognizance) to appear for trial, and arraignment or conviction."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 764(1)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 764(1)."},
+    "overrides": {"verdict": "ok", "reason": "Saving exception edge quotes verbatim \"their arraignment or conviction does not cancel the undertaking or release order\" (targetEncoded: false)."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions referenced in s. 764(1)."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-764-2",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Discretionary authority: \"may commit\" / \"may require\" (FR: \"peut envoyer ... ou exiger\")."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"the court, provincial court judge or justice\" / FR \"le tribunal, le juge de paix ou le juge de la cour provinciale\"."},
+    "statement": {"verdict": "ok", "reason": "Preserves \"Despite subsection 764(1)\", both options (commit to prison or require new/additional sureties), and the endpoint \"until the accused is discharged or sentenced, as the case may be\"."},
+    "conditions": {"verdict": "ok", "reason": "Properly inherits the s. 764(1) context (\"undertaking or a release order to appear for trial\")."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 764(2)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 764(2)."},
+    "overrides": {"verdict": "ok", "reason": "Notwithstanding edge targets \"764(1)\" (targetEncoded: true) with exact words \"Despite subsection (1)\" (FR: \"Malgré le paragraphe (1)\")."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-764-3",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Discharges sureties from obligation upon committal under s. 764(2) (exemption)."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"The sureties of an accused\" / FR \"Les cautions d’un prévenu\"."},
+    "statement": {"verdict": "ok", "reason": "Accurately narrows discharge to a \"release order\" (not an undertaking) upon committal under s. 764(2)."},
+    "conditions": {"verdict": "ok", "reason": "Captures both prerequisites: bound by a release order to appear for trial, and committed to prison under s. 764(2)."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 764(3)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 764(3)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases in s. 764(3)."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions referenced in s. 764(3)."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-764-4",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Mandatory summary requirement: \"must be set out\" / \"doit figurer\"."},
+    "actor": {"verdict": "ok", "reason": "Passive voice; \"the person responsible for preparing the instrument\" fits accurately."},
+    "statement": {"verdict": "ok", "reason": "Accurately preserves \"subsections 764(1) to (3)\" and omits \"recognizance\", matching both EN \"any undertaking or release order\" and FR \"toute promesse et ordonnance de mise en liberté\"."},
+    "conditions": {"verdict": "ok", "reason": "Unconditional across undertakings and release orders."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 764(4)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 764(4)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-765",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Preserves instrument continuity notwithstanding subsequent arrest on another charge (saving)."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"the accused and their sureties\" / FR \"le lier ainsi que ses cautions\"."},
+    "statement": {"verdict": "ok", "reason": "Captures both non-cancellation on arrest for another charge and continuation until discharged or sentenced \"in respect of the offence to which the undertaking or release order relates\"."},
+    "conditions": {"verdict": "ok", "reason": "Both triggers present: bound by undertaking or release order to appear for trial, and arrest on another charge."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 765."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 765."},
+    "overrides": {"verdict": "ok", "reason": "Saving exception edge quotes verbatim \"their arrest on another charge does not cancel the undertaking or release order\" (targetEncoded: false)."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-766-1-APPLICATION",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Permissive application: \"may, by an application in writing ... apply\" / \"peut, par requête écrite ... demander\"."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"A surety\" / FR \"La caution\"."},
+    "statement": {"verdict": "ok", "reason": "Captures written application to a court, provincial court judge or justice to be relieved of the obligation under the release order or recognizance."},
+    "conditions": {"verdict": "ok", "reason": "Accurately captures status condition \"subject to a release order or recognizance\" (not an override phrase; resolves Layer 1 T1 false positive)."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 766(1)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 766(1)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases; \"subject to\" here is status phrasing (\"person who is subject to a release order or recognizance\")."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-766-1-ORDER",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Mandatory duty: \"shall then make an order in writing\" / \"rend dès lors par écrit une ordonnance\"."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"the court, provincial court judge or justice\" / FR \"le tribunal, le juge de paix ou le juge de la cour provinciale\"."},
+    "statement": {"verdict": "ok", "reason": "Exact match: written committal order to the prison specified in the order."},
+    "conditions": {"verdict": "ok", "reason": "Captures both the release-order/recognizance surety status and the written application under s. 766(1)."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 766(1)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 766(1)."},
+    "overrides": {"verdict": "ok", "reason": "No override words sit in s. 766(1); the qualifying exception sits on s. 767.1(1) and points here (\"instead of committing or issuing an order for the committal\")."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-766-2-DELIVERY",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Mandatory delivery: \"must be given to the surety\" / \"est décernée à la caution\"."},
+    "actor": {"verdict": "ok", "reason": "Passive voice in EN/FR; \"the person responsible for giving the issued order\" fits."},
+    "statement": {"verdict": "ok", "reason": "Exact match to the first clause of s. 766(2)."},
+    "conditions": {"verdict": "ok", "reason": "Requires the s. 766(1) committal order issued by a court, provincial court judge or justice."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 766(2)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 766(2)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases in s. 766(2)."},
+    "defLinks": {"verdict": "missing", "reason": "Pattern 18: s. 766(2) EN directly names \"An order issued by a court, provincial court judge or justice under subsection (1)\" (FR: \"juge de la cour provinciale\") and conditions[0] repeats it, yet defLinks is empty instead of linking CC-2-PROVINCIAL-COURT-JUDGE like the 7 sibling rules that name that actor."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-766-2-ARREST",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Permissive power: \"may arrest ... and deliver\" / \"peut arrêter ... et remettre\"."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"the surety or any peace officer\" / FR \"la caution ou tout agent de la paix\"."},
+    "statement": {"verdict": "ok", "reason": "Exact match: arrest the named person and deliver them with the order to the keeper of the designated prison."},
+    "conditions": {"verdict": "ok", "reason": "Captures both issuance of the s. 766(1) order and receipt by the surety (\"on receipt of it\" / \"dès sa réception\")."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 766(2)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 766(2)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases in s. 766(2)."},
+    "defLinks": {"verdict": "missing", "reason": "Pattern 18: conditions[0] names \"provincial court judge\" (reflecting s. 766(2) EN/FR text), yet defLinks is empty instead of linking CC-2-PROVINCIAL-COURT-JUDGE like CC-766-1-ORDER and the other sibling rules."}
+   },
+   "gapCalls": [
+    {"what": "Definition of \"peace officer\"", "where": "Criminal Code s. 2", "fields": ["defLinks"]}
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-766-2-KEEPER",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Mandatory duty: \"shall receive and imprison\" / \"reçoit cette personne et l’emprisonne\"."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"the keeper of the prison named in the order\" / FR \"le gardien de la prison qui y est nommé\"."},
+    "statement": {"verdict": "ok", "reason": "Exact match: receive and imprison until discharged according to law."},
+    "conditions": {"verdict": "ok", "reason": "Captures both the s. 766(1) order and delivery of the named person with the order to the named prison's keeper."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 766(2)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 766(2)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases in s. 766(2)."},
+    "defLinks": {"verdict": "missing", "reason": "Pattern 18: conditions[0] names \"provincial court judge\" (reflecting s. 766(2) EN/FR text), yet defLinks is empty instead of linking CC-2-PROVINCIAL-COURT-JUDGE like CC-766-1-ORDER and the other sibling rules."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-766-3",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Mandatory duty: \"shall order an entry of the committal to be endorsed\" / \"ordonne qu’une inscription ... soit portée\"."},
+    "actor": {"verdict": "ok", "reason": "Matches the issuing court, provincial court judge or justice in both EN and FR."},
+    "statement": {"verdict": "ok", "reason": "Exact match to EN/FR text."},
+    "conditions": {"verdict": "ok", "reason": "Captures both prior issuance under s. 766(1) and receipt of the sheriff's certificate of committal under s. 766(2)."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 766(3)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 766(3)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-766-4",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Discharges sureties from obligation upon endorsement under s. 766(3) (exemption)."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"the sureties\" / FR \"les cautions\" bound under the endorsed instrument."},
+    "statement": {"verdict": "ok", "reason": "Captures both cancellation of the release order or recognizance and discharge of its sureties."},
+    "conditions": {"verdict": "ok", "reason": "Captures endorsement under s. 766(3) on the relevant instrument."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 766(4)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 766(4)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-767-RENDER",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Permissive render and discharge: \"may bring ... and ... may discharge\" (FR: \"peut l’amener ... et peut se libérer\")."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"A surety\" / FR \"La caution\"."},
+    "statement": {"verdict": "ok", "reason": "Preserves both permissible courts (where required to appear or where recognizance was entered into) and discharge by giving the person into the court's custody."},
+    "conditions": {"verdict": "ok", "reason": "Captures all three conditions: subject to release order/recognizance, actor is surety, and during sittings before trial."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 767."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 767."},
+    "overrides": {"verdict": "ok", "reason": "No override words; \"subject to\" in s. 767 is status phrasing (resolves Layer 1 T1 false positive)."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used in s. 767."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-767-COMMIT",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Mandatory duty: \"shall then commit that person to prison\" / \"qui envoie alors celle-ci en prison\"."},
+    "actor": {"verdict": "ok", "reason": "Matches the court receiving the person into custody."},
+    "statement": {"verdict": "ok", "reason": "Exact match: commit to prison until discharged according to law."},
+    "conditions": {"verdict": "ok", "reason": "Captures surrender into the court's custody under s. 767."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 767."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 767."},
+    "overrides": {"verdict": "ok", "reason": "No override words sit in s. 767; qualifying exception sits on s. 767.1(1) and points here."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used in s. 767."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-767.1-1",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Discretionary power: \"may ... substitute\" / \"peut ... permettre qu’une autre caution soit substituée\"."},
+    "actor": {"verdict": "ok", "reason": "Exact match: \"the court, justice or provincial court judge, as the case may be\"."},
+    "statement": {"verdict": "contestable", "reason": "The statement faithfully discloses the divergence without silently picking a side, so it is not wrong. However, EN requires \"any other suitable person\" while FR says \"permettre qu’une autre caution soit substituée\" (omitting \"suitable\" and using \"permettre\"), and the statement itself reserves cases turning on the difference rather than stating one settled shared meaning under R. v. Daoust; escalate under Step 7 and Layer 6."},
+    "conditions": {"verdict": "ok", "reason": "Accurately captures status, surety relationship, and the disjunctive trigger (render under s. 767 OR relief application under s. 766(1))."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 767.1(1)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 767.1(1)."},
+    "overrides": {"verdict": "ok", "reason": "Two exception edges correctly sit on s. 767.1(1), targeting 766(1) and 767 (both targetEncoded: true) with verbatim words \"instead of committing or issuing an order for the committal\"."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROVINCIAL-COURT-JUDGE."}
+   },
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "What is the shared meaning of s. 767.1(1) regarding suitability and direct substitution vs. permission to substitute?",
+     "readingA": "EN text: the court, justice or provincial court judge may \"substitute any other suitable person for the surety\", imposing an express suitability threshold and direct substitution.",
+     "readingB": "FR text: the court, justice or provincial court judge may \"permettre qu’une autre caution soit substituée\", omitting the explicit adjective \"suitable\" and phrasing the power as permission to substitute another surety.",
+     "whatTurnsOnIt": "Whether the statutory text itself imposes an explicit \"suitable person\" criterion in French proceedings and whether the decision-maker substitutes directly or permits substitution."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-767.1-2-DISCHARGE",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Discharges original surety upon signature of the substituted surety (exemption)."},
+    "actor": {"verdict": "ok", "reason": "Matches EN \"the original surety\" / FR \"la première caution\"."},
+    "statement": {"verdict": "ok", "reason": "Exact match to EN/FR text."},
+    "conditions": {"verdict": "ok", "reason": "Accurately captures signature of the release order or recognizance by the substituted surety under s. 767.1(1)."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 767.1(2)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 767.1(2)."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases in this clause."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-767.1-2-PRESERVE",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Preserves the release order or recognizance apart from the original surety's discharge (saving)."},
+    "actor": {"verdict": "ok", "reason": "\"the Act\" appropriately represents the saving clause operating on the instrument itself."},
+    "statement": {"verdict": "ok", "reason": "Exact match to EN \"not otherwise affected\" / FR \"ne sont pas par ailleurs touchés\"."},
+    "conditions": {"verdict": "ok", "reason": "Accurately captures signature by the substituted surety under s. 767.1(1)."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 767.1(2)."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 767.1(2)."},
+    "overrides": {"verdict": "ok", "reason": "Saving exception edge quotes verbatim \"the release order or recognizance is not otherwise affected\" (targetEncoded: false)."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-768",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Classic saving provision preserving existing rights of sureties."},
+    "actor": {"verdict": "ok", "reason": "Matches \"a surety\" / \"une caution\" who already holds the right."},
+    "statement": {"verdict": "ok", "reason": "Exact match to EN \"taking and giving into custody\" / FR \"d’arrêter et de faire mettre sous garde\"."},
+    "conditions": {"verdict": "ok", "reason": "Accurately captures release order/recognizance status, surety role, and pre-existing right."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 768."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 768."},
+    "overrides": {"verdict": "ok", "reason": "Saving exception edge quotes verbatim \"Nothing in this Part limits any right that a surety has\" (targetEncoded: false)."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used."}
+   },
+   "gapCalls": [
+    {"what": "Source and scope of independently existing common-law or statutory surety rights preserved by s. 768", "where": "Case law / other Acts", "fields": ["conditions", "statement"]}
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-769-INTERIM",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "True applicationGate: makes Parts XVI, XXI and XXVII judicial interim release provisions apply upon render and committal."},
+    "actor": {"verdict": "ok", "reason": "\"the Act\" appropriately carries the cross-Part application gate."},
+    "statement": {"verdict": "ok", "reason": "Exact match, preserving \"with such modifications as the circumstances require\" / \"compte tenu des adaptations de circonstance\"."},
+    "conditions": {"verdict": "ok", "reason": "Both conjunctive prerequisites preserved: rendered into custody by surety AND committed to prison."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 769."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 769."},
+    "overrides": {"verdict": "ok", "reason": "No override/deeming edge required; Parts XVI, XXI, XXVII are external to this slice."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used."}
+   },
+   "gapCalls": [
+    {"what": "Judicial interim release provisions of Parts XVI, XXI and XXVII applied with modifications", "where": "Criminal Code Parts XVI, XXI, XXVII", "fields": ["statement"]}
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-769-APPEARANCE",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Mandatory duty: \"shall forthwith be taken\" / \"doit être immédiatement conduite\"."},
+    "actor": {"verdict": "ok", "reason": "Passive voice in EN/FR; \"the person responsible for bringing the person before the justice or judge\" fits accurately."},
+    "statement": {"verdict": "ok", "reason": "Neutralizes dated EN masculine pronouns (\"him\"/\"he\") to \"the person\", matching FR \"elle\", and preserves \"forthwith\", \"justice or judge\", and \"as an accused charged with an offence or as an appellant, as the case may be\"."},
+    "conditions": {"verdict": "ok", "reason": "Both conjunctive prerequisites preserved: render and committal."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts in s. 769."},
+    "formula": {"verdict": "ok", "reason": "No formula in s. 769."},
+    "overrides": {"verdict": "ok", "reason": "No override or deeming phrases."},
+    "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions used."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-ON-APPEAL",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row routing Ontario appellate release orders and recognizances to the Court of Appeal judge and Registrar."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications routed through s. 762(1)."},
+    "statement": {"verdict": "ok", "reason": "EN row 1 col II/III quoted verbatim; agrees with FR \"Un juge de la Cour d’appel...\" / \"Le registraire de la Cour d’appel\"."},
+    "conditions": {"verdict": "ok", "reason": "Captures Ontario and the release-order/recognizance-only scope (properly excluding undertakings, which route to row 2)."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases in schedule row."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE, CC-762-2-CLERK, and CC-2-COURT-OF-APPEAL."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-ON-SUPERIOR",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row routing remaining Ontario instruments."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 2 col II/III quoted verbatim; agrees with FR \"La Cour supérieure de justice...\" / \"Un registraire de la Cour supérieure de justice\"."},
+    "conditions": {"verdict": "ok", "reason": "Captures Ontario and undertakings or all other release orders/recognizances outside the Court of Appeal row."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-QC",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Quebec."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 3 col II/III quoted verbatim; agrees with FR \"La Cour du Québec, chambre criminelle et pénale\" / \"Le greffier\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Quebec."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-NS",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Nova Scotia."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 4 col II/III quoted verbatim; agrees with FR \"La Cour suprême\" / \"Un protonotaire de la Cour suprême\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Nova Scotia."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-NB",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for New Brunswick."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 5 col II/III quoted verbatim; agrees with FR \"La Cour du Banc de la Reine\" / \"Le registraire de la Cour du Banc de la Reine\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is New Brunswick."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-BC-SUPERIOR",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row routing BC Supreme Court and Court of Appeal appearance instruments."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 6 col II/III quoted verbatim; agrees with FR \"La Cour suprême...\" / \"Le registraire de district de la Cour suprême\"."},
+    "conditions": {"verdict": "ok", "reason": "Captures BC and appearance before the BC Supreme Court or Court of Appeal."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE, CC-762-2-CLERK, and CC-2-COURT-OF-APPEAL."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-BC-PROVINCIAL",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row routing BC Provincial Court / justice appearance instruments."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 7 col II/III quoted verbatim; agrees with FR \"Une cour provinciale...\" / \"Le greffier de la cour provinciale\"."},
+    "conditions": {"verdict": "ok", "reason": "Captures BC and appearance before a judge of the BC Provincial Court or a justice."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE, CC-762-2-CLERK, and CC-2-PROVINCIAL-COURT-JUDGE."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-PE",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Prince Edward Island."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 8 col II/III quoted verbatim; agrees with FR \"La Cour suprême\" / \"Le protonotaire\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Prince Edward Island."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-MB",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Manitoba."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 9 col II/III quoted verbatim; agrees in substance with FR \"La Cour du Banc de la Reine\" / \"Le registraire ou le registraire adjoint de la Cour du Banc de la Reine\" (indefinite \"a\" vs generic definite \"le\" agrees in context)."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Manitoba."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-SK",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Saskatchewan."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 10 col II/III quoted verbatim; agrees with FR \"La Cour du Banc de la Reine\" / \"Le registraire local de la Cour du Banc de la Reine\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Saskatchewan."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-AB",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Alberta."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 11 col II/III quoted verbatim; agrees with FR \"La Cour du Banc de la Reine\" / \"Le greffier de la Cour du Banc de la Reine\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Alberta."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-NL",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Newfoundland and Labrador (as amended by 2026, c. 11, s. 46)."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 12 col II/III quoted verbatim; agrees with FR \"La Cour suprême\" / \"Le registraire de la Cour suprême\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Newfoundland and Labrador."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-YT",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Yukon."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 13 col II/III quoted verbatim; agrees with FR \"La Cour suprême\" / \"Le greffier de la Cour suprême\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Yukon."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-NT",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Northwest Territories."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 14 col II/III quoted verbatim; agrees with FR \"La Cour suprême\" / \"Le greffier de la Cour suprême\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Northwest Territories."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  },
+  {
+   "rule": "CC-SCH-XXV-NU",
+   "fields": {
+    "kind": {"verdict": "ok", "reason": "Schedule designation row for Nunavut."},
+    "actor": {"verdict": "ok", "reason": "Consistent actor for forfeiture applications."},
+    "statement": {"verdict": "ok", "reason": "EN row 15 col II/III quoted verbatim; agrees with FR \"La Cour de justice du Nunavut\" / \"Le greffier de la Cour de justice du Nunavut\"."},
+    "conditions": {"verdict": "ok", "reason": "Column I jurisdiction is Nunavut."},
+    "amounts": {"verdict": "ok", "reason": "No numeric amounts."},
+    "formula": {"verdict": "ok", "reason": "No formula."},
+    "overrides": {"verdict": "ok", "reason": "No override phrases."},
+    "defLinks": {"verdict": "ok", "reason": "Links CC-762-2-SCHEDULE and CC-762-2-CLERK."}
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+  }
+ ],
+ "notChecked": [
+  "case law",
+  "guidance divergence",
+  "provisions outside the closure",
+  "versions after the pinned date"
+ ]
+}

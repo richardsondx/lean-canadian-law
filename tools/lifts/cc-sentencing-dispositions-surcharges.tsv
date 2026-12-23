@@ -1,0 +1,29 @@
+# Work months rounded up to test the two-year limit. Provincial programs are those established by the lieutenant governor in council.
+CC-735-1-a	c.organizationConvicted && c.indictable && c.noContraryLaw
+CC-735-1-b	c.organizationConvicted && c.summary && c.noContraryLaw
+CC-735-1.1	c.fineImposed && (c.under735One || c.otherFederalAct)
+CC-735-2	c.organization && c.failedPaymentTerms
+CC-736-1-a	c.fined734 && c.imposingProvinceProgram && c.workCreditsEarned && c.workPeriodKnown && decide (c.workMonths ≤ 24) && c.programAdmissible
+CC-736-1-b	c.fined734 && c.residenceProvinceProgram && c.interprovincialAgreement && c.workCreditsEarned && c.workPeriodKnown && decide (c.workMonths ≤ 24) && c.programAdmissible
+CC-736-3	c.workCreditsEarned && c.under736One
+CC-736-4	c.federalProceeds734FourTwo && c.federalProvincialAgreement && c.workCreditsEarned && c.workPeriodKnown && decide (c.workMonths ≤ 24) && c.programAdmissible
+CC-737-1	(c.convicted || c.discharged730) && (c.criminalCode || c.controlledDrugsAct || c.cannabisAct)
+CC-737-2-a	c.fineImposed && c.sameOffence
+CC-737-2-b-i	c.noFine && c.summary
+CC-737-2-b-ii	c.noFine && c.indictable
+CC-737-2.1	(c.offenderApplies || c.ownMotion) && (c.courtFindsUndueHardship || (c.courtFindsNoUndueHardship && (c.disproportionateGravity || c.disproportionateResponsibility)))
+CC-737-2.2	c.purpose737TwoOne
+CC-737-2.3	c.purpose737TwoTwo
+CC-737-2.4	c.courtOrder && c.under737TwoOne
+CC-737-3	c.courtFindsAppropriate && c.ableToPayHigherAmount
+CC-737-4	c.surchargeImposed && (!c.reasonableTimeBranch || c.noProvincialTimeSet)
+CC-737-6	c.surchargeImposed
+CC-737-7	c.surchargeImposed && c.under737
+CC-737-7-a	c.surchargeUnder737Seven && c.outside734EightFive
+CC-737-7-b	c.surchargeUnder737Seven
+CC-737-8	c.sentenced && (c.criminalCode || c.controlledDrugsAct || c.cannabisAct) && c.offenceAfterCommencementDay
+CC-737.1-1	c.convicted || c.discharged730
+CC-737.1-2	c.guiltFound && c.beforeSentence
+CC-737.1-3	(c.prosecutorApplies || c.ownMotion) && c.courtSatisfiedNoInterference
+CC-737.1-4-b	c.victimSeeksRestitution || c.otherPersonSeeksRestitution
+CC-737.1-5	c.victimSeeksRestitution && c.noRestitutionOrder

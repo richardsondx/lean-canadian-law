@@ -9696,10 +9696,101 @@ def SummaryAdjudicationCond.eval (c : SummaryAdjudicationCase)
   | .costsOnlyDefault =>
       c.fineOrSumAdjudgedPayableByDefendant == some false && c.costsAwardedAgainst.isSome && c.costsPayerDefaulted
 
+/-- One established factual scenario for a local gate in ss. 323–333.
+    Each constructor fixes its actor and subject as in the corresponding rule.
+    Money is in cents at the time of the pledge or lien. For s. 330, assess
+    the prima facie failure before applying subsection (2) on that item.
+    For s. 332, other use/payment must be fraudulent and contrary to the
+    actual direction, including a payment contrary to a specified purpose. -/
+inductive SpecialTheftCase where
+  | oysters (inPersonsBeds sufficientlyMarked knownAsTheirProperty : Bool)
+  | indictment (describedByName describedOtherwise : Bool)
+  | bailee (lawfulOfficialSeizureAtFailure deliveryDuty failedDelivery wilfulCause : Bool)
+  | agentSecurity (entrustedGoodsOrDocuments : Bool) (secured due acceptedBills : Nat)
+  | utility (fraudulent malicious withoutColourOfRight usedEnergy causedWasteOrDiversion
+      usedTelecomFacility obtainedTelecomService : Bool)
+  | device (lawfulExcuse listedDealing primaryUnpaidTelecomDesignOrAdaptation
+      knowsPastUse knowsIntendedUse : Bool)
+  | prosecution327 (byIndictment : Bool)
+  | forfeiture (convicted327 convicted326b offenceRelatedToDevice possessionWasOffence
+      committed327UsingEquipment publicProviderOwns partOfPublicProviderSystem providerParty : Bool)
+  | disposition (orderedForfeited : Bool)
+  | relationship (ownerFromSpecialHolder specialHolderFromOwner lesseeFromReversioner
+      coOwnerTenantOrPartnerFromOthers representativeFromOrganization : Bool)
+  | receipt (accountOrPayTerms fraudulentFailure debtorAccountRequired soleDebtorRecourse
+      properEntry : Bool)
+  | attorney (entrustedDisposalPower fraudulentDisposal fraudulentDiversionOfProceeds : Bool)
+  | direction (receivedMoneySecurityOrSalePower specifiedPurpose specifiedPayee
+      fraudulentOtherUse fraudulentOtherPayment debtorAccountAbsentDirection written : Bool)
+  | mineral (tookSpecimen exploration scientificInvestigation enclosed occupiedAsMineQuarryOrDigging
+      workedAsMineQuarryOrDigging : Bool)
+
+inductive SpecialTheftCond where
+  | oysterInterest | indictmentDescription | baileeTheft | nonWilfulFailure | agentLimit
+  | energy | telecom | deviceDealing | indictable | summary | forfeiture | disposition
+  | providerProtection | relationshipNoBar | accountingFailure | sufficientAccounting
+  | attorneyMisuse | directedFunds | unwrittenException | specimen
+  deriving DecidableEq, Repr
+
+/-- English local gates. Forfeiture uses the English relation limb.
+    Keep the exceptions separate so callers can inspect both rules. -/
+def SpecialTheftCond.eval (c : SpecialTheftCase) (gate : SpecialTheftCond) : Bool :=
+  match gate, c with
+  | .oysterInterest, .oysters own marked known => own && (marked || known)
+  | .indictmentDescription, .indictment named other => named || other
+  | .baileeTheft, .bailee seized duty failed wilful => seized && duty && failed && wilful
+  | .nonWilfulFailure, .bailee seized duty failed wilful => seized && duty && failed && !wilful
+  | .agentLimit, .agentSecurity entrusted secured due bills => entrusted && decide (secured ≤ due + bills)
+  | .energy, .utility fraud malice noRight use waste _ _ => (fraud || malice || noRight) && (use || waste)
+  | .telecom, .utility fraud malice noRight _ _ facility service =>
+      (fraud || malice || noRight) && (facility || service)
+  | .deviceDealing, .device excuse dealing design past intended =>
+      !excuse && dealing && design && (past || intended)
+  | .indictable, .prosecution327 indictment => indictment
+  | .summary, .prosecution327 indictment => !indictment
+  | .forfeiture, .forfeiture a b related possession _ _ _ _ => (a || b) && (related || possession)
+  | .disposition, .disposition ordered => ordered
+  | .providerProtection, .forfeiture _ _ _ _ used owned system party => used && (owned || system) && !party
+  | .relationshipNoBar, .relationship a b d e f => a || b || d || e || f
+  | .accountingFailure, .receipt terms failed _ _ _ => terms && failed
+  | .sufficientAccounting, .receipt terms failed required sole entry =>
+      terms && failed && required && sole && entry
+  | .attorneyMisuse, .attorney power disposal conversion => power && (disposal || conversion)
+  | .directedFunds, .direction received purpose payee wrongUse wrongPayment _ _ =>
+      received && (purpose || payee) && (wrongUse || wrongPayment)
+  | .unwrittenException, .direction received purpose payee _ _ debtor written =>
+      received && (purpose || payee) && debtor && !written
+  | .specimen, .mineral taken explore science enclosed occupied worked =>
+      taken && (explore || science) && !enclosed && !occupied && !worked
+  | _, _ => false
+
+/-- Criminal Code ss. 730–732. See SentencingDischarge for evaluation. -/
+inductive DischargeCond where
+  | discharge | continuation | discharged | prosecutionAppeal | sameOffence
+  | revocation | priorAppeal | suspendedSentence | combinedSentence
+  | beforeOrder | orderCondition | intermittent | compliance | application | continuousService
+  deriving Repr, BEq, DecidableEq, Inhabited
+
 /-- A statutory cause of submission or non-resistance under s. 265(3). -/
 inductive AssaultSubmissionReason where
   | force | threatOrFearOfForce | fraud | exerciseOfAuthority
   deriving DecidableEq, Repr
+
+/-- Criminal Code ss. 406–415. The block supplies the evaluation on case facts. -/
+inductive TrademarkWreckCond where
+  | reproduceMark | falsifyMark | forgeMark | passOff | falseDescription
+  | instrument | goodFaith | removeMark | fillBottle | usedGoods
+  | trademarkOffence | forfeiture | importedGoods
+  | conceal | receive | deal | retain | board | wreckOffence
+  deriving Repr, BEq, DecidableEq, Inhabited
+
+/-- Criminal Code ss. 424–426. The block supplies the evaluation on case facts. -/
+inductive CommissionCond where
+  | protectedThreat | threat431 | offence424 | unThreat | threat4311 | offence4241
+  | unionMembership | unionCoercion | unionAgreement | offence425
+  | withholding | retaliation | offence4251
+  | giveBenefit | receiveBenefit | giveWriting | useWriting | privy | offence426 | section426
+  deriving Repr, BEq, DecidableEq, Inhabited
 
 /-- Established findings for one accused and complainant under s. 265.
     Consent is unknown until a legal finding is supplied, including any effect of
@@ -9724,6 +9815,127 @@ structure AssaultCase where
   judgeSatisfiedEvidenceSufficient : Bool := false
   judgeSatisfiedEvidenceWouldSupportDefenceIfBelieved : Bool := false
   deriving Repr
+
+/-- Criminal Code ss. 402.1–405. English reading only. The recklessness
+standard and the s. 405 list must be reviewed separately in French.
+Each case concerns one transaction, target and proposed venue. -/
+inductive IdentityUse where
+  | theft | trafficking | personation | other
+  deriving DecidableEq, Repr
+
+inductive IdentityTransfer where
+  | transmit | makeAvailable | distribute | sell | offerForSale
+  deriving DecidableEq, Repr
+
+inductive IdentityPurpose where
+  | advantageSelf | advantageOther | property | propertyInterest
+  | disadvantageTarget | disadvantageOther | avoidArrest | avoidProsecution
+  | obstructJustice | pervertJustice | defeatJustice
+  deriving DecidableEq, Repr
+
+inductive IdentityInstrument where
+  | recognizance | undertaking | releaseOrder | confessionOfJudgment
+  | consentToJudgment | judgment | deed | otherInstrument | act
+  deriving DecidableEq, Repr
+
+structure IdentityCase where
+  definitionUse : IdentityUse := .other
+  anotherPersonsInfo : Bool := false
+  commonlyUsedToIdentifyOrPurportAloneOrCombined : Bool := false
+  obtained : Bool := false
+  possessed : Bool := false
+  transfers : List IdentityTransfer := []
+  possessionPurposes : List IdentityTransfer := []
+  intendsUseForOffence : Bool := false
+  knowsOfUseForOffence : Bool := false
+  recklessAsToUseForOffence : Bool := false
+  codeSection : Option String := none
+  indictable : Bool := false
+  fraudElement : Bool := false
+  deceitElement : Bool := false
+  falsehoodElement : Bool := false
+  chargedUnder : IdentityUse := .other
+  courtCompetent : Bool := false
+  allegedOffencePlace : Bool := false
+  foundHere : Bool := false
+  arrestedHere : Bool := false
+  inCustodyHere : Bool := false
+  allegedOutsideCommencingProvince : Option Bool := none
+  provincialAGConsent : Bool := false
+  fraudulent : Bool := false
+  pretendsToBeAnother : Bool := false
+  usesInfoAsOwn : Bool := false
+  otherPersonationOfAnother : Bool := false
+  intents : List IdentityPurpose := []
+  acknowledged : Option IdentityInstrument := none
+  inAnothersName : Bool := false
+  beforeCourtOrJudge : Bool := false
+  beforeOtherAuthorizedRecipient : Bool := false
+  lawfulAuthority : Option Bool := none
+  lawfulExcuse : Option Bool := none
+  deriving Repr
+
+def IdentityCase.identityInfo (c : IdentityCase) : Bool :=
+  c.anotherPersonsInfo && c.commonlyUsedToIdentifyOrPurportAloneOrCombined
+
+def IdentityCase.targetOffence (c : IdentityCase) : Bool :=
+  c.codeSection.any (fun s =>
+    ["57", "58", "130", "131", "342", "362", "366", "368", "380", "403"].contains s) ||
+  (c.indictable && (c.fraudElement || c.deceitElement || c.falsehoodElement))
+
+def IdentityCase.theft (c : IdentityCase) : Bool :=
+  c.identityInfo && (c.obtained || c.possessed) && c.intendsUseForOffence && c.targetOffence
+
+def IdentityCase.trafficking (c : IdentityCase) : Bool :=
+  c.identityInfo && (!c.transfers.isEmpty || (c.possessed && !c.possessionPurposes.isEmpty)) &&
+    (c.knowsOfUseForOffence || c.recklessAsToUseForOffence) && c.targetOffence
+
+def IdentityCase.personates (c : IdentityCase) : Bool :=
+  c.fraudulent && (c.pretendsToBeAnother || (c.identityInfo && c.usesInfoAsOwn) ||
+    c.otherPersonationOfAnother)
+
+def IdentityCase.falseAcknowledgment (c : IdentityCase) : Bool :=
+  c.acknowledged.isSome && c.inAnothersName &&
+    (c.beforeCourtOrJudge || c.beforeOtherAuthorizedRecipient) &&
+    c.lawfulAuthority == some false && c.lawfulExcuse == some false
+
+inductive IdentityCond where
+  | infoScope | theft | trafficking | offenceScope | venue | theftOrTrafficking
+  | advantage | property | disadvantage | justice | personationScope
+  | personationOffence | falseAcknowledgment
+  deriving DecidableEq, Repr
+
+def IdentityCond.eval (c : IdentityCase) : IdentityCond → Bool
+  | .infoScope => c.definitionUse != .other
+  | .theft => c.theft
+  | .trafficking => c.trafficking
+  | .offenceScope => c.definitionUse == .theft || c.definitionUse == .trafficking
+  | .venue =>
+    (c.chargedUnder == .theft || c.chargedUnder == .trafficking) && c.courtCompetent &&
+    (c.allegedOffencePlace || c.foundHere || c.arrestedHere || c.inCustodyHere) &&
+    (c.allegedOutsideCommencingProvince == some false || c.provincialAGConsent)
+  | .theftOrTrafficking => c.theft || c.trafficking
+  | .advantage => c.personates && (c.intents.contains .advantageSelf || c.intents.contains .advantageOther)
+  | .property => c.personates && (c.intents.contains .property || c.intents.contains .propertyInterest)
+  | .disadvantage => c.personates &&
+      (c.intents.contains .disadvantageTarget || c.intents.contains .disadvantageOther)
+  | .justice => c.personates && c.intents.any fun i =>
+      [IdentityPurpose.avoidArrest, .avoidProsecution, .obstructJustice,
+       .pervertJustice, .defeatJustice].contains i
+  | .personationScope => c.definitionUse == .personation
+  | .personationOffence => c.personates && !c.intents.isEmpty
+  | .falseAcknowledgment => c.falseAcknowledgment
+
+inductive ForgeryCond where
+  | prejudice | induce | completion | incomplete | goodFaith | forgery
+  | forged | transfer | possession | dealingOffence | proceeding
+  | equipment | equipmentOffence | covert | paper | seal | paperOrSealOffence
+  | falseInfo | indecent | harassment | communicationOffence
+  | defraud | knowledge | instrumentOffence | forgedBasis | forgedBasisOffence
+  | fraudulent | knowinglyNoExcuse | stampPossession | noAuthority
+  | stampOffence | equipmentStampOffence | register | falseEntry | unlawful
+  | registerOffence | certificateOffence | authorizedFalse | unauthorizedFraud | falseDeclaration
+  deriving DecidableEq, Repr
 
 inductive AssaultCond where
   | assault | submissionWithoutConsent | juryInstructionForBeliefInConsent
@@ -11355,7 +11567,13 @@ structure Rule where
   recordedEvidenceCond : Option RecordedEvidenceCond := none
   remoteAccusedCond : Option RemoteAccusedCond := none
   remoteProceedingCond : Option RemoteProceedingCond := none
+  identityCond : Option IdentityCond := none
+  forgeryCond : Option ForgeryCond := none
   assaultCond : Option AssaultCond := none
+  dischargeCond : Option DischargeCond := none
+  specialTheftCond : Option SpecialTheftCond := none
+  trademarkWreckCond : Option TrademarkWreckCond := none
+  commissionCond : Option CommissionCond := none
   summaryTrialCond : Option SummaryTrialCond := none
   summaryAdjudicationCond : Option SummaryAdjudicationCond := none
   summaryCommencementCond : Option SummaryCommencementCond := none

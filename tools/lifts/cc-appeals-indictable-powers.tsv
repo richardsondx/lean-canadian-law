@@ -1,0 +1,48 @@
+# English legal error and Nunavut direction tests.
+CC-686-1-a-i	(c.convictionAppeal || c.unfitAppeal || c.ncrAppeal) && (c.unreasonable || c.unsupported)
+CC-686-1-a-ii	(c.convictionAppeal || c.unfitAppeal || c.ncrAppeal) && c.wrongLawDecision
+CC-686-1-a-iii	(c.convictionAppeal || c.unfitAppeal || c.ncrAppeal) && c.miscarriage
+CC-686-1-b-i	(c.convictionAppeal || c.unfitAppeal || c.ncrAppeal) && c.oneCountImproper && c.otherCountProper
+CC-686-1-b-ii	(c.convictionAppeal || c.unfitAppeal || c.ncrAppeal) && c.noSuccess686a
+CC-686-1-b-iii	(c.convictionAppeal || c.unfitAppeal || c.ncrAppeal) && c.noSubstantialWrong && c.noMiscarriage
+CC-686-1-b-iv	(c.convictionAppeal || c.unfitAppeal || c.ncrAppeal) && c.classJurisdiction && c.noProceduralPrejudice
+CC-686-1-c	(c.convictionAppeal || c.unfitAppeal || c.ncrAppeal) && c.wrongSpecialVerdictEffect
+CC-686-1-d	(c.convictionAppeal || c.unfitAppeal || c.ncrAppeal)
+CC-686-2	c.allowed686a
+CC-686-3	c.dismissed686bi
+CC-686-4-a	(c.acquittalAppeal || c.unfitAppeal || c.ncrAppeal)
+CC-686-4-b-i	(c.acquittalAppeal || c.unfitAppeal || c.ncrAppeal)
+CC-686-4-b-ii	(c.acquittalAppeal || c.unfitAppeal || c.ncrAppeal) && c.notJuryVerdict && c.guiltyButForLegalError
+CC-686-5-a	c.partXIXAppeal && c.newTrialXXI && c.requestJuryInNotice
+CC-686-5-b	c.partXIXAppeal && c.newTrialXXI && c.noJuryRequest && c.noOriginalJudgeDirection
+CC-686-5-c	c.partXIXAppeal && c.newTrialXXI && c.juryOrdered
+CC-686-5-d	c.partXIXAppeal && c.newTrialXXI && c.conviction553 && c.provincialJudge && c.noOriginalJudgeDirection
+CC-686-5.01-a	c.partXIXAppeal && c.newTrialXXI && c.nunavut && c.requestJuryInNotice
+CC-686-5.01-b	c.partXIXAppeal && c.newTrialXXI && c.nunavut && c.noJuryRequest && c.noOriginalJudgeDirection
+CC-686-5.01-c	c.partXIXAppeal && c.newTrialXXI && c.nunavut && c.juryOrdered
+CC-686-5.01-d	c.partXIXAppeal && c.newTrialXXI && c.nunavut && c.conviction553 && c.indictable && c.noOriginalJudgeDirection
+CC-686-5.1-a	c.newTrialJury && c.prosecutorConsents
+CC-686-5.1-b	c.elects686sub5p1a
+CC-686-5.1-c	c.elects686sub5p1a
+CC-686-5.2-ELECT	c.nunavut && c.newTrialJury && c.prosecutorConsents
+CC-686-5.2-DEEM	c.elects686sub5p2
+CC-686-5.2-APPLY	c.elects686sub5p2
+CC-686-6	c.unfitAppeal && c.allowed
+CC-686-7	c.unfitAfterCrownClose && c.acquittalDueAtClose
+CC-686-8	c.power686sub2 || c.power686sub4 || c.power686sub6 || c.power686sub7
+CC-687-1	c.sentenceAppeal && c.notFixed
+CC-687-1-a	c.sentenceAppeal && c.variedWithinLimits
+CC-687-1-b	c.sentenceAppeal
+CC-687-2	c.convicted && c.appealCourtVariesSentence
+CC-688-1	c.custody && c.wantsPresence && (c.unrepresented || c.notLawAlone || c.rulesPermit || c.leaveGranted)
+CC-688-2-a	c.custody && c.represented && c.noRuleEntitlement && c.noLeave && c.appealHearing && c.lawAlone
+CC-688-2-b	c.custody && c.represented && c.noRuleEntitlement && c.noLeave && c.leaveApplication
+CC-688-2-c	c.custody && c.represented && c.noRuleEntitlement && c.noLeave && (c.preliminary || c.incidental)
+CC-688-2-LEAVE	c.custody && c.represented && ((c.appealHearing && c.lawAlone) || c.leaveApplication || c.preliminary || c.incidental)
+CC-688-2.1-a	c.custody && c.entitledPresence && (c.leaveApplication || c.preliminary || c.incidental) && c.technologySatisfactory
+CC-688-2.1-b	c.custody && c.entitledPresence && c.appealHearing && c.legalAdviceAccess
+CC-688-3-b	c.writtenInsteadOral
+CC-688-4	c.appealCourtSentencing && c.appellantAbsent
+CC-689-1-a	(c.compensation738 || c.restitution739 || c.forfeiture164p2 || c.forfeiture462p37sub1 || c.forfeiture462p37sub2p01) && c.noWaiver
+CC-689-1-b	(c.compensation738 || c.restitution739 || c.forfeiture164p2 || c.forfeiture462p37sub1 || c.forfeiture462p37sub2p01) && (c.appealTaken || c.leaveApplication)
+CC-689-2	c.compensationOrder || c.restitutionOrder

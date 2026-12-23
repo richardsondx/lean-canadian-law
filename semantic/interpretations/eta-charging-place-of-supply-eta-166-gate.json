@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-eta-charging-place-of-supply-eta-166-gate-v1",
+  "provision": "E-15 166",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:166",
+      "language": "en",
+      "text": "Supply by small supplier not a registrant166If a person makes a taxable supply and the consideration or a part of it for the supply becomes due, or is paid before it becomes due, at a time when the person is a small supplier who is not a registrant, that consideration or part, as the case may be, shall not be included in calculating the tax payable in respect of the supply except if the supply is(a)a supply by way of sale of real property;(b)a supply by way of sale of personal property by a municipality that is capital property of the municipality; or(c)a supply by way of sale of designated municipal property of a person designated to be a municipality for the purposes of section 259 that is capital property of the person.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 2004, c. 22, s. 31",
+      "sha256": "183a56fdba584712deb81b49bb0f3249eecbc7f1ee939c808eb7936881c18907"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:166",
+      "language": "fr",
+      "text": "Petit fournisseur166La contrepartie ou la partie de contrepartie d’une fourniture taxable effectuée par un petit fournisseur, qui devient due, ou qui est payée avant qu’elle devienne due, à un moment où le petit fournisseur n’est pas un inscrit, n’est pas à inclure dans le calcul de la taxe payable relativement à la fourniture, sauf s’il s’agit d’une des fournitures suivantes :a)la fourniture d’un immeuble par vente;b)la fourniture par vente, effectuée par une municipalité, d’un bien meuble qui fait partie des immobilisations de la municipalité;c)la fourniture par vente d’un bien municipal désigné d’une personne désignée comme municipalité pour l’application de l’article 259, qui fait partie des immobilisations de la personne.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 2004, ch. 22, art. 31",
+      "sha256": "00943c65897ccd360ffc5b4434e13bfb4c7104fd6b11dee5ce7f3c5d4cca608b"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a recipient of a taxable supply made by a non-registrant small supplier. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = consideration or part becomes due, or is paid before becoming due, at a time when the person is a small supplier who is not a registrant (EN; FR timing nuance noted)",
+    "p2 = carve-outs (exclusion does NOT apply): (a) sale of real property, (b) sale of capital personal property by a municipality, or (c) sale of capital designated municipal property by a s. 259 designated municipality",
+    "clear1 excludes defeat by 165(1)",
+    "clear2 excludes defeat by 165(2)",
+    "The additional typed condition uses the existing EtaPosCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Small-supplier non-registrant exclusion: consideration (or part) becoming due or paid early at a time when the person is a small supplier who is not a registrant is excluded from calculating tax payable, EXCEPT for (a) a sale of real property, (b) a sale of capital personal property by a municipality, or (c) a sale of capital designated municipal property by a person designated as a municipality for s. 259 (s. 259 is outside this block). Bilingual note: EN tests both small-supplier and non-registrant status at due/payment time; FR attaches small-supplier status to making the supply and non-registration to due/payment time.",
+    "formal_gate": "actor & p1 & p2 & clear1 & clear2 & candidate & typed",
+    "scope": "eta-charging-place-of-supply 166 (ETA-166). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & clear2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

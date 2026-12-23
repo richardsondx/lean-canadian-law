@@ -1,0 +1,15 @@
+# For s. 672.92(5) count minutes from arrest to first availability of the applicable justice. Unknown availability does not establish unavailability.
+CC-672.91	(c.reasonableBeliefContravention || c.reasonableBeliefWilfulFailure || c.reasonableBeliefImminentContraventionOrWilfulFailure)
+CC-672.92-1	c.arrested67291 && (c.conditionalDisposition67254b || c.assessmentOrder)
+CC-672.92-2	c.arrested67291 && (c.conditionalDisposition67254b || c.assessmentOrder) && (c.reasonableBeliefDetentionNecessaryPublicInterest || c.reasonableBeliefOtherProvinceOrder || c.reasonableBeliefWillFailToAttend)
+CC-672.92-3	c.officerWithholdsRelease
+CC-672.92-4	c.arrested67291 && c.detentionDisposition67254c
+CC-672.92-5	(c.requiredBeforeJusticeUnderSub3 || c.requiredBeforeJusticeUnderSub4) && (c.justiceUnavailableIndefinitely || (c.firstAvailabilityKnown && decide (c.firstAvailabilityMinutes > 1440)))
+CC-672.93-1	c.broughtBeforeJustice67292 && c.notSatisfiedReasonableGroundsOfBreach
+CC-672.93-1.1	c.released67293sub1
+CC-672.93-2	c.satisfiedReasonableGroundsOfBreach && (c.pendingBoardDispositionHearing || c.pendingAssessmentHearingCourtOrBoard)
+CC-672.93-2-NOTICE	c.justiceOrdered67293sub2
+CC-672.94	(c.boardReceivedReleaseNotice || c.boardReceivedOrderNotice)
+CC-672.94-DUTY	(c.boardReceivedReleaseNotice || c.boardReceivedOrderNotice)
+#test	CC-672.92-5	false	requiredBeforeJusticeUnderSub3=true,firstAvailabilityKnown=true,firstAvailabilityMinutes=1440
+#test	CC-672.92-5	true	requiredBeforeJusticeUnderSub3=true,firstAvailabilityKnown=true,firstAvailabilityMinutes=1441

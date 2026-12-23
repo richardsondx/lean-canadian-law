@@ -1,0 +1,16 @@
+CC-672.86-1	(c.detained || c.directedToHospital) && (c.disposition67254c || c.courtDisposition67258) && (c.localBoardRecommendsReintegration || c.localBoardRecommendsRecovery || c.localBoardRecommendsTreatment || c.localBoardRecommendsCustody) && (c.sourceAGConsent || c.sourceAuthorizedOfficerConsent) && (c.targetAGConsent || c.targetAuthorizedOfficerConsent)
+CC-672.86-2	c.detained && c.statutoryTransferPlanned
+CC-672.86-2.1	c.notDetained && (c.sourceBoardRecommendsReintegration || c.sourceBoardRecommendsRecovery || c.sourceBoardRecommendsTreatment) && (c.sourceAGConsent || c.sourceAuthorizedOfficerConsent) && (c.targetAGConsent || c.targetAuthorizedOfficerConsent)
+CC-672.86-3	c.transferUnder67286sub2p1
+CC-672.86-3-a	c.transferUnder67286sub2p1 && c.boardSelectsCustodyWarrant
+CC-672.86-3-b	c.transferUnder67286sub2p1 && c.boardSelectsAttendance
+CC-672.87-a	c.warrant67286sub2 && c.responsibleForCustody
+CC-672.87-b	c.warrant67286sub2 && c.operativeDetention67254c && c.actorNamedInWarrant
+CC-672.88-1-JURISDICTION	c.transferred67286
+CC-672.88-1-POWERS	c.transferred67286
+CC-672.88-1-DUTIES	c.transferred67286
+CC-672.88-2	c.transferred67286
+CC-672.89-1-JURISDICTION	c.detainedByBoardDisposition && c.interprovincialTransfer && c.outside67286
+CC-672.89-1-POWERS	c.detainedByBoardDisposition && c.interprovincialTransfer && c.outside67286
+CC-672.89-1-DUTIES	c.detainedByBoardDisposition && c.interprovincialTransfer && c.outside67286
+CC-672.89-2	c.detainedByBoardDisposition && c.interprovincialTransfer && c.outside67286

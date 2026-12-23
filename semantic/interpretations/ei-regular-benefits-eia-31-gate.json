@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-31-gate-v1",
+  "provision": "E-5.6 31",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:31",
+      "language": "en",
+      "text": "Disentitlement — suspension for misconduct31A claimant who is suspended from their employment because of their misconduct is not entitled to receive benefits until(a)the period of suspension expires;(b)the claimant loses or voluntarily leaves the employment; or(c)the claimant, after the beginning of the period of suspension, accumulates with another employer the number of hours of insurable employment required by section 7 or 7.1 to qualify to receive benefits.",
+      "sha256": "0752ee71d0d97c2a3f363f5a93bf6e47194d1a7c8653e0e71d61cc180e069a51"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:31",
+      "language": "fr",
+      "text": "Inadmissibilité : suspension pour inconduite31Le prestataire suspendu de son emploi en raison de son inconduite n’est pas admissible au bénéfice des prestations jusqu’à, selon le cas :a)la fin de la période de suspension;b)la perte de cet emploi ou son départ volontaire;c)le cumul chez un autre employeur, depuis le début de cette période, du nombre d’heures d’emploi assurable exigé à l’article 7 ou 7.1.",
+      "sha256": "fb1f9cdb1248116dbf24a216dab01b0b5e6288f74349e894ed8da112ef65d94e"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a claimant suspended from employment for misconduct. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Claimant is suspended from employment because of their misconduct",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Disentitlement for suspension due to misconduct: claimant is not entitled to benefits until (a) the suspension expires, (b) the claimant loses or voluntarily leaves the employment, or (c) after the suspension begins, the claimant accumulates s. 7/7.1 qualifying hours with another employer (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & performed & typed",
+    "scope": "ei-regular-benefits 31 (EIA-31). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

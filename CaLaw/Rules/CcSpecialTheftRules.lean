@@ -27,7 +27,8 @@ def rule_CC_323_1 : Rule :=
     quote := "that person shall be deemed to have a special property or interest in them",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .oysterInterest }
 
 def rule_CC_323_2 : Rule :=
   { id := "CC-323-2",
@@ -41,7 +42,8 @@ def rule_CC_323_2 : Rule :=
     quote := "An indictment is sufficient if it describes an oyster bed, laying or fishery by name or in any other way, without stating that it is situated in a particular territorial division",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .indictmentDescription }
 
 def rule_CC_324 : Rule :=
   { id := "CC-324",
@@ -55,7 +57,8 @@ def rule_CC_324 : Rule :=
     quote := "steals it if he does not produce and deliver it in accordance with his obligation",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .baileeTheft }
 
 def rule_CC_324_EX : Rule :=
   { id := "CC-324-EX",
@@ -71,7 +74,8 @@ def rule_CC_324_EX : Rule :=
     quote := "but he does not steal it if his failure to produce and deliver it is not the result of a wilful act or omission by him",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .nonWilfulFailure }
 
 def rule_CC_325 : Rule :=
   { id := "CC-325",
@@ -85,7 +89,8 @@ def rule_CC_325 : Rule :=
     quote := "if the pledge or lien is for an amount that does not exceed the sum of",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .agentLimit }
 
 def rule_CC_326_1_A : Rule :=
   { id := "CC-326-1-A",
@@ -99,7 +104,8 @@ def rule_CC_326_1_A : Rule :=
     quote := "abstracts, consumes or uses electricity or gas or causes it to be wasted or diverted",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .energy }
 
 def rule_CC_326_1_B : Rule :=
   { id := "CC-326-1-B",
@@ -113,7 +119,8 @@ def rule_CC_326_1_B : Rule :=
     quote := "uses any telecommunication facility or obtains any telecommunication service",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .telecom }
 
 def rule_CC_327_1 : Rule :=
   { id := "CC-327-1",
@@ -127,7 +134,8 @@ def rule_CC_327_1 : Rule :=
     quote := "knowing that the device has been used or is intended to be used for that purpose",
     formula := none,
     amounts := [],
-    defLinks := ["CC-327-4"] }
+    defLinks := ["CC-327-4"],
+    specialTheftCond := some .deviceDealing }
 
 def rule_CC_327_1_A : Rule :=
   { id := "CC-327-1-A",
@@ -141,7 +149,8 @@ def rule_CC_327_1_A : Rule :=
     quote := "guilty of an indictable offence and liable to imprisonment for a term of not more than two years",
     formula := none,
     amounts := [("years", ⟨2, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .indictable }
 
 def rule_CC_327_1_B : Rule :=
   { id := "CC-327-1-B",
@@ -155,7 +164,8 @@ def rule_CC_327_1_B : Rule :=
     quote := "guilty of an offence punishable on summary conviction",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .summary }
 
 def rule_CC_327_2_FORFEIT : Rule :=
   { id := "CC-327-2-FORFEIT",
@@ -169,7 +179,8 @@ def rule_CC_327_2_FORFEIT : Rule :=
     quote := "may be ordered forfeited to Her Majesty",
     formula := none,
     amounts := [],
-    defLinks := ["CC-327-4"] }
+    defLinks := ["CC-327-4"],
+    specialTheftCond := some .forfeiture }
 
 def rule_CC_327_2_DISPOSE : Rule :=
   { id := "CC-327-2-DISPOSE",
@@ -183,7 +194,8 @@ def rule_CC_327_2_DISPOSE : Rule :=
     quote := "may be disposed of as the Attorney General directs",
     formula := none,
     amounts := [],
-    defLinks := ["CC-327-4"] }
+    defLinks := ["CC-327-4"],
+    specialTheftCond := some .disposition }
 
 def rule_CC_327_3 : Rule :=
   { id := "CC-327-3",
@@ -199,7 +211,8 @@ def rule_CC_327_3 : Rule :=
     quote := "No order for forfeiture is to be made",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .providerProtection }
 
 def rule_CC_327_4 : Rule :=
   { id := "CC-327-4",
@@ -227,7 +240,8 @@ def rule_CC_328 : Rule :=
     quote := "A person may be convicted of theft notwithstanding",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .relationshipNoBar }
 
 def rule_CC_330_1 : Rule :=
   { id := "CC-330-1",
@@ -241,7 +255,8 @@ def rule_CC_330_1 : Rule :=
     quote := "fraudulently fails to account for or pay it or the proceeds of it or the part of the proceeds of it accordingly",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .accountingFailure }
 
 def rule_CC_330_2 : Rule :=
   { id := "CC-330-2",
@@ -258,7 +273,8 @@ def rule_CC_330_2 : Rule :=
     quote := "a sufficient accounting therefor, and no fraudulent conversion",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .sufficientAccounting }
 
 def rule_CC_331 : Rule :=
   { id := "CC-331",
@@ -272,7 +288,8 @@ def rule_CC_331 : Rule :=
     quote := "to a purpose other than that for which he was entrusted by the power of attorney",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .attorneyMisuse }
 
 def rule_CC_332_1 : Rule :=
   { id := "CC-332-1",
@@ -286,7 +303,8 @@ def rule_CC_332_1 : Rule :=
     quote := "fraudulently and contrary to the direction applies to any other purpose or pays to any other person",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .directedFunds }
 
 def rule_CC_332_2 : Rule :=
   { id := "CC-332-2",
@@ -302,7 +320,8 @@ def rule_CC_332_2 : Rule :=
     quote := "unless the direction is in writing",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .unwrittenException }
 
 def rule_CC_333 : Rule :=
   { id := "CC-333",
@@ -316,7 +335,8 @@ def rule_CC_333 : Rule :=
     quote := "No person commits theft by reason only that he takes",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    specialTheftCond := some .specimen }
 
 def rules : List Rule := [rule_CC_323_1, rule_CC_323_2, rule_CC_324, rule_CC_324_EX, rule_CC_325, rule_CC_326_1_A, rule_CC_326_1_B, rule_CC_327_1, rule_CC_327_1_A, rule_CC_327_1_B, rule_CC_327_2_FORFEIT, rule_CC_327_2_DISPOSE, rule_CC_327_3, rule_CC_327_4, rule_CC_328, rule_CC_330_1, rule_CC_330_2, rule_CC_331, rule_CC_332_1, rule_CC_332_2, rule_CC_333]
 
@@ -333,5 +353,92 @@ theorem combo_edge_3 : edgeExists rules "CC-332-2" "332(1)" .exception = true :=
 theorem forfeiture_limitation_is_prohibition : rule_CC_327_3.kind = .prohibition := by decide
 theorem direction_exception_targets_theft : edgeExists rules "CC-332-2" "332(1)" .exception = true := by decide
 theorem device_definition_used_in_offence : rule_CC_327_1.defLinks = ["CC-327-4"] := by decide
+
+def applies (r : Rule) (c : SpecialTheftCase) : Bool :=
+  r.specialTheftCond.any (SpecialTheftCond.eval c)
+
+theorem conditional_coverage :
+    (rules.filter (fun r => r.specialTheftCond.isSome)).map Rule.id =
+    (rules.filter (fun r => !r.conditions.isEmpty)).map Rule.id := by decide
+
+theorem oysterInterest_boundary :
+    applies rule_CC_323_1 (.oysters true false true) = true ∧
+    applies rule_CC_323_1 (.oysters true false false) = false := by decide
+
+theorem indictmentDescription_boundary :
+    applies rule_CC_323_2 (.indictment false true) = true ∧
+    applies rule_CC_323_2 (.indictment false false) = false := by decide
+
+theorem baileeTheft_boundary :
+    applies rule_CC_324 (.bailee true true true true) = true ∧
+    applies rule_CC_324 (.bailee true true true false) = false := by decide
+
+theorem nonWilfulFailure_boundary :
+    applies rule_CC_324_EX (.bailee true true true false) = true ∧
+    applies rule_CC_324_EX (.bailee true true true true) = false := by decide
+
+theorem agentLimit_boundary :
+    applies rule_CC_325 (.agentSecurity true 125 100 25) = true ∧
+    applies rule_CC_325 (.agentSecurity true 126 100 25) = false := by decide
+
+theorem energy_boundary :
+    applies rule_CC_326_1_A (.utility false false true false true false false) = true ∧
+    applies rule_CC_326_1_A (.utility false false false false true false false) = false := by decide
+
+theorem telecom_boundary :
+    applies rule_CC_326_1_B (.utility false true false false false false true) = true ∧
+    applies rule_CC_326_1_B (.utility false true false false true false false) = false := by decide
+
+theorem deviceDealing_boundary :
+    applies rule_CC_327_1 (.device false true true false true) = true ∧
+    applies rule_CC_327_1 (.device true true true false true) = false := by decide
+
+theorem indictable_boundary :
+    applies rule_CC_327_1_A (.prosecution327 true) = true ∧
+    applies rule_CC_327_1_A (.prosecution327 false) = false := by decide
+
+theorem summary_boundary :
+    applies rule_CC_327_1_B (.prosecution327 false) = true ∧
+    applies rule_CC_327_1_B (.prosecution327 true) = false := by decide
+
+theorem forfeiture_boundary :
+    applies rule_CC_327_2_FORFEIT (.forfeiture false true false true false false false false) = true ∧
+    applies rule_CC_327_2_FORFEIT (.forfeiture false true false false false false false false) = false := by decide
+
+theorem disposition_boundary :
+    applies rule_CC_327_2_DISPOSE (.disposition true) = true ∧
+    applies rule_CC_327_2_DISPOSE (.disposition false) = false := by decide
+
+theorem providerProtection_boundary :
+    applies rule_CC_327_3 (.forfeiture true false true false true false true false) = true ∧
+    applies rule_CC_327_3 (.forfeiture true false true false true false true true) = false := by decide
+
+theorem relationshipNoBar_boundary :
+    applies rule_CC_328 (.relationship false false false false true) = true ∧
+    applies rule_CC_328 (.relationship false false false false false) = false := by decide
+
+theorem accountingFailure_boundary :
+    applies rule_CC_330_1 (.receipt true true false false false) = true ∧
+    applies rule_CC_330_1 (.receipt true false false false false) = false := by decide
+
+theorem sufficientAccounting_boundary :
+    applies rule_CC_330_2 (.receipt true true true true true) = true ∧
+    applies rule_CC_330_2 (.receipt true true true false true) = false := by decide
+
+theorem attorneyMisuse_boundary :
+    applies rule_CC_331 (.attorney true false true) = true ∧
+    applies rule_CC_331 (.attorney false false true) = false := by decide
+
+theorem directedFunds_boundary :
+    applies rule_CC_332_1 (.direction true false true false true true false) = true ∧
+    applies rule_CC_332_1 (.direction true false false true false true false) = false := by decide
+
+theorem unwrittenException_boundary :
+    applies rule_CC_332_2 (.direction true false true false true true false) = true ∧
+    applies rule_CC_332_2 (.direction true false true false true true true) = false := by decide
+
+theorem specimen_boundary :
+    applies rule_CC_333 (.mineral true false true false false false) = true ∧
+    applies rule_CC_333 (.mineral true false true false false true) = false := by decide
 
 end CaLaw.Rules.CcSpecialTheftRules

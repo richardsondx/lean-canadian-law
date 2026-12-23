@@ -41,10 +41,19 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      - name: Check generated Layer 3 predicates against committed rules
+        run: python3 tools/build_lifts.py --check
       - name: Build the hand-written library
         uses: leanprover/lean-action@v1
         with:
-          build-args: "CaLaw"
+          build-args: "CaLaw CaLaw.Rules.Labour"
+      - name: Check date selection against real rule records
+        run: lake env lean tests/Layer3Cases.lean
+      - name: Check rebate calculations and source history
+        run: |
+          lake env lean tests/RebateCalculations.lean
+          python3 tests/test_rebate_calculations.py
+          python3 tools/lift_history_test.py
       - name: No sorry or native_decide in CaLaw/
         run: |
           if grep -rnE 'sorry|native_decide' CaLaw/; then

@@ -1,0 +1,44 @@
+CC-428	c.withinPartXI
+CC-429-1	c.withinPartXI && (c.causesByAct || c.causesByOmissionOfDuty) && c.knowsProbableResult && c.recklessAsToResult
+CC-429-2	c.offence430Through446 && (c.legalJustification || c.legalExcuse || c.colourOfRight)
+CC-429-3-a	c.destructionOrDamageOffence && c.causesDestructionOrDamage && c.partialInterest
+CC-429-3-b	c.destructionOrDamageOffence && c.causesDestructionOrDamage && c.totalInterest && c.intendsDefraud
+CC-430-1-a	c.wilful && (c.destroysProperty || c.damagesProperty)
+CC-430-1-b	c.wilful && (c.rendersDangerous || c.rendersUseless || c.rendersInoperative || c.rendersIneffective)
+CC-430-1-c	c.wilful && (c.obstructs || c.interrupts || c.interferes) && (c.lawfulPropertyUse || c.lawfulEnjoyment || c.lawfulOperation)
+CC-430-1-d	c.wilful && (c.obstructs || c.interrupts || c.interferes) && (c.lawfulPropertyUse || c.lawfulEnjoyment || c.lawfulOperation) && c.targetsPerson
+CC-430-1.1-a	c.wilful && (c.destroysData || c.altersData)
+CC-430-1.1-b	c.wilful && (c.rendersDataMeaningless || c.rendersDataUseless || c.rendersDataIneffective)
+CC-430-1.1-c	c.wilful && (c.obstructs || c.interrupts || c.interferes) && c.lawfulDataUse
+CC-430-1.1-d	c.wilful && (((c.obstructs || c.interrupts || c.interferes) && c.personLawfulDataUse) || (c.deniesAccess && c.entitledToAccess))
+CC-430-2	c.mischief && c.causesActualDangerToLife
+CC-430-3-a	c.mischief && (c.testamentaryInstrument || (c.valueKnown && decide (c.valueCents > 500000))) && c.indictment
+CC-430-3-b	c.mischief && (c.testamentaryInstrument || (c.valueKnown && decide (c.valueCents > 500000))) && c.summary
+CC-430-4-a	c.mischief && c.nonTestamentary && c.valueKnown && decide (c.valueCents ≤ 500000) && c.indictment
+CC-430-4-b	c.mischief && c.nonTestamentary && c.valueKnown && decide (c.valueCents ≤ 500000) && c.summary
+CC-430-4.1-a	c.mischief && (c.property4101a || c.property4101b || c.property4101c || c.property4101d) && (c.bias || c.prejudice || c.hate) && (c.colourGround || c.raceGround || c.religionGround || c.nationalOrEthnicOriginGround || c.ageGround || c.sexGround || c.sexualOrientationGround || c.genderIdentityOrExpressionGround || c.disabilityGround) && c.indictment
+CC-430-4.1-b	c.mischief && (c.property4101a || c.property4101b || c.property4101c || c.property4101d) && (c.bias || c.prejudice || c.hate) && (c.colourGround || c.raceGround || c.religionGround || c.nationalOrEthnicOriginGround || c.ageGround || c.sexGround || c.sexualOrientationGround || c.genderIdentityOrExpressionGround || c.disabilityGround) && c.summary
+CC-430-4.101	c.propertyDefinitionFor430sub4p1
+CC-430-4.101-a	c.propertyDefinitionFor430sub4p1
+CC-430-4.101-b	c.propertyDefinitionFor430sub4p1
+CC-430-4.101-c	c.propertyDefinitionFor430sub4p1
+CC-430-4.101-d	c.propertyDefinitionFor430sub4p1
+CC-430-4.11	c.mischief && (c.warMonumentOrPart || c.associatedCommemorativeObjectOnGrounds || c.cemetery)
+CC-430-4.11-a-i	c.mischief && (c.warMonumentOrPart || c.associatedCommemorativeObjectOnGrounds || c.cemetery) && c.firstOffence
+CC-430-4.11-a-ii	c.mischief && (c.warMonumentOrPart || c.associatedCommemorativeObjectOnGrounds || c.cemetery) && c.secondOffence
+CC-430-4.11-a-iii	c.mischief && (c.warMonumentOrPart || c.associatedCommemorativeObjectOnGrounds || c.cemetery) && c.thirdOrSubsequent
+CC-430-4.11-b	c.mischief && (c.warMonumentOrPart || c.associatedCommemorativeObjectOnGrounds || c.cemetery) && c.indictment
+CC-430-4.11-c	c.mischief && (c.warMonumentOrPart || c.associatedCommemorativeObjectOnGrounds || c.cemetery) && c.summary
+CC-430-4.2-a	c.mischief && c.hagueArticleOneCulturalProperty && c.indictment
+CC-430-4.2-b	c.mischief && c.hagueArticleOneCulturalProperty && c.summary
+CC-430-5-a	c.mischief && c.computerData430sub8 && c.indictment
+CC-430-5-b	c.mischief && c.computerData430sub8 && c.summary
+CC-430-5.1	(c.wilfulAct || c.wilfulOmissionOfDuty) && (c.likelyLifeEndangeringMischief || c.likelyPropertyMischief || c.likelyDataMischief)
+CC-430-5.1-a	(c.wilfulAct || c.wilfulOmissionOfDuty) && (c.likelyLifeEndangeringMischief || c.likelyPropertyMischief || c.likelyDataMischief) && c.indictment
+CC-430-5.1-b	(c.wilfulAct || c.wilfulOmissionOfDuty) && (c.likelyLifeEndangeringMischief || c.likelyPropertyMischief || c.likelyDataMischief) && c.summary
+CC-430-6	c.soleBasisWorkStoppage && (c.workerEmployerEmploymentDisagreement || c.bargainingAgentEmploymentDisagreement || c.collectiveActionForReasonableProtection)
+CC-430-6-a	c.soleBasisWorkStoppage && c.workerEmployerEmploymentDisagreement
+CC-430-6-b	c.soleBasisWorkStoppage && c.bargainingAgentEmploymentDisagreement
+CC-430-6-c	c.soleBasisWorkStoppage && c.collectiveActionForReasonableProtection
+CC-430-7	c.soleBasisPresenceOrApproach && c.solelyObtainOrCommunicateInformation
+CC-430-8	c.within430

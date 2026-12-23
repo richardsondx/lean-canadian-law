@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-7-2-gate-v1",
+  "provision": "E-5.6 7(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:7",
+      "language": "en",
+      "text": "Benefits payable to persons who qualify7(1)Unemployment benefits are payable as provided in this Part to an insured person who qualifies to receive them.Qualification requirement(2)An insured person qualifies if the person(a)has had an interruption of earnings from employment; and(b)has had during their qualifying period at least the number of hours of insurable employment set out in the following table in relation to the regional rate of unemployment that applies to the person.TABLERegional Rate of UnemploymentRequired Number of Hours of Insurable Employment in Qualifying Period6% and under700more than 6% but not more than 7%665more than 7% but not more than 8%630more than 8% but not more than 9%595more than 9% but not more than 10%560more than 10% but not more than 11%525more than 11% but not more than 12%490more than 12% but not more than 13%455more than 13%420(3) to (5)[Repealed, 2016, c. 7, s. 209]Other benefit rights — Canada-U.S. agreement(6)An insured person is not qualified to receive benefits if it is jointly determined that the insured person must first exhaust or end benefit rights under the laws of another jurisdiction, as provided by Article VI of the Agreement Between Canada and the United States Respecting Unemployment Insurance, signed on March 6 and 12, 1942.1996, c. 23, s. 7; 1999, c. 31, s. 75(E); 2001, c. 5, s. 4; 2009, c. 33, s. 3; 2016, c. 7, s. 2092021, c. 23, s. 303",
+      "sha256": "c2ce16858616a8fcad0d80e2dc30a81804531d698047926ef7a4f928e03f694e"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:7",
+      "language": "fr",
+      "text": "Versement des prestations7(1)Les prestations de chômage sont payables, ainsi que le prévoit la présente partie, à un assuré qui remplit les conditions requises pour les recevoir.Conditions requises(2)L’assuré remplit les conditions requises si, à la fois :a)il y a eu arrêt de la rémunération provenant de son emploi;b)il a, au cours de sa période de référence, exercé un emploi assurable pendant au moins le nombre d’heures indiqué au tableau qui suit en fonction du taux régional de chômage qui lui est applicable.TABLEAUTaux régional de chômageNombre d’heures d’emploi assurable requis au cours de la période de référence6 % et moins700plus de 6 % mais au plus 7 %665plus de 7 % mais au plus 8 %630plus de 8 % mais au plus 9 %595plus de 9 % mais au plus 10 %560plus de 10 % mais au plus 11 %525plus de 11 % mais au plus 12 %490plus de 12 % mais au plus 13 %455plus de 13 %420(3) à (5)[Abrogés, 2016, ch. 7, art. 209]Droit aux prestations : accord canado-américain(6)L’assuré ne remplit pas les conditions requises s’il est convenu, au titre de l’Article VI de l’Accord entre le Canada et les États-Unis d’Amérique concernant l’assurance-chômage signé les 6 et 12 mars 1942, qu’il doit d’abord épuiser ses droits de recevoir des prestations, ou y mettre fin, aux termes des lois de l’autre juridiction.1996, ch. 23, art. 7; 1999, ch. 31, art. 75(A); 2001, ch. 5, art. 4; 2009, ch. 33, art. 3; 2016, ch. 7, art. 2092021, ch. 23, art. 303",
+      "sha256": "57cd159160a2ae205b73cc5111de78f55c412e44671ee98058e3e5fea9023ea6"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = an insured person. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Insured person has had an interruption of earnings from employment",
+    "p2 = Hours of insurable employment in qualifying period meet or exceed the s. 7(2) regional unemployment table (420 to 700 hours)",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Qualification requirement: an insured person qualifies if (a) they have had an interruption of earnings from employment (s. 2(1), named gap), and (b) during their qualifying period they have had at least the required hours of insurable employment in the s. 7(2) regional unemployment table (700 hours at <=6% down in 35-hour steps to 420 hours at >13%; intermediate table rows are prose-table debt). Regional rate of unemployment (EI Regulations) and insurable employment (ei-premiums-earnings) are named gaps (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "ei-regular-benefits 7(2) (EIA-7-2). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

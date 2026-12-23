@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ita-dividends-integration-div-186.1-exempt-gate-v1",
+  "provision": "I-3.3 186.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:186.1",
+      "language": "en",
+      "text": "Exempt corporations186.1No tax is payable under this Part for a taxation year by a corporation(a)that was, at any time in the year, a bankrupt; or(b)that was, throughout the year,(i)a bank,(ii)a corporation licensed or otherwise authorized under the laws of Canada or a province to carry on in Canada the business of offering to the public its services as a trustee,(iii)an insurance corporation,(iv)a prescribed labour-sponsored venture capital corporation,(v)a prescribed investment contract corporation,(vi)a non-resident-owned investment corporation, or(vii)a registered securities dealer that was throughout the year a member, or a participating organization, of a designated stock exchange in Canada.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] R.S., 1985, c. 1 (5th Supp.), s. 186.1; 1998, c. 19, s. 200; 2007, c. 35, s. 55; 2017, c. 33, s. 64",
+      "sha256": "05e5f27ec4cc870448cff7fc8b9fdb0a6380884cb27ea2b714c7a4b5e52e77e7"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:186.1",
+      "language": "fr",
+      "text": "Sociétés exonérées186.1Aucun impôt n’est payable en vertu de la présente partie pour une année d’imposition par une société qui était, selon le cas :a)un failli à un moment donné de l’année;b)l’une des sociétés suivantes tout au long de l’année :(i)une banque,(ii)une société autorisée, par permis ou autrement, en vertu des lois fédérales ou provinciales, à exploiter au Canada une entreprise d’offre au public de services de fiduciaire,(iii)une compagnie d’assurance,(iv)une société à capital de risque de travailleurs visée par règlement,(v)une société de contrats de placement visée par règlement,(vi)une société de placement appartenant à des non-résidents,(vii)un courtier en valeurs mobilières inscrit qui, tout au long de l’année, était membre, ou organisation participante, d’une bourse de valeurs désignée située au Canada.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] L.R. (1985), ch. 1 (5e suppl.), art. 186.1; 1998, ch. 19, art. 200; 2007, ch. 35, art. 55; 2017, ch. 33, art. 64",
+      "sha256": "de051da164088875147954518e4b8fbd7d92c29d7c3edcfbb442f2d6ce21dd85"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = exempt corporation. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = (a) corporation was a bankrupt at any time in the taxation year; OR",
+    "p2 = (b) corporation was throughout the taxation year (i) a bank, (ii) a corporation licensed or otherwise authorized under Canadian or provincial law to carry on in Canada the business of offering to the public its services as a trustee, (iii) an insurance corporation, (iv) a prescribed labour-sponsored venture capital corporation, (v) a prescribed investment contract corporation, (vi) a non-resident-owned investment corporation, or (vii) a registered securities dealer that was throughout the year a member or participating organization of a designated stock exchange in Canada",
+    "clear1 excludes defeat by 186(1)",
+    "The additional typed condition uses the existing ItaDivCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "No tax is payable under Part IV for a taxation year by a corporation (a) that was a bankrupt at any time in the year, or (b) that was throughout the year a bank, a corporation licensed or otherwise authorized under Canadian or provincial law to carry on in Canada the business of offering to the public its services as a trustee, an insurance corporation, a prescribed LSVCC, a prescribed investment contract corporation, an NRO investment corporation, or a registered securities dealer member/participating organization of a Canadian designated stock exchange.",
+    "formal_gate": "actor & p1 & p2 & clear1 & candidate & typed",
+    "scope": "ita-dividends-integration 186.1 (DIV-186.1-EXEMPT). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

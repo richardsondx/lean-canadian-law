@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-19-2-gate-v1",
+  "provision": "E-5.6 19(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:19",
+      "language": "en",
+      "text": "Earnings in waiting period19(1)If a claimant has earnings during their waiting period, an amount not exceeding those earnings shall, as prescribed, be deducted from the benefits payable for the first three weeks for which benefits are otherwise payable.Earnings in periods of unemployment(2)Subject to subsections (3), (4), 21(3) and 22(5), if the claimant has earnings during any other week of unemployment, there shall be deducted from benefits payable in that week the amount equal to the total of(a)50% of the earnings that are less than or equivalent to 90% of the claimant’s weekly insurable earnings, and(b)100% of the earnings that are greater than 90% of the claimant’s weekly insurable earnings.Undeclared earnings(3)If the claimant has failed to declare all or some of their earnings to the Commission for a period, determined under the regulations, for which benefits were claimed,(a)the following amount shall be deducted from the benefits paid to the claimant for that period:(i)the amount of the undeclared earnings, if, in the opinion of the Commission, the claimant knowingly failed to declare the earnings, or(ii)in any other case, the amount of the undeclared earnings less the difference between(A)all amounts determined under paragraph (2)(a) or (b) for the period,and(B)all amounts that were applied under those paragraphs in respect of the declared earnings for the period; and(b)the deduction shall be made(i)from the benefits paid for a number of weeks that begins with the first week for which the earnings were not declared in that period, and(ii)in such a manner that the amount deducted in each consecutive week equals the claimant’s benefits paid for that week.Earnings and allowances from employment support measures, courses and programs(4)Earnings from employment under an employment support measure other than one referred to in paragraph 59(c) or (d) and earnings or allowances payable to a claimant for attending a course or program of instruction or training shall not be deducted under this section except in accordance with the regulations.1996, c. 23, s. 19; 2018, c. 12, s. 2852022, c. 10, s. 390",
+      "sha256": "2b265e098404136b61c777e2f5984a24958badcb7dc219ec2fa3474bbd605aa2"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:19",
+      "language": "fr",
+      "text": "Rémunération au cours du délai de carence19(1)Si le prestataire reçoit une rémunération à l’égard d’une période comprise dans le délai de carence, une somme ne dépassant pas cette rémunération peut, ainsi qu’il est prévu par règlement, être déduite des prestations afférentes aux trois premières semaines pour lesquelles des prestations seraient sans cela versées.Rémunération au cours de périodes de chômage(2)Sous réserve des paragraphes (3), (4), 21(3) et 22(5), si le prestataire reçoit une rémunération durant toute autre semaine de chômage, il est déduit des prestations qui doivent lui être payées un montant correspondant au total des sommes suivantes :a)50 % de la rémunération jusqu’à concurrence de 90 % de la rémunération assurable hebdomadaire du prestataire;b)100 % de la rémunération qui est supérieure à 90 % de la rémunération assurable hebdomadaire du prestataire.Rémunération non déclarée(3)Lorsque le prestataire a omis de déclarer à la Commission tout ou partie de la rémunération qu’il a reçue à l’égard d’une période, déterminée conformément aux règlements, pour laquelle il a demandé des prestations :a)la Commission déduit des prestations versées à l’égard de cette période un montant correspondant :(i)à la rémunération non déclarée pour cette période, si elle estime que le prestataire a sciemment omis de déclarer tout ou partie de cette rémunération,(ii)dans tout autre cas, à celui obtenu par soustraction, du total de la rémunération non déclarée qu’il a reçue pour cette période, de la différence entre l’exemption à laquelle il a droit, pour cette période, au titre du paragraphe (2) et celle dont il a bénéficié;b)ce montant est déduit des prestations versées à l’égard des semaines commençant par la première semaine à l’égard de laquelle la rémunération n’a pas été déclarée, de sorte que le montant de la déduction pour chaque semaine consécutive soit égal au montant des prestations versées au prestataire pour chacune de ces semaines.Rémunération — mesure de soutien à l’emploi, cours ou programme(4)La rémunération qu’un prestataire reçoit pour un emploi dans le cadre d’une mesure de soutien à l’emploi autre que celle prévue aux alinéas 59c) ou d), de même que la rémunération ou l’allocation qu’il reçoit pour tout cours ou programme d’instruction ou de formation, ne sont déduites que conformément aux règlements.1996, ch. 23, art. 19; 2018, ch. 12, art. 2852022, ch. 10, art. 390",
+      "sha256": "4f74b799bea5772341b96b21f184056d642ba496d2d75b47f2a15c3ec040b2be"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Commission. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = Subject to subsections 19(3), 19(4), 21(3), and 22(5)",
+    "p2 = Claimant has earnings during a week of unemployment other than the waiting period",
+    "clear1 excludes defeat by 19(3), 19(4), 21(3), and 22(5)",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Working-while-on-claim earnings deduction: subject to ss. 19(3), 19(4), 21(3), and 22(5) (named gaps), if a claimant has earnings in any non-waiting week of unemployment, there shall be deducted from benefits payable in that week the total of (a) 50% of earnings up to 90% of weekly insurable earnings, plus (b) 100% of earnings exceeding 90% of weekly insurable earnings. Typed formula computes 50% x lesser(earnings, 90% x weeklyInsurableEarnings) + excess(earnings, 90% x weeklyInsurableEarnings) (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & clear1 & omitted & typed",
+    "scope": "ei-regular-benefits 19(2) (EIA-19-2). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & omitted & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

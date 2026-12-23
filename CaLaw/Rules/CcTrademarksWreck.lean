@@ -21,6 +21,7 @@ def rule_CC_406_A : Rule :=
     amounts := [],
     overrides := [],
     quote := "without the consent of the proprietor of the trademark, makes or reproduces in any manner that trademark or a mark so nearly resembling it as to be calculated to deceive; or",
+    trademarkWreckCond := some .reproduceMark,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_406_B : Rule :=
@@ -34,6 +35,7 @@ def rule_CC_406_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "falsifies, in any manner, a genuine trademark.",
+    trademarkWreckCond := some .falsifyMark,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_407 : Rule :=
@@ -47,6 +49,7 @@ def rule_CC_407 : Rule :=
     amounts := [],
     overrides := [],
     quote := "Every one commits an offence who, with intent to deceive or defraud the public or any person, whether ascertained or not, forges a trademark.",
+    trademarkWreckCond := some .forgeMark,
     defLinks := ["CC-2-PERSON", "CC-406-A", "CC-406-B"] }
 
 def rule_CC_408_A : Rule :=
@@ -60,6 +63,7 @@ def rule_CC_408_A : Rule :=
     amounts := [],
     overrides := [],
     quote := "passes off other wares or services as and for those ordered or required; or",
+    trademarkWreckCond := some .passOff,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_408_B : Rule :=
@@ -73,6 +77,7 @@ def rule_CC_408_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "makes use, in association with wares or services, of any description that is false in a material respect regarding (i) the kind, quality, quantity or composition, (ii) the geographical origin, or (iii) the mode of the manufacture, production or performance of those wares or services.",
+    trademarkWreckCond := some .falseDescription,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_409_1 : Rule :=
@@ -86,6 +91,7 @@ def rule_CC_409_1 : Rule :=
     amounts := [],
     overrides := [],
     quote := "Every one commits an offence who makes, has in his possession or disposes of a die, block, machine or other instrument designed or intended to be used in forging a trademark.",
+    trademarkWreckCond := some .instrument,
     defLinks := ["CC-2-PERSON", "CC-406-A", "CC-406-B"] }
 
 def rule_CC_409_2 : Rule :=
@@ -99,6 +105,7 @@ def rule_CC_409_2 : Rule :=
     amounts := [],
     overrides := [{ kind := .exception, target := "409(1)", targetEncoded := true, words := "No person shall be convicted", note := "Express proof burden and bar to conviction under section 409." }],
     quote := "No person shall be convicted of an offence under this section where he proves that he acted in good faith in the ordinary course of his business or employment.",
+    trademarkWreckCond := some .goodFaith,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_410_A : Rule :=
@@ -112,6 +119,7 @@ def rule_CC_410_A : Rule :=
     amounts := [],
     overrides := [],
     quote := "defaces, conceals or removes a trademark or the name of another person from anything without the consent of that other person; or",
+    trademarkWreckCond := some .removeMark,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_410_B : Rule :=
@@ -125,6 +133,7 @@ def rule_CC_410_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "being a manufacturer, dealer, trader or bottler, fills any bottle or siphon that bears the trademark or name of another person, without the consent of that other person, with a beverage, milk, by-product of milk or other liquid commodity for the purpose of sale or traffic.",
+    trademarkWreckCond := some .fillBottle,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_411 : Rule :=
@@ -138,6 +147,7 @@ def rule_CC_411 : Rule :=
     amounts := [],
     overrides := [],
     quote := "Every one commits an offence who sells, exposes or has in his possession for sale, or advertises for sale, goods that have been used, reconditioned or remade and that bear the trademark or the trade-name of another person, without making full disclosure that the goods have been reconditioned, rebuilt or remade for sale and that they are not then in the condition in which they were originally made or produced.",
+    trademarkWreckCond := some .usedGoods,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_412_1_A : Rule :=
@@ -151,6 +161,7 @@ def rule_CC_412_1_A : Rule :=
     amounts := [("maximum imprisonment on indictment, years", Amount.ofInt 2)],
     overrides := [],
     quote := "an indictable offence and is liable to imprisonment for a term not exceeding two years; or",
+    trademarkWreckCond := some .trademarkOffence,
     defLinks := [] }
 
 def rule_CC_412_1_B : Rule :=
@@ -164,6 +175,7 @@ def rule_CC_412_1_B : Rule :=
     amounts := [],
     overrides := [],
     quote := "an offence punishable on summary conviction.",
+    trademarkWreckCond := some .trademarkOffence,
     defLinks := [] }
 
 def rule_CC_412_2 : Rule :=
@@ -177,6 +189,7 @@ def rule_CC_412_2 : Rule :=
     amounts := [],
     overrides := [{ kind := .exception, target := "forfeiture under 412(2)", targetEncoded := false, words := "unless the court otherwise orders", note := "Court may otherwise order." }],
     quote := "Anything by means of or in relation to which a person commits an offence under section 407, 408, 409, 410 or 411 is, unless the court otherwise orders, forfeited on the conviction of that person for that offence.",
+    trademarkWreckCond := some .forfeiture,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_414 : Rule :=
@@ -190,6 +203,7 @@ def rule_CC_414 : Rule :=
     amounts := [],
     overrides := [],
     quote := "Where, in proceedings under this Part, the alleged offence relates to imported goods, evidence that the goods were shipped to Canada from a place outside Canada is, in the absence of any evidence to the contrary, proof that the goods were made or produced in the country from which they were shipped.",
+    trademarkWreckCond := some .importedGoods,
     defLinks := [] }
 
 def rule_CC_415_A : Rule :=
@@ -203,6 +217,7 @@ def rule_CC_415_A : Rule :=
     amounts := [],
     overrides := [],
     quote := "secretes wreck, defaces or obliterates the marks on wreck or uses any means to disguise or conceal the fact that anything is wreck, or in any manner conceals the character of wreck, from a person who is entitled to inquire into the wreck,",
+    trademarkWreckCond := some .conceal,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_415_B : Rule :=
@@ -216,6 +231,7 @@ def rule_CC_415_B : Rule :=
     amounts := [("deadline to inform receiver of wreck, hours", Amount.ofInt 48)],
     overrides := [],
     quote := "receives wreck, knowing that it is wreck, from a person other than the owner thereof or a receiver of wreck, and does not within forty-eight hours thereafter inform the receiver of wreck thereof,",
+    trademarkWreckCond := some .receive,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_415_C : Rule :=
@@ -229,6 +245,7 @@ def rule_CC_415_C : Rule :=
     amounts := [],
     overrides := [{ kind := .exception, target := "sale or dealing under 415(c)", targetEncoded := false, words := "not having a lawful authority", note := "Lawful authority excludes this route." }],
     quote := "offers wreck for sale or otherwise deals with it, knowing that it is wreck, and not having a lawful authority to sell or deal with it,",
+    trademarkWreckCond := some .deal,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_415_D : Rule :=
@@ -242,6 +259,7 @@ def rule_CC_415_D : Rule :=
     amounts := [],
     overrides := [{ kind := .exception, target := "keeping under 415(d)", targetEncoded := false, words := "without lawful authority to keep it", note := "Lawful authority excludes this route." }],
     quote := "keeps wreck in his possession knowing that it is wreck, without lawful authority to keep it, for any time longer than the time reasonably necessary to deliver it to the receiver of wreck, or",
+    trademarkWreckCond := some .retain,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_415_E : Rule :=
@@ -255,6 +273,7 @@ def rule_CC_415_E : Rule :=
     amounts := [],
     overrides := [{ kind := .exception, target := "boarding under 415(e)", targetEncoded := false, words := "unless he is a receiver of wreck or a person acting under orders of a receiver of wreck", note := "Exception for the receiver and persons acting under the receiver's orders." }],
     quote := "boards, against the will of the master, a vessel that is wrecked, stranded or in distress unless he is a receiver of wreck or a person acting under orders of a receiver of wreck,",
+    trademarkWreckCond := some .board,
     defLinks := ["CC-2-PERSON"] }
 
 def rule_CC_415_F : Rule :=
@@ -268,6 +287,7 @@ def rule_CC_415_F : Rule :=
     amounts := [("maximum imprisonment on indictment, years", Amount.ofInt 2)],
     overrides := [],
     quote := "an indictable offence and is liable to imprisonment for a term not exceeding two years, or",
+    trademarkWreckCond := some .wreckOffence,
     defLinks := [] }
 
 def rule_CC_415_G : Rule :=
@@ -281,6 +301,7 @@ def rule_CC_415_G : Rule :=
     amounts := [],
     overrides := [],
     quote := "an offence punishable on summary conviction.",
+    trademarkWreckCond := some .wreckOffence,
     defLinks := [] }
 
 def sectionLabels : List String := ["406", "407", "408", "409", "410", "411", "412", "413", "414", "415"]
@@ -300,4 +321,325 @@ theorem wreck_boarding_exception :
   edgeExists rules "CC-415-E" "boarding under 415(e)" .exception = true := by decide
 theorem trademark_definition_linked :
   rule_CC_407.defLinks.contains rule_CC_406_A.id = true := by decide
+/-- Established facts about a single incident. Offence findings are independent
+    inputs for penalties. Section 409(2) is a saving from conviction. -/
+inductive TrademarkWreckFact where
+  | withoutProprietorConsent
+  | makeMark
+  | reproduceMark
+  | sameMark
+  | deceptivelySimilar
+  | falsifyGenuineMark
+  | forgedUnder406
+  | intendDeceivePublicOrPerson
+  | intendDefraudPublicOrPerson
+  | passOffOtherWaresAsRequested
+  | passOffOtherServicesAsRequested
+  | descriptionWithWares
+  | descriptionWithServices
+  | materiallyFalse
+  | kind
+  | quality
+  | quantity
+  | composition
+  | geographicalOrigin
+  | manufactureMode
+  | productionMode
+  | performanceMode
+  | makeInstrument
+  | possessInstrument
+  | disposeInstrument
+  | designedForForgery
+  | intendedForForgery
+  | provedGoodFaith
+  | provedOrdinaryBusiness
+  | provedOrdinaryEmployment
+  | anotherTrademark
+  | anotherName
+  | withoutOtherConsent
+  | intendDeceive
+  | intendDefraud
+  | deface
+  | conceal
+  | removeMark
+  | manufacturer
+  | dealer
+  | trader
+  | bottler
+  | fillBottle
+  | fillSiphon
+  | beverage
+  | milk
+  | milkByProduct
+  | otherLiquidCommodity
+  | forSale
+  | forTraffic
+  | used
+  | reconditioned
+  | remade
+  | anotherTradeName
+  | sell
+  | exposeForSale
+  | possessForSale
+  | advertiseForSale
+  | incompleteDisclosureOfWork
+  | incompleteDisclosureOfChange
+  | committed407
+  | committed408
+  | committed409
+  | committed410
+  | committed411
+  | convicted407
+  | convicted408
+  | convicted409
+  | convicted410
+  | convicted411
+  | usedForOffence
+  | relatedToOffence
+  | partXProceeding
+  | allegationRelatesToImportedGoods
+  | evidenceShippedToCanadaFromAbroad
+  | noContraryEvidence
+  | secretWreck
+  | defaceMarks
+  | obliterateMarks
+  | disguiseCharacter
+  | concealCharacter
+  | otherConcealment
+  | concealedFromEntitledInquirer
+  | receivedWreck
+  | knowsWreck
+  | sourceNotOwner
+  | sourceNotReceiver
+  | offerWreckForSale
+  | otherwiseDeal
+  | withoutAuthorityToDeal
+  | possessWreck
+  | withoutAuthorityToKeep
+  | beyondReasonableDeliveryTime
+  | wrecked
+  | stranded
+  | inDistress
+  | boardAgainstMastersWill
+  | notReceiver
+  | notUnderReceiverOrders
+  | committed415a
+  | committed415b
+  | committed415c
+  | committed415d
+  | committed415e
+  | unreportedFor (seconds : Nat)
+  deriving BEq, Repr
+
+/-- Duration up to the first report, or elapsed time if still unreported. -/
+def missedDeadline (facts : List TrademarkWreckFact) : Bool :=
+  facts.any fun f => match f with
+    | .unreportedFor seconds => decide (seconds > 48 * 3600)
+    | _ => false
+
+def matchesTrademarkWreck (facts : List TrademarkWreckFact) : TrademarkWreckCond → Bool
+  | .reproduceMark =>
+      (facts.contains .withoutProprietorConsent) &&
+      (facts.contains .makeMark || facts.contains .reproduceMark) &&
+      (facts.contains .sameMark || facts.contains .deceptivelySimilar)
+  | .falsifyMark =>
+      (facts.contains .falsifyGenuineMark)
+  | .forgeMark =>
+      (facts.contains .forgedUnder406) &&
+      (facts.contains .intendDeceivePublicOrPerson || facts.contains .intendDefraudPublicOrPerson)
+  | .passOff =>
+      (facts.contains .passOffOtherWaresAsRequested || facts.contains .passOffOtherServicesAsRequested) &&
+      (facts.contains .intendDeceivePublicOrPerson || facts.contains .intendDefraudPublicOrPerson)
+  | .falseDescription =>
+      (facts.contains .descriptionWithWares || facts.contains .descriptionWithServices) &&
+      (facts.contains .materiallyFalse) &&
+      (facts.contains .kind || facts.contains .quality || facts.contains .quantity || facts.contains .composition || facts.contains .geographicalOrigin || facts.contains .manufactureMode || facts.contains .productionMode || facts.contains .performanceMode) &&
+      (facts.contains .intendDeceivePublicOrPerson || facts.contains .intendDefraudPublicOrPerson)
+  | .instrument =>
+      (facts.contains .makeInstrument || facts.contains .possessInstrument || facts.contains .disposeInstrument) &&
+      (facts.contains .designedForForgery || facts.contains .intendedForForgery)
+  | .goodFaith =>
+      (facts.contains .provedGoodFaith) &&
+      (facts.contains .provedOrdinaryBusiness || facts.contains .provedOrdinaryEmployment)
+  | .removeMark =>
+      (facts.contains .anotherTrademark || facts.contains .anotherName) &&
+      (facts.contains .withoutOtherConsent) &&
+      (facts.contains .intendDeceive || facts.contains .intendDefraud) &&
+      (facts.contains .deface || facts.contains .conceal || facts.contains .removeMark)
+  | .fillBottle =>
+      (facts.contains .anotherTrademark || facts.contains .anotherName) &&
+      (facts.contains .withoutOtherConsent) &&
+      (facts.contains .intendDeceive || facts.contains .intendDefraud) &&
+      (facts.contains .manufacturer || facts.contains .dealer || facts.contains .trader || facts.contains .bottler) &&
+      (facts.contains .fillBottle || facts.contains .fillSiphon) &&
+      (facts.contains .beverage || facts.contains .milk || facts.contains .milkByProduct || facts.contains .otherLiquidCommodity) &&
+      (facts.contains .forSale || facts.contains .forTraffic)
+  | .usedGoods =>
+      (facts.contains .used || facts.contains .reconditioned || facts.contains .remade) &&
+      (facts.contains .anotherTrademark || facts.contains .anotherTradeName) &&
+      (facts.contains .sell || facts.contains .exposeForSale || facts.contains .possessForSale || facts.contains .advertiseForSale) &&
+      (facts.contains .incompleteDisclosureOfWork || facts.contains .incompleteDisclosureOfChange)
+  | .trademarkOffence =>
+      (facts.contains .committed407 || facts.contains .committed408 || facts.contains .committed409 || facts.contains .committed410 || facts.contains .committed411)
+  | .forfeiture =>
+      (facts.contains .convicted407 || facts.contains .convicted408 || facts.contains .convicted409 || facts.contains .convicted410 || facts.contains .convicted411) &&
+      (facts.contains .usedForOffence || facts.contains .relatedToOffence)
+  | .importedGoods =>
+      (facts.contains .partXProceeding) &&
+      (facts.contains .allegationRelatesToImportedGoods) &&
+      (facts.contains .evidenceShippedToCanadaFromAbroad) &&
+      (facts.contains .noContraryEvidence)
+  | .conceal =>
+      (facts.contains .secretWreck || facts.contains .defaceMarks || facts.contains .obliterateMarks || facts.contains .disguiseCharacter || facts.contains .concealCharacter || facts.contains .otherConcealment) &&
+      (facts.contains .concealedFromEntitledInquirer)
+  | .receive =>
+      (facts.contains .receivedWreck) &&
+      (facts.contains .knowsWreck) &&
+      (facts.contains .sourceNotOwner) &&
+      (facts.contains .sourceNotReceiver) &&
+      (missedDeadline facts)
+  | .deal =>
+      (facts.contains .offerWreckForSale || facts.contains .otherwiseDeal) &&
+      (facts.contains .knowsWreck) &&
+      (facts.contains .withoutAuthorityToDeal)
+  | .retain =>
+      (facts.contains .possessWreck) &&
+      (facts.contains .knowsWreck) &&
+      (facts.contains .withoutAuthorityToKeep) &&
+      (facts.contains .beyondReasonableDeliveryTime)
+  | .board =>
+      (facts.contains .wrecked || facts.contains .stranded || facts.contains .inDistress) &&
+      (facts.contains .boardAgainstMastersWill) &&
+      (facts.contains .notReceiver) &&
+      (facts.contains .notUnderReceiverOrders)
+  | .wreckOffence =>
+      (facts.contains .committed415a || facts.contains .committed415b || facts.contains .committed415c || facts.contains .committed415d || facts.contains .committed415e)
+
+def evalTrademarkWreck (r : Rule) (facts : List TrademarkWreckFact) : Bool :=
+  r.trademarkWreckCond.any (matchesTrademarkWreck facts)
+
+theorem all_conditions_lifted : rules.all (fun r => r.trademarkWreckCond.isSome) = true := by decide
+
+theorem rule_CC_406_A_applies :
+    evalTrademarkWreck rule_CC_406_A [.withoutProprietorConsent, .makeMark, .sameMark] = true := by decide
+theorem rule_CC_406_A_missing_element :
+    evalTrademarkWreck rule_CC_406_A [.withoutProprietorConsent, .makeMark] = false := by decide
+
+theorem rule_CC_406_B_applies :
+    evalTrademarkWreck rule_CC_406_B [.falsifyGenuineMark] = true := by decide
+theorem rule_CC_406_B_missing_element :
+    evalTrademarkWreck rule_CC_406_B [] = false := by decide
+
+theorem rule_CC_407_applies :
+    evalTrademarkWreck rule_CC_407 [.forgedUnder406, .intendDeceivePublicOrPerson] = true := by decide
+theorem rule_CC_407_missing_element :
+    evalTrademarkWreck rule_CC_407 [.forgedUnder406] = false := by decide
+
+theorem rule_CC_408_A_applies :
+    evalTrademarkWreck rule_CC_408_A [.passOffOtherWaresAsRequested, .intendDeceivePublicOrPerson] = true := by decide
+theorem rule_CC_408_A_missing_element :
+    evalTrademarkWreck rule_CC_408_A [.passOffOtherWaresAsRequested] = false := by decide
+
+theorem rule_CC_408_B_applies :
+    evalTrademarkWreck rule_CC_408_B [.descriptionWithWares, .materiallyFalse, .kind, .intendDeceivePublicOrPerson] = true := by decide
+theorem rule_CC_408_B_missing_element :
+    evalTrademarkWreck rule_CC_408_B [.descriptionWithWares, .materiallyFalse, .kind] = false := by decide
+
+theorem rule_CC_409_1_applies :
+    evalTrademarkWreck rule_CC_409_1 [.makeInstrument, .designedForForgery] = true := by decide
+theorem rule_CC_409_1_missing_element :
+    evalTrademarkWreck rule_CC_409_1 [.makeInstrument] = false := by decide
+
+theorem rule_CC_409_2_applies :
+    evalTrademarkWreck rule_CC_409_2 [.provedGoodFaith, .provedOrdinaryBusiness] = true := by decide
+theorem rule_CC_409_2_missing_element :
+    evalTrademarkWreck rule_CC_409_2 [.provedGoodFaith] = false := by decide
+
+theorem rule_CC_410_A_applies :
+    evalTrademarkWreck rule_CC_410_A [.anotherTrademark, .withoutOtherConsent, .intendDeceive, .deface] = true := by decide
+theorem rule_CC_410_A_missing_element :
+    evalTrademarkWreck rule_CC_410_A [.anotherTrademark, .withoutOtherConsent, .intendDeceive] = false := by decide
+
+theorem rule_CC_410_B_applies :
+    evalTrademarkWreck rule_CC_410_B [.anotherTrademark, .withoutOtherConsent, .intendDeceive, .manufacturer, .fillBottle, .beverage, .forSale] = true := by decide
+theorem rule_CC_410_B_missing_element :
+    evalTrademarkWreck rule_CC_410_B [.anotherTrademark, .withoutOtherConsent, .intendDeceive, .manufacturer, .fillBottle, .beverage] = false := by decide
+
+theorem rule_CC_411_applies :
+    evalTrademarkWreck rule_CC_411 [.used, .anotherTrademark, .sell, .incompleteDisclosureOfWork] = true := by decide
+theorem rule_CC_411_missing_element :
+    evalTrademarkWreck rule_CC_411 [.used, .anotherTrademark, .sell] = false := by decide
+
+theorem rule_CC_412_1_A_applies :
+    evalTrademarkWreck rule_CC_412_1_A [.committed407] = true := by decide
+theorem rule_CC_412_1_A_missing_element :
+    evalTrademarkWreck rule_CC_412_1_A [] = false := by decide
+
+theorem rule_CC_412_1_B_applies :
+    evalTrademarkWreck rule_CC_412_1_B [.committed407] = true := by decide
+theorem rule_CC_412_1_B_missing_element :
+    evalTrademarkWreck rule_CC_412_1_B [] = false := by decide
+
+theorem rule_CC_412_2_applies :
+    evalTrademarkWreck rule_CC_412_2 [.convicted407, .usedForOffence] = true := by decide
+theorem rule_CC_412_2_missing_element :
+    evalTrademarkWreck rule_CC_412_2 [.convicted407] = false := by decide
+
+theorem rule_CC_414_applies :
+    evalTrademarkWreck rule_CC_414 [.partXProceeding, .allegationRelatesToImportedGoods, .evidenceShippedToCanadaFromAbroad, .noContraryEvidence] = true := by decide
+theorem rule_CC_414_missing_element :
+    evalTrademarkWreck rule_CC_414 [.partXProceeding, .allegationRelatesToImportedGoods, .evidenceShippedToCanadaFromAbroad] = false := by decide
+
+theorem rule_CC_415_A_applies :
+    evalTrademarkWreck rule_CC_415_A [.secretWreck, .concealedFromEntitledInquirer] = true := by decide
+theorem rule_CC_415_A_missing_element :
+    evalTrademarkWreck rule_CC_415_A [.secretWreck] = false := by decide
+
+theorem rule_CC_415_B_applies :
+    evalTrademarkWreck rule_CC_415_B [.receivedWreck, .knowsWreck, .sourceNotOwner, .sourceNotReceiver, .unreportedFor 172801] = true := by decide
+theorem rule_CC_415_B_missing_element :
+    evalTrademarkWreck rule_CC_415_B [.receivedWreck, .knowsWreck, .sourceNotOwner, .sourceNotReceiver] = false := by decide
+
+theorem rule_CC_415_C_applies :
+    evalTrademarkWreck rule_CC_415_C [.offerWreckForSale, .knowsWreck, .withoutAuthorityToDeal] = true := by decide
+theorem rule_CC_415_C_missing_element :
+    evalTrademarkWreck rule_CC_415_C [.offerWreckForSale, .knowsWreck] = false := by decide
+
+theorem rule_CC_415_D_applies :
+    evalTrademarkWreck rule_CC_415_D [.possessWreck, .knowsWreck, .withoutAuthorityToKeep, .beyondReasonableDeliveryTime] = true := by decide
+theorem rule_CC_415_D_missing_element :
+    evalTrademarkWreck rule_CC_415_D [.possessWreck, .knowsWreck, .withoutAuthorityToKeep] = false := by decide
+
+theorem rule_CC_415_E_applies :
+    evalTrademarkWreck rule_CC_415_E [.wrecked, .boardAgainstMastersWill, .notReceiver, .notUnderReceiverOrders] = true := by decide
+theorem rule_CC_415_E_missing_element :
+    evalTrademarkWreck rule_CC_415_E [.wrecked, .boardAgainstMastersWill, .notReceiver] = false := by decide
+
+theorem rule_CC_415_F_applies :
+    evalTrademarkWreck rule_CC_415_F [.committed415a] = true := by decide
+theorem rule_CC_415_F_missing_element :
+    evalTrademarkWreck rule_CC_415_F [] = false := by decide
+
+theorem rule_CC_415_G_applies :
+    evalTrademarkWreck rule_CC_415_G [.committed415a] = true := by decide
+theorem rule_CC_415_G_missing_element :
+    evalTrademarkWreck rule_CC_415_G [] = false := by decide
+
+
+theorem timely_at_48_hours :
+    evalTrademarkWreck rule_CC_415_B [.receivedWreck, .knowsWreck, .sourceNotOwner,
+      .sourceNotReceiver, .unreportedFor 172800] = false := by decide
+
+def instrumentWithoutSaving (facts : List TrademarkWreckFact) : Bool :=
+  evalTrademarkWreck rule_CC_409_1 facts && !evalTrademarkWreck rule_CC_409_2 facts
+
+theorem ordinary_business_saving :
+    instrumentWithoutSaving [.possessInstrument, .intendedForForgery, .provedGoodFaith,
+      .provedOrdinaryBusiness] = false := by decide
+
+def defaultForfeiture (facts : List TrademarkWreckFact) (courtOrdersOtherwise : Bool) : Bool :=
+  evalTrademarkWreck rule_CC_412_2 facts && !courtOrdersOtherwise
+
+theorem court_can_displace_forfeiture :
+    defaultForfeiture [.convicted411, .relatedToOffence] true = false := by decide
 end CaLaw.Rules.CcTrademarksWreck

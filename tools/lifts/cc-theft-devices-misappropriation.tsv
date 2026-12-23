@@ -1,0 +1,44 @@
+CC-333.11-1	(c.sentence333sub3 || c.sentence333sub4) && c.sentence348 && (c.sameEvent || c.sameSeries)
+CC-333.11-2	(c.sentence333sub3 || c.sentence333sub4) && c.subsequent && c.otherSentence && (c.sameEvent || c.sameSeries)
+CC-333.2-1	c.possess && c.electronicDevice && c.suitableMotorTheft && c.motorTheftPurpose
+CC-333.2-2	(c.make || c.repair || c.sell || c.offer || c.importItem || c.exportsGoods || c.distribute || c.makeAvailable) && c.electronicDevice && c.suitableMotorTheft && (c.knowsUsed || c.knowsIntended) && c.motorTheftUse && c.noExcuse
+CC-333.2-3	c.offence333p2sub1 || c.offence333p2sub2
+CC-333.2-4	(c.convicted333p2sub1 || c.convicted333p2sub2) && c.relatedDevice
+CC-333.2-5	c.thirdPartyOwner && c.notParty333p2
+CC-335-1-TAKE	c.take && (c.motorVehicle || c.vessel) && c.noOwnerConsent && (c.intentDrive || c.intentUse || c.intentNavigate || c.intentOperate || c.intentCauseOperationOrUse)
+CC-335-1-OCC	c.occupant && (c.motorVehicle || c.vessel) && c.knowsTakenWithoutConsent
+CC-335-1.1	c.occupant && (c.motorVehicle || c.vessel) && c.takenWithoutConsent && c.onAwareness && (c.attemptedAsFeasible || c.left)
+CC-336	c.trustee && (c.forAnother || c.publicPurpose || c.charity) && c.conversion && c.unauthorizedUse && c.intentDefraud && c.trustBreach
+CC-338-1-a	c.noOwnerConsent && c.fraudulent && (c.take || c.hold || c.possess || c.conceal || c.receive || c.appropriate || c.purchase || c.sell) && c.cattle && c.astray
+CC-338-1-b	c.noOwnerConsent && c.fraudulent && c.cattle && (c.obliterateBrand || c.alterBrand || c.defaceBrand || c.falseBrand || c.counterfeitBrand)
+CC-338-2	c.steals && c.cattle
+CC-338-3	c.codeProceeding && c.cattle && (c.recordedMark || c.registeredMark) && c.noContraryEvidence
+CC-338-4	(c.charge338sub1 || c.charge338sub2) && c.notRegisteredOwner && c.noApparentUnauthorizedThirdPartyPossession
+CC-339-1-a	c.noOwnerConsent && c.fraudulent && (c.take || c.hold || c.possess || c.conceal || c.receive || c.appropriate || c.purchase || c.sell) && (c.lumber || c.lumberEquipment) && (c.adrift || c.ashore || c.bed || c.bank || c.beach) && (c.canadianRiver || c.canadianStream || c.canadianLake || c.canadianHarbour || c.canadianCoast)
+CC-339-1-b	c.noOwnerConsent && (c.lumber || c.lumberEquipment) && (c.adrift || c.ashore || c.bed || c.bank || c.beach) && (c.canadianRiver || c.canadianStream || c.canadianLake || c.canadianHarbour || c.canadianCoast) && (c.removeMark || c.alterMark || c.obliterateMark || c.defaceMark)
+CC-339-1-c	c.noOwnerConsent && (c.lumber || c.lumberEquipment) && (c.adrift || c.ashore || c.bed || c.bank || c.beach) && (c.canadianRiver || c.canadianStream || c.canadianLake || c.canadianHarbour || c.canadianCoast) && c.refusesDelivery && (c.toOwner || c.toCustodian || c.toAuthorized)
+CC-339-2	c.secondHandDealer && (c.trade || c.traffic || c.possessForSale || c.possessForTraffic) && c.lumberEquipment && c.personalMark && c.noWrittenConsent
+CC-339-3	c.peaceOfficer && c.reasonableSuspicion && c.ownerTimberMark && c.suspectedUnauthorizedDetention && c.entryToVerify
+CC-339-4	(c.lumber || c.lumberEquipment) && (c.registeredTimberMark || c.registeredBoomBrand) && c.proceeding339sub1 && c.noContraryEvidence
+CC-339-5	c.proceeding339sub1 && (c.accusedPossesses || c.servantPossesses || c.agentPossesses) && (c.lumber || c.lumberEquipment) && c.otherPersonalMark
+CC-340	(c.destroy || c.cancel || c.conceal || c.obliterate) && (c.title || c.security || c.testament || c.judicial || c.official) && c.fraudPurpose
+CC-341	(c.take || c.obtain || c.remove || c.conceal) && c.fraudPurpose
+CC-342-1-a	c.steals && c.creditCard
+CC-342-1-b	(c.forge || c.falsify) && c.creditCard
+CC-342-1-c	(c.possess || c.use || c.traffic) && (c.creditCard || c.forgedCard || c.falsifiedCard) && (c.knowsObtained || c.knowsMade || c.knowsAltered) && (c.canadianOffence || c.equivalentOffence)
+CC-342-1-d	c.use && c.creditCard && (c.knowsRevoked || c.knowsCancelled)
+CC-342-1-PEN	c.offence342a || c.offence342b || c.offence342c || c.offence342d
+CC-342-2	c.charge342sub1 && c.jurisdiction && (c.allegedPlace || (c.found || c.arrested || c.inCustody))
+CC-342-2-CONSENT	c.charge342sub1 && (c.found || c.arrested || c.inCustody) && c.outsideProvince && c.noAGConsent
+CC-342-3	(c.possess || c.use || c.traffic || c.permitUse) && c.cardData && (c.enablesCardUse || c.enablesIssuerServices) && c.fraudulent && c.noColourOfRight
+CC-342.01-1-a	(c.make || c.repair || c.purchase || c.sell || c.exportsGoods || c.importItem || c.possess) && (c.knowsUsed || c.knowsAdapted || c.knowsIntended) && c.noJustification && c.noExcuse && c.copyDataFor342sub3
+CC-342.01-1-b	(c.make || c.repair || c.purchase || c.sell || c.exportsGoods || c.importItem || c.possess) && (c.knowsUsed || c.knowsAdapted || c.knowsIntended) && c.noJustification && c.noExcuse && (c.forgeCards || c.falsifyCards)
+CC-342.01-2	c.convicted342p01 && (c.relatedThing || c.possessionOffence)
+CC-342.01-3	c.thirdPartyOwner && c.notParty342p01
+CC-342.1-1-a	c.obtain && c.computerService && c.fraudulent && c.noColourOfRight
+CC-342.1-1-b	c.byDevice && (c.intercept || c.causeInterception) && c.computerFunction && c.fraudulent && c.noColourOfRight
+CC-342.1-1-c	(c.use || c.causeUse) && c.computerSystem && (c.intent342p1a || c.intent342p1b || c.intent430Computer) && c.fraudulent && c.noColourOfRight
+CC-342.1-1-d	(c.use || c.possess || c.traffic || c.permitAccess) && c.password && (c.enables342p1a || c.enables342p1b || c.enables342p1c) && c.fraudulent && c.noColourOfRight
+CC-342.2-1	(c.make || c.possess || c.sell || c.offer || c.importItem || c.obtainForUse || c.distribute || c.makeAvailable) && (c.designedPrimarily || c.adaptedPrimarily) && (c.offence342p1 || c.offence430) && (c.knowsUsed || c.knowsIntended) && c.noExcuse
+CC-342.2-2	c.convicted342p2 && (c.relatedDevice || c.possessionOffence)
+CC-342.2-3	c.thirdPartyOwner && c.notParty342p2

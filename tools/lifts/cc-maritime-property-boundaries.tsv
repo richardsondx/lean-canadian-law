@@ -1,0 +1,24 @@
+CC-438-1-a	(c.wrecked || c.stranded || c.abandoned || c.inDistress) && c.intentional && (c.preventsSalvage || c.impedesSalvage || c.attemptsObstructionOfSalvage)
+CC-438-1-b	(c.wrecked || c.stranded || c.abandoned || c.inDistress) && c.personAttemptsRescue && c.intentional && (c.preventsRescuer || c.impedesRescuer || c.attemptsObstructionOfRescuer)
+CC-438-1-INDICTABLE	c.convicted438sub1 && c.indictment
+CC-438-1-SUMMARY	c.convicted438sub1 && c.summary
+CC-438-2	c.wreckUnderSection2 && c.wilful && (c.preventsSalvage || c.impedesSalvage || c.attemptsObstructionOfSalvage)
+CC-439-1	(c.signal || c.buoy || c.otherSeaMark) && c.usedForNavigation && c.fastensBoatOrVessel
+CC-439-2	(c.signal || c.buoy || c.otherSeaMark) && c.usedForNavigation && c.intentional && (c.alters || c.removes || c.conceals)
+CC-439-2-a	c.convicted439sub2 && c.indictment
+CC-439-2-b	c.convicted439sub2 && c.summary
+CC-440	c.knowinglyRemovesMaterial && (c.necessaryNaturalPublicHarbourBar || c.naturalProtectionOfBar) && c.noWrittenTransportMinisterPermission
+CC-440-a	c.convicted440 && c.indictment
+CC-440-b	c.convicted440 && c.summary
+CC-441-BUILDING	c.intentional && (c.pullsDown || c.demolishes || c.removes) && c.buildingOrPart && (c.possessed || c.occupied) && (c.prejudicesMortgagee || c.prejudicesHypothecaryCreditor || c.prejudicesOwner)
+CC-441-SEVERANCE	c.intentional && (c.seversFixtureFromFreehold || c.seversPermanentlyAttachedMovable) && (c.prejudicesMortgagee || c.prejudicesHypothecaryCreditor || c.prejudicesOwner)
+CC-441-a	c.convicted441 && c.indictment
+CC-441-b	c.convicted441 && c.summary
+CC-442	c.objectMarksLandBoundary && c.wilful && (c.pullsDown || c.defaces || c.alters || c.removes)
+CC-443-1-a	c.lawfullyPlaced && (c.internationalBoundary || c.provincialBoundary || c.countyBoundary || c.municipalBoundary) && c.intentional && (c.pullsDown || c.defaces || c.alters || c.removes)
+CC-443-1-b	c.lawfullyPlacedBySurveyor && (c.limit || c.boundary || c.angle) && (c.concession || c.range || c.lot || c.parcel) && c.intentional && (c.pullsDown || c.defaces || c.alters || c.removes)
+CC-443-1-INDICTABLE	c.convicted443sub1 && c.indictment
+CC-443-1-SUMMARY	c.convicted443sub1 && c.summary
+CC-443-2	c.surveyorOperations && c.lawfulSurveyMark443b && c.takesUp && ((c.necessary && c.carefullyReplacesAsBefore) || (c.surveyingForWork && (c.originalPositionImpossible || c.originalPositionImpracticable) && c.permanentRecordSufficient))
+CC-443-2-a	c.surveyorOperations && c.lawfulSurveyMark443b && c.takesUp && c.necessary && c.carefullyReplacesAsBefore
+CC-443-2-b	c.surveyorOperations && c.lawfulSurveyMark443b && c.takesUp && c.surveyingForWork && (c.originalPositionImpossible || c.originalPositionImpracticable) && c.permanentRecordSufficient

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
+# Drafter: OpenAI Codex GPT-6 (condition lift only)
+# Reader: OpenAI Codex GPT-6 (same-family second reading of the lift)
 """Criminal Code specialized theft and related offences (claim #1139).
 
 Statement hash: stmt-6f9f8b01. Source: C-46.xml EN/FR. Section 329 is
-repealed and subsection 326(2) is repealed. Conditions remain prose for
-a later Layer 3 lift. Section 325 states an applicability comparison,
+repealed and subsection 326(2) is repealed. Conditional rules retain their prose and add
+typed local gates. Section 325 states an applicability comparison,
 rather than a formula that calculates the amount of a remedy.
 """
 # Drafter: OpenAI Codex (GPT-6)
@@ -58,7 +60,7 @@ OKINDS = {
     "subjectTo", "notwithstanding", "forGreaterCertainty",
     "exception", "deeming",
 }
-DEBT = " Prose conditions marked debt (Design Plan v2)."
+
 
 def T(suffix, provision, kind, actor, statement, quote, *conditions, overrides=(), amounts=(), links=()):
     return R("CC-" + suffix, provision, provision.split("(")[0], kind, actor,
@@ -175,6 +177,37 @@ DATA = [
       "The person takes a specimen of ore or mineral for exploration or scientific investigation.",
       "The land is unenclosed and is not occupied or worked as a mine, quarry or digging."),
 ]
+# Each witness exercises the generated field, including the two sides of
+# the applicable boundary. Positional arguments follow SpecialTheftCase.
+GATES = {
+    "323-1": ("oysterInterest", "oysters 101", "oysters 100"),
+    "323-2": ("indictmentDescription", "indictment 01", "indictment 00"),
+    "324": ("baileeTheft", "bailee 1111", "bailee 1110"),
+    "324-EX": ("nonWilfulFailure", "bailee 1110", "bailee 1111"),
+    "325": ("agentLimit", "agentSecurity 1 125 100 25", "agentSecurity 1 126 100 25"),
+    "326-1-A": ("energy", "utility 0010100", "utility 0000100"),
+    "326-1-B": ("telecom", "utility 0100001", "utility 0100100"),
+    "327-1": ("deviceDealing", "device 01101", "device 11101"),
+    "327-1-A": ("indictable", "prosecution327 1", "prosecution327 0"),
+    "327-1-B": ("summary", "prosecution327 0", "prosecution327 1"),
+    "327-2-FORFEIT": ("forfeiture", "forfeiture 01010000", "forfeiture 01000000"),
+    "327-2-DISPOSE": ("disposition", "disposition 1", "disposition 0"),
+    "327-3": ("providerProtection", "forfeiture 10101010", "forfeiture 10101011"),
+    "328": ("relationshipNoBar", "relationship 00001", "relationship 00000"),
+    "330-1": ("accountingFailure", "receipt 11000", "receipt 10000"),
+    "330-2": ("sufficientAccounting", "receipt 11111", "receipt 11101"),
+    "331": ("attorneyMisuse", "attorney 101", "attorney 001"),
+    "332-1": ("directedFunds", "direction 1010110", "direction 1001010"),
+    "332-2": ("unwrittenException", "direction 1010110", "direction 1010111"),
+    "333": ("specimen", "mineral 101000", "mineral 101001"),
+}
+
+
+def witness(case):
+    ctor, flags, *amounts = case.split()
+    return "(." + " ".join([ctor, *[{"1": "true", "0": "false"}[b] for b in flags], *amounts]) + ")"
+
+
 COMBOS = [
     ("CC-327-3", "327(2)", "exception"),
     ("CC-330-2", "330(1)", "exception"),
@@ -258,7 +291,11 @@ def render(rules, labels, definition_ids, path):
         amts = ", ".join(f"({lean_str(a[0])}, ⟨{a[1]}, {a[2]}⟩)" for a in r["amounts"])
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        if gate := r.get("specialTheftCond"):
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    specialTheftCond := some .{gate} }}")
+        else:
+            lines.append(f"    defLinks := [{links}] }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -277,6 +314,23 @@ def render(rules, labels, definition_ids, path):
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
     lines.append("")
+    lines.extend([
+        "def applies (r : Rule) (c : SpecialTheftCase) : Bool :=",
+        "  r.specialTheftCond.any (SpecialTheftCond.eval c)",
+        "",
+        "theorem conditional_coverage :",
+        "    (rules.filter (fun r => r.specialTheftCond.isSome)).map Rule.id =",
+        "    (rules.filter (fun r => !r.conditions.isEmpty)).map Rule.id := by decide",
+        "",
+    ])
+    for suffix, (gate, yes, no) in GATES.items():
+        rule = "rule_CC_" + suffix.replace("-", "_")
+        lines.extend([
+            f"theorem {gate}_boundary :",
+            f"    applies {rule} {witness(yes)} = true ∧",
+            f"    applies {rule} {witness(no)} = false := by decide",
+            "",
+        ])
     lines.append("end CaLaw.Rules.CcSpecialTheftRules")
     lines.append("")
     with open(path, "w", encoding="utf-8") as f:
@@ -289,6 +343,11 @@ def main():
     labels = [s["label"] for s in inst["sections"] if s["ctx"] == "body"]
     texts = section_texts(os.path.join(XML_DIR, inst["file"]))
     rules = DATA
+    if {"CC-" + key for key in GATES} != {r["id"] for r in rules if r["conditions"]}:
+        raise ValueError("Expected one gate for each conditional rule")
+    for r in rules:
+        if r["conditions"]:
+            r["specialTheftCond"] = GATES[r["id"][3:]][0]
     failures = []
     ids = [r["id"] for r in rules]
     if len(ids) != len(set(ids)):

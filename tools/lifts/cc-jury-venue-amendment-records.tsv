@@ -1,0 +1,47 @@
+# Local conditions only. Actor and conduct are supplied by the cited rule.
+CC-599-1	(c.prosecutorApplies || c.accusedApplies) && c.differentDivision && c.sameProvince && (c.justiceExpediency || c.noJuryDirection)
+CC-599-1-a	(c.prosecutorApplies || c.accusedApplies) && c.differentDivision && c.sameProvince && c.justiceExpediency
+CC-599-1-b	(c.prosecutorApplies || c.accusedApplies) && c.differentDivision && c.sameProvince && c.noJuryDirection
+CC-599-3	c.venueOrder && c.prosecutorApplies && c.additionalAccusedExpenses
+CC-599-4	c.venueOrder && c.officerHasMaterials
+CC-599-4-PROCEEDINGS	c.venueOrder
+CC-599-5	c.venueOrder && c.notReturnedAtOrder
+CC-599-5-TRANSMIT	c.venueOrder && c.notReturnedAtOrder && c.custodianServedTrueCopy
+CC-600	c.venueOrder && c.custodyGovernedByOrder
+CC-600-APPOINTMENT	c.venueOrder && c.prisonInAssignedDivision
+CC-601-1	c.objection && c.partXXIndictment && c.facialDefect
+CC-601-1-CURE	c.objection601 && c.courtFindsAmendmentNecessary
+CC-601-2	c.tryingIndictment && (c.variancePreferred || c.varianceAmended || c.varianceWithParticular)
+CC-601-2-a	c.tryingIndictment && c.variancePreferred
+CC-601-2-b-i	c.tryingIndictment && c.varianceAmended
+CC-601-2-b-ii	c.tryingIndictment && c.varianceWithParticular
+CC-601-3	c.correctionNecessary && c.other601Requirements && (c.wrongFederalAct || ((c.missingElement || c.defectiveElement || c.exceptionNotNegated || c.substanceDefect) && (c.inquiryEvidenceDiscloses || c.trialEvidenceDiscloses)) || c.formDefect)
+CC-601-3-a	c.correctionNecessary && c.other601Requirements && c.wrongFederalAct
+CC-601-3-b	c.correctionNecessary && c.other601Requirements && (c.missingElement || c.defectiveElement || c.exceptionNotNegated || c.substanceDefect) && (c.inquiryEvidenceDiscloses || c.trialEvidenceDiscloses)
+CC-601-3-b-i	c.correctionNecessary && c.other601Requirements && (c.missingElement || c.defectiveElement) && (c.inquiryEvidenceDiscloses || c.trialEvidenceDiscloses)
+CC-601-3-b-ii	c.correctionNecessary && c.other601Requirements && c.exceptionNotNegated && (c.inquiryEvidenceDiscloses || c.trialEvidenceDiscloses)
+CC-601-3-b-iii	c.correctionNecessary && c.other601Requirements && c.substanceDefect && (c.inquiryEvidenceDiscloses || c.trialEvidenceDiscloses)
+CC-601-3-c	c.correctionNecessary && c.other601Requirements && c.formDefect
+CC-601-4-a	c.consideringIndictmentAmendment || c.consideringCountAmendment
+CC-601-4-b	c.consideringIndictmentAmendment || c.consideringCountAmendment
+CC-601-4-c	c.consideringIndictmentAmendment || c.consideringCountAmendment
+CC-601-4-d	c.consideringIndictmentAmendment || c.consideringCountAmendment
+CC-601-4-e	c.consideringIndictmentAmendment || c.consideringCountAmendment
+CC-601-4.1	(c.timeVariance && (c.noLimit || c.timelyPreferralProved)) || (c.placeVariance && c.territorialJurisdictionProved)
+CC-601-4.1-a	c.timeVariance && (c.noLimit || c.timelyPreferralProved)
+CC-601-4.1-b	c.placeVariance && c.territorialJurisdictionProved
+CC-601-5	(c.variance || c.errorFound || c.omission) && (c.courtFindsMisled || c.courtFindsPrejudice) && c.adjournmentMayCure
+CC-601-5-COSTS	(c.variance || c.errorFound || c.omission) && (c.courtFindsMisled || c.courtFindsPrejudice) && c.adjournmentMayCure && c.necessaryAmendmentCosts
+CC-601-6	c.consideringIndictmentAmendment || c.consideringCountAmendment
+CC-601-7	c.orderAmendsIndictment || c.orderAmendsCountText
+CC-601-7-CONTINUATION	c.orderAmendsIndictment || c.orderAmendsCountText
+CC-601-8	c.headingMistake && c.discovered
+CC-601-8-IMMATERIAL	c.headingMistake && c.indictment
+CC-601-9	c.addsOvertActs && (c.highTreason || c.treason || c.offence50 || c.offence51 || c.offence53)
+CC-601-10	c.courtTerm && c.under601
+CC-603-a	c.orderedToTrial || c.atTrial
+CC-603-b	(c.orderedToTrial || c.atTrial) && c.reasonableFeePaid && (c.tariffFixedByAG || c.tariffApprovedByAG)
+CC-603-POSTPONEMENT	c.postponementForCopies && c.courtNotSatisfiedFailureUnrelatedToDiligence
+CC-605-1	c.summaryApplication && (c.forAccused || c.forProsecutor) && c.otherSideNotified && decide (c.noticeDays ≥ 3) && (c.testing || c.examination)
+CC-605-2	c.order605One && c.noncompliance
+CC-605-2-SUMMARY	c.order605One && c.noncompliance

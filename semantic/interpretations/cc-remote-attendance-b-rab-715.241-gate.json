@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-remote-attendance-b-rab-715.241-gate-v1",
+  "provision": "C-46 715.241",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:715.241",
+      "language": "en",
+      "text": "Accused in custody — no evidence taken715.241Despite sections 715.231 to 715.233, the court may allow or require an accused who is in custody and who has access to legal advice to appear by videoconference in any proceeding referred to in those sections, other than a part in which the evidence of a witness is taken.2022, c. 17, s. 46",
+      "sha256": "b7f460dffc3d001161ec292d68fac0825b85566e0befb2712e4e61adef653690"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:715.241",
+      "language": "fr",
+      "text": "Accusé sous garde — aucune preuve présentée715.241Malgré les articles 715.231 à 715.233, le tribunal peut permettre ou exiger la comparution par vidéoconférence de l’accusé qui est sous garde et qui a accès à des conseils juridiques lors de toute procédure visée à ces articles, sauf durant la présentation de la preuve testimoniale.2022, ch. 17, art. 46",
+      "sha256": "6ac1d0ddec81d410da5ec13b5c46f2819be732fbbc1884564bd5e407d4f80a68"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "Despite sections 715.231 to 715.233 and subject to section 715.23, the court may allow or require video appearance for an accused in custody who has access to legal advice in a proceeding referred to in those sections, outside any part in which a witness’s evidence is taken. French describes presentation of testimonial evidence. A case turning on the boundary between taking and presenting testimonial evidence is reserved.",
+    "formal_gate": "(x.method == some .video) = true ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ x.accusedInCustody = true ∧ (x.hasAccessToAdvice == some true) = true ∧ x.accusedOrOffenderAssessment.stage.isSome = true ∧ x.noWitnessEvidenceBeingTakenOrPresented = true",
+    "scope": "Criminal Code 715.241 (RAB-715.241). Typed condition before overrides. Test (x.method == some .video) = true ∧ (RemoteAccusedCond.eval x.accusedOrOffenderAssessment .appropriateness = true) ∧ x.accusedInCustody = true ∧ (x.hasAccessToAdvice == some true) = true ∧ x.accusedOrOffenderAssessment.stage.isSome = true ∧ x.noWitnessEvidenceBeingTakenOrPresented = true."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

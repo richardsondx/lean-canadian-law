@@ -68,6 +68,93 @@ def independent(reviews, pr, holder):
             and any(r["state"]=="APPROVED" and r["commit_id"]==pr["head"]["sha"]
                     for r in decisions.values()))
 
+# Owner-authorized exception for the audited NBC 2020 source review round.
+# See docs/nbc-review-round.md. No future revision inherits this decision.
+NBC_ROUND = {
+    ("nbc-part3-fire-protection", "rules"): "d70a5230c839a56354a258563553f7ad6d596d1f",
+    ("nbc-part3-fire-protection", "logic"): "a1d22367738ecaf679d18a4d8faaaaf18e2eb47f",
+    ("nbc-part3-fire-protection", "meaning"): "6921334500bd076cdc876a59afefec8ffc4a65e7",
+    ("nbc-part9-spatial-separation", "rules"): "dfa6ec748791d73a8a9adc55b2ab16e0ef82924c",
+    ("nbc-part9-spatial-separation", "logic"): "51397f32e91ef4c3b73aa5b1f0c7220a764cd7a0",
+    ("nbc-part9-spatial-separation", "meaning"): "633c51e090d68df11f1385bac6e129ecf3a8d469",
+}
+
+def owner_round(get, full, pr, key, layer, files, reviews):
+    pinned = NBC_ROUND.get((key, layer))
+    if (not pinned or full != CENTRAL or pr["head"]["sha"] != pinned
+            or pr["user"]["id"] != 812376 or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}.md"
+    if files[0]["filename"] != path:
+        return False
+    def blob(ref):
+        return get(f"{CENTRAL}/contents/{path}?ref={ref}")["sha"]
+    return blob(pinned) == blob(pr["merge_commit_sha"])
+
+
+# Owner-authorized exception for the Toronto municipal review round.
+# See docs/toronto-review-round.md. The project owner waived the separate
+# GitHub approver requirement for his own Toronto drafts on Dec 23, 2026.
+# Each entry pins one exact PR head. No future revision inherits a pin.
+TORONTO_ROUND = {
+    ("tor-obc-part3-inherited", "text"): "5cf51a704ed0bd78ffd2e20244271a62ba20f88c",
+    ("tor-obc-part9-spatial-separation", "text"): "2c763017a4771148b1a0be7b5a75e436a20b1008",
+    ("tor-obc-part3-inherited", "rules"): "1efe1ad45784cdb94735a8c2f6a382910e10ce34",
+    ("tor-obc-part9-spatial-separation", "rules"): "c460accdbfeba3e28a8e76c5a4323211d4fe6e59",
+    ("tor-obc-part3-inherited", "logic"): "7be28367f97b7c1d8449d23f21e10b4b7863235f",
+    ("tor-obc-part9-spatial-separation", "logic"): "0b6707a42e7fd0a90703624e4b635e7cd07661c7",
+    ("tor-obc-part3-inherited", "meaning"): "5e09b1b1c0d42dbc58b8b01f579c6c9e36356cc9",
+    ("tor-obc-part9-spatial-separation", "meaning"): "12d9ac6c3d69678711bf5f02cfb0b466218d76f3",
+    ("tor-zoning-height-setbacks", "text"): "5152264384d9c40c887e5648a84d97f380755b4b",
+    ("tor-zoning-height-setbacks", "rules"): "b325ae04c13963e88e6447efe6289d8ae21f18a2",
+    ("tor-zoning-height-setbacks", "logic"): "ba8b91a394f5179e73b4493c88ef4e271483b877",
+}
+
+def toronto_round(get, full, pr, key, layer, files, reviews):
+    """Check the owner's exact-revision attestation for a Toronto receipt."""
+    pinned = TORONTO_ROUND.get((key, layer))
+    if (not pinned or full not in (CENTRAL, "richardsondx/lean-toronto-law")
+            or pr["head"]["sha"] != pinned
+            or pr["user"]["id"] != 812376 or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}.md"
+    if files[0]["filename"] != path:
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(pinned) == blob(pr["merge_commit_sha"])
+
+def chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
+    """Check the owner's exact-revision attestation for each Chapter 363 receipt."""
+    if (full != "richardsondx/lean-toronto-law" or key != "tor-ch363-building-permits"
+            or layer not in LAYERS or pr["user"]["id"] != 812376
+            or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/{layer}.md"
+    if files[0]["filename"] != path:
+        return False
+    head = pr["head"]["sha"]
+    marker = f"Chapter 363 owner approval: {layer} {head}"
+    comments = get(f"{full}/issues/{pr['number']}/comments?per_page=100", True)
+    if not any(
+        (c.get("user") or {}).get("id") == 812376
+        and marker in (c.get("body") or "").splitlines()
+        and c.get("created_at") and c.get("updated_at")
+        and c["created_at"] <= pr["merged_at"] and c["updated_at"] <= pr["merged_at"]
+        for c in comments
+    ):
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(head) == blob(pr["merge_commit_sha"])
+
+
 def reconcile(registry, repo, number, get=read):
     full = "richardsondx/"+repo
     path = f"{full}/pulls/{number}"
@@ -100,10 +187,25 @@ def reconcile(registry, repo, number, get=read):
     if review and not task["review"]:
         return "invalid review track"
     reason = registry.regional(key,layer,claim["user"]["login"].lower(),review)
-    if reason:
-        return reason
     reviews = get(path+"/reviews?per_page=100",True)
-    if not independent(reviews,pr,task.get("holder")):
+    # The Toronto owner round relaxes only the separate-reviewer blockers:
+    # the holder check and the reserved-draft check. Prerequisite and
+    # sequence reasons from regional() still block acceptance.
+    toronto_pinned = (toronto_round(get, full, pr, key, layer, files, reviews)
+                      and reason in (None,
+                                     "The draft needs an independent reviewer.",
+                                     "This draft is already reserved, complete or inherited. Use the independent review track."))
+    if reason and not toronto_pinned:
+        return reason
+    if independent(reviews,pr,task.get("holder")):
+        pass
+    elif toronto_pinned:
+        print(f"Owner exception for agent-reviewed Toronto source artifact {key}/{layer} at {pr['head']['sha']}")
+    elif owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner exception for agent-reviewed NBC source artifact {key}/{layer} at {pr['head']['sha']}")
+    elif chapter_363_owner_round(get, full, pr, key, layer, files, reviews):
+        print(f"Owner approval for agent-reviewed Chapter 363 source artifact {layer} at {pr['head']['sha']}")
+    else:
         if __package__:
             from .steward_text import approved
         else:

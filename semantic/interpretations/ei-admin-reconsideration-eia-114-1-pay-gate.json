@@ -1,0 +1,33 @@
+{
+  "interpretation_bundle_id": "interp-ei-admin-reconsideration-eia-114-1-pay-gate-v1",
+  "provision": "E-5.6 114(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:114",
+      "language": "en",
+      "text": "Payment of benefit pending appeal114(1)If a claim for benefits is allowed by the General Division of the Social Security Tribunal established under section 44 of the Department of Employment and Social Development Act or the Employment Insurance Board of Appeal established under section 43.01 of that Act, benefits are payable in accordance with the decision of the Tribunal or the Employment Insurance Board of Appeal, as the case may be, even though an appeal is pending, and any benefits paid under this section after the decision of the Tribunal or the Employment Insurance Board of Appeal, as the case may be, are to be treated as having been duly paid and are not recoverable from the claimant, even if the final determination of the question is adverse to the claimant.Exception(2)Subsection (1) does not apply(a)if the appeal to the Appeal Division of the Social Security Tribunal was brought within 21 days after the day on which the decision of the General Division of the Social Security Tribunal or the Employment Insurance Board of Appeal, as the case may be, was given and on the ground that the claimant ought to be disentitled under section 36; and(b)in any other case that the Commission may, with the approval of the Governor in Council, prescribe by regulation.1996, c. 23, s. 114; 2012, c. 19, s. 247; 2013, c. 40, s. 2362023, c. 26, s. 663",
+      "sha256": "bafec0fcf848a6aa9674c9bfa481b2c50cefa97dde35d6a55c8719c500b051de"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:114",
+      "language": "fr",
+      "text": "Versement des prestations malgré appel114(1)Lorsque la division générale du Tribunal de la sécurité sociale, constitué par l’article 44 de la Loi sur le ministère de l’Emploi et du Développement social, ou le Conseil d’appel en assurance-emploi, constitué par l’article 43.01 de cette loi, fait droit à une demande de prestations, les prestations doivent être payées conformément à la décision du Tribunal ou du Conseil d’appel en assurance-emploi, selon le cas, même si un appel de cette décision est en instance. Toute prestation versée en application du présent article après la décision du Tribunal ou du Conseil d’appel en assurance-emploi, selon le cas, est considérée comme acquise et ne peut être recouvrée du prestataire, même si le règlement de la question en dernier ressort lui est défavorable.Exception(2)Le paragraphe (1) ne s’applique pas :a)si l’appel devant la division d’appel du Tribunal a été interjeté dans les vingt et un jours suivant la décision de la division générale du Tribunal ou du Conseil d’appel en assurance-emploi, selon le cas, pour le motif que le prestataire ne serait pas admissible au titre de l’article 36;b)dans les autres cas que la Commission peut, avec l’agrément du gouverneur en conseil, prévoir par règlement.1996, ch. 23, art. 114; 2012, ch. 19, art. 247; 2013, ch. 40, art. 2362023, ch. 26, art. 663",
+      "sha256": "98de9e4ae4b8c712f5d62fee13d8d4c3aa43b371a548f21105ba1b0ce6b208f6"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The General Division or Employment Insurance Board of Appeal allows the claim; subject to the exceptions in subsection (2)"
+  ],
+  "readings": {
+    "encoded_statement": "If the General Division of the Social Security Tribunal or the Employment Insurance Board of Appeal allows a benefit claim, benefits are payable in accordance with that decision even while an appeal is pending. (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & candidate",
+    "scope": "ei-admin-reconsideration 114(1) (EIA-114-1-PAY). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & candidate."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -132,3 +132,24 @@ class LiveLedger(unittest.TestCase):
             ledger[ON]["text"]="1"*40
             with self.assertRaisesRegex(ValueError,"overwrite"):
                 gate.combine_reviews(original,gate.read_live_reviews()[2])
+
+class OwnerRound(unittest.TestCase):
+    def test_exact_scope(self):
+        self.assertEqual(len(m.NBC_ROUND), 6)
+        for (key, layer), head in m.NBC_ROUND.items():
+            self.assertIn(layer, ("rules", "logic", "meaning"))
+            owner = dict(id=812376)
+            pr = dict(user=owner, merged_by=owner, head=dict(sha=head), merge_commit_sha="b"*40)
+            files = [dict(filename=f"contributions/{key}/{layer}.md", status="added")]
+            def allowed(p=pr, rows=files, reviews=(), repo=m.CENTRAL, changed=False):
+                def get(url):
+                    return dict(sha="c"*40 if changed and url.endswith(head) else "d"*40)
+                return m.owner_round(get, repo, p, key, layer, rows, reviews)
+            self.assertTrue(allowed())
+            self.assertFalse(allowed(dict(pr, user=OWNER)))
+            self.assertFalse(allowed(dict(pr, merged_by=None)))
+            self.assertFalse(allowed(dict(pr, head=dict(sha="a"*40))))
+            self.assertFalse(allowed(rows=files*2))
+            self.assertFalse(allowed(changed=True))
+            self.assertFalse(allowed(repo="another/repo"))
+            self.assertFalse(allowed(reviews=[dict(state="CHANGES_REQUESTED")]))

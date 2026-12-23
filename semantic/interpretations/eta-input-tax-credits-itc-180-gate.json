@@ -1,0 +1,37 @@
+{
+  "interpretation_bundle_id": "interp-eta-input-tax-credits-itc-180-gate-v1",
+  "provision": "E-15 180",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:180",
+      "language": "en",
+      "text": "Receipt of property from non-resident180For the purposes of determining an input tax credit of, or the amount of a rebate payable under section 259 or 260 to, a particular person, where a non-resident person who is not registered under Subdivision D of Division V(a)either(i)makes a supply of tangible personal property to the particular person and delivers the property, or makes it available, in Canada to the particular person before the property is used in Canada by or on behalf of the non-resident person, or(ii)if the particular person is a registrant, causes physical possession of tangible personal property (other than property of a person that is resident in Canada) to be transferred in Canada to the particular person in circumstances in which the particular person is acquiring physical possession of the property for the purpose of making a taxable supply in Canada of a commercial service in respect of the property to the non-resident person,(b)has paid tax under Division III in respect of the importation of the property or has paid tax in respect of a supply of the property deemed under subsection 179(1) to have been made by a registrant, and(c)provides to the particular person evidence, satisfactory to the Minister, that the tax has been paid,the particular person shall be deemed(d)to have paid, at the time the non-resident person paid that tax, tax in respect of a supply of the property to the particular person equal to that tax, and(e)in a case described in subparagraph (a)(ii), to have acquired the property for use exclusively in commercial activities of the particular person.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12; 1993, c. 27, s. 45; 2017, c. 33, s. 122",
+      "sha256": "c2f317ad1c45dfc81b8e593174f3e427a7a51fa590aa2d8bb1781e54a8d947f4"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:180",
+      "language": "fr",
+      "text": "Réception d’un bien d’un non-résident180Aux fins du calcul du crédit de taxe sur les intrants d’une personne donnée ou du montant du remboursement payable à cette personne en vertu des articles 259 ou 260, lorsqu’une personne non-résidente qui n’est pas inscrite aux termes de la sous-section D de la section V :a)selon le cas :(i)fournit un bien meuble corporel à la personne donnée et le lui livre au Canada, ou l’y met à sa disposition, avant qu’il n’y soit utilisé par elle ou pour son compte,(ii)si la personne donnée est un inscrit, lui fait transférer, au Canada, la possession matérielle d’un bien meuble corporel (sauf le bien d’une personne qui réside au Canada) dans des circonstances telles qu’elle l’acquiert en vue d’effectuer au Canada, au profit de la personne non-résidente, la fourniture taxable d’un service commercial relatif au bien,b)a payé la taxe prévue à la section III relativement à l’importation du bien ou a payé la taxe relative à la fourniture du bien qui est réputée, par le paragraphe 179(1), avoir été effectuée par un inscrit,c)remet à l’inscrit des documents propres à convaincre le ministre que la taxe a été payée,la personne donnée est réputée :d)avoir payé, au moment où la personne non-résidente a payé cette taxe et relativement à une fourniture du bien effectuée au profit de la personne donnée, une taxe égale à cette taxe;e)dans le cas visé au sous-alinéa a)(ii), avoir acquis le bien pour utilisation exclusive dans le cadre de ses activités commerciales.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12; 1993, ch. 27, art. 45; 2017, ch. 33, art. 122",
+      "sha256": "8b449ca51a1856fd1df6c8035845e52313618ac2ab3933e8e1ed7a8bc7d0d21b"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = non-resident is not registered under Subdivision D of Division V",
+    "p2 = (a)(i) delivery/availability in Canada before non-resident use in Canada, OR (a)(ii) transfer of possession of non-resident TPP to registrant for taxable commercial service",
+    "p3 = (b) non-resident paid Division III or s. 179(1) tax",
+    "p4 = (c) non-resident provides to the particular person evidence, satisfactory to the Minister, that the tax has been paid (EN/FR divergence: FR says 'remet à l’inscrit des documents')",
+    "The additional typed condition uses the existing EtaItcEnv evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "For determining an ITC or s. 259/260 rebate of a particular person, where an unregistered non-resident (a)(i) supplies tangible personal property and delivers/makes it available in Canada before using it in Canada, or (a)(ii) transfers physical possession in Canada of non-resident-owned TPP to a registrant to supply a taxable commercial service in Canada to the non-resident, (b) paid Division III import tax or s. 179(1) drop-shipment tax, and (c) provides to the particular person evidence, satisfactory to the Minister, that the tax has been paid (EN/FR divergence: FR reads « remet à l’inscrit des documents », narrowing recipient to a registrant even though para. (a)(i) covers non-registrant s. 259/260 rebate claimants; broader EN text carried), then (d) the particular person is deemed to have paid equal tax at the time the non-resident paid it, and (e) in case (a)(ii), is deemed to have acquired the property exclusively for commercial activities.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & candidate & typed",
+    "scope": "eta-input-tax-credits 180 (ITC-180). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

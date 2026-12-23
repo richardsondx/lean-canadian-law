@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-pcmltfr-msb-vasp-reporting-b-pcmltfr-125-gate-v1",
+  "provision": "SOR/2002-184 125",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:125",
+      "language": "en",
+      "text": "125If a transaction is conducted in a foreign currency or virtual currency, the amount of the transaction shall be converted into Canadian dollars using(a)the exchange rate that is published by the Bank of Canada for that foreign currency or virtual currency and that is in effect at the time of the transaction; or(b)if no exchange rate is published by the Bank of Canada for that foreign currency or virtual currency, the exchange rate that the person or entity would use in the ordinary course of business at the time of the transaction.SOR/2019-240, s. 44",
+      "sha256": "4f7f9c6d9f4029ffa5cc63a865b940b638c2831a30c266899b8694d35a1b894c"
+    },
+    {
+      "source_id": "laws-lois-xml:SOR/2002-184:125",
+      "language": "fr",
+      "text": "125Le montant de l’opération effectuée en devise ou en monnaie virtuelle est converti en dollars canadiens selon :a)le taux de change publié par la Banque du Canada pour la devise ou la monnaie virtuelle qui est en vigueur au moment de l’opération;b)dans le cas où aucun taux de change n’est publié par la Banque du Canada pour la devise ou la monnaie virtuelle, le taux de change que la personne ou entité utiliserait dans le cours normal de ses activités au moment de l’opération.DORS/2019-240, art. 44",
+      "sha256": "d92139eaf7a330defaf66022fa0c7f47cf33e283dae2ffb553443fbb93b42f69"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a person or entity required under SOR/2002-184 to convert the transaction amount into Canadian dollars. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the required conduct was completed. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the transaction is conducted in a foreign currency or virtual currency",
+    "p2 = paragraph (a) applies when the Bank of Canada publishes an exchange rate for that foreign currency or virtual currency in effect at the time of the transaction",
+    "p3 = paragraph (b) applies only if no exchange rate is published by the Bank of Canada for that foreign currency or virtual currency, using the ordinary-course-of-business exchange rate at the time of the transaction"
+  ],
+  "readings": {
+    "encoded_statement": "If a transaction is conducted in a foreign currency or virtual currency, its amount must be converted into Canadian dollars using (a) the exchange rate published by the Bank of Canada for that currency in effect at the time of the transaction, or (b) if no Bank of Canada exchange rate is published for that currency, the exchange rate the person or entity would use in the ordinary course of business at the time of the transaction. Foreign currency (FR: devise) is plain meaning; no typed formula is attached because the conditional Bank-of-Canada-first fallback is not expressible in the current Formula AST. Prose conditions are marked debt under Design Plan v2.",
+    "formal_gate": "actor & p1 & p2 & p3 & omitted",
+    "scope": "pcmltfr-msb-vasp-reporting-b 125 (PCMLTFR-125). Local duty disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & omitted."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

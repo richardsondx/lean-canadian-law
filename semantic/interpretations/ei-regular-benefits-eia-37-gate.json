@@ -1,0 +1,36 @@
+{
+  "interpretation_bundle_id": "interp-ei-regular-benefits-eia-37-gate-v1",
+  "provision": "E-5.6 37",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-5.6:37",
+      "language": "en",
+      "text": "Prison inmates and persons outside Canada37Except as may otherwise be prescribed, a claimant is not entitled to receive benefits for any period during which the claimant(a)is an inmate of a prison or similar institution; or(b)is not in Canada.",
+      "sha256": "7ad36d698ca53ace7a446e8a231080bcb4983f2ea897f92910abaa45fb1a3c3f"
+    },
+    {
+      "source_id": "laws-lois-xml:E-5.6:37",
+      "language": "fr",
+      "text": "Prestataire en prison ou à l’étranger37Sauf dans les cas prévus par règlement, le prestataire n’est pas admissible au bénéfice des prestations pour toute période pendant laquelle il est :a)soit détenu dans une prison ou un établissement semblable;b)soit à l’étranger.",
+      "sha256": "fab5e083b60307a4306a26556563af566046aecd744bf1b142ba759c2ac36957"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a claimant in prison or outside Canada. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = No prescribed exception applies",
+    "p2 = Claimant is an inmate of a prison/similar institution or is not in Canada",
+    "clear1 excludes defeat by prescribed exceptions (EI Regulations)",
+    "The additional typed condition uses the existing EiClaimant evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Inmates and persons outside Canada: except as otherwise prescribed (EI Reg. s. 55, named gap), a claimant is not entitled to benefits for any period during which the claimant (a) is an inmate of a prison or similar institution, or (b) is not in Canada (prose conditions marked debt).",
+    "formal_gate": "actor & p1 & p2 & clear1 & performed & typed",
+    "scope": "ei-regular-benefits 37 (EIA-37). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & clear1 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

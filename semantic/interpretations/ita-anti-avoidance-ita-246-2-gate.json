@@ -1,0 +1,38 @@
+{
+  "interpretation_bundle_id": "interp-ita-anti-avoidance-ita-246-2-gate-v1",
+  "provision": "I-3.3 246(2)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:246",
+      "language": "en",
+      "text": "Benefit conferred on a person246(1)Where at any time a person confers a benefit, either directly or indirectly, by any means whatever, on a taxpayer, the amount of the benefit shall, to the extent that it is not otherwise included in the taxpayer’s income or taxable income earned in Canada under Part I and would be included in the taxpayer’s income if the amount of the benefit were a payment made directly by the person to the taxpayer and if the taxpayer were resident in Canada, be(a)included in computing the taxpayer’s income or taxable income earned in Canada under Part I for the taxation year that includes that time; or(b)where the taxpayer is a non-resident person, deemed for the purposes of Part XIII to be a payment made at that time to the taxpayer in respect of property, services or otherwise, depending on the nature of the benefit.Arm’s length(2)Where it is established that a transaction was entered into by persons dealing at arm’s length, bona fide and not pursuant to, or as part of, any other transaction and not to effect payment, in whole or in part, of an existing or future obligation, no party thereto shall be regarded, for the purpose of this section, as having conferred a benefit on a party with whom the first-mentioned party was so dealing.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1970-71-72, c. 63, s. 1“246”; 1984, c. 45, s. 91; 1988, c. 55, s. 186",
+      "sha256": "176ab4574f4b2b95689b03f6dd0c845c44edce02327ea0991b495555c92a8d6e"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:246",
+      "language": "fr",
+      "text": "Avantage conféré à un contribuable246(1)La valeur de l’avantage qu’une personne confère à un moment donné, directement ou indirectement, de quelque manière que ce soit à un contribuable doit, dans la mesure où elle n’est pas par ailleurs incluse dans le calcul du revenu ou du revenu imposable gagné au Canada du contribuable en vertu de la partie I et dans la mesure où elle y serait incluse s’il s’agissait d’un paiement que cette personne avait fait directement au contribuable et si le contribuable résidait au Canada, être :a)soit incluse dans le calcul du revenu ou du revenu imposable gagné au Canada, selon le cas, du contribuable en vertu de la partie I pour l’année d’imposition qui comprend ce moment;b)soit, si le contribuable ne réside pas au Canada, considérée, pour l’application de la partie XIII, comme un paiement fait à celui-ci à ce moment au titre de bien ou de services ou à un autre titre, selon la nature de l’avantage.Opération sans lien de dépendance(2)Lorsqu’il est établi qu’une opération conclue par des personnes sans aucun lien de dépendance est une opération véritable et non une opération conclue en conformité avec quelque autre opération ou comme partie de celle-ci, non plus que pour effectuer le paiement, en totalité ou en partie, de quelque obligation existante ou future, aucune partie à l’opération n’est considérée, pour l’application du présent article, conférer un avantage à une autre partie avec laquelle elle n’a aucun lien de dépendance.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1970-71-72, ch. 63, art. 1« 246 »; 1984, ch. 45, art. 91; 1988, ch. 55, art. 186",
+      "sha256": "cd3c2ec1520beb4228e425a41c8618872075821ac679759ccabbeaee534bfc60"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = parties dealing at arm's length in a bona fide standalone transaction. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for application. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The parties deal at arm's length",
+    "p2 = The transaction is bona fide",
+    "p3 = Not entered into pursuant to or as part of any other transaction",
+    "p4 = Not entered into to effect payment in whole or in part of an existing or future obligation",
+    "clear1 excludes defeat by 246(1)",
+    "The additional typed condition uses the existing ItaAaCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Where it is established that a transaction was entered into by persons dealing at arm's length, bona fide, not pursuant to or as part of any other transaction, and not to effect payment of an existing or future obligation, no party shall be regarded for the purpose of section 246 as having conferred a benefit on a party with whom the first-mentioned party was so dealing. 'Arm's length' (s. 251) and 'bona fide' (case law) are named gaps.",
+    "formal_gate": "actor & p1 & p2 & p3 & p4 & clear1 & candidate & typed",
+    "scope": "ita-anti-avoidance 246(2) (ITA-246-2). Local applicationGate disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & p3 & p4 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-eta-import-goods-imp-213-1-gate-v1",
+  "provision": "E-15 213",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:213",
+      "language": "en",
+      "text": "Exception213No tax under this Division is payable in respect of goods included in Schedule VII.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12",
+      "sha256": "2dbfead58f3878e4e21b7d36691aff9139310dd6b12cd824cf235e07dd1eb98a"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:213",
+      "language": "fr",
+      "text": "Produits détaxés213La taxe prévue à la présente section n’est pas payable sur les produits figurant à l’annexe VII.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12",
+      "sha256": "2d341335a61ddb3e02a5ee5eec4144fe396bdb4193dee60b538b638d4614ff84"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a person importing goods. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the case is submitted for relief. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The goods are included in Schedule VII",
+    "clear1 excludes defeat by this Division",
+    "The additional typed condition uses the existing EtaImpCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "No tax under Division III is payable in respect of goods included in Schedule VII.",
+    "formal_gate": "actor & p1 & clear1 & candidate & typed",
+    "scope": "eta-import-goods 213 (IMP-213-1). Local exemption disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

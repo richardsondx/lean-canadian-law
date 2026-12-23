@@ -1,0 +1,31 @@
+{
+  "interpretation_bundle_id": "interp-cc-summary-conviction-trials-cc-802.1-gate-v1",
+  "provision": "C-46 802.1",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:C-46:802.1",
+      "language": "en",
+      "text": "Limitation on the use of agents802.1Despite subsections 800(2) and 802(2), a defendant may not appear or examine or cross-examine witnesses by agent if he or she is liable, on summary conviction, to imprisonment for a term of more than six months, unless(a)the defendant is an organization;(b)the defendant is appearing to request an adjournment of the proceedings; or(c)the agent is authorized to do so under a program approved — or criteria established — by the lieutenant governor in council of the province.2002, c. 13, s. 792019, c. 25, s. 317.1",
+      "sha256": "9b56606d31e772c83a46b294132d316c7938aa00d4e25e87089d4995c3384182"
+    },
+    {
+      "source_id": "laws-lois-xml:C-46:802.1",
+      "language": "fr",
+      "text": "Représentant802.1Malgré les paragraphes 800(2) et 802(2), le défendeur ne peut comparaître ou interroger ou contre-interroger des témoins par l’entremise d’un représentant si l’infraction est passible, sur déclaration de culpabilité par procédure sommaire, d’un emprisonnement de plus de six mois, sauf si, selon le cas :a)il est une organisation;b)il comparaît par l’entremise d’un représentant pour demander un ajournement;c)le représentant y est autorisé au titre d’un programme approuvé ou de critères établis par le lieutenant-gouverneur en conseil de la province.2002, ch. 13, art. 792019, ch. 25, art. 317.1",
+      "sha256": "1df4e695bdee7d2aeb3b4b536ec43b70e73aa3fb910e3c072acc1021e051763b"
+    }
+  ],
+  "assumptions": [
+    "The case contains findings for one proceeding. The statutory classifications and the preparation of these findings are assumed."
+  ],
+  "readings": {
+    "encoded_statement": "Despite subsections 800(2) and 802(2), a defendant may not appear or examine or cross-examine witnesses by agent where the applicable liability on summary conviction exceeds six months of imprisonment, unless one of paragraphs 802.1(a) to (c) applies. The threshold concerns the applicable exposure for the offence rather than a sentence ultimately imposed.",
+    "formal_gate": "x.partApplies = true ∧ ((x.eventDate.any (fun d => 20190919 ≤ d) = true) ∧ (x.summaryMaximumComparedToSixMonths == some .gt) = true) ∧ x.agentUse.isSome = true ∧ (x.defendantIsOrganization == some false) = true ∧ ((x.agentUse == some .appearanceToRequestAdjournment) = false) ∧ (x.provincialAuthorizationForProposedAct == some false) = true",
+    "scope": "Criminal Code 802.1 (CC-802.1). Typed condition before overrides. Test x.partApplies = true ∧ ((x.eventDate.any (fun d => 20190919 ≤ d) = true) ∧ (x.summaryMaximumComparedToSixMonths == some .gt) = true) ∧ x.agentUse.isSome = true ∧ (x.defendantIsOrganization == some false) = true ∧ ((x.agentUse == some .appearanceToRequestAdjournment) = false) ∧ (x.provincialAuthorizationForProposedAct == some false) = true."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

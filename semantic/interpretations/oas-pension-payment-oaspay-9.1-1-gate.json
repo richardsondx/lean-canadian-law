@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-oas-pension-payment-oaspay-9.1-1-gate-v1",
+  "provision": "O-9 9.1(1)",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:O-9:9.1",
+      "language": "en",
+      "text": "Request that pension cease to be payable9.1(1)Any pensioner may make a request to the Minister in writing that their pension cease to be payable.When pension ceases to be payable(2)A pension shall cease to be payable on the last day of the month in which the Minister approves a request under subsection (1).Request for reinstatement(3)A pensioner whose pension has ceased to be payable under subsection (2) may make a request in writing to the Minister that their pension be reinstated.When reinstatement effective(4)A pension shall be reinstated and payment shall commence in the month following the month in which the Minister receives a request under subsection (3) or in the month chosen by the pensioner in the request, whichever is later.1995, c. 33, s. 4",
+      "sha256": "537e002c350b539cbec8814f7594479ed27ac4430e1e2289eaf15112f45e193d"
+    },
+    {
+      "source_id": "laws-lois-xml:O-9:9.1",
+      "language": "fr",
+      "text": "Demande de cessation9.1(1)Tout pensionné peut présenter au ministre une demande écrite de cessation du service de la pension.Prise d’effet de la cessation(2)Le service de la pension cesse le dernier jour du mois de l’agrément par le ministre de la demande de cessation.Demande de reprise(3)Le pensionné dont le service de la pension a cessé en application du paragraphe (2) peut présenter au ministre une demande écrite de reprise du service.Prise d’effet de la reprise(4)Le service de la pension reprend à compter du dernier en date des mois suivants :a)le mois suivant la réception de la demande de reprise par le ministre;b)le mois indiqué dans la demande par le pensionné.1995, ch. 33, art. 4",
+      "sha256": "7182d0b946bf6b5170823640209b230bd7a4f2a6260b56fcde25f8d7bb1adc84"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = a pensioner. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "invoked means the person invokes the permission. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the request is made to the Minister in writing",
+    "The additional typed condition uses the existing OasPensionCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Any pensioner may ask the Minister in writing that their pension cease to be payable. Prose conditions remain Design Plan v2 marked debt.",
+    "formal_gate": "actor & p1 & invoked & typed",
+    "scope": "oas-pension-payment 9.1(1) (OASPAY-9.1-1). Local permission disposition on supplied findings subject to named defeaters, testing actor & p1 & invoked & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

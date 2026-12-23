@@ -1,0 +1,35 @@
+{
+  "interpretation_bundle_id": "interp-ita-capital-gains-definitions-ita-54.2-gate-v1",
+  "provision": "I-3.3 54.2",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:I-3.3:54.2",
+      "language": "en",
+      "text": "Certain shares deemed to be capital property54.2Where any person has disposed of property that consisted of all or substantially all of the assets used in an active business carried on by that person to a corporation for consideration that included shares of the corporation, the shares shall be deemed to be capital property of the person.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1988, c. 55, s. 32",
+      "sha256": "1df2e138baedb509c878d4dcde7c09d821acec90d2b87b80ee3a2ae6f22f691a"
+    },
+    {
+      "source_id": "laws-lois-xml:I-3.3:54.2",
+      "language": "fr",
+      "text": "Actions réputées être des immobilisations54.2Dans le cas où une personne dispose de la totalité, ou presque, de l’actif qu’elle utilisait dans une entreprise qu’elle exploitait activement, en faveur d’une société, pour une contrepartie comprenant des actions de cette société, ces actions sont réputées être des immobilisations de cette personne.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1988, ch. 55, art. 32",
+      "sha256": "36bb3ac667fde1aafaee32569221397f194fb96fc537747ff286c72f1a1a3cae"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = the Act. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "candidate means the subject is being tested under this definition or deeming rule. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = the person disposed of property consisting of all or substantially all of the assets used in an active business carried on by the person",
+    "p2 = the disposition was to a corporation for consideration that included shares of the corporation",
+    "The additional typed condition uses the existing CgDefCase evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "Where a person has disposed of property that consisted of all or substantially all of the assets used in an active business carried on by the person to a corporation for consideration that included shares of the corporation, the shares are deemed to be capital property of the person. 'Capital property' is encoded in ita-capital-gains-core (ITA-54-CP); 'disposition' and 'property' are encoded there from s. 248(1).",
+    "formal_gate": "actor & p1 & p2 & candidate & typed",
+    "scope": "ita-capital-gains-definitions 54.2 (ITA-54.2). Local definition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & candidate & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

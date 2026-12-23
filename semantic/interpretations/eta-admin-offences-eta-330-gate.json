@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-eta-admin-offences-eta-330-gate-v1",
+  "provision": "E-15 330",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:E-15:330",
+      "language": "en",
+      "text": "Officers of corporations, etc.330Where a person other than an individual is guilty of an offence under this Part, every officer, director or agent of the person who directed, authorized, assented to, acquiesced in or participated in the commission of the offence is a party to and guilty of the offence and liable on conviction to the punishment provided for the offence, whether the person has been prosecuted or convicted.[NOTE: Application provisions are not included in the consolidated text; see relevant amending Acts and regulations.] 1990, c. 45, s. 12",
+      "sha256": "b9c480bf7acf68fac95692e0965378452ae315d3250bc4734ffbbf3200570b7d"
+    },
+    {
+      "source_id": "laws-lois-xml:E-15:330",
+      "language": "fr",
+      "text": "Cadres de personnes morales330Le cadre, directeur ou mandataire d’une personne autre qu’un particulier qui est coupable d’une infraction prévue à la présente partie qui a ordonné ou autorisé l’infraction, ou y a consenti, acquiescé ou participé, est partie à l’infraction, en est coupable, et encourt, sur déclaration de culpabilité, la peine prévue pour l’infraction, indépendamment du fait que la personne ait ou non été poursuivie ou déclarée coupable.[NOTE : Les dispositions d’application ne sont pas incluses dans la présente codification; voir les lois et règlements modificatifs appropriés.] 1990, ch. 45, art. 12",
+      "sha256": "8a3a700d32d53f3046834abd6e61cd2bd9d44bc175be061c2f92156caab13a73"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = every officer, director or agent of a person other than an individual. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = a person other than an individual is guilty of an offence under Part IX",
+    "p2 = the officer, director or agent directed, authorized, assented to, acquiesced in or participated in the commission of the offence"
+  ],
+  "readings": {
+    "encoded_statement": "Where a non-individual commits a Part IX offence, every officer, director or agent who directed, authorized, assented to, acquiesced in or participated in its commission is a party to and guilty of the offence and liable to its punishment, whether or not the entity has been prosecuted or convicted. Prose conditions marked debt (Design Plan v2).",
+    "formal_gate": "actor & p1 & p2 & performed",
+    "scope": "eta-admin-offences 330 (ETA-330). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & p2 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

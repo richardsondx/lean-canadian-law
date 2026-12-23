@@ -1,0 +1,22 @@
+CC-718.4-1	c.sentencing && c.specifiedMinimumPrisonTerm && c.minimumCruelAndUnusualForOffender
+CC-718.4-2	c.minimumLifeImprisonment
+CC-718.4-4	c.sentencing && c.specifiedMinimumPrisonTerm && c.minimumCruelAndUnusualForOffender && c.imposingShorterTerm
+CC-718.4-5	c.shorterTermImposed7184sub1
+CC-719-1	c.noContraryCommencementEnactment
+CC-719-2	c.convicted && c.prisonTermImposed && (c.unlawfullyAtLarge || c.atLargeOnCodeInterimRelease)
+CC-719-3A	c.sentencing && c.convicted && c.custodyFromThisOffence
+CC-719-3B	c.sentencing && c.convicted && c.custodyFromThisOffence && c.custodyCreditGranted
+CC-719-3.1	c.creditForCustody719sub3 && c.circumstancesJustifyHigherCeiling
+CC-719-3.2	c.custodyCreditGranted
+CC-719-3.4	(c.failed719sub3p2 || c.failed719sub3p3)
+CC-719-4	(c.trialCourtImprisonment || c.appealCourtImprisonment) && c.convicted && c.arrested && c.takenIntoCustodyUnderSentence
+CC-719-5	c.fine && c.defaultPrisonTerm && c.beforeWarrantExecutionDay
+CC-720-1	c.foundGuilty
+CC-720-2	c.agConsents && c.offenderConsents && c.consideredJustice && c.consideredVictimInterests && c.delayEnablesCourtSupervisedParticipation && (c.provinciallyApprovedTreatment || c.provinciallyApprovedRestorativeProcess71544)
+CC-721-1	c.notOrganization && (c.pleadedGuilty || c.foundGuilty) && c.courtRequiresReport
+CC-721-3A	c.possibleToInclude && c.noContraryCourtDirection
+CC-721-3B	c.possibleToInclude && c.noContraryCourtDirection && c.permittedUnderYouthAct119sub2
+CC-721-3C	c.possibleToInclude && c.noContraryCourtDirection && c.measureOrProcessUsedForOffender
+CC-721-3D	c.possibleToInclude && c.noContraryCourtDirection && c.requiredByRegulation721sub2
+CC-721-4	c.courtRequiresInclusion && c.prosecutorHeard && c.offenderHeard && c.noContraryRegulation
+CC-721-5	c.reportFiled && c.prosecutorDeliveryAsSoonAsPracticable && c.defenceDeliveryAsSoonAsPracticable && c.defenceRecipientAsDirected

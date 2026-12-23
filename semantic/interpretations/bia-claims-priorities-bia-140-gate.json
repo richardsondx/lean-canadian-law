@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-bia-claims-priorities-bia-140-gate-v1",
+  "provision": "B-3 140",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:140",
+      "language": "en",
+      "text": "Postponement of wage claims of officers and directors140Where a corporation becomes bankrupt, no officer or director thereof is entitled to have his claim preferred as provided by section 136 in respect of wages, salary, commission or compensation for work done or services rendered to the corporation in any capacity.R.S., c. B-3, s. 111",
+      "sha256": "e01e1e9b70551dc1391bbab733c5876e37fb727bd433202db484633fd1f40754"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:140",
+      "language": "fr",
+      "text": "Renvoi des réclamations pour gages des dirigeants et administrateurs140Dans le cas où une personne morale devient en faillite, aucun dirigeant ou administrateur de celle-ci n’a droit à la priorité de réclamation prévue par l’article 136 à l’égard de tout salaire, traitement, commission ou rémunération pour travail exécuté ou services rendus à cette personne morale à quelque titre que ce soit.S.R., ch. B-3, art. 111",
+      "sha256": "020c05517dd67be415b43d34a80c99491c1472b3ba0520031afb435cfefb6498"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = an officer or director. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The bankrupt is a corporation",
+    "clear1 excludes defeat by 136(1)(d)"
+  ],
+  "readings": {
+    "encoded_statement": "When a corporation is bankrupt, no officer or director has its claim for wages, salary, commission or compensation preferred under s. 136.",
+    "formal_gate": "actor & p1 & clear1 & performed",
+    "scope": "bia-claims-priorities 140 (BIA-140). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & clear1 & performed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

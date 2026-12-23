@@ -1,0 +1,429 @@
+{
+  "runHeader": {
+    "block": "cc-summary-conviction-adjudication",
+    "title": "Summary conviction adjudication",
+    "act": "Criminal Code (C-46)",
+    "claimIssue": 1558,
+    "statementHash": "stmt-f38e170c",
+    "layer": "second-reading",
+    "layerReason": "docs/rules-blocks.json on upstream/main does not record the drafter's model family (only a prior second-reading by OpenAI Codex family); per docs/judge-prompt.md this run is filed as second-reading.",
+    "agentRole": "lawyer-agent (independent cross-family verification run)",
+    "modelFamily": "Google Gemini",
+    "modelVersion": "Gemini Helium (Medium)",
+    "date": "2026-12-21",
+    "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 (EN & FR C-46.xml lims:pit-date=2026-07-18, lims:current-date=2026-07-21)",
+    "sourceDigests": {
+      "enXml": "src-data/laws-lois-xml/eng/acts/C-46.xml",
+      "enSha256": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+      "frXml": "src-data/laws-lois-xml/fra/lois/C-46.xml",
+      "frSha256": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+      "rulesJson": "results/cc-summary-conviction-adjudication-rules.json",
+      "rulesJsonSha256": "c39c40bf591e29270c780e7f305257cd4db9c7bae84b3a0c4fc87a28b1311286"
+    },
+    "packetPath": "results/cc-summary-conviction-adjudication-rules.json + official EN/FR C-46.xml ss. 804–809, s. 2, s. 785",
+    "blindToPriorReasoning": true
+  },
+  "mechanicalChecks": {
+    "goldenCommittedOnly": "passed",
+    "counts": "passed",
+    "sliceLeanEnv": "passed (CaLaw/Rules/CcSummaryConvictionAdjudication.lean)",
+    "sorryOrNativeDecideInSlice": "clean (0 matches)",
+    "comparators": "not-applicable (0 typed formulas)",
+    "boundary": "not-applicable (0 typed formulas)",
+    "properties": "not-applicable (0 typed formulas)",
+    "accounting": {
+      "rules": 17,
+      "unaccountedItems": 3,
+      "dispositions": [
+        {
+          "rule": "CC-807-CAP",
+          "check": "defLinks/D1",
+          "disposition": "false-positive (scope)",
+          "reason": "Section 809(5) defines 'costs' only 'In this section' / 'Au présent article' (section 809); linking CC-809-5 from s. 807 would exceed statutory scope."
+        },
+        {
+          "rule": "CC-807-RESIDUE",
+          "check": "defLinks/D1",
+          "disposition": "false-positive (scope)",
+          "reason": "Section 809(5) defines 'costs' only 'In this section' / 'Au présent article' (section 809); linking CC-809-5 from s. 807 would exceed statutory scope."
+        },
+        {
+          "rule": "CC-809-3-DEFAULT",
+          "check": "overrides/T1",
+          "disposition": "false-positive (paired same-provision record)",
+          "reason": "The deeming trigger 'shall be deemed to be part of the fine or sum of money adjudged to be paid' is encoded as the deeming edge on paired sibling rule CC-809-3-DEEMING."
+        }
+      ]
+    }
+  },
+  "repealMarkersChecked": [
+    {
+      "section": "805",
+      "en": "805[Repealed, R.S., 1985, c. 27 (1st Supp.), s. 179]",
+      "fr": "805[Abrogé, L.R. (1985), ch. 27 (1er suppl.), art. 179]",
+      "verdict": "ok — retained in sectionLabels only with no operative rule encoded."
+    }
+  ],
+  "aggregateCounts": {
+    "rulesJudged": 17,
+    "fieldsPerRule": 8,
+    "totalFieldsJudged": 136,
+    "defectsByField": {
+      "kind": 0,
+      "actor": 0,
+      "statement": 0,
+      "conditions": 0,
+      "amounts": 0,
+      "formula": 0,
+      "overrides": 0,
+      "defLinks": 0
+    },
+    "defectsByClass": {},
+    "disagreementsWithPriorRuns": []
+  },
+  "notCheckedMenu": [
+    "French version",
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "bilingualStatus": "French version checked directly against src-data/laws-lois-xml/fra/lois/C-46.xml (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679, lims:pit-date=2026-07-18) for all 17 rules and s. 805.",
+  "verdicts": [
+    {
+      "rule": "CC-804",
+      "provision": "804",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty expressed by 'it shall, after considering the matter' / 'elle doit, après avoir étudié l’affaire'." },
+        "actor": { "verdict": "ok", "reason": "EN 'the summary conviction court' / FR 'la cour des poursuites sommaires' bears the adjudication duty." },
+        "statement": { "verdict": "ok", "reason": "Retains all four dispositions ('convict the defendant, discharge the defendant under section 730, make an order against the defendant or dismiss the information, as the case may be')." },
+        "conditions": { "verdict": "ok", "reason": "Captures both prerequisites: hearing 'the prosecutor, defendant and witnesses' and 'after considering the matter'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts, percentages, or deadlines appear in s. 804." },
+        "formula": { "verdict": "ok", "reason": "Non-computational procedural disposition rule; no typed formula applies." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words; the mention of 'under section 730' is a disposition authority cross-reference." },
+        "defLinks": { "verdict": "ok", "reason": "Links all four defined terms used in s. 804: summary conviction court, prosecutor, order, and information." }
+      },
+      "bilingual": "Versions agree: EN 'convict ... discharge ... under section 730, make an order against ... or dismiss the information' matches FR 'déclarer ... coupable, l’absoudre en vertu de l’article 730, rendre une ordonnance contre lui ou rejeter la dénonciation'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-806-1-MINUTE",
+      "provision": "806(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory obligation expressed by 'must be made by the summary conviction court' / 'dresse, sans frais, un procès-verbal'." },
+        "actor": { "verdict": "ok", "reason": "EN assigns making the minute/memorandum to 'the summary conviction court'." },
+        "statement": { "verdict": "ok", "reason": "Preserves Part XXVII indication and explicitly notes FR 'sans frais' ('without charge'), matching the narrower/more specific French text under R. v. Daoust." },
+        "conditions": { "verdict": "ok", "reason": "Preserves 'If a defendant is convicted or an order is made in relation to the defendant' (broader than s. 806(2)'s 'against him')." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts appear in this branch; FR 'sans frais' is recorded in statement." },
+        "formula": { "verdict": "ok", "reason": "No computation; prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming words appear in s. 806(1)." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court and order, the defined terms used in the minute branch." }
+      },
+      "bilingual": "Minor bilingual difference properly recorded: FR 'dresse, sans frais, un procès-verbal' expressly specifies no charge; EN omits 'without charge'. Statement records this expressly.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-806-1-COPY",
+      "provision": "806(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory obligation expressed by 'must be drawn up and the certified copy must be delivered'." },
+        "actor": { "verdict": "ok", "reason": "Passive duty in s. 806(1) following 'by the summary conviction court' is reasonably attributed to the summary conviction court." },
+        "statement": { "verdict": "ok", "reason": "Captures Form 35 or 36 conviction/order, certified copy, and delivery to the requesting person." },
+        "conditions": { "verdict": "ok", "reason": "Captures both the conviction/order in relation to the defendant and 'on request by the defendant, the prosecutor or any other person'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts; Form numbers 35 and 36 are form identifiers." },
+        "formula": { "verdict": "ok", "reason": "No computation; prose rule." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming language." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, prosecutor, person, and order." }
+      },
+      "bilingual": "Versions agree on the request trigger, Form 35 or 36, certified copy, and delivery. FR 'sans frais' modifies 'dresse ... un procès-verbal', not this later branch.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-806-2",
+      "provision": "806(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty expressed by 'shall issue a warrant of committal in Form 21 or 22'." },
+        "actor": { "verdict": "ok", "reason": "EN 'the summary conviction court' / FR 'par la cour des poursuites sommaires'." },
+        "statement": { "verdict": "ok", "reason": "Captures Form 21 or 22 warrant of committal and affirmative incorporation that 'section 528 applies in respect of a warrant of committal issued under this subsection'." },
+        "conditions": { "verdict": "ok", "reason": "Preserves the narrower trigger 'Where a defendant is convicted or an order is made against him' / 'contre lui'." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts; Form 21/22 and s. 528 are identifiers." },
+        "formula": { "verdict": "ok", "reason": "No computation; prose rule." },
+        "overrides": { "verdict": "ok", "reason": "'section 528 applies' is an affirmative cross-reference, not an override/exception/deeming edge under docs/rule-shape.md." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court and order." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [
+        { "whatMissing": "Substantive rules of section 528 (endorsed warrant execution)", "whereItLives": "Criminal Code s. 528", "limitsFields": ["statement"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-806-3",
+      "provision": "806(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Sets admissibility conditions for a certified copy of a Form 21 warrant ('is admissible in evidence in any proceeding'); properly classed as applicationGate." },
+        "actor": { "verdict": "ok", "reason": "Applies to 'Parties and courts in any proceeding', matching 'in any proceeding' / 'dans toute procédure'." },
+        "statement": { "verdict": "ok", "reason": "Preserves Form 21 limitation, signature by a clerk of a court, certification by that clerk, and admissibility in any proceeding." },
+        "conditions": { "verdict": "ok", "reason": "Both cumulative conditions ('signed by a clerk of a court' and 'certified by the clerk') are preserved." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation." },
+        "overrides": { "verdict": "ok", "reason": "Evidentiary admissibility rule with no named overridden provision inside the slice." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-CLERK for 'clerk of a court' / 'greffier du tribunal'." }
+      },
+      "bilingual": "Versions agree (EN 'a clerk of a court' / FR 'le greffier du tribunal').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-807-CAP",
+      "provision": "807",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Prohibition expressed by 'no more shall be paid to that person than...' / 'il ne peut être versé à cette dernière plus qu’un montant égal à...'." },
+        "actor": { "verdict": "ok", "reason": "Passive prohibition naturally attributed to the person disbursing amounts adjudged payable." },
+        "statement": { "verdict": "ok", "reason": "Preserves aggregate cap: 'value of the property destroyed or injured or the amount of the injury done, together with costs, if any'." },
+        "conditions": { "verdict": "ok", "reason": "Preserves 'Where several persons join in committing the same offence and on conviction each is adjudged to pay an amount to a person aggrieved'." },
+        "amounts": { "verdict": "ok", "reason": "No fixed numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "Prose cap formula; comparators/boundary/properties properly marked not-applicable." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON. Correctly omits CC-809-5 because s. 809(5) is expressly scoped 'In this section' / 'Au présent article' (s. 809 only)." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-807-RESIDUE",
+      "provision": "807",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty expressed by 'the residue ... shall be applied' / 'le reste ... sera affecté'." },
+        "actor": { "verdict": "ok", "reason": "Passive duty naturally attributed to the person applying the residue." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'applied in the manner in which other penalties imposed by law are directed to be applied'." },
+        "conditions": { "verdict": "ok", "reason": "Preserves joint offence, conviction adjudication to pay aggrieved person, and existence of a residue." },
+        "amounts": { "verdict": "ok", "reason": "No fixed numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON. Correctly omits CC-809-5 (scoped solely to s. 809)." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-808-1-ORDER",
+      "provision": "808(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power expressed by 'may, if requested by the defendant, draw up an order of dismissal' / 'peut, si le défendeur le demande, rédiger une ordonnance de rejet'." },
+        "actor": { "verdict": "ok", "reason": "EN 'the summary conviction court' / FR 'la cour des poursuites sommaires'." },
+        "statement": { "verdict": "ok", "reason": "Accurately captures discretionary drawing up of a dismissal order at the defendant's request." },
+        "conditions": { "verdict": "ok", "reason": "Captures both dismissal of the information and request by the defendant." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, information, and order." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-808-1-CERTIFIED-COPY",
+      "provision": "808(1)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty expressed by 'shall give to the defendant a certified copy' / 'doit en donner au défendeur une copie certifiée'." },
+        "actor": { "verdict": "ok", "reason": "EN 'the summary conviction court' / FR 'la cour des poursuites sommaires'." },
+        "statement": { "verdict": "ok", "reason": "Captures mandatory delivery of a certified copy of the dismissal order drawn up under s. 808(1)." },
+        "conditions": { "verdict": "ok", "reason": "Requires that the court has drawn up a dismissal order under s. 808(1)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court and order." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-808-2",
+      "provision": "808(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Operates as a legal bar ('a bar to any subsequent proceedings' / 'une fin de non-recevoir à l’égard de toutes procédures subséquentes'); prohibition fits the repo convention." },
+        "actor": { "verdict": "ok", "reason": "Targets subsequent proceedings against the defendant." },
+        "statement": { "verdict": "ok", "reason": "Preserves certification under s. 808(1), 'without further proof', same defendant, and 'same cause' / 'même affaire'." },
+        "conditions": { "verdict": "ok", "reason": "Captures both certification in accordance with s. 808(1) and subsequent proceedings against the defendant for the same cause." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases against another encoded rule." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-785-ORDER." }
+      },
+      "bilingual": "Versions agree completely ('same cause' / 'même affaire'; 'without further proof' / 'sans autre preuve').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-809-1-a",
+      "provision": "809(1)(a)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power expressed by 'may in its discretion award and order' / 'peut, à sa discrétion, adjuger et ordonner'." },
+        "actor": { "verdict": "ok", "reason": "EN 'The summary conviction court' / FR 'La cour des poursuites sommaires'." },
+        "statement": { "verdict": "ok", "reason": "Preserves discretion, reasonable costs, 'not inconsistent with' applicable s. 840 fees, and payment to the informant by the defendant." },
+        "conditions": { "verdict": "ok", "reason": "Captures conviction/order against defendant and the reasonable/not-inconsistent-with-s. 840 fee qualifier." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount in s. 809(1)(a); tariff amounts live in s. 840." },
+        "formula": { "verdict": "ok", "reason": "No typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, informant, order, and CC-809-5 ('costs')." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [
+        { "whatMissing": "Applicable fee tariff established by section 840", "whereItLives": "Criminal Code s. 840 and Schedule", "limitsFields": ["statement", "conditions"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-809-1-b",
+      "provision": "809(1)(b)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Discretionary power expressed by 'may in its discretion award and order'." },
+        "actor": { "verdict": "ok", "reason": "EN 'The summary conviction court' / FR 'La cour des poursuites sommaires'." },
+        "statement": { "verdict": "ok", "reason": "Preserves discretion, reasonable costs, 'not inconsistent with' applicable s. 840 fees, and payment to the defendant by the informant." },
+        "conditions": { "verdict": "ok", "reason": "Captures dismissal of the information and the reasonable/not-inconsistent-with-s. 840 fee qualifier." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amount in s. 809(1)(b); tariff amounts live in s. 840." },
+        "formula": { "verdict": "ok", "reason": "No typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court, informant, information, and CC-809-5 ('costs')." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [
+        { "whatMissing": "Applicable fee tariff established by section 840", "whereItLives": "Criminal Code s. 840 and Schedule", "limitsFields": ["statement", "conditions"] }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-809-2",
+      "provision": "809(2)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Mandatory duty expressed by 'shall be set out' / 'est énoncée'." },
+        "actor": { "verdict": "ok", "reason": "Summary conviction court sets out the order." },
+        "statement": { "verdict": "ok", "reason": "Preserves 'conviction, order or order of dismissal, as the case may be'." },
+        "conditions": { "verdict": "ok", "reason": "Triggered by an order made under subsection 809(1)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No computation." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links summary conviction court and order." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-809-3-DEFAULT",
+      "provision": "809(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Imposes liability to serve a term of imprisonment in default of payment; properly classed as penalty." },
+        "actor": { "verdict": "ok", "reason": "Applies to 'the defendant' / 'le défendeur'." },
+        "statement": { "verdict": "ok", "reason": "Preserves fine/sum/both adjudged payable, imposed default term, liability on default, and s. 809(3)-scoped inclusion of awarded costs." },
+        "conditions": { "verdict": "ok", "reason": "All three cumulative conditions match the statutory text." },
+        "amounts": { "verdict": "ok", "reason": "No fixed term duration stated in s. 809(3) (uses 'the term of imprisonment imposed')." },
+        "formula": { "verdict": "ok", "reason": "No typed formula." },
+        "overrides": { "verdict": "ok", "reason": "Empty overrides here is correct: the paired deeming clause is encoded as a deeming edge on sibling rule CC-809-3-DEEMING." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-809-5 ('costs')." }
+      },
+      "bilingual": "Versions agree in legal effect: EN 'is, in default of payment, liable to serve' / FR 'faute de paiement, peut être mis dans l’obligation de purger' both convey liability to serve the imposed default term.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-809-3-DEEMING",
+      "provision": "809(3)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Deeming rule properly classed as definition under docs/rule-shape.md." },
+        "actor": { "verdict": "ok", "reason": "Scoped to 'Subsection 809(3)' matching 'for the purposes of this subsection' / 'pour l’application du présent paragraphe'." },
+        "statement": { "verdict": "ok", "reason": "Captures s. 809(3)-scoped deeming that costs awarded against the defendant are part of the adjudged fine or sum of money." },
+        "conditions": { "verdict": "ok", "reason": "Preserves all statutory prerequisites rather than leaving conditions empty (Pattern 30/36 clean)." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No typed formula." },
+        "overrides": { "verdict": "ok", "reason": "Carries one deeming edge with verbatim words 'shall be deemed to be part of the fine or sum of money adjudged to be paid', targetEncoded=false, and note limiting scope to s. 809(3)." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-809-5 ('costs')." }
+      },
+      "bilingual": "Versions agree completely ('shall be deemed to be part of' / 'sont censés faire partie de').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-809-4",
+      "provision": "809(4)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Imposes liability to imprisonment for one month on default; properly classed as penalty." },
+        "actor": { "verdict": "ok", "reason": "Applies to 'the defendant or informant' / 'le défendeur ou le dénonciateur' liable to pay costs." },
+        "statement": { "verdict": "ok", "reason": "Preserves the no-fine/no-sum condition, both defendant and informant scope, and one-month default imprisonment." },
+        "conditions": { "verdict": "ok", "reason": "All three cumulative prerequisites match EN and FR." },
+        "amounts": { "verdict": "ok", "reason": "Records ('default imprisonment (months)', 1, 1), matching 'one month' / 'un mois'." },
+        "formula": { "verdict": "ok", "reason": "No typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links informant, person, and CC-809-5 ('costs')." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    },
+    {
+      "rule": "CC-809-5",
+      "provision": "809(5)",
+      "fields": {
+        "kind": { "verdict": "ok", "reason": "Inclusive statutory definition ('In this section, costs includes' / 'Au présent article, frais s’entend notamment')." },
+        "actor": { "verdict": "ok", "reason": "Scoped to 'Section 809' matching 'In this section' / 'Au présent article'." },
+        "statement": { "verdict": "ok", "reason": "Preserves inclusive scope, 'after they have been ascertained' ('une fois déterminés'), and committing and conveying to prison." },
+        "conditions": { "verdict": "ok", "reason": "Unconditional inclusive definition; 'after they have been ascertained' is captured in statement and quote." },
+        "amounts": { "verdict": "ok", "reason": "No numeric amounts." },
+        "formula": { "verdict": "ok", "reason": "No typed formula." },
+        "overrides": { "verdict": "ok", "reason": "No override or deeming phrases." },
+        "defLinks": { "verdict": "ok", "reason": "Links CC-2-PERSON." }
+      },
+      "bilingual": "Versions agree completely.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": ["case law", "guidance divergence", "provisions outside the closure", "versions after the pinned date"]
+    }
+  ]
+}

@@ -1,0 +1,1491 @@
+{
+  "runHeader": {
+    "block": "cpp-admin-finance",
+    "title": "Administration finance",
+    "act": "Canada Pension Plan (C-8)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "cross-family-judge",
+    "sameFamilyAsDrafter": "no: the registry entry on main records the drafter in its notes ('Drafted by google/gemini-4-neon'); this run is Anthropic Claude",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.5 (claude-opus-5-5), Claude Code, local, for FileBay",
+    "date": "2026-12-22",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Canada Pension Plan C-8 English (SHA-256 8cf4d4049fa0dd74a9b372a4f89d59bcb59b9fd0318caf12e52f93614395f5b6) and French (SHA-256 fd33e1764d74cfb9abbf45576529d8e69f78078602bba20eabaab758fddbdcdd)",
+    "statementHash": "stmt-45253c7c",
+    "rulesExportSha256": "debd2965d159e20f8f20f32c3024ea07badf5540f48d518daa0847c94900dd09",
+    "packet": "results/cpp-admin-finance-rules.json; ss. 108-113 EN/FR from the pinned XML (full C-8 XML available); docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. Readers were blind to earlier verification files and the registry; both also opened the cpp-admin-core slice or generator to confirm which s. 91 definitions are encoded.",
+    "mechanicalLayers": {
+      "checker": "C-8 cpp-admin-finance: 26 rules (3 definitions; kinds: {'definition': 3, 'duty': 14, 'permission': 1, 'power': 6, 'prohibition': 2}), 2 override edges (2 resolved inside the block, 0 marked unencoded), 19 defLinks, 5 typed formulas, 16 prose conditions, 2 combination theorems all quote, override-words and section checks pass",
+      "lean": "lake build CaLaw.Rules.CppAdminFinance CaLaw.Rules.CppAdminFinanceProperties succeeded; lake env lean on the slice and on the properties file both exited 0",
+      "sorryNativeDecide": "grep for sorry and native_decide in CaLaw/Rules/CppAdminFinance.lean and CppAdminFinanceProperties.lean: 0 matches",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 26 rules, 0 unaccounted items",
+      "comparators": "CPP-108.1-1 [en/C3] the formula's top operation is excess (floored at zero) but no floor words were found in the en provision text CPP-108.3-1 [en/C3] the formula's top operation is excess (floored at zero) but no floor words were found in the en provision text CPP-108.1-1 [fr/C3] the formula's top operation is excess (floored at zero) but no floor words were found in the fr provision text CPP-108.3-1 [fr/C3] the formula's top operation is excess (floored at zero) but no floor words were found in the fr provision text comparator accounting: 5 formula rules, 4 unaccounted items Adjudicated: the four C3 items (CPP-108.1-1 and CPP-108.3-1, EN and FR) are not defects. The floor comes from \"amounts ... that exceed the immediate obligations\" / \"qui excède\": only the surplus is transferred, so excess() is the literal reading."
+    }
+  },
+  "tally": {
+    "ok": 163,
+    "contestable": 7,
+    "missing": 24,
+    "wrong": 14
+  },
+  "verdicts": [
+    {
+      "rule": "CPP-108-1",
+      "provision": "108(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Constitutive provision establishing the account; carried as definition under the rule-shape convention for provisions that fix what a term means ('an account to be known as the Canada Pension Plan Account')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is the convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Restates 'There is hereby established in the accounts of Canada an account to be known as the Canada Pension Plan Account' without loss."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional establishment; no trigger words in the text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 108(1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The rule is the defining record; it uses no other defined term ('accounts of Canada' is not a defined term)."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'Est ouvert, parmi les comptes du Canada, un compte intitulé « compte du régime de pensions du Canada »' matches the English.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108-2",
+      "provision": "108(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'There shall be paid into the Consolidated Revenue Fund and credited' is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive and names no actor; 'the Government of Canada' is a fair reading of who pays into the CRF and credits the account."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Paragraph (d) is paraphrased from the English only: 'any proceeds from the disposition of any securities or other property received under that section'. The French reads 'le produit de la vente de valeurs mobilières ou autres biens ainsi reçus' (sale proceeds), narrower than 'disposition', while s. 107.1 FR itself lets the Minister 'aliéner' (alienate) such property. Reading A: (d) carries all disposition proceeds (EN). Reading B: shared meaning is sale proceeds only (FR, narrower), with non-sale proceeds (for example a gifted bond redeemed at maturity) reaching the account only through the residual in (a) 'or otherwise on account of the base Canada Pension Plan'. The result for crediting is probably the same under both readings because of (a)'s residual, but pattern 65 asks that a substantive term divergence be recorded in the statement, and it is not. Rest of the paraphrase (a), (b), (e), (f), (g) and the repealed (c) and (2.1) is accurate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The subsection is an unconditional crediting duty; the paragraphs define the classes credited and are carried in the statement, not triggers."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount in the text (cross-reference numbers only)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "List of credits, no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 108(2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'base Canada Pension Plan' (CPP-91-BASE). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done. Secondary: 'contributions' in (a) is a s. 2 defined term ('contribution means a contribution under this Act'), encoded as CPP-2-CONTRIBUTION in cpp-contributions; linking it is optional given the definition adds nothing to 'contributions under subsections 8(1), 9(1) and 10(1)'."
+        }
+      },
+      "patterns": [
+        65,
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: (d) EN 'proceeds from the disposition of any securities or other property' vs FR 'le produit de la vente de valeurs mobilières ou autres biens' (sale is narrower than disposition; shared meaning is sale proceeds, with other receipts falling to (a) 'or otherwise' / 'de tout autre façon'). (f) EN 'collected' vs FR 'reçus' and (g) EN 'received' vs FR 'transférés' share meaning. Divergence not recorded in the rule (see statement).",
+      "gapCalls": [
+        {
+          "what": "Whether non-sale disposition proceeds of s. 107.1 property are credited under (d) or only under the residual of (a)",
+          "where": "French text of s. 108(2)(d) ('vente') against English ('disposition') and FR s. 107.1 ('aliéner'); no case law in packet",
+          "limits": "statement of CPP-108-2 (paragraph (d) class)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Compression in (a): the text is 'all amounts received under this Act as or on account of contributions under subsections 8(1), 9(1) and 10(1) or otherwise on account of the base Canada Pension Plan'; the statement's 'base CPP contributions ... or otherwise' drops 'received under this Act' and leaves 'or otherwise' hanging. Not wrong, but 'amounts received under the Act as or on account of base CPP contributions under ss. 8(1), 9(1), 10(1), or otherwise on account of the base CPP' would be exact."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108-3",
+      "provision": "108(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'There shall be paid out of the Consolidated Revenue Fund and charged' is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive text; 'the Government of Canada' is a fair reading."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All live paragraphs (a), (b), (b.1), (c), (d), (e) are carried with their cross-references right: (b.1) 'amounts credited ... pursuant to paragraph (2)(e)', (d) 'section 57 of the Canada Pension Plan Investment Board Act', (e) Part 5 DESDA appeals 'respecting this Act'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional charging duty; the paragraphs are classes, not triggers. The s. 108(4) ceiling is a separate rule (see CPP-108-4 overrides)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "List of charges, no computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "s. 108(3) itself carries no override words; any edge for the s. 108(4) limit belongs on CPP-108-4, the provision containing the words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'base Canada Pension Plan' (CPP-91-BASE). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR (a)-(e) match; (b.1) FR 'les sommes virées au compte ... en application de l'alinéa (2)e)' (transferred) vs EN 'credited ... pursuant to paragraph (2)(e)' share meaning.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "(a) is paraphrased 'base CPP benefits or other amounts payable under the Act'; the text limits both benefits and other amounts by 'in relation to the base Canada Pension Plan'. Read naturally the prefix governs both, but 'amounts payable under the Act in relation to the base CPP as or on account of benefits or otherwise' would remove any doubt, which matters because s. 108.2(3)(a) charges the additional-plan share to the other account."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108-4",
+      "provision": "108(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'No payment shall be made out of the Consolidated Revenue Fund under this section in excess of' is a bar: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive; 'the Government of Canada' is a fair reading of who pays out of the CRF."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful to 'No payment shall be made ... under this section in excess of the total of (a) ... and (b) ... in relation to the base Canada Pension Plan', keeping the per-payment framing and the base-plan qualifier on (b). The closing 'Typed formula computes ...' sentence explains the formula; it is interpretive, not editorial."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger; the ceiling is the formula."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount in the text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(accountBalance, sub(boardAssetsFmv, boardLiabilities)) is 'the total of (a) the amount of the balance to the credit ... and (b) the fair market value of the assets of the Investment Board less its liabilities'. The bare sub is right: 'less' carries no 'if any' floor, the CPP has no general nil-floor provision, and a net-liability position literally reduces the total. Two notes, not defects: accountBalance must be read as a credit balance ('balance to the credit' / 'solde au crédit', so not negative when the account is overdrawn as s. 110 contemplates); and the board variables are not named as base-plan figures ('in relation to the base Canada Pension Plan'), unlike the additional-plan twin's 'additionalBoardAssetsFmv'; the statement carries the qualifier."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The limit reads 'No payment shall be made out of the Consolidated Revenue Fund under this section in excess of the total of', and the only payments out of the CRF 'under this section' are the s. 108(3) charges, encoded as CPP-108-3. Reading A: a free-standing prohibition with no override words, so an empty list is right (accounting reported 0 unaccounted). Reading B: the words cut down the s. 108(3) duty ('There shall be paid out'), so an exception edge from 108(4) to 108(3) (encoded) is needed to put the ceiling in the override graph (pattern 19, a provision displacing another's amounts carrying no edge). What turns on it: without the edge, a reader of CPP-108-3 alone sees an unqualified payment duty."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'Investment Board' (CPP-91-IB), 'base Canada Pension Plan' (CPP-91-BASE). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done."
+        }
+      },
+      "patterns": [
+        19,
+        18
+      ],
+      "bilingualPass": "agree: 'Il ne peut être prélevé sur le Trésor aux termes du présent article aucune somme qui excède le total des éléments suivants : a) le solde au crédit du compte ... b) la juste valeur marchande de l'actif de l'Office moins son passif, relativement au régime de pensions de base du Canada.' Same per-payment framing, same unfloored 'moins'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Consider renaming boardAssetsFmv / boardLiabilities to baseBoardAssetsFmv / baseBoardLiabilities so the base-plan attribution travels with the variable (pattern 27 class: names read against the text)."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.1-1",
+      "provision": "108.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be transferred to the Investment Board' is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive text; 'the Government of Canada' is a fair reading."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative paraphrase is right ('Any amounts standing to the credit of the Canada Pension Plan Account that exceed the immediate obligations of that Account shall be transferred ... unless any agreement entered into under section 111.1 provides otherwise', with the CRF payment and charge). The closing sentence 'Prose conditions marked debt (Design Plan v2).' is reviewer/editorial commentary inside the operative statement, not part of the rule (pattern 95, whose instance is this exact marker). Cosmetic: the operative paraphrase itself matches the text. Move the debt marker to the block's notes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'No agreement entered into under section 111.1 provides otherwise' carries the 'unless' clause in the right direction; the excess test is carried by the formula."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(accountBalance, immediateObligations) is 'amounts standing to the credit ... that exceed the immediate obligations'; the floor is right, since nothing is transferred when obligations equal or exceed the credit balance."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge on the provision containing 'unless any agreement entered into under section 111.1 provides otherwise', target 111.1(1) (agreements on 'any matter referred to in sections 107.1 to 110', which covers s. 108.1, not 111.1(2), which is limited to s. 113). Encoded as CPP-111.1-1, so targetEncoded true is right. Edge kind matches house use for 'unless/except where ... provides otherwise'."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'Investment Board' (CPP-91-IB). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done."
+        }
+      },
+      "patterns": [
+        95,
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: FR 'Tout solde créditeur du compte ... qui excède les obligations immédiates du compte est transféré à l'Office' can be read as moving the whole credit balance once it exceeds the obligations; EN 'Any amounts standing to the credit ... that exceed the immediate obligations' points to the surplus. Shared meaning is the surplus (the narrower transfer, and the whole-balance reading would leave the immediate obligations unfunded), which the excess formula encodes. 'sauf disposition contraire d'un accord conclu aux termes de l'article 111.1' agrees.",
+      "gapCalls": [
+        {
+          "what": "'immediate obligations of that Account' is undefined in the Act",
+          "where": "no definition in s. 2 or s. 91; Minister of Finance practice",
+          "limits": "formula input immediateObligations"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.1-2",
+      "provision": "108.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The Minister may ... require the Investment Board to pay' is a discretionary authority over another body: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Minister', which s. 91 makes the Minister of Employment and Social Development, as the statement says; the Minister of Finance appears only in (3)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative paraphrase is exact (notice, s. 111.1 agreement, 'any amount necessary to offset amounts charged or required to be charged ... under subsection 108(3) and any interest charged under subsection 110(1)'). The closing sentence 'Prose conditions marked debt (Design Plan v2).' is reviewer/editorial commentary inside the operative statement, not part of the rule (pattern 95, whose instance is this exact marker). Cosmetic: the operative paraphrase itself matches the text. Move the debt marker to the block's notes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'Minister gives notice' and 'in accordance with any agreement entered into under section 111.1' are the two attached manner conditions, read conjunctively as the text does ('by notice, and in accordance with')."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "'any amount necessary to offset' is not stated as a computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'in accordance with any agreement' is a manner condition, not an override; no override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'Minister' (CPP-91-MIN), 'Investment Board' (CPP-91-IB). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done."
+        }
+      },
+      "patterns": [
+        95,
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: FR 'Sur préavis' (prior notice) vs EN 'by notice'; shared meaning is notice given before the payment is required, consistent with the condition. FR makes clear that both the s. 108(3) amounts and the s. 110(1) interest are what is offset ('pour couvrir toute somme ... et les intérêts'), matching the statement.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.1-3",
+      "provision": "108.1(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The Minister of Finance shall credit interest' is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Minister of Finance', named expressly."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "\"on any amount standing to the credit of that Account, paid out of the Consolidated Revenue Fund\" attaches the payment out of the Fund to the account balance. s. 108.1(3) credits interest \"on any amount standing to the credit of that Account\" and then, separately, \"The interest shall be paid out of the Consolidated Revenue Fund\" (FR \"sur tout solde créditeur. Ces intérêts sont prélevés sur le Trésor\"). The statement also carries the reviewer note \"No typed formula: ... (prose formula debt).\" (pattern 95). Adjudicated after comparison with the 15 December OpenAI run, which made the same call."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger; the base ('any amount standing to the credit') is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount; the rate is Minister-determined."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null with the reason stated; the rate is not in the text, so a typed formula would only restate a variable."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the account (CPP-108-1). 'Minister of Finance' is not the s. 91 defined 'Minister', so no CPP-91-MIN link is due."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "agree: 'Le ministre des Finances porte des intérêts au crédit du compte ..., au taux qu'il estime être celui du marché, sur tout solde créditeur. Ces intérêts sont prélevés sur le Trésor.'",
+      "gapCalls": [
+        {
+          "what": "The market rate and crediting period",
+          "where": "Minister of Finance determination, outside the statute",
+          "limits": "formula (none possible)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The parenthesis '(prose formula debt)' is a reviewer marker (pattern 95 class); the coverage note around it is fine. Consider dropping only the marker."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.2-1",
+      "provision": "108.2(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Constitutive provision establishing the account; definition by convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Act' is the convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Restates 'There is established in the accounts of Canada an account to be known as the Additional Canada Pension Plan Account.'"
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Defining record; the account name is a proper name, not a use of the s. 91 'additional Canada Pension Plan' definition."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'Est ouvert, parmi les comptes du Canada, un compte intitulé « compte supplémentaire du régime de pensions du Canada »'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.2-2",
+      "provision": "108.2(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'There is to be paid into the Consolidated Revenue Fund and credited' is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive; 'the Government of Canada' is a fair reading."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "As for CPP-108-2: paragraph (c) follows the English 'any proceeds from the disposition of any securities or other property received under that section', while the French says 'le produit de la vente de valeurs mobilières ou autres biens ainsi reçus' (sale proceeds). Reading A: all disposition proceeds under (c). Reading B: shared meaning is sale proceeds, other proceeds reaching the account only through (a) 'or otherwise on account of the additional Canada Pension Plan'. Likely the same crediting result, but the divergence is not recorded (pattern 65). The ranges '8(1.1)-(1.2)' etc. correctly stand for 'subsections 8(1.1) and (1.2)'; the rest is accurate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional crediting duty; paragraphs are classes."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'additional Canada Pension Plan' (CPP-91-ADD). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done. Secondary, optional: 'contributions' (s. 2, CPP-2-CONTRIBUTION)."
+        }
+      },
+      "patterns": [
+        65,
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: (c) EN 'disposition' vs FR 'vente' (shared meaning: sale, residual to (a)); (e) 'collected' / 'reçus' and (f) 'received' / 'transférés' share meaning. Not recorded in the rule.",
+      "gapCalls": [
+        {
+          "what": "Whether non-sale disposition proceeds of s. 107.1 property are credited under (c) or only under the residual of (a)",
+          "where": "French text of s. 108.2(2)(c) against English and FR s. 107.1 ('aliéner')",
+          "limits": "statement of CPP-108.2-2 (paragraph (c) class)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.2-3",
+      "provision": "108.2(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'There is to be paid out of the Consolidated Revenue Fund and charged' is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive; 'the Government of Canada' is a fair reading."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All six paragraphs carried with the right cross-references: (c) 'amounts credited ... under paragraph (2)(d)', (e) 'section 57.1 of the Canada Pension Plan Investment Board Act', (f) Part 5 DESDA appeals."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Unconditional charging duty in the Act's text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in s. 108.2(3) itself. The transitional 'Despite paragraphs 108.2(3)(c), (d) and (f)' sits in 2016, c. 14, s. 63, outside the provision, so no edge belongs here (see gap call)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'additional Canada Pension Plan' (CPP-91-ADD). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR (a)-(f) match; (c) 'les sommes virées ... en application de l'alinéa (2)d)' shares meaning with 'credited ... under paragraph (2)(d)'.",
+      "gapCalls": [
+        {
+          "what": "Transitional override of s. 108.2(3)(c), (d) and (f): 2016, c. 14, s. 63(1) 'Despite paragraphs 108.2(3)(c), (d) and (f) of the Canada Pension Plan, until a date determined by the Minister, the costs of administration in relation to the additional Canada Pension Plan must be paid out of the Consolidated Revenue Fund and charged to the Canada Pension Plan Account', the date being 'not ... later than December 31, 2020', with interest and repayment under s. 63(2)-(3) before 31 March 2021",
+          "where": "Related provisions printed with C-8 (2016, c. 14, ss. 62-63), not part of the Act",
+          "limits": "applicability of CPP-108.2-3 (c), (d), (f) for periods up to the Minister's date (no later than 31 December 2020); spent for current law"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "(a) 'additional CPP benefits or other amounts payable under the Act': as in CPP-108-3, the text limits both to amounts 'in relation to the additional Canada Pension Plan'; wording could make the prefix govern both explicitly."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.2-4",
+      "provision": "108.2(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'No payment is to be made out of the Consolidated Revenue Fund under this section in excess of' is a bar: prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive; 'the Government of Canada' is a fair reading."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful to the total of (a) the Additional Account credit balance and (b) Board assets at fair market value less liabilities 'in relation to the additional Canada Pension Plan'; formula sentence is explanatory."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "add(additionalAccountBalance, sub(additionalBoardAssetsFmv, additionalBoardLiabilities)) is the 'total of' (a) and (b); 'less' / 'moins' carries no floor, so the bare sub is the literal reading. Variable names carry the additional-plan attribution. additionalAccountBalance must be a credit balance ('balance to the credit')."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Same question as CPP-108-4: 'No payment is to be made out of the Consolidated Revenue Fund under this section in excess of the total of' caps the only CRF payments 'under this section', the s. 108.2(3) charges (CPP-108.2-3). Reading A: no override words, empty list right. Reading B: an exception edge 108.2(4) -> 108.2(3) (encoded) is needed so the cap is visible from the payment duty (pattern 19)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'Investment Board' (CPP-91-IB), 'additional Canada Pension Plan' (CPP-91-ADD). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done."
+        }
+      },
+      "patterns": [
+        19,
+        18
+      ],
+      "bilingualPass": "agree: 'Il ne peut être prélevé sur le Trésor aux termes du présent article aucune somme qui excède le total des éléments suivants : a) le solde au crédit du compte supplémentaire ... b) la juste valeur marchande de l'actif de l'Office moins son passif, relativement au régime de pensions supplémentaire du Canada.'",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.3-1",
+      "provision": "108.3(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'are to be transferred to the Investment Board' is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Passive; 'the Government of Canada' is a fair reading."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative paraphrase is right (surplus over 'the immediate obligations of that Account', 'unless any agreement entered into under section 111.1 provides otherwise', CRF payment and charge to the Additional Account). The closing sentence 'Prose conditions marked debt (Design Plan v2).' is reviewer/editorial commentary inside the operative statement, not part of the rule (pattern 95, whose instance is this exact marker). Cosmetic: the operative paraphrase itself matches the text. Move the debt marker to the block's notes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'No agreement entered into under section 111.1 provides otherwise' carries the 'unless' clause in the right direction."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "excess(additionalAccountBalance, additionalImmediateObligations) is the surplus 'that exceed the immediate obligations'; floored correctly."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception edge on the provision containing 'unless any agreement entered into under section 111.1 provides otherwise', target 111.1(1), whose scope 'sections 107.1 to 110' includes s. 108.3; CPP-111.1-1 is in the block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'Investment Board' (CPP-91-IB). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done."
+        }
+      },
+      "patterns": [
+        95,
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: as in s. 108.1(1), FR 'Tout solde créditeur ... qui excède les obligations immédiates du compte est transféré' admits a whole-balance reading; shared meaning with EN 'Any amounts ... that exceed' is the surplus, which the excess formula encodes.",
+      "gapCalls": [
+        {
+          "what": "'immediate obligations of that Account' undefined",
+          "where": "no statutory definition; Minister of Finance practice",
+          "limits": "formula input additionalImmediateObligations"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.3-2",
+      "provision": "108.3(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The Minister may ... require' : power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Minister' (s. 91: Minister of Employment and Social Development)."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Operative paraphrase is exact (amounts charged or required to be charged 'under subsection 108.2(3) and any interest charged under subsection 110(2)'). The closing sentence 'Prose conditions marked debt (Design Plan v2).' is reviewer/editorial commentary inside the operative statement, not part of the rule (pattern 95, whose instance is this exact marker). Cosmetic: the operative paraphrase itself matches the text. Move the debt marker to the block's notes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Notice and accordance with any s. 111.1 agreement, conjunctive as in the text."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No stated computation."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses Part III terms defined in s. 91 ('The following definitions apply in this Part') that are encoded as definition records in cpp-admin-core (CaLaw/Rules/CppAdminCore.lean) but are not linked: 'Minister' (CPP-91-MIN), 'Investment Board' (CPP-91-IB). The in-block account link present is right. If the house keeps defLinks in-slice only, these must at least be named as closure gaps; neither is done."
+        }
+      },
+      "patterns": [
+        95,
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: FR 'Sur préavis' (prior notice) vs EN 'by notice'; shared meaning is advance notice. Cross-references 108.2(3) and 110(2) agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-108.3-3",
+      "provision": "108.3(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The Minister of Finance shall credit interest': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Minister of Finance', named expressly."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "\"on any amount standing to the credit of that Account, paid out of the Consolidated Revenue Fund\" attaches the payment out of the Fund to the account balance. s. 108.3(3) credits interest \"on any amount standing to the credit of that Account\" and then, separately, \"The interest shall be paid out of the Consolidated Revenue Fund\" (FR \"sur tout solde créditeur. Ces intérêts sont prélevés sur le Trésor\"). The statement also carries the reviewer note \"No typed formula: ... (prose formula debt).\" (pattern 95). Adjudicated after comparison with the 15 December OpenAI run, which made the same call."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No numeric amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Null with stated reason; rate is Minister-determined."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the Additional Account (CPP-108.2-1); 'Minister of Finance' is not the s. 91 'Minister'."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "agree: 'Le ministre des Finances porte des intérêts au crédit du compte supplémentaire ..., au taux qu'il estime être celui du marché, sur tout solde créditeur. Ces intérêts sont prélevés sur le Trésor.'",
+      "gapCalls": [
+        {
+          "what": "The market rate",
+          "where": "Minister of Finance determination",
+          "limits": "formula (none possible)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "'(prose formula debt)' is a reviewer marker (pattern 95 class); consider dropping it."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-110-1",
+      "provision": "110(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The Minister of Finance shall charge interest' / 'porte des intérêts au débit': mandatory, duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance is the subject in both versions."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Pattern 95. The closing sentence 'Section 109 is repealed and carries no rule.' is editorial commentary about another section, not part of s. 110(1). The operative content is accurate: 'on any amount paid out of the Consolidated Revenue Fund under subsection 108(3) that exceeds the balance to the credit of the Canada Pension Plan Account', period from payment under s. 108(3) to the Investment Board's payment 'under subsection 56(1) of the Canada Pension Plan Investment Board Act'. The 'No typed formula ... (prose formula debt)' note is a permitted marked gap (rule-shape.md)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "One condition, the overdraft trigger, matches 'that exceeds the balance to the credit of the Canada Pension Plan Account'. The accrual period is a measure, carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount; the rate is 'market rates, as determined by that Minister'."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Interest at a Minister-determined market rate over a variable period cannot be stated in Expr without external inputs; prose with a marked gap is acceptable."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision; empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. The provision uses the Part III defined term 'Investment Board' (s. 91: 'Investment Board means the Canada Pension Plan Investment Board established by section 3 of the Canada Pension Plan Investment Board Act' / 'Office'), which is encoded as CPP-91-IB in the cpp-admin-core block; no link (cross-block, via the house EXTERNAL_DEFINITIONS mechanism). CPP-108-1 (the Canada Pension Plan Account) is correct and not surplus."
+        }
+      },
+      "patterns": [
+        95,
+        18
+      ],
+      "bilingualPass": "agree: FR 'au taux qu'il estime être celui du marché' (the rate he considers the market rate) and 'à compter de la date à laquelle la somme est portée au débit du Trésor ... jusqu'à la date à laquelle l'Office verse cette somme' carry the same meaning as EN 'at market rates, as determined by that Minister' and 'beginning on the day on which the amount is paid out ... ending on the day on which the Investment Board pays'.",
+      "gapCalls": [
+        {
+          "what": "Canada Pension Plan Investment Board Act s. 56(1) (the repayment that ends the interest period)",
+          "where": "S.C. 1997, c. 40, s. 56(1)",
+          "limits": "statement (end of accrual period)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-110-2",
+      "provision": "110(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall charge interest' / 'porte des intérêts au débit': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Reviewer commentary in the operative statement, not in the English or French text: \"No typed formula: market rate and accrual period are external variables (prose formula debt).\" (pattern 95). Adjudicated: the sweep of all 26 statements found this note here although the reader passed the paraphrase."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Matches 'that exceeds the balance to the credit of the Additional Canada Pension Plan Account'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount; rate set by the Minister of Finance."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "Prose with a marked gap, as for s. 110(1)."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision; empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. The provision uses the Part III defined term 'Investment Board' (s. 91: 'Investment Board means the Canada Pension Plan Investment Board established by section 3 of the Canada Pension Plan Investment Board Act' / 'Office'), which is encoded as CPP-91-IB in the cpp-admin-core block; no link (cross-block, via the house EXTERNAL_DEFINITIONS mechanism). CPP-108.2-1 is correct."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: FR parallels EN as in s. 110(1), with 'paragraphe 56(1.1)' matching.",
+      "gapCalls": [
+        {
+          "what": "Canada Pension Plan Investment Board Act s. 56(1.1)",
+          "where": "S.C. 1997, c. 40, s. 56(1.1)",
+          "limits": "statement (end of accrual period)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-111.1-1",
+      "provision": "111.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may ... enter into an agreement' / 'peut ... conclure un accord': power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Pattern 95. The statement ends with 'Section 111 is repealed and carries no rule. Prose conditions marked debt (Design Plan v2).', which is editorial text, not part of s. 111.1(1). The rest is accurate, including the scope 'any matter referred to in sections 107.1 to 110' and the two kinds of payments. Note on the parenthetical '(s. 91: Minister of Employment and Social Development)': this is the literal reading of 'satisfactory to the Minister' under the Part III definition ('Minister means the Minister of Employment and Social Development'), and the French supports it ('aux conditions que le ministre juge acceptables', using the defined term again, not 'celui-ci'). Part III also spells out 'Minister of Finance' each time it means that Minister (ss. 110, 111.1(2), 113(1)(b)). A contextual reading (the Minister of Finance, as the antecedent in the same sentence) is possible but weaker. I do not escalate it; the citation of s. 91 is correct."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'on terms and conditions satisfactory to the Minister' is carried. It reads correctly once the s. 91 definition is linked (see defLinks)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, rate, percentage or count in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words. The 'unless any agreement entered into under section 111.1 provides otherwise' edges sit correctly on ss. 108.1(1) and 108.3(1), not here."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. Uses the s. 91 defined terms 'Investment Board' (CPP-91-IB) and 'the Minister' (CPP-91-MIN, which the statement itself relies on), both encoded in cpp-admin-core; defLinks is empty."
+        }
+      },
+      "patterns": [
+        95,
+        18
+      ],
+      "bilingualPass": "agree: FR 'aux conditions que le ministre juge acceptables ... toute question visée à l'un des articles 107.1 à 110, notamment le versement à l'Office de sommes prélevées sur le Trésor et le versement de sommes au Trésor par celui-ci' matches EN.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-111.1-2",
+      "provision": "111.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may enter into an agreement' / 'peut conclure': power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful to 'with respect to the administration of any matter referred to in section 113'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger, terms condition or limit in s. 111.1(2) (unlike (1), there is no 'on terms and conditions satisfactory to' phrase); empty is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, rate, percentage or count in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision; empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. The provision uses the Part III defined term 'Investment Board' (s. 91: 'Investment Board means the Canada Pension Plan Investment Board established by section 3 of the Canada Pension Plan Investment Board Act' / 'Office'), which is encoded as CPP-91-IB in the cpp-admin-core block; no link (cross-block, via the house EXTERNAL_DEFINITIONS mechanism)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'concernant les mesures d'application de toute question visée à l'article 113'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-112-1",
+      "provision": "112(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The Minister shall ... prepare' / 'le ministre établit': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Minister' is the Part III defined Minister (s. 91), Employment and Social Development."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Pattern 65. Paragraphs (a) to (f) are compressed accurately. Paragraph (g) follows English only: 'any other accounts and information that the Minister considers appropriate to present fairly', while French says 'les autres comptes et les renseignements qui, à son avis, sont nécessaires pour présenter fidèlement' (information he considers necessary). Reading A: the versions share a meaning, and since 'necessary' is the narrower standard, that is the shared meaning (Daoust), which the statement should record. Reading B: the difference does not matter, because (g) is the Minister's opinion either way. The statement records neither the difference nor a choice."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Patterns 33 and 35. The provision's timing trigger and deadline, 'as soon as possible after the end of each fiscal year ... in respect of that year' (FR 'Au début de chaque exercice ... dans les meilleurs délais ... pour l'exercice précédent'), appear only in the statement; conditions is []."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, rate, percentage or count in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision; empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. CPP-108-1 and CPP-108.2-1 are correct (both Accounts named in (a) to (f)). Missing, all encoded in cpp-admin-core: CPP-91-MIN ('The Minister'), CPP-91-IB ('the accounts of the Investment Board'), CPP-91-BASE ('in relation to the base Canada Pension Plan', paras (b), (e)) and CPP-91-ADD ('in relation to the additional Canada Pension Plan', paras (c), (f))."
+        }
+      },
+      "patterns": [
+        65,
+        33,
+        35,
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: (g) EN 'considers appropriate' vs FR 'à son avis, sont nécessaires'; shared meaning is the narrower 'necessary'. Timing: EN 'as soon as possible after the end of each fiscal year ... in respect of that year' vs FR 'Au début de chaque exercice ... dans les meilleurs délais ... pour l'exercice précédent', same meaning. EN 'one set' vs FR 'un ensemble', same meaning.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-112-2",
+      "provision": "112(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may rely' / 'peut ... se fonder': permission (power would also be defensible; not a defect)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister (s. 91)."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful, including the cross-reference to 'subsection 39(4) of the Canada Pension Plan Investment Board Act'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'In preparing the annual financial statements' sets the context of the permission rather than a trigger. It is in the statement. Adding it to conditions would be harmless but is not required."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, rate, percentage or count in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision; empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. 'the Minister' is the s. 91 defined term, encoded as CPP-91-MIN in cpp-admin-core; no link."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'Le ministre peut, lorsqu'il établit ces états financiers, se fonder sur ceux établis au titre du paragraphe 39(4)'.",
+      "gapCalls": [
+        {
+          "what": "Canada Pension Plan Investment Board Act s. 39(4) statements",
+          "where": "S.C. 1997, c. 40, s. 39(4)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-112-3",
+      "provision": "112(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall be audited annually ... and a report ... shall be made' / 'vérifie ... et présente son rapport': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "EN is passive, but 'by the Auditor General of Canada'; FR names the AG as the subject of both verbs ('Le vérificateur général du Canada vérifie ... et présente son rapport au ministre'), which confirms the AG also bears the report duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger; 'annually' is the frequency, carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, rate, percentage or count in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision; empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. 'a report of the audit shall be made to the Minister': s. 91 defined term, encoded as CPP-91-MIN in cpp-admin-core; no link."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'les états financiers visés au paragraphe (1)' is the same object as EN 'The annual financial statements of the Canada Pension Plan'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-112-4",
+      "provision": "112(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall provide' / 'sont tenus de fournir': duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The Investment Board and its auditor' / 'L'Office ainsi que son vérificateur': both named."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Faithful."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The opinion test 'that in the opinion of the Auditor General of Canada are necessary to audit' is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, rate, percentage or count in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision; empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. The provision uses the Part III defined term 'Investment Board' (s. 91: 'Investment Board means the Canada Pension Plan Investment Board established by section 3 of the Canada Pension Plan Investment Board Act' / 'Office'), which is encoded as CPP-91-IB in the cpp-admin-core block; no link (cross-block, via the house EXTERNAL_DEFINITIONS mechanism)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: FR 'qui, selon celui-ci, sont nécessaires à la vérification des états financiers établis pour le régime de pensions du Canada'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-113-1",
+      "provision": "113(1)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Pattern 43. One rule carries two norms of different character. Paragraph (a) is a legal effect with no actor ('all obligations and liabilities ... shall, from and after the day on which the regulation became effective, cease to be obligations or liabilities' / 'doivent ... cesser d'être des engagements ou dettes'), not a duty on the Minister of Finance. Paragraph (b) is the Minister of Finance's duty ('the Minister of Finance shall pay'). 'duty' fits only (b). Paragraph (a) needs its own rule (definition-kind effect, actor 'the Act')."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Correct for paragraph (b). Paragraph (a) has no actor, which is the kind defect above."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Four defects. (1) Patterns 42 and 122: (a) is reduced to 'accrued and accruing CPP benefit obligations', dropping the scope 'with respect to the payment of benefits under this Act attributable to contributions made under this Act in respect of employment in that province or in respect of self-employed earnings of persons resident in that province' (also built into 'as described in that paragraph', s. 3(1) para. (b)(ii)). Only that province's share ceases, not CPP benefit obligations generally. (2) Patterns 24 and 48: 'assumed by the provincial plan' turns 'for the assumption of which under the provincial pension plan of that province provision has been made by any law of that province' into actual assumption, which differs from the rule's own conditions[1]. (3) Patterns 107 and 119: (b) drops both 'to the extent necessary for that purpose' limits on the two securities transfers (FR 'dans les limites nécessaires à cette fin'). (4) Pattern 95: 'Prose conditions marked debt (Design Plan v2).' is editorial."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "conditions[0] matches the 'Where any regulation has been made under subsection 3(2)' trigger. conditions[1], scoped to paragraph (a), correctly states the provincial-law provision for assumption."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, rate, percentage or count in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula here; the amount is 'calculated as provided in subsection (2)', which is typed in CPP-113-2 and linked."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "Pattern 19. Paragraph (a) displaces the Act's benefit obligations for the opted-out share: 'shall ... cease to be obligations or liabilities accrued or accruing with respect to the payment of benefits under this Act'. Reading A: this displaces the Part II benefit provisions, so it needs an edge (exception, target 'obligations ... with respect to the payment of benefits under this Act', targetEncoded false). Reading B: it is a self-contained legal effect, recorded in the statement, and nothing is overridden. Accounting reported 0 unaccounted, but its trigger patterns may not match 'cease to be'."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CPP-113-2 is correct (the (b) amount is 'calculated as provided in subsection (2)'). Paragraph (b) names 'the Minister of Finance' in full, so CPP-91-MIN does not apply. The other terms used (benefits, contributions, employment, self-employed earnings, prescribed, province providing a comprehensive pension plan, provincial pension plan) are s. 2(1)/3(1) terms not encoded in any block: gap call, not a link defect."
+        }
+      },
+      "patterns": [
+        43,
+        42,
+        122,
+        24,
+        48,
+        107,
+        119,
+        65,
+        95,
+        19
+      ],
+      "bilingualPass": "diverge-shared-meaning: (b) EN orders the transfers, 'in the first instance ... of securities of that province ... and in the second instance ... of securities of Canada', while FR only lists them, 'd'une part, des titres de cette province ..., et, d'autre part, des titres du Canada', with no priority. FR is broader and compatible with EN, so the shared meaning is EN's ordered transfer (Daoust). The statement follows that meaning ('first ... second') but does not record the difference (pattern 65). (a) agrees: FR 'dont la prise en charge par le régime provincial de pensions de cette province a été prévue par une loi de cette province'.",
+      "gapCalls": [
+        {
+          "what": "CPP s. 2(1) and s. 3(1) definitions used here (benefit, contribution, employment, self-employed earnings, prescribed, Record of Earnings, province providing a comprehensive pension plan, provincial pension plan) are not encoded in any CPP block",
+          "where": "C-8 ss. 2(1), 3(1)",
+          "limits": "defLinks; scope of statement and conditions"
+        },
+        {
+          "what": "'designated securities' as defined in s. 2 of the Canada Pension Plan Investment Board Act; the 'prescribed' manner of paying the balance",
+          "where": "CPPIB Act s. 2; CPP regulations",
+          "limits": "statement (b)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-113-1.1",
+      "provision": "113(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may, by notice, ... require' / 'peut ... exiger': power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Minister of Finance."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Pattern 30. The statement omits the recipient: the text requires the Investment Board 'to pay to that Minister any amount, and to transfer to that Minister any securities' (FR 'exiger que l'Office lui verse toute somme et lui transfère tout titre'). The rule says only 'pay any amount and transfer any ... securities', leaving out that payment and transfer go to the Minister of Finance, not to the province. Also pattern 95: 'Subsection 113(1.2) is repealed and carries no rule. Prose conditions marked debt (Design Plan v2).' is editorial."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Patterns 35 and 107. The extent limit 'that are necessary for the purposes of subsection (1)' (FR 'qui sont nécessaires pour l'application du paragraphe (1)') limits what may be required, but it appears only in the statement. The two conditions present (notice; 'in accordance with any agreement entered into under section 111.1') are right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, rate, percentage or count in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'in accordance with any agreement entered into under section 111.1' is a condition on the power, not an override. This matches the block's treatment of s. 108.1(2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. The provision uses the Part III defined term 'Investment Board' (s. 91: 'Investment Board means the Canada Pension Plan Investment Board established by section 3 of the Canada Pension Plan Investment Board Act' / 'Office'), which is encoded as CPP-91-IB in the cpp-admin-core block; no link (cross-block, via the house EXTERNAL_DEFINITIONS mechanism)."
+        }
+      },
+      "patterns": [
+        30,
+        95,
+        35,
+        107,
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'by notice' vs FR 'sur préavis' (on prior notice). Shared meaning: the requirement is made by a notice given to the Board. FR names the recipient through 'lui', agreeing with EN 'to that Minister'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-113-2",
+      "provision": "113(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A computation provision is carried as definition by the house convention (rule-shape.md: 'this kind also carries computation provisions')."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "rule-shape.md: 'Definition rules carry \"the Act\"'. The rule carries 'the Minister of Finance'. Reading A: actor should be 'the Act' for a definition-kind computation. Reading B: the text names the calculator, 'shall be calculated by the Minister of Finance' / 'est calculé par le ministre des Finances', so the Minister of Finance is right (and arguably the calculation duty is a separate duty norm). Not result-changing."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Patterns 96 and 77. The cutoff 'to the day on which the regulation referred to in subsection (1) became effective' is kept for (a) but dropped for (b) ('all interest credited to or accrued to the credit of ... to the day on which the regulation ... became effective') and for (d) ('the part of the costs of administration of this Act, to the day on which the regulation ... became effective', with denominator contributions 'to that day'). As written, (b) and (d) read as open-ended, which would change the computed amount. The rest is accurate, and the note that the (d) ratio is an input variable because Expr has no variable division is a permitted marked gap."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Pattern 36. A computational definition with conditions [], although the provision opens 'For the purposes of subsection (1) ... in the case of any province' (FR 'Pour l'application du paragraphe (1) ... dans le cas de toute province'). That means a province prescribed by a s. 3(2) regulation as in s. 113(1), with every component measured to the regulation's effective day. These scope limits belong in conditions."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No literal in the text; all components are variables."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "sub(add(provinceContributions, derivedNetReturnAndInterest), add(avoidedBenefits, proportionalAdminCosts)) computes 'adding (a) ... and (b) ... and subtracting from the total so obtained (c) ... and (d)' exactly (FR 'en soustrayant du total des montants visés aux alinéas a) et b), les montants visés aux alinéas c) et d)'). The bare sub is faithful: neither version has floor words ('if any', 'somme positive', 'excédent'), and C-8 has no general nil-floor or 'positive or negative' provision like ITA s. 257, so an excess would add a floor the text does not state. A negative result has no statutory treatment (gap call). The name 'avoidedBenefits' fits loosely ((c) is benefits actually paid that 'would not have been payable'). Not a pattern 27 defect, but 'nonPayableBenefitsPaid' would be clearer."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision; empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. CPP-108-1 and CPP-108.2-1 are correct (both Accounts in (a), (b), (d)). Missing: CPP-91-IB for 'the net investment return of the Investment Board' in (b), encoded in cpp-admin-core."
+        }
+      },
+      "patterns": [
+        96,
+        77,
+        36,
+        18
+      ],
+      "bilingualPass": "agree: FR (b) 'la partie — constituée à la fois du produit net des placements de l'Office et des intérêts courus ou portés au crédit ... jusqu'à la date d'entrée en vigueur du règlement — qui provient des cotisations', (c) and (d) match EN, including the (d) ratio and its 'jusqu'à ce jour' cutoff.",
+      "gapCalls": [
+        {
+          "what": "Treatment of a negative s. 113(2) result (subtractions exceed additions); the text gives none",
+          "where": "C-8 s. 113(1)(b), (2)",
+          "limits": "formula (sign of result), CPP-113-1 statement"
+        },
+        {
+          "what": "Proportional administration-cost ratio in s. 113(2)(d) needs variable division, which Expr does not have",
+          "where": "C-8 s. 113(2)(d)",
+          "limits": "formula input proportionalAdminCosts"
+        },
+        {
+          "what": "CPP s. 2(1) and s. 3(1) definitions used here (benefit, contribution, employment, self-employed earnings, prescribed, Record of Earnings, province providing a comprehensive pension plan, provincial pension plan) are not encoded in any CPP block",
+          "where": "C-8 ss. 2(1), 3(1)",
+          "limits": "defLinks; scope of statement and conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CPP-113-3",
+      "provision": "113(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may on behalf of the Government of Canada enter into an agreement' / 'peut conclure': power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'the Minister' (s. 91, Employment and Social Development), consistent with the s. 3(1) definition, under which notice goes to the Minister of Employment and Social Development."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Pattern 95: 'Prose conditions marked debt (Design Plan v2).' is editorial. Minor, and not wrong on its own: (b) paraphrases 'to permit provision to be made for the assumption, under the provincial pension plan referred to in the notice, of all obligations and liabilities accrued or accruing as described in paragraph (b) of the definition' as 'for the provincial plan to assume the accrued and accruing obligations and liabilities', which drops the definition's scope qualifier and 'provision to be made for'. Recommend restoring both."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conditions match the text: the written notice 'as described in the definition', and 'with the approval of the Governor in Council'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, rate, percentage or count in the provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No formula in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the provision; empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Pattern 18. 'the Minister' is the s. 91 defined term, encoded as CPP-91-MIN in cpp-admin-core; no link. 'Record of Earnings', 'prescribed', 'province providing a comprehensive pension plan' and 'provincial pension plan' are unencoded s. 2(1)/3(1) terms (gap call)."
+        }
+      },
+      "patterns": [
+        95,
+        18
+      ],
+      "bilingualPass": "agree: FR 'Lorsqu'un avis écrit a été donné au ministre par le gouvernement d'une province ... avec l'approbation du gouverneur en conseil, peut conclure, au nom du gouvernement du Canada'; (a) 'dans les conditions prescrites ... registre des gains'; (b) 'en vue de prendre toutes les dispositions ... pour permettre de prévoir la prise en charge'.",
+      "gapCalls": [
+        {
+          "what": "CPP s. 2(1) and s. 3(1) definitions used here (benefit, contribution, employment, self-employed earnings, prescribed, Record of Earnings, province providing a comprehensive pension plan, provincial pension plan) are not encoded in any CPP block",
+          "where": "C-8 ss. 2(1), 3(1)",
+          "limits": "defLinks; scope of statement and conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}

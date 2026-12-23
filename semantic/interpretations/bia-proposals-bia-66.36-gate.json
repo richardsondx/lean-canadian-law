@@ -1,0 +1,34 @@
+{
+  "interpretation_bundle_id": "interp-bia-proposals-bia-66.36-gate-v1",
+  "provision": "B-3 66.36",
+  "snapshot_revision": "855cdfc",
+  "spans": [
+    {
+      "source_id": "laws-lois-xml:B-3:66.36",
+      "language": "en",
+      "text": "No dismissal, etc., of employee66.36No employer shall dismiss, suspend, lay off or otherwise discipline a consumer debtor on the sole ground that a consumer proposal has been filed in respect of that consumer debtor.1992, c. 27, s. 32",
+      "sha256": "f9c13c8c74f67908b6cefb5f43c0fcbac06c2dfd753c01dcef55e89df4352892"
+    },
+    {
+      "source_id": "laws-lois-xml:B-3:66.36",
+      "language": "fr",
+      "text": "Congédiement de l’employé66.36Il est interdit à tout employeur de congédier, de suspendre ou de mettre à pied un débiteur consommateur, ou de lui imposer toute autre mesure disciplinaire, au seul motif qu’une proposition de consommateur a été déposée à son égard.1992, ch. 27, art. 32",
+      "sha256": "7e567e5ac85ec34f71c8d8643bec92c0502de8480b223aaf931dd04b357e1709"
+    }
+  ],
+  "assumptions": [
+    "Actor in scope = an employer. Each premise supplies the complete finding, including internal alternatives. Each defeat is a finding that the named exception or subject-to qualification displaces the local rule. Other edges are outside this test.",
+    "performed means the forbidden conduct occurred. Duties and prohibitions test breach. Other categories test local consideration of a candidate. No final legal outcome is established.",
+    "p1 = The sole ground is the filing of the consumer proposal",
+    "The additional typed condition uses the existing InsolvencyMatter evaluator as an input to the disposition. Its internal correctness is outside this correspondence."
+  ],
+  "readings": {
+    "encoded_statement": "No employer may dismiss, suspend, lay off or otherwise discipline a consumer debtor on the sole ground that a consumer proposal has been filed for that debtor.",
+    "formal_gate": "actor & p1 & performed & typed",
+    "scope": "bia-proposals 66.36 (BIA-66.36). Local prohibition disposition on supplied findings subject to named defeaters, testing actor & p1 & performed & typed."
+  },
+  "unresolved": [
+    "Independent bilingual review, factual findings, external dependencies and ultimate legal effect remain outside this proof."
+  ],
+  "authorities": []
+}

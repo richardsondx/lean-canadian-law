@@ -1,0 +1,374 @@
+{
+  "block": "cc-remote-attendance-b",
+  "title": "Remote attendance B",
+  "act": "Criminal Code (C-46)",
+  "scope": "Part XXII.01, ss. 715.234 to 715.27",
+  "statementHash": "stmt-44141a53",
+  "role": "Independent lawyer agent (blind bilingual second-reading verification)",
+  "layer": "second-reading",
+  "sameFamilyAsOriginalDrafter": true,
+  "sameFamilyAsCorrectiveAuthor": false,
+  "originalDrafterFamilyOnMain": "Google Gemini 4 Neon (recorded in docs/rules-blocks.json notes for cc-remote-attendance-b)",
+  "correctiveAuthorFamilyOnMain": "OpenAI Codex GPT-6 (recorded in verifications[0].who for cc-remote-attendance-b)",
+  "model": "Google Gemini (Gemini Helium Medium)",
+  "date": "2026-12-21",
+  "sourceVersion": "Justice Canada laws-lois-xml 855cdfc65207a6906c414e09a77d7f93267c5356 (EN/FR C-46.xml pit-date 2026-07-18, current-date 2026-07-21)",
+  "sourceDigests": {
+    "eng/acts/C-46.xml": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "fra/lois/C-46.xml": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679"
+  },
+  "packetPath": "results/cc-remote-attendance-b-rules.json + src-data/laws-lois-xml/{eng/acts,fra/lois}/C-46.xml",
+  "mechanicalLayers": {
+    "blockChecker": "C-46 cc-remote-attendance-b: 18 rules (2 local definitions), 8 edges (0 resolved inside the block), 13 definition links, 46 prose conditions, 5 combination and 8 golden checks. All paired source, repeal, statement quote, override words and section checks passed.",
+    "golden": "GOLDEN CHECK PASSED (committed-only)",
+    "counts": "COUNTS CHECK PASSED",
+    "accounting": "accounting: 18 rules, 1 unaccounted items (RAB-715.234-2 [overrides/T1] trigger 'despite' — confirmed lexical false positive; FR uses 'même s’il ne peut voir l’accusé', not an override)",
+    "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items",
+    "leanSliceCheck": "lake env lean CaLaw/Rules/CcRemoteAttendanceB.lean exited 0",
+    "sorryNativeDecideGrep": "CLEAN: no sorry or native_decide in CaLaw/ or Rules/"
+  },
+  "summary": {
+    "rulesJudged": 18,
+    "fieldsJudged": 144,
+    "ok": 144,
+    "wrong": 0,
+    "missing": 0,
+    "contestable": 0,
+    "defectsByFieldAndClass": {},
+    "gapCallsCount": 5,
+    "escalationsCount": 1,
+    "disagreementsWithPriorRuns": []
+  },
+  "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+  ],
+  "notCheckedNotes": "French version was checked directly against fra/lois/C-46.xml (pit-date 2026-07-18) for every rule; it is not omitted. The fixed-menu items not checked in this run are: case law, guidance divergence, provisions outside the closure, and versions after the pinned date. Also not checked: case-specific constitutional/custody facts and historical October source equivalence.",
+  "verdicts": [
+    {
+      "rule": "RAB-715.234-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Permissive judicial authority ('The court may ... allow') is properly encoded as power."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'The court' and FR 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "States plea remote appearance with prosecutor and accused consent, s. 715.23 appropriateness, and s. 715.234(2) audio restriction."},
+        "conditions": {"verdict": "ok", "reason": "Captures both consents, s. 715.23 appropriateness, and the subsection (2) audio gate."},
+        "amounts": {"verdict": "ok", "reason": "No monetary or numeric amounts appear in EN or FR text."},
+        "formula": {"verdict": "ok", "reason": "No computation or formula appears in EN or FR text."},
+        "overrides": {"verdict": "ok", "reason": "Subsection (1) contains no override trigger words in EN or FR."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROSECUTOR; audioconference and videoconference are unencoded s. 2 terms in dependsOn (recorded as gapCalls)."}
+      },
+      "bilingualPass": "Versions agree ('for the purpose of making a plea' / 'pour enregistrer son plaidoyer').",
+      "gapCalls": [
+        {"what": "Criminal Code s. 2 definitions of 'audioconference' and 'videoconference'", "where": "C-46 s. 2 (outside dependsOn)", "limits": "defLinks"}
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.234-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Gating condition ('may allow ... only if it is satisfied that') properly uses applicationGate."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'The court' and FR 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Preserves both cumulative limbs (a) video unavailability and (b) s. 606(1.1) guilty-plea inquiry despite inability to see the accused, plus inherited consents and s. 715.23."},
+        "conditions": {"verdict": "ok", "reason": "Lists plea-audio context, both consents, s. 715.23 appropriateness, and cumulative limbs (a) and (b)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "Raw T1 hit on 'despite' is a lexical false positive: EN 'despite the fact that the court would not be able to see the accused' corresponds to FR 'même s’il ne peut voir l’accusé' — a factual concession, not an override of s. 606(1.1) or any other provision."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROSECUTOR via the inherited subsection (1) consent requirement recorded in conditions[1]."}
+      },
+      "bilingualPass": "Versions agree; FR 'Toutefois' and 'même s’il ne peut voir l’accusé' confirm no statutory override.",
+      "gapCalls": [
+        {"what": "Criminal Code s. 606(1.1) guilty-plea inquiry conditions and s. 2 'audioconference'/'videoconference' definitions", "where": "C-46 ss. 2 and 606(1.1)", "limits": "statement, conditions, defLinks"}
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.235-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Permissive authority ('The court may ... allow') is properly encoded as power."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'The court' and FR 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "States remote sentencing appearance with prosecutor and offender consent, s. 715.23, and subsection (2) audio restriction."},
+        "conditions": {"verdict": "ok", "reason": "Captures both consents, s. 715.23 appropriateness, and subsection (2) video-unavailability rule for audio."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in subsection (1)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROSECUTOR; offender, audioconference, and videoconference are unencoded s. 2 terms in dependsOn."}
+      },
+      "bilingualPass": "Versions agree ('for sentencing purposes' / 'pour la détermination de la peine').",
+      "gapCalls": [
+        {"what": "Criminal Code s. 2 definitions of 'offender', 'audioconference', and 'videoconference'", "where": "C-46 s. 2 (outside dependsOn)", "limits": "defLinks"}
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.235-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Restrictive condition ('may allow ... only if') properly uses applicationGate."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'The court' and FR 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures audio sentencing restriction and retains subsection (1) consents and s. 715.23."},
+        "conditions": {"verdict": "ok", "reason": "Preserves audio sentencing context, both consents, s. 715.23, and video unavailability."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in subsection (2)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PROSECUTOR via the inherited subsection (1) consent requirement in conditions[1]."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.24",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Permissive residual authority ('the court may allow') is properly encoded as power."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'the court' and FR 'Le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Accurately reflects residual scope and s. 715.23 applicability (s. 715.23 covers ss. 715.231 to 715.241)."},
+        "conditions": {"verdict": "ok", "reason": "Correctly captures the conjunctive negative trigger (neither expressly authorizes nor limits/prohibits) and s. 715.23."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in s. 715.24."},
+        "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions are referenced beyond unencoded s. 2 terms (offender, audioconference, videoconference)."}
+      },
+      "bilingualPass": "Versions agree; FR 'à la fois, n’autorise pas expressément ... ni ne limite ou ne prohibe' confirms the conjunctive reading.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.241",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Permissive/coercive authority ('may allow or require') is properly encoded as power."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'the court' and FR 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Captures custody, legal advice, video-only, ss. 715.231–715.233 scope, s. 715.23 applicability, witness-evidence carve-out, and reserves EN 'taken' vs FR 'présentation de la preuve testimoniale'."},
+        "conditions": {"verdict": "ok", "reason": "All four conjunctive prerequisites match the text and s. 715.23."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "Carries three verbatim notwithstanding edges targeting 715.231, 715.232, and 715.233 plus one exception edge for the witness-evidence carve-out, all properly targetEncoded=false."},
+        "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions omitted; videoconference is an unencoded s. 2 gap."}
+      },
+      "bilingualPass": "Minor divergence reserved in statement: EN 'a part in which the evidence of a witness is taken' vs FR 'durant la présentation de la preuve testimoniale'.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Scope of witness-evidence exclusion in s. 715.241 where EN and FR differ",
+          "readingA": "EN: 'other than a part in which the evidence of a witness is taken' (live taking of witness evidence).",
+          "readingB": "FR: 'sauf durant la présentation de la preuve testimoniale' (presentation of testimonial evidence).",
+          "whatTurnsOnIt": "Edge cases involving pre-recorded or read-in testimonial evidence presented without a live witness."
+        }
+      ],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.242",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory pre-condition ('the court must be satisfied') is properly encoded as duty."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'the court' and FR 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures prospective understanding and voluntariness, lack of legal advice, and reserves FR 'comprendre la nature de la procédure' and 'au cours de l’instance' placement."},
+        "conditions": {"verdict": "ok", "reason": "Captures the remote appearance trigger and lack of access to legal advice during the proceedings."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "Verbatim notwithstanding edge ('Despite anything in this Act') targeting Criminal Code with targetEncoded=false."},
+        "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions omitted."}
+      },
+      "bilingualPass": "Minor divergences already reserved in statement: FR 'comprendre la nature de la procédure' vs EN 'understand the proceedings', and placement of 'au cours de l’instance'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.243",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory requirement ('must be given the opportunity') is properly encoded as duty."},
+        "actor": {"verdict": "ok", "reason": "Passive statutory obligation ('must be given'); 'court / proceeding authority' accurately avoids narrowing beyond the text."},
+        "statement": {"verdict": "ok", "reason": "Accurately reflects private communication opportunity with counsel for represented accused/offender appearing remotely."},
+        "conditions": {"verdict": "ok", "reason": "Captures both remote appearance and representation by counsel."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in s. 715.243."},
+        "defLinks": {"verdict": "ok", "reason": "counsel, offender, audioconference, and videoconference are unencoded s. 2 terms in dependsOn (recorded as gapCalls)."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [
+        {"what": "Criminal Code s. 2 definition of 'counsel'", "where": "C-46 s. 2 (outside dependsOn)", "limits": "defLinks"}
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.25-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Section-scoped definition ('In this section, participant means') is properly encoded as definition."},
+        "actor": {"verdict": "ok", "reason": "Definition rule carries 'the Act' per docs/rule-shape.md."},
+        "statement": {"verdict": "ok", "reason": "Preserves 'for s. 715.25' scope, all six excluded roles, and notes EN 'a judge or a justice' vs FR 'du juge ou juge de paix'."},
+        "conditions": {"verdict": "ok", "reason": "Captures participation possibility and exclusion of all six listed roles."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "Definitional exclusions are intrinsic to the definition, not override edges."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PERSON from dependsOn block cc-appeals-supreme-court."}
+      },
+      "bilingualPass": "Minor article difference already reserved in statement: EN 'a judge or a justice' vs FR 'du juge ou juge de paix'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.25-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Permissive authority ('the court may allow') is properly encoded as power."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'the court' and FR 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Captures 'Except as otherwise provided', all six factors (a)-(f), and reserves FR 'procès public et équitable'."},
+        "conditions": {"verdict": "ok", "reason": "Captures participant definition, appropriateness including (a)-(f), and absence of contrary Code provision."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "Verbatim exception edge ('Except as otherwise provided in this Act') with targetEncoded=false."},
+        "defLinks": {"verdict": "ok", "reason": "Links local definition RAB-715.25-1."}
+      },
+      "bilingualPass": "Minor phrasing nuance reserved in statement: EN 'fair and public hearing' vs FR 'procès public et équitable'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.25-5",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Default cost-bearing duty ('shall pay') is properly encoded as duty."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'a party who has a participant participate by audioconference or videoconference'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures default cost obligation subject to court order otherwise."},
+        "conditions": {"verdict": "ok", "reason": "Captures remote participant trigger and absence of contrary court order."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "Verbatim exception edge ('Unless the court orders otherwise') with targetEncoded=false."},
+        "defLinks": {"verdict": "ok", "reason": "Links local definition RAB-715.25-1."}
+      },
+      "bilingualPass": "Versions agree. Subsections 715.25(3) and (4) are [Repealed, 2022, c. 17, s. 47] and properly omitted as live rules.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.26-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Permissive authority ('may preside') is properly encoded as power."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'the judge or justice' and FR 'le juge ou juge de paix'."},
+        "statement": {"verdict": "ok", "reason": "Preserves the higher 'necessary' threshold ('l’estime nécessaire'), all four factors (a)-(d), 'Except as otherwise provided', and reserves FR 'procès public et équitable' and 'nature de la déposition des témoins'."},
+        "conditions": {"verdict": "ok", "reason": "Captures presiding decision, necessity including (a)-(d), and absence of contrary Code provision."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "Verbatim exception edge ('Except as otherwise provided in this Act') with targetEncoded=false."},
+        "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions omitted; 'justice' is an unencoded s. 2 gap."}
+      },
+      "bilingualPass": "Minor phrasing differences reserved in statement: FR 'procès public et équitable' vs EN 'fair and public hearing', and FR 'nature de la déposition des témoins' vs EN 'nature of the witness’ anticipated evidence'.",
+      "gapCalls": [
+        {"what": "Criminal Code s. 2 definition of 'justice'", "where": "C-46 s. 2 (outside dependsOn)", "limits": "defLinks"}
+      ],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.26-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory recording obligation ('shall include in the record') is properly encoded as duty."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'The judge or justice' and FR 'Le juge ou juge de paix'."},
+        "statement": {"verdict": "ok", "reason": "Matches the statutory wording verbatim in substance."},
+        "conditions": {"verdict": "ok", "reason": "Triggered by the decision to preside remotely."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in subsection (2)."},
+        "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions omitted; 'justice' noted as gap in RAB-715.26-1."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.26-3",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Discretionary authority ('may, at any time, cease ... and take any measure') is properly encoded as power."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'The judge or justice' and FR 'Le juge ou juge de paix'."},
+        "statement": {"verdict": "ok", "reason": "Preserves 'at any time' and 'appropriate in the circumstances'."},
+        "conditions": {"verdict": "ok", "reason": "Triggered when presiding under the technological means in subsection (1)."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in subsection (3)."},
+        "defLinks": {"verdict": "ok", "reason": "No encoded dependency definitions omitted."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.27-1",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Section-scoped definition ('In this section, prospective juror means') is properly encoded as definition."},
+        "actor": {"verdict": "ok", "reason": "Definition rule carries 'the Act' per docs/rule-shape.md."},
+        "statement": {"verdict": "ok", "reason": "Preserves 'for s. 715.27' scope, summoned as a juror, and not yet sworn under Part XX."},
+        "conditions": {"verdict": "ok", "reason": "Unconditional term definition; empty conditions list is appropriate."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in subsection (1)."},
+        "defLinks": {"verdict": "ok", "reason": "Links CC-2-PERSON from dependsOn."}
+      },
+      "bilingualPass": "Versions agree ('prospective juror' / 'candidat-juré').",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.27-2",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Permissive/coercive authority ('may ... allow or require') is properly encoded as power."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'The court' and FR 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Captures both consents, allow or require, any or all prospective jurors, jury selection, video only, all six factors (a)-(f), cross-reference to subsection (3), and reserves FR 'procès public et équitable'."},
+        "conditions": {"verdict": "ok", "reason": "All four conditions match the statutory text and subsection (3) linkage."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in subsection (2)."},
+        "defLinks": {"verdict": "ok", "reason": "Links local definition RAB-715.27-1 and CC-2-PROSECUTOR."}
+      },
+      "bilingualPass": "Minor phrasing nuance reserved in statement: EN 'fair and public hearing' vs FR 'procès public et équitable'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.27-3",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Restrictive condition for compulsory order ('may require ... only if') properly uses applicationGate."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'The court' and FR 'Le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Accurately captures approved provided location with available videoconferencing technology plus inherited consents and appropriateness under (2)."},
+        "conditions": {"verdict": "ok", "reason": "All four conditions accurately reflect subsection (3) and inherited subsection (2) prerequisites."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in subsection (3)."},
+        "defLinks": {"verdict": "ok", "reason": "Links local definition RAB-715.27-1 and CC-2-PROSECUTOR via inherited subsection (2) consent condition."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    },
+    {
+      "rule": "RAB-715.27-4",
+      "fields": {
+        "kind": {"verdict": "ok", "reason": "Mandatory option ('The court shall give') is properly encoded as duty."},
+        "actor": {"verdict": "ok", "reason": "Matches EN 'The court' and FR 'le tribunal'."},
+        "statement": {"verdict": "ok", "reason": "Accurately reflects mandatory in-person option when video is allowed without a court-approved provided location."},
+        "conditions": {"verdict": "ok", "reason": "Captures both allowing video and absence of a court-approved provided location."},
+        "amounts": {"verdict": "ok", "reason": "No numeric amounts appear in text."},
+        "formula": {"verdict": "ok", "reason": "No formula appears in text."},
+        "overrides": {"verdict": "ok", "reason": "No override trigger words in subsection (4)."},
+        "defLinks": {"verdict": "ok", "reason": "Links local definition RAB-715.27-1."}
+      },
+      "bilingualPass": "Versions agree.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": []
+    }
+  ]
+}

@@ -695,17 +695,29 @@ DATA = [
         "definition",
         "a taxpayer subject to a loss restriction event with doubtful debts",
         "Subject to subsection 111(5.5), on a loss restriction event: (a) "
-        "no doubtful-debt reserve may be deducted under paragraph 20(1)(l) "
-        "for the pre-LRE year; and (b) for each debt owing immediately "
-        "before the LRE, (i) the maximum amount that would have been "
-        "deductible under paragraph 20(1)(l) is deemed a separate debt and, "
-        "notwithstanding any other provision, must be deducted as a bad debt "
-        "under paragraph 20(1)(p) in the pre-LRE year, and (ii) the balance "
-        "of the debt is deemed a separate debt incurred at the same time and "
+        "no amount may be deducted under paragraph 20(1)(l) "
+        "for the pre-LRE year; and (b) in respect of each debt owing to the "
+        "taxpayer immediately before the time of the loss restriction event, "
+        "(i) the greatest amount that would, but for this subsection and "
+        "subsection 26(2) of this Act and subsection 33(1) of the Income Tax "
+        "Act, chapter 148 of the Revised Statutes of Canada, 1952, be "
+        "deductible by the taxpayer for the taxation year that ended "
+        "immediately before that time under paragraph 20(1)(l) in respect of "
+        "the debt is deemed to be a separate debt and, notwithstanding any "
+        "other provision of this Act, "
+        "must be deducted by the taxpayer under paragraph 20(1)(p) in "
+        "computing the taxpayer's income for that immediately preceding "
+        "taxation year as a bad debt in respect of the debt, and (ii) the "
+        "amount by which the debt exceeds that separate debt is deemed to be "
+        "a separate debt incurred at the same time and in the same "
         "circumstances.",
         [
             "Taxpayer is subject to a loss restriction event",
             "Subject to subsection 111(5.5)",
+            "Each debt is owing to the taxpayer immediately before the loss restriction event",
+            "The paragraph 20(1)(l) amount is the greatest amount that would, but for this subsection and subsection 26(2) of this Act and subsection 33(1) of the Income Tax Act, chapter 148 of the Revised Statutes of Canada, 1952, be deductible by the taxpayer for the taxation year ending immediately before the loss restriction event in respect of the debt",
+            "That amount is deemed a separate debt and must be deducted by the taxpayer under paragraph 20(1)(p) in computing income for that taxation year as a bad debt in respect of the debt",
+            "The amount by which the debt exceeds that separate debt is deemed to be a separate debt incurred at the same time and in the same circumstances",
         ],
         "Subject to subsection (5.5), if at any time a taxpayer is subject to "
         "a loss restriction event, (a) no amount may be deducted under "

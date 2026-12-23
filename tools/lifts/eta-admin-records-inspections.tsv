@@ -1,0 +1,31 @@
+# Part IX purposes, administration and enforcement. Each alternative in 288(3) supports only its corresponding remedy.
+ARI-286-2	c.partIX && c.inadequateRecords
+ARI-286-3	c.requiredToKeep && c.under286
+ARI-286-3.1	c.requiredToKeep && c.under286 && c.electronic
+ARI-286-4	c.requiredToKeep && c.under286 && (c.objectionServed || c.appealParty || c.referenceParty)
+ARI-286-5	c.ministerFindsNecessary && (c.personalService || c.registeredMail || c.certifiedMail)
+ARI-286-6	c.ministerPermission && c.written && c.disposal
+ARI-288-1	c.reasonableTime && (c.administration || c.enforcement)
+ARI-288-2	c.premises288One && c.dwelling && c.noOccupantConsent
+ARI-288-3	c.ministerApplies && c.exParte && c.oath && ((c.groundsPremises && c.groundsNecessaryEntry && c.groundsRefusal) || (c.entryNecessityNotEstablished && c.actualOrExpectedAccessRefusal && c.materialKeptOrExpected))
+ARI-289-1	(c.partIX || c.listedAgreement) && (c.administration || c.enforcement) && c.notice289OneOne && c.reasonableTime
+ARI-289-2	c.requirement289One && c.unnamedPersons
+ARI-289-3	c.ministerApplies && c.oath && c.ascertainable && c.verifyPartIXCompliance
+ARI-289.1-1	c.ministerSummaryApplication && (c.required288 || c.required289) && c.failure && (c.access || c.assistance || ((c.information || c.document) && c.notPrivileged))
+ARI-289.1-2	c.application && c.under289OneOne
+ARI-289.1-4	c.order289One && (c.failure || c.refusal)
+ARI-289.2	(c.notice289One && c.judicialReview) || (c.ministerApplication289OneOne && (c.appearanceFiled || c.opposition))
+ARI-290-1	c.ministerApplies && c.exParte
+ARI-290-2	c.application && c.under290One
+ARI-290-3	c.groundsPartIXOffence && c.groundsEvidenceLikelyFound && c.groundsSpecifiedPlaceLikelyContains
+ARI-290-5	c.executing290One && c.groundsAdditionalEvidencePartIX
+ARI-290-6	(c.seizure290One || c.seizure290Five) && (c.beforeJudge || c.reportedToJudge)
+ARI-290-7	c.seized && (c.beforeJudge || c.reportedToJudge) && (c.judgeMotion || (c.interestedSummaryApplication && c.deputyAGNotice && decide (c.clearDays ≥ 3))) && (c.notRequiredForInvestigationOrProceedings || c.unlawfulSeizure)
+ARI-290.2-2	c.subjectTo290TwoOne && c.satisfied489OneAi && c.satisfied489OneAii
+ARI-291-1	c.document && (c.seized || c.inspected || c.audited || c.examined || c.provided) && (c.under276 || c.under288To290)
+ARI-292-2	(c.resident || (c.nonresident && c.canadianBusiness)) && c.notice292ThreeOne
+ARI-292-4	c.notice292Two && c.intervalKnown && decide (c.elapsedDays > 0) && decide (c.elapsedDays ≤ 90)
+ARI-292-5	c.hearing && c.application292Four
+ARI-292-6	(c.controlledByNonresident || c.availableToNonresident) && c.nonresidentNotControlled && c.related
+ARI-292-7	c.reviewApplication && c.under292Four
+ARI-292-8	c.substantialNoncompliance && c.notice292Two && c.notSetAside && c.ministerMotion && c.civilProceeding && (c.administration || c.enforcement)
