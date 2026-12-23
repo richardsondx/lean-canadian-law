@@ -6,7 +6,7 @@ Official English source: Justice Canada `laws-lois-xml` commit `855cdfc65207a690
 
 The block has 20 rules: 15 operative rules and 5 local definition rules. Count by kind: 14 `duty`, 6 `definition`, and 0 of every other kind. Six definitions are reused from `pcmltfr-msb-vasp-reporting-a` by definition link rather than redefined.
 
-Statement hash: `stmt-PENDING`. The issue states that no statement hash had been issued and directs this placeholder. No hash has been invented.
+Statement hash: `stmt-54ad21cb`, issued on the live block page.
 
 Golden expectations: `results/pcmltfr-compliance-program-golden.md`, committed before the first rule-data commit; git history records the order. Golden cases cover section 156(3), section 156(4), section 157, and section 156(2).
 
@@ -42,7 +42,7 @@ Override edges: 1 total, 1 resolved inside the block, 0 marked unencoded. The ed
 
 There are no typed formulas or typed conditions. Prose conditions are marked debt under Design Plan v2. Exact amounts carry the two-year review interval and the 30-day review report deadline.
 
-This is the first-pass drafting run. No independent second reading was performed, as required by the issue.
+The first-pass draft was independently reviewed in codex-bilingual-reading.md. The review records the corrections and scope.
 
 ## Judgment calls for the second reader
 

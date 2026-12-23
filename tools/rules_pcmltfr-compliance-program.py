@@ -3,7 +3,7 @@
 
 Scope: SOR/2002-184 sections 156 and 157, with five locally encoded
 definition rules and six definitions reused from block A. Statement hash:
-stmt-PENDING, as directed by the dispatch because no hash had been issued.
+stmt-54ad21cb, issued on the live block page.
 
 The checker verifies structural labels, verbatim quotes, override words,
 definition links, scope completeness, and exact amounts. It renders
@@ -173,8 +173,7 @@ DATA = [
         "PCMLTFR-156-1A", "156(1)(a)", "156", "duty", "a person or entity implementing the compliance program",
         "Implement the compliance program by appointing a person who is to be responsible for implementing it or, in the case of a person, taking responsibility for implementing it.",
         conditions=[
-            "an entity appoints a person who is to be responsible for implementing the program",
-            "in the case of a person, that person may take responsibility for implementing the program instead of appointing another person",
+            "the person or entity appoints a person responsible for implementing the program, or, if the reporting person is an individual, takes responsibility for implementing it personally",
         ],
         quote="appointing a person who is to be responsible for implementing the program or, in the case of a person, taking responsibility for implementing the program;",
         def_links=PERSON_ENTITY,
@@ -276,7 +275,7 @@ DATA = [
             "the report contains any updates made to the policies and procedures within the reporting period",
             "the report contains the status of implementation of those updates",
             "the report is made in writing to a senior officer",
-            "the report is made within 30 days after the day on which the review is completed",
+            "the English text requires the report within 30 days after the day the review is completed; the French text refers to 30 days following the date of the review",
         ],
         quote="An entity shall report the findings of the review, any updates made to the policies and procedures within the reporting period and the status of the implementation of those updates in writing to a senior officer within 30 days after the day on which the review is completed.",
         amounts=REPORT_AMOUNTS, def_links=[D_ENTITY, D_SENIOR],
