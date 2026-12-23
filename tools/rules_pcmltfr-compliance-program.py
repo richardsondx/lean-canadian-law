@@ -353,7 +353,6 @@ EXPECTED_DEFINITIONS = {
 COMBOS = [
     ("PCMLTFR-156-2", "156(1)(c)", "subjectTo"),
 ]
-BY_ID = {rule["id"]: rule for rule in DATA}
 
 
 def strip_tags(value):
@@ -465,13 +464,13 @@ def render(rules, labels, local_defs, path):
         "",
         "-- Golden cases fixed in results/pcmltfr-compliance-program-golden.md before drafting.",
         "theorem golden_review_kind : rule_PCMLTFR_156_3.kind = .duty := by decide",
-        f"theorem golden_review_actor : rule_PCMLTFR_156_3.conditions.contains {lean_str(BY_ID['PCMLTFR-156-3']['conditions'][1])} = true := by decide",
+        "theorem golden_review_actor : rule_PCMLTFR_156_3.conditions.contains \"an internal or external auditor of the person or entity carries out the review, or the person or entity carries it out if they do not have an auditor\" = true := by decide",
         "theorem golden_review_interval : rule_PCMLTFR_156_3.amounts.contains (\"review interval in years\", ⟨2, 1⟩) = true := by decide",
         "theorem golden_report_kind : rule_PCMLTFR_156_4.kind = .duty := by decide",
-        f"theorem golden_report_contents : (rule_PCMLTFR_156_4.conditions.contains {lean_str(BY_ID['PCMLTFR-156-4']['conditions'][0])}) && (rule_PCMLTFR_156_4.conditions.contains {lean_str(BY_ID['PCMLTFR-156-4']['conditions'][1])}) && (rule_PCMLTFR_156_4.conditions.contains {lean_str(BY_ID['PCMLTFR-156-4']['conditions'][2])}) = true := by decide",
+        "theorem golden_report_contents : (rule_PCMLTFR_156_4.conditions.contains \"the report contains the findings of the review\") && (rule_PCMLTFR_156_4.conditions.contains \"the report contains any updates made to the policies and procedures within the reporting period\") && (rule_PCMLTFR_156_4.conditions.contains \"the report contains the status of implementation of those updates\") = true := by decide",
         "theorem golden_report_deadline : rule_PCMLTFR_156_4.amounts.contains (\"review report deadline in days\", ⟨30, 1⟩) = true := by decide",
         "theorem golden_special_measures_kinds : (rule_PCMLTFR_157.kind == .definition) && (rule_PCMLTFR_157_A.kind == .duty) && (rule_PCMLTFR_157_B.kind == .duty) && (rule_PCMLTFR_157_BI.kind == .duty) && (rule_PCMLTFR_157_BII.kind == .duty) = true := by decide",
-        f"theorem golden_special_measures_trigger : rule_PCMLTFR_157_A.conditions.contains {lean_str(HIGH_RISK_CONDITION)} = true := by decide",
+        "theorem golden_special_measures_trigger : rule_PCMLTFR_157_A.conditions.contains \"under unencoded Act subsection 9.6(3), the person or entity considers the subsection 9.6(2) risk high, or prescribed circumstances apply\" = true := by decide",
         "theorem golden_new_development_kind : rule_PCMLTFR_156_2.kind = .duty := by decide",
         "theorem golden_new_development_edge : edgeExists rules \"PCMLTFR-156-2\" \"156(1)(c)\" .subjectTo = true := by decide",
         "",
