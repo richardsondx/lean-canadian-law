@@ -8,20 +8,23 @@ It lifts the parts of the bylaw's slice that carry checkable structure:
 
 * how the bylaw points at the Building Code: the edition fixed by the date
   of application for the Building Permit (4.2(a)), and the edition frozen
-  at adoption for the 4.5 terms, with contestable points C2 and C3 carried
-  as explicit inputs, never settled;
+  at adoption for the 4.5 terms, with the C2 gap returned as `none` and
+  contestable point C3 carried as an explicit input, never settled;
 * the permit gate of 7.1: conformity and a valid Permit are both needed,
   unless a 6.4 exemption takes the thing out of the bylaw;
 * the 6.4 exemptions that carry measurements (accessory buildings, decks,
   retaining walls, storage racking), with their strict limits in metric
-  units (6.3 gives metric precedence);
-* the existing-building limit of 6.5 and its exceptions, and the 75%
-  damage threshold of 6.10 (whose operative clause is missing, C5);
-* the refusal grounds of 8.4 under both readings of C9 and C10;
-* reconnection after a hazardous disconnection, 7.19 and 33.1, under both
-  readings of C13;
+  units (6.3 gives metric precedence), and contestable point C6;
+* the existing-building limit of 6.5 and its exceptions, evaluated per
+  portion of the building, and the 75% damage threshold of 6.10 (whose
+  operative clause is missing, C5);
+* refusal of a Permit under 8.4 and the written-reasons requirements
+  (C9 and C10, both closed on the text);
+* reconnection after a hazardous disconnection: 7.19 and 33.1 are both
+  bars (C13, closed);
 * the offence count and maximum fine of 32.1, and the owner's deemed
-  liability under 32.4 with the 32.5 defence and the 32.6 saving.
+  liability under 32.4 with the 32.5 defence and the 32.6 saving;
+* the 7.20 windows under both readings of C8, proved for every day.
 
 Facts such as "the Building Official is of the opinion the wall is not a
 potentially unsafe condition", whether Work conforms to the Building Code,
@@ -130,23 +133,28 @@ def accessoryExempt (floorAreaCm2 : Nat) (electricalOrPlumbing : Bool) : Bool :=
 def deckExempt (heightMm : Nat) (attached hasWalls hasRoof : Bool) : Bool :=
   decide (heightMm < 600) && !attached && !hasWalls && !hasRoof
 
-/-- Contestable point C6: whether 6.4(d)(iii) (the Building Official's
-    opinion that the wall is not a potentially unsafe condition) is an
-    independent alternative, or qualifies limbs (i) and (ii). -/
+/-- Contestable point C6. The three limbs of 6.4(d) are parallel
+    alternatives joined by "or", so the opinion limb (iii) stands alone on
+    either reading. The open question is a low wall that belongs to a
+    sequence of walls failing the spacing test of limb (ii). -/
 inductive WallReading where
-  /-- Reading A: the three limbs are independent alternatives. -/
-  | independentLimbs
-  /-- Reading B: limb (iii) is needed in addition to (i) or (ii). -/
-  | opinionQualifies
+  /-- Reading A: every wall under 1.2 m is exempt under limb (i), even in a
+      sequence that fails the spacing test (limb (ii) is then surplus). -/
+  | eachWallAlone
+  /-- Reading B: a wall in a sequence must meet limb (ii); limb (i) covers
+      a wall that is not part of a sequence. -/
+  | sequenceMustBeSpaced
   deriving DecidableEq, Repr
 
-/-- 6.4(d): a Retaining Wall supporting soil. `sequenceOk` is limb (ii)
-    (each wall in the sequence under 1.2 m and spaced more than two
-    horizontal to one vertical), `notUnsafeOpinion` limb (iii). -/
-def retainingWallExempt (r : WallReading) (heightMm : Nat) (sequenceOk notUnsafeOpinion : Bool) : Bool :=
+/-- 6.4(d): a Retaining Wall supporting soil. `inSequence` says the wall is
+    one of a sequence; `sequenceOk` is limb (ii) (each wall in the sequence
+    under 1.2 m and spaced more than two horizontal to one vertical);
+    `notUnsafeOpinion` is limb (iii). -/
+def retainingWallExempt (r : WallReading) (heightMm : Nat) (inSequence sequenceOk notUnsafeOpinion : Bool) : Bool :=
   match r with
-  | .independentLimbs => decide (heightMm < 1200) || sequenceOk || notUnsafeOpinion
-  | .opinionQualifies => (decide (heightMm < 1200) || sequenceOk) && notUnsafeOpinion
+  | .eachWallAlone => decide (heightMm < 1200) || (inSequence && sequenceOk) || notUnsafeOpinion
+  | .sequenceMustBeSpaced =>
+      (if inSequence then sequenceOk else decide (heightMm < 1200)) || notUnsafeOpinion
 
 /-- 6.4(l): Storage Racking under 2.4 m that is not machine loaded. -/
 def rackingExempt (heightMm : Nat) (machineLoaded : Bool) : Bool :=
@@ -163,24 +171,37 @@ theorem deck_boundary :
     deckExempt 599 false false false = true ∧ deckExempt 600 false false false = false ∧
     deckExempt 300 true false false = false ∧ deckExempt 300 false false true = false := by decide
 
-/-- C6: the readings differ for a 2 m wall the Building Official considers
-    not potentially unsafe, and for a low wall without that opinion. -/
+/-- The opinion limb stands alone on both readings: a 2 m wall the
+    Building Official considers not potentially unsafe is exempt. -/
+theorem wall_opinion_limb_independent (r : WallReading) (h : Nat) (i s : Bool) :
+    retainingWallExempt r h i s true = true := by
+  cases r <;> cases i <;> simp [retainingWallExempt]
+
+/-- C6: the readings differ for a 1 m wall in a sequence that fails the
+    spacing test, with no opinion; and agree for a lone 1 m wall. -/
 theorem wall_readings_diverge :
-    retainingWallExempt .independentLimbs 2000 false true = true ∧
-    retainingWallExempt .opinionQualifies 2000 false true = false ∧
-    retainingWallExempt .independentLimbs 1000 false false = true ∧
-    retainingWallExempt .opinionQualifies 1000 false false = false := by decide
+    retainingWallExempt .eachWallAlone 1000 true false false = true ∧
+    retainingWallExempt .sequenceMustBeSpaced 1000 true false false = false ∧
+    retainingWallExempt .eachWallAlone 1000 false false false = true ∧
+    retainingWallExempt .sequenceMustBeSpaced 1000 false false false = true := by decide
+
+/-- The 1.2 m limit is strict on both readings. -/
+theorem wall_boundary_strict :
+    retainingWallExempt .eachWallAlone 1200 false false false = false ∧
+    retainingWallExempt .sequenceMustBeSpaced 1200 false false false = false ∧
+    retainingWallExempt .eachWallAlone 1199 false false false = true := by decide
 
 /-- Reading B never exempts a wall that Reading A does not. -/
-theorem wall_reading_b_narrower (h : Nat) (s o : Bool) :
-    retainingWallExempt .opinionQualifies h s o = true →
-      retainingWallExempt .independentLimbs h s o = true := by
-  cases s <;> cases o <;> simp [retainingWallExempt]
+theorem wall_reading_b_narrower (h : Nat) (i s o : Bool) :
+    retainingWallExempt .sequenceMustBeSpaced h i s o = true →
+      retainingWallExempt .eachWallAlone h i s o = true := by
+  cases i <;> cases s <;> cases o <;> simp [retainingWallExempt] <;> omega
 
-/-- Contestable point C15: non-machine-loaded racking from 2.4 m to 2.6 m
-    is neither exempt under 6.4(l) nor within the racking limb of the
-    "Structure" definition. The band is real in the text; what follows for
-    such racking is not settled here. -/
+/-- C15 (closed): non-machine-loaded racking from 2.4 m to 2.6 m is neither
+    exempt under 6.4(l) nor within the racking limb of the "Structure"
+    definition. The band is a drafting gap, not an open question: installing
+    the racking is Construction, it is not exempt, and 9.1(c) and 24.1 (not
+    encoded) require a Permit. The theorem shows only that the band exists. -/
 theorem racking_band_exists :
     rackingExempt 2500 false = false ∧ rackingListedAsStructure 2500 = false ∧
     rackingExempt 2399 false = true ∧ rackingListedAsStructure 2601 = true := by decide
@@ -199,33 +220,45 @@ structure WorkCase where
   conforms : Bool := false
   /-- 7.1(b): a Building Official has issued a valid Permit for the Work. -/
   permitIssued : Bool := false
-  /-- 7.11: a Stop Work Order is posted. -/
+  /-- 7.11: the person is continuing Work already begun (7.11 bars
+      continuing, not commencing). -/
+  continuing : Bool := true
+  /-- 7.11: a Building Official has posted a Stop Work Order. -/
   stopWorkPosted : Bool := false
   /-- 7.11: the Work is a remedial action the order requires. -/
   remedialOnly : Bool := false
   deriving Repr
 
+/-- The 7.1 gate alone: outside its chapeau it does not bite; inside it,
+    both paragraphs must be met. -/
+def gate71 (c : WorkCase) : Bool :=
+  !c.regulated || (c.conforms && c.permitIssued)
+
+/-- 7.11, evaluated separately from the 7.1 gate: continuing Work while a
+    Building Official's Stop Work Order is posted is barred, except the
+    remedial actions the order requires. -/
+def stopWorkOk (c : WorkCase) : Bool :=
+  !(c.continuing && c.stopWorkPosted && !c.remedialOnly)
+
 /-- Whether the Work may lawfully be commenced or continued under 7.1 and
     7.11. A 6.4 exemption disapplies the bylaw (not the Building Code, which
-    applies of its own force: 4.3). Otherwise both 7.1 paragraphs must be
-    met, and a posted Stop Work Order stops everything but remedial Work. -/
+    applies of its own force: 4.3). Otherwise the 7.1 gate and 7.11 are each
+    checked. -/
 def workLawful (c : WorkCase) : Bool :=
-  if c.exempt64 then true
-  else if !c.regulated then true
-  else c.conforms && c.permitIssued && (!c.stopWorkPosted || c.remedialOnly)
+  c.exempt64 || (gate71 c && stopWorkOk c)
 
 /-- 7.1(a) and (b) are joined by "and": a Permit does not cure
     non-conforming Work. -/
 theorem permit_does_not_cure_nonconformity (c : WorkCase)
     (hEx : c.exempt64 = false) (hReg : c.regulated = true) (hConf : c.conforms = false) :
     workLawful c = false := by
-  simp [workLawful, hEx, hReg, hConf]
+  simp [workLawful, gate71, hEx, hReg, hConf]
 
 /-- And conforming Work still needs the Permit. -/
 theorem conformity_does_not_replace_permit (c : WorkCase)
     (hEx : c.exempt64 = false) (hReg : c.regulated = true) (hP : c.permitIssued = false) :
     workLawful c = false := by
-  simp [workLawful, hEx, hReg, hP]
+  simp [workLawful, gate71, hEx, hReg, hP]
 
 /-- A 6.4 exemption removes the bylaw's permit and conformity gate. -/
 theorem exemption_lifts_gate (c : WorkCase) (hEx : c.exempt64 = true) : workLawful c = true := by
@@ -238,26 +271,59 @@ theorem stop_work_order_binds :
     workLawful { conforms := true, permitIssued := true, stopWorkPosted := true, remedialOnly := true } = true := by
   decide
 
+/-- 7.11 reaches Work outside the 7.1 chapeau too: the order is checked on
+    its own, not behind the 7.1 gate. -/
+theorem stop_work_order_independent_of_gate :
+    workLawful { regulated := false, stopWorkPosted := true } = false ∧
+    workLawful { regulated := false, stopWorkPosted := true, continuing := false } = true := by
+  decide
+
 /-! ## Existing buildings (6.5, 6.7 to 6.10) -/
 
-/-- Section 6.5: the limit that enacting the bylaw does not require an
-    Existing Building to be reconstructed or altered. It holds only for a
-    building constructed before enactment, not under Construction, with an
-    occupancy Permit, where neither the Building Code nor an express
-    provision (6.7 to 6.10, or another bylaw, regulation or statute) says
-    otherwise. Which date "enactment" means is contestable point C4 and is
-    the caller's `builtBeforeEnactment` input. -/
-def existingLimitApplies (builtBeforeEnactment underConstruction hasOccupancyPermit
-    codeProvides expressProvision : Bool) : Bool :=
-  builtBeforeEnactment && !underConstruction && hasOccupancyPermit && !codeProvides && !expressProvision
+/-- One portion of a building, for 6.5. "Existing" is defined per portion
+    (the portion constructed before the Permit application), and 6.5's
+    carve-outs run "to the extent" the building is under Construction or
+    lacks an occupancy Permit, so the limit is evaluated portion by portion. -/
+structure Portion where
+  /-- The portion was constructed before the Permit application (Existing). -/
+  existing : Bool
+  /-- It was constructed before enactment (contestable point C4 fixes the date). -/
+  builtBeforeEnactment : Bool
+  underConstruction : Bool
+  hasOccupancyPermit : Bool
+  /-- The Building Code provides otherwise for this portion. -/
+  codeProvides : Bool
+  /-- An express provision requires work on this portion: 6.7 or 6.8 (6.10
+      only under Reading A of C5; 6.9 is not one), or another enactment. -/
+  expressProvision : Bool
+  deriving DecidableEq, Repr
 
-theorem existing_limit_needs_occupancy_permit (b u c e : Bool) :
-    existingLimitApplies b u false c e = false := by
-  cases b <;> cases u <;> simp [existingLimitApplies]
+/-- Section 6.5 for one portion. -/
+def existingLimitApplies (p : Portion) : Bool :=
+  p.existing && p.builtBeforeEnactment && !p.underConstruction && p.hasOccupancyPermit &&
+    !p.codeProvides && !p.expressProvision
 
-theorem express_provision_overrides_limit (b u o c : Bool) :
-    existingLimitApplies b u o c true = false := by
-  cases b <;> cases u <;> cases o <;> cases c <;> simp [existingLimitApplies]
+/-- The limit across a building: one result per portion. -/
+def existingLimitByPortion (ps : List Portion) : List Bool := ps.map existingLimitApplies
+
+theorem existing_limit_needs_occupancy_permit (p : Portion) (h : p.hasOccupancyPermit = false) :
+    existingLimitApplies p = false := by
+  simp [existingLimitApplies, h]
+
+theorem express_provision_overrides_limit (p : Portion) (h : p.expressProvision = true) :
+    existingLimitApplies p = false := by
+  simp [existingLimitApplies, h]
+
+theorem limit_needs_existing_portion (p : Portion) (h : p.existing = false) :
+    existingLimitApplies p = false := by
+  simp [existingLimitApplies, h]
+
+/-- Work on one portion does not remove the protection of another: the
+    result for each portion depends only on that portion's facts. -/
+theorem portions_independent (ps qs : List Portion) (p : Portion) :
+    existingLimitByPortion (ps ++ p :: qs) =
+      existingLimitByPortion ps ++ existingLimitApplies p :: existingLimitByPortion qs := by
+  simp [existingLimitByPortion]
 
 /-- C4: the two candidate dates leave a window (March 4 to March 31, 2025)
     in which a building completed counts as built before enactment on one
@@ -284,43 +350,32 @@ inductive Ground where
   | unremedied      -- 8.4(d)
   deriving DecidableEq, Repr
 
-/-- Contestable point C9: are the listed grounds the only ones? -/
-inductive GroundsReading where
-  | exhaustive
-  | open
-  deriving DecidableEq, Repr
+/-- C9 (closed): a refusal needs a listed 8.4 ground, or another provision
+    that authorizes withholding the Permit (for example an unmet condition
+    of 13.31, not encoded). Section 8.1 makes the power administrative; it
+    supplies no free-standing ground. `otherProvision` is that caller fact. -/
+def refusalAuthorized (grounds : List Ground) (otherProvision : Bool) : Bool :=
+  !grounds.isEmpty || otherProvision
 
-/-- Whether a refusal is authorized, given the grounds made out and whether
-    the Building Official relies on some unlisted reason. -/
-def refusalAuthorized (r : GroundsReading) (grounds : List Ground) (otherReason : Bool) : Bool :=
-  match r with
-  | .exhaustive => !grounds.isEmpty
-  | .open => !grounds.isEmpty || otherReason
+/-- C10 (closed): written reasons are required under 8.4(a) for a refusal
+    on ground (a); and, separately, 13.28 (not encoded) requires reasons
+    with the written confirmation of a refusal of a completed application,
+    whatever the ground. -/
+def writtenReasonsRequired (grounds : List Ground) (completedApplication : Bool) : Bool :=
+  grounds.contains .contravention || completedApplication
 
-/-- Contestable point C10: do the written reasons in 8.4(a) attach only to
-    a refusal on ground (a), or to every refusal? -/
-inductive ReasonsReading where
-  | groundAOnly
-  | everyRefusal
-  deriving DecidableEq, Repr
+theorem refusal_needs_authority :
+    refusalAuthorized [] false = false ∧ refusalAuthorized [] true = true ∧
+    refusalAuthorized [.parcel] false = true := by decide
 
-def writtenReasonsRequired (r : ReasonsReading) (grounds : List Ground) : Bool :=
-  match r with
-  | .groundAOnly => grounds.contains .contravention
-  | .everyRefusal => true
+theorem reasons_examples :
+    writtenReasonsRequired [.failedTests] false = false ∧
+    writtenReasonsRequired [.failedTests] true = true ∧
+    writtenReasonsRequired [.parcel, .contravention] false = true := by decide
 
-theorem refusal_readings :
-    refusalAuthorized .exhaustive [] true = false ∧ refusalAuthorized .open [] true = true ∧
-    refusalAuthorized .exhaustive [.parcel] false = true := by decide
-
-theorem reasons_readings :
-    writtenReasonsRequired .groundAOnly [.failedTests] = false ∧
-    writtenReasonsRequired .everyRefusal [.failedTests] = true ∧
-    writtenReasonsRequired .groundAOnly [.parcel, .contravention] = true := by decide
-
-/-- On a listed ground, both readings of C9 authorize the refusal. -/
-theorem listed_ground_authorizes_either_way (g : Ground) (gs : List Ground) (o : Bool) :
-    refusalAuthorized .exhaustive (g :: gs) o = true ∧ refusalAuthorized .open (g :: gs) o = true := by
+/-- A listed ground always authorizes the refusal. -/
+theorem listed_ground_authorizes (g : Ground) (gs : List Ground) (o : Bool) :
+    refusalAuthorized (g :: gs) o = true := by
   simp [refusalAuthorized]
 
 /-! ## Reconnection after a hazardous disconnection (7.19, 33.1; C13) -/
@@ -336,28 +391,25 @@ structure SafetySteps where
 def SafetySteps.allMet (s : SafetySteps) : Bool :=
   s.appliedAndPaid && s.inspected && s.permitsObtained && s.worksCompleteAndCompliant
 
-/-- Contestable point C13. Reading A: 7.19 ("until allowed by a Building
-    Official") and 33.1 are separate bars, both to be cleared. Reading B:
-    33.1's steps are what "allowed" consists of. -/
-inductive ReconnectReading where
-  | separateBars
-  | sameGate
-  deriving DecidableEq, Repr
+/-- C13 (closed): 7.19 (no reconnection until a Building Official allows
+    it) and 33.1 (no reconnection until its four steps are met) are both
+    unconditional bars, so reconnection needs both. Completing the 33.1
+    steps is not itself the Building Official's allowance. -/
+def reconnectionLawful (allowedByOfficial : Bool) (s : SafetySteps) : Bool :=
+  allowedByOfficial && s.allMet
 
-def reconnectionLawful (r : ReconnectReading) (allowedByOfficial : Bool) (s : SafetySteps) : Bool :=
-  match r with
-  | .separateBars => allowedByOfficial && s.allMet
-  | .sameGate => s.allMet
+/-- 7.19 alone reaches use, and Structures; 33.1 speaks of occupying the
+    Building. For use of a Structure, only the allowance is in issue. -/
+def structureUseLawful (allowedByOfficial : Bool) : Bool := allowedByOfficial
 
-/-- Reading A is never more permissive than Reading B. -/
-theorem separate_bars_stricter (a : Bool) (s : SafetySteps) :
-    reconnectionLawful .separateBars a s = true → reconnectionLawful .sameGate a s = true := by
-  cases a <;> simp [reconnectionLawful]
+/-- Without the Building Official's allowance, completed steps do not
+    permit reconnection. -/
+theorem steps_alone_do_not_allow (s : SafetySteps) : reconnectionLawful false s = false := rfl
 
-/-- Under either reading, a missing 33.1 step bars reconnection. -/
-theorem missing_step_bars (r : ReconnectReading) (a : Bool) :
-    reconnectionLawful r a ⟨true, true, false, true⟩ = false := by
-  cases r <;> cases a <;> decide
+/-- A missing 33.1 step bars reconnection even with the allowance. -/
+theorem missing_step_bars (a : Bool) :
+    reconnectionLawful a ⟨true, true, false, true⟩ = false := by
+  cases a <;> decide
 
 /-! ## Offences (32.1, 32.4 to 32.6) -/
 
@@ -379,20 +431,28 @@ theorem offence_count_examples :
 
 theorem max_fine_scales (ds : List Nat) : maxFine ds = 10000 * offenceCount ds := rfl
 
-/-- Sections 32.4 and 32.5: an Owner is deemed liable for a violation on
-    their parcel, unless they prove, on a balance of probabilities, that the
-    Construction or change of use happened before they became Owner. -/
-def deemedLiable (provedPriorToOwnership : Bool) : Bool := !provedPriorToOwnership
+/-- Sections 32.4 and 32.5: an Owner is deemed liable for a violation of
+    the bylaw that concerns Construction on the parcel they own, or a change
+    in the use or occupancy of a Building or Structure on it, unless they
+    prove, on a balance of probabilities, that the Construction or change
+    happened before they became Owner. -/
+def deemedLiable (violationConcernsOwnedParcel provedPriorToOwnership : Bool) : Bool :=
+  violationConcernsOwnedParcel && !provedPriorToOwnership
 
 /-- Section 32.6: the 32.5 defence does not touch the City's right to
     require correction, the obligation to obtain a Permit to correct, or the
-    obligation otherwise to comply. Modelled as: those obligations do not
-    take the 32.5 fact as an input at all. -/
-def correctionObligationsRemain (_provedPriorToOwnership : Bool) : Bool := true
+    obligation otherwise to comply. Modelled as: each such obligation, as it
+    stands independently of 32.5 (`baseline`), passes through unchanged. -/
+def obligationAfterDefence (baseline _provedPriorToOwnership : Bool) : Bool := baseline
+
+/-- No qualifying violation, no deemed liability, whatever is proved. -/
+theorem no_violation_no_deemed_liability (p : Bool) : deemedLiable false p = false := rfl
 
 theorem defence_removes_deemed_liability_only :
-    deemedLiable true = false ∧ correctionObligationsRemain true = true ∧ deemedLiable false = true := by
-  decide
+    deemedLiable true true = false ∧ deemedLiable true false = true := by decide
+
+/-- The 32.5 proof never changes a 32.6 obligation, and never creates one. -/
+theorem defence_leaves_obligations_unchanged (b p : Bool) : obligationAfterDefence b p = b := rfl
 
 /-! ## Timing readings (7.20, C8) -/
 
@@ -409,9 +469,15 @@ def withinExpiryWindow (r : WindowReading) (expiryDay day : Nat) : Bool :=
   | .beforeExpiry => decide (expiryDay ≤ day + 30) && decide (day ≤ expiryDay)
   | .afterExpiry => decide (expiryDay ≤ day) && decide (day ≤ expiryDay + 30)
 
-/-- The two readings share only the expiry day itself. -/
-theorem expiry_windows_meet_only_on_expiry :
-    withinExpiryWindow .beforeExpiry 100 100 = true ∧ withinExpiryWindow .afterExpiry 100 100 = true ∧
+/-- The two readings share only the expiry day itself, for every expiry
+    day and every day (proved, not sampled). -/
+theorem expiry_windows_meet_only_on_expiry (e d : Nat) :
+    (withinExpiryWindow .beforeExpiry e d = true ∧ withinExpiryWindow .afterExpiry e d = true) ↔ d = e := by
+  simp [withinExpiryWindow]
+  omega
+
+/-- Sample points on each side, for the reader. -/
+theorem expiry_window_examples :
     withinExpiryWindow .beforeExpiry 100 70 = true ∧ withinExpiryWindow .afterExpiry 100 70 = false ∧
     withinExpiryWindow .beforeExpiry 100 130 = false ∧ withinExpiryWindow .afterExpiry 100 130 = true := by
   decide
@@ -434,7 +500,7 @@ theorem lift_matches_refusal_grounds :
 theorem lift_matches_permit_gate :
     (rules.filter (fun r => r.sectionLabel == "7.1")).map (·.provision) = ["7.1(a)", "7.1(b)"] := by decide
 
-/-- 7.19 and 33.1 are both encoded as prohibitions, as Reading A of C13 needs. -/
+/-- 7.19 and 33.1 are both encoded as prohibitions: both bars apply (C13). -/
 theorem lift_matches_reconnection_rules :
     (rules.filter (fun r => (r.sectionLabel == "7.19" || r.sectionLabel == "33.1") && r.kind == .prohibition)).length = 3 := by
   decide

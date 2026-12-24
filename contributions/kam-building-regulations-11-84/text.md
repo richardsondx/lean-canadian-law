@@ -17,7 +17,7 @@
 
 The following are indexed as context only and are not encoded:
 - Part 2: table of contents
-- the 4.6 definitions the slice does not use, for example Complex Building, Simple Building, Hot Tub, Flood Plain and Off-site Services
+- the 4.6 definitions the slice does not use, for example Complex Building, Simple Building, Flood Plain and Off-site Services (Hot Tub and Project are used, through the Pool and On-site Services definitions and § 7.13, and are encoded)
 - Part 10: constructor's obligations
 - Part 11: registered professional's responsibilities
 - Part 13 apart from 13.1 and 13.3: application requirements, inspections and occupancy
@@ -29,7 +29,7 @@ Claim: none yet · Proposed block `kam-building-regulations-11-84` · [Task prop
 
 The block is proposed but not yet in `docs/claim-catalog.json`, and no Kamloops repository is listed in `docs/regional-sources.json`. This file is therefore the central submission for the task, as with the `kam-trees-50-1` task and the Toronto building tasks under `contributions/`. The Text, Rules review, Logic lift and Meaning layers for this block are submitted together as `text.md`, `rules.md`, `logic.md` and `meaning.md` in this folder.
 
-**Prerequisites and review status:** The proposal lists the two NBC tasks and `bc-building-code-2024` as prerequisites. They must be recorded in the central ledger before a claim for this block is eligible. This file was drafted by an AI agent (Claude Opus 5.5, via Claude Code). No human has reviewed it, no second reading by another model run has been done, and no independent approval is asserted.
+**Prerequisites and review status:** The proposal lists the two NBC tasks and `bc-building-code-2024` as prerequisites. They must be recorded in the central ledger before a claim for this block is eligible. This file was drafted by an AI agent (Claude Opus 5.5, via Claude Code). Two independent second readings by separate model runs (GPT-6.3 Astra, and Claude Opus 5.5 in a separate session) were done on December 23, 2026, and the drafter actioned them. No human has reviewed it, and no independent approval is asserted.
 
 ## Source fingerprint
 
@@ -37,7 +37,7 @@ The source is the City's consolidation of "Building Regulation Bylaw No. 11-84, 
 
 - 65 pages.
 - 34 Parts: §§ 1.1 to 34.1, followed by the readings and signing block. Section 8.5 is a chapeau with two numbered subsections, 8.5.1 and 8.5.2.
-- The cover states it is consolidated "for convenience only" and is "not a legal document", and refers interpretation to the original bylaws.
+- The cover states that the consolidation is for convenience, that it is not the legal text, and that the original bylaws should be consulted for interpretation.
 - The SHA-256 covers the entire PDF.
 
 [Consolidated Bylaw No. 11-84 (PDF)](https://kamloops.civicweb.net/document/204248/) · [City common bylaws index](https://www.kamloops.ca/city-hall/common-bylaws)
@@ -59,12 +59,12 @@ The brief asks for these to be confirmed. All of the following are read from the
 
 This is the core of the brief. The text gives four answers, and they do not fully agree.
 
-1. **Name.** The bylaw does not define "Building Code" or say which instrument it means. It names the British Columbia Building Code only twice: in the definition of "Step Code", and in § 21.3, which is outside this slice. Its long title is "a bylaw for the administration of the Building Code and the regulation of construction". The generator checks both facts: there is no definition of the term, and there are exactly two mentions of the British Columbia Building Code.
+1. **Name.** The bylaw does not define "Building Code" or say which instrument it means. It names the British Columbia Building Code only twice: in the definition of "Step Code", and in § 21.3, which is outside this slice. Its long title describes it as a bylaw that administers the Building Code and regulates construction. The generator checks both facts: there is no definition of the term, and there are exactly two mentions of the British Columbia Building Code.
 2. **Edition, general rule (§ 4.2(a)).** A reference to the Building Code means the edition current on the date of application for the Building Permit. This is a floating reference. Section 4.2(b) adds that a section reference means its successor sections as the code is amended.
-3. **Edition, defined terms (§ 4.5).** Twenty-nine terms take their meaning from the Building Code "as of the date of the adoption of this bylaw". That is a frozen reference, to the code as it stood on March 4, 2025. Twenty-eight terms are taken from "Section 1.4.1.2.", and "alternative solutions" from "Section 1.2.1.1".
-4. **Relation to other law (§§ 4.3 and 5.4(b)).** Complying with the bylaw does not relieve anyone of other provincial or City requirements. The bylaw also disclaims any City responsibility for ensuring that owners comply with the Building Code.
+3. **Edition, defined terms (§ 4.5).** Twenty-nine terms take their meaning from the Building Code as it stood when the bylaw was adopted. That is a fixed reference, to the code as it stood on March 4, 2025. Twenty-eight terms are taken from the code's Section 1.4.1.2, and alternative solutions from its Section 1.2.1.1.
+4. **Relation to other law (§§ 4.3 and 5.4(b)).** Complying with the bylaw does not relieve the Owner or their Agent of other provincial or City requirements. The bylaw also disclaims any City responsibility for ensuring that owners comply with the Building Code.
 
-Points 2 and 3 conflict for the 4.5 terms once a new edition is current. The Rules review records this as a contestable point. It also records the open questions on which instrument "Building Code" names, and which edition applies when there is no Building Permit application.
+Points 2 and 3 meet awkwardly for the 4.5 terms once a new edition is current, because § 4.2(b) also carries section citations forward to their successors. The Rules review records this as a contestable point. It also records, as marked gaps, that the bylaw does not name the instrument its Building Code refers to, and fixes no edition when there is no Building Permit application.
 
 ## Provision locations
 
@@ -85,7 +85,7 @@ The table below locates the provisions used in this task. It gives titles only a
 | §§ 7.1–7.10 (Part 7) | 11 | Prohibitions: permit and conformity, occupancy, false information, plans, notices, variance, entry, address, change of use, covering |
 | §§ 7.11–7.20 | 12 | Prohibitions: stop work, do not occupy, debris, municipal works, boundaries, pools, utility disconnection, permit expiry |
 | §§ 8.1–8.2 (Part 8) | 12–13 | Powers not duties; administration |
-| §§ 8.3–8.5.1 | 13 | Water covenant; refusal grounds; revocation grounds |
+| §§ 8.3–8.5.1 | 13–14 | Water covenant; refusal grounds; revocation grounds (8.5.1(f) is on page 14) |
 | §§ 8.5.2–8.8 | 14 | Revocation notice; entry; orders (a) to (j); "owner" includes agent or constructor |
 | § 8.9 | 15 | Compliance with notices |
 | §§ 9.1–9.2 (Part 9) | 15–16 | Permit duty (fifteen classes of work); owner's compliance, documents on site, undertaking |
@@ -110,7 +110,7 @@ The table below locates the provisions used in this task. It gives titles only a
 - **Instruments named but not numbered.** The bylaw names the following without a number or edition. A Rules review must pin each one it relies on as its own source:
   - the National Farm Code (§ 6.2)
   - the Municipal Ticket Information Bylaw (§ 32.7)
-  - the "City bylaws" that set the § 32.3 additional charge
+  - the unnamed City bylaws that set the § 32.3 additional charge
   - the City Subdivision and Development Control Bylaw (Off-site Services definition, context only)
 - **Fees.** Fee and deposit amounts are not in this bylaw. Since 44-13, §§ 9.7, 9.12, 12.2 and 12.6 point to Fees and Charges Bylaw No. 44-14. Use the applicable version of that bylaw when extracting any amount.
 - **Provincial instruments.** The Owner definition and § 8.6 rely on the Community Charter (§ 16 for entry), and § 32.7 on Community Charter § 264. § 8.5.1(d) relies on Homeowner Protection Office registration under the Homeowner Protection Act.

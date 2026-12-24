@@ -14,7 +14,7 @@ open CaLaw.Rules
 def sectionLabels : List String := ["1.1", "1.2", "3.1", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "5.1", "5.2", "5.3", "5.4", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "6.9", "6.10", "7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "7.9", "7.10", "7.11", "7.12", "7.13", "7.14", "7.15", "7.16", "7.17", "7.18", "7.19", "7.20", "8.1", "8.2", "8.3", "8.4", "8.5", "8.5.1", "8.5.2", "8.6", "8.7", "8.8", "8.9", "9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7", "9.8", "9.9", "9.10", "9.11", "9.12", "9.13", "9.14", "10.1", "10.2", "10.3", "11.1", "11.2", "11.3", "11.4", "11.5", "11.6", "11.7", "11.8", "11.9", "11.10", "11.11", "11.12", "11.13", "11.14", "11.15", "11.16", "12.1", "12.2", "12.3", "12.4", "12.5", "12.6", "13.1", "13.2", "13.3", "13.4", "13.5", "13.6", "13.7", "13.8", "13.9", "13.10", "13.11", "13.12", "13.13", "13.14", "13.15", "13.16", "13.17", "13.18", "13.19", "13.20", "13.21", "13.22", "13.23", "13.24", "13.25", "13.26", "13.27", "13.28", "13.29", "13.30", "13.31", "13.32", "13.33", "13.34", "13.35", "13.36", "13.37", "13.38", "13.39", "13.40", "13.41", "13.42", "13.43", "13.44", "13.45", "13.46", "13.47", "13.48", "13.49", "13.50", "13.51", "13.52", "13.53", "13.54", "13.55", "13.56", "13.57", "13.58", "13.59", "13.60", "13.61", "13.62", "13.63", "13.64", "13.65", "13.66", "13.67", "13.68", "13.69", "13.70", "13.71", "13.72", "14.1", "14.2", "14.3", "14.4", "14.5", "14.6", "14.7", "14.8", "14.9", "14.10", "15.1", "15.2", "15.3", "15.4", "15.5", "16.1", "16.2", "16.3", "16.4", "17.1", "17.2", "17.3", "17.4", "18.1", "18.2", "18.3", "18.4", "18.5", "19.1", "19.2", "19.3", "19.4", "19.5", "19.6", "19.7", "19.8", "19.9", "19.10", "19.11", "19.12", "19.13", "19.14", "19.15", "19.16", "19.17", "19.18", "20.1", "20.2", "20.3", "20.4", "20.5", "20.6", "20.7", "20.8", "21.1", "21.2", "21.3", "21.4", "21.5", "22.1", "22.2", "22.3", "23.1", "23.2", "23.3", "24.1", "24.2", "24.3", "24.4", "25.1", "25.2", "25.3", "25.4", "26.1", "27.1", "28.1", "28.2", "28.3", "29.1", "29.2", "29.3", "29.4", "30.1", "30.2", "30.3", "30.4", "31.1", "32.1", "32.2", "32.3", "32.4", "32.5", "32.6", "32.7", "33.1", "34.1"]
 /-- The source sections inside this slice's boundary. -/
 def scopeLabels : List String := ["1.1", "1.2", "3.1", "4.1", "4.2", "4.3", "4.4", "4.5", "4.6", "5.1", "5.2", "5.3", "5.4", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7", "6.8", "6.9", "6.10", "7.1", "7.2", "7.3", "7.4", "7.5", "7.6", "7.7", "7.8", "7.9", "7.10", "7.11", "7.12", "7.13", "7.14", "7.15", "7.16", "7.17", "7.18", "7.19", "7.20", "8.1", "8.2", "8.3", "8.4", "8.5", "8.5.1", "8.5.2", "8.6", "8.7", "8.8", "8.9", "9.1", "9.2", "9.3", "9.4", "9.5", "9.6", "9.7", "9.8", "9.9", "9.10", "9.11", "9.12", "9.13", "9.14", "12.1", "12.2", "12.3", "12.4", "12.5", "12.6", "13.1", "13.3", "32.1", "32.2", "32.3", "32.4", "32.5", "32.6", "32.7", "33.1", "34.1"]
-def definitionIds : List String := ["K1184-1.2", "K1184-4.1", "K1184-4.2-a", "K1184-4.2-b", "K1184-4.4", "K1184-4.5-a", "K1184-4.5-b", "K1184-4.6", "K1184-4.6-ACCEPTED", "K1184-4.6-ADDITION", "K1184-4.6-AGENT", "K1184-4.6-ALTERATION", "K1184-4.6-BUILDING", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-CHANGE-OF-USE", "K1184-4.6-CITY", "K1184-4.6-CONSTRUCTION", "K1184-4.6-CRANE", "K1184-4.6-EXISTING", "K1184-4.6-EXPIRE", "K1184-4.6-FOUNDATION", "K1184-4.6-INTER-MODAL-CONTAINERS", "K1184-4.6-MANUFACTURED-HOME", "K1184-4.6-MODULAR-HOME", "K1184-4.6-ON-SITE-SERVICES", "K1184-4.6-OWNER", "K1184-4.6-PERMIT", "K1184-4.6-POOL", "K1184-4.6-RETAINING-WALL", "K1184-4.6-STEP-CODE", "K1184-4.6-STORAGE-RACKING", "K1184-4.6-STRUCTURE", "K1184-4.6-TEMPORARY-BUILDING", "K1184-4.6-WORK", "K1184-5.1", "K1184-5.2", "K1184-5.3", "K1184-5.4-a", "K1184-5.4-b", "K1184-5.4-c", "K1184-5.4-d", "K1184-5.4-e", "K1184-6.1", "K1184-6.2", "K1184-6.3", "K1184-6.6", "K1184-8.1", "K1184-8.8", "K1184-12.2-B", "K1184-12.5-b", "K1184-12.5-c", "K1184-32.1-DAY", "K1184-32.4", "K1184-32.7", "K1184-34.1"]
+def definitionIds : List String := ["K1184-1.2", "K1184-4.1", "K1184-4.2-a", "K1184-4.2-b", "K1184-4.4", "K1184-4.5-a", "K1184-4.5-b-ACCESSIBLE", "K1184-4.5-b-ASSEMBLY-OCCUPANCY", "K1184-4.5-b-BUILDING-AREA", "K1184-4.5-b-BUILDING-HEIGHT", "K1184-4.5-b-BUSINESS-AND-PERSONAL-SERVICES-OCCUPANCY", "K1184-4.5-b-CARE-OCCUPANCY", "K1184-4.5-b-CONSTRUCTOR", "K1184-4.5-b-COORDINATING-REGISTERED-PROFESSIONAL", "K1184-4.5-b-DESIGNER", "K1184-4.5-b-DETENTION-OCCUPANCY", "K1184-4.5-b-EXCAVATION", "K1184-4.5-b-FIELD-REVIEW", "K1184-4.5-b-FIREWALL", "K1184-4.5-b-FIRST-STOREY", "K1184-4.5-b-GRADE", "K1184-4.5-b-HIGH-HAZARD-INDUSTRIAL-OCCUPANCY", "K1184-4.5-b-INDUSTRIAL-OCCUPANCY", "K1184-4.5-b-LOW-HAZARD-INDUSTRIAL-OCCUPANCY", "K1184-4.5-b-MAJOR-OCCUPANCY", "K1184-4.5-b-MEDIUM-HAZARD-INDUSTRIAL-OCCUPANCY", "K1184-4.5-b-MERCANTILE-OCCUPANCY", "K1184-4.5-b-OCCUPANCY", "K1184-4.5-b-POST-DISASTER-OCCUPANCY", "K1184-4.5-b-PRIVATE-SEWAGE-DISPOSAL-SYSTEM", "K1184-4.5-b-REGISTERED-PROFESSIONAL", "K1184-4.5-b-RESIDENTIAL-OCCUPANCY", "K1184-4.5-b-TREATMENT-OCCUPANCY", "K1184-4.5-b-UNSAFE-CONDITION", "K1184-4.6", "K1184-4.6-ACCEPTED", "K1184-4.6-ADDITION", "K1184-4.6-AGENT", "K1184-4.6-ALTERATION", "K1184-4.6-BUILDING", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-CHANGE-OF-USE", "K1184-4.6-CITY", "K1184-4.6-CONSTRUCTION", "K1184-4.6-CRANE", "K1184-4.6-EXISTING", "K1184-4.6-EXPIRE", "K1184-4.6-FOUNDATION", "K1184-4.6-HOT-TUB", "K1184-4.6-INTER-MODAL-CONTAINERS", "K1184-4.6-MANUFACTURED-HOME", "K1184-4.6-MODULAR-HOME", "K1184-4.6-ON-SITE-SERVICES", "K1184-4.6-OWNER", "K1184-4.6-PERMIT", "K1184-4.6-POOL", "K1184-4.6-PROJECT", "K1184-4.6-RETAINING-WALL", "K1184-4.6-STEP-CODE", "K1184-4.6-STORAGE-RACKING", "K1184-4.6-STRUCTURE", "K1184-4.6-TEMPORARY-BUILDING", "K1184-4.6-WORK", "K1184-5.1", "K1184-5.2", "K1184-5.3", "K1184-5.4-a", "K1184-5.4-b", "K1184-5.4-c", "K1184-5.4-d", "K1184-5.4-e", "K1184-6.1", "K1184-6.2", "K1184-6.3", "K1184-6.6", "K1184-6.10", "K1184-8.1", "K1184-8.8", "K1184-12.2-B", "K1184-12.5-b", "K1184-12.5-c", "K1184-32.1-DAY", "K1184-32.2", "K1184-32.4", "K1184-32.7", "K1184-34.1"]
 
 def rule_K1184_1_1 : Rule :=
   { id := "K1184-1.1",
@@ -83,7 +83,7 @@ def rule_K1184_4_2_a : Rule :=
     sectionLabel := "4.2",
     kind := .definition,
     actor := "the bylaw",
-    statement := "A reference to the Building Code is a reference to the edition current on the date of application for the Building Permit. Marked gap: the bylaw does not define \"Building Code\" or name the instrument (contestable point C1); it names the British Columbia Building Code only twice, in the Step Code definition and in section 21.3 (outside this slice). The bylaw also does not say which edition applies where no Building Permit application is made, such as Work done without one, or a Permit of another kind (contestable point C2).",
+    statement := "A reference to the Building Code is a reference to the edition current on the date of application for the Building Permit. Marked gap: the bylaw does not define \"Building Code\" or name the instrument (marked gap C1); it names the British Columbia Building Code only twice, in the Step Code definition and in section 21.3 (outside this slice). The bylaw also does not say which edition applies where no Building Permit application is made, such as Work done without one, or a Permit of another kind, and gives no other date to use (marked gap C2).",
     conditions := ["The date that fixes the edition is the date of application for the Building Permit."],
     overrides := [
     ],
@@ -144,29 +144,434 @@ def rule_K1184_4_5_a : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"Alternative solutions\" has the meaning set out in the Building Code at Section 1.2.1.1, as the code stood on the date the bylaw was adopted (March 4, 2025, per the signing block). Marked gap: section 4.2(a) separately makes every Building Code reference float with the edition current at the date of application; the bylaw does not say which rule governs these terms (contestable point C3). Whether the code states this meaning at the cited provision was not checked against the code.",
-    conditions := ["The meaning is the one set out in the Building Code as of the date of the adoption of this bylaw."],
+    statement := "\"Alternative solutions\" has the meaning set out in the Building Code at Section 1.2.1.1, as the code stood on the date the bylaw was adopted (March 4, 2025, per the signing block). Marked gap: section 4.2(b) makes every reference to a section of the Building Code a reference to its successor sections as the code is amended or re-enacted; how that rule meets the adoption-date anchor here is contestable point C3. Whether the code states this meaning at the cited provision was not checked against the code.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
     quote := "Section 1.2.1.1: alternative solutions",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.2-a"] }
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
 
-def rule_K1184_4_5_b : Rule :=
-  { id := "K1184-4.5-b",
+def rule_K1184_4_5_b_ACCESSIBLE : Rule :=
+  { id := "K1184-4.5-b-ACCESSIBLE",
     provision := "4.5(b)",
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "Twenty-eight listed terms have the meanings set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted: accessible, assembly occupancy, building area, building height, business and personal services occupancy, care occupancy, Constructor, Coordinating Registered Professional, designer, detention occupancy, excavation, field review, firewall, first storey, grade, high hazard industrial occupancy, industrial occupancy, low hazard industrial occupancy, major occupancy, medium hazard industrial occupancy, mercantile occupancy, occupancy, post-disaster occupancy, private sewage disposal system, registered professional, residential occupancy, treatment occupancy, and unsafe condition. Marked gap: the freeze conflicts with the floating reference in 4.2(a) (contestable point C3); the code's definitions are not encoded here.",
-    conditions := ["The meaning is the one set out in the Building Code as of the date of the adoption of this bylaw."],
+    statement := "\"accessible\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
-    quote := "Section 1.4.1.2.: accessible, assembly occupancy, building area, building",
+    quote := "accessible",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.2-a"] }
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_ASSEMBLY_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-ASSEMBLY-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"assembly occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "assembly occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_BUILDING_AREA : Rule :=
+  { id := "K1184-4.5-b-BUILDING-AREA",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"building area\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "building area",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_BUILDING_HEIGHT : Rule :=
+  { id := "K1184-4.5-b-BUILDING-HEIGHT",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"building height\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "building height",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_BUSINESS_AND_PERSONAL_SERVICES_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-BUSINESS-AND-PERSONAL-SERVICES-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"business and personal services occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "business and personal services occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_CARE_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-CARE-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"care occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "care occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_CONSTRUCTOR : Rule :=
+  { id := "K1184-4.5-b-CONSTRUCTOR",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"Constructor\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "Constructor",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_COORDINATING_REGISTERED_PROFESSIONAL : Rule :=
+  { id := "K1184-4.5-b-COORDINATING-REGISTERED-PROFESSIONAL",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"Coordinating Registered Professional\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "Coordinating Registered Professional",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_DESIGNER : Rule :=
+  { id := "K1184-4.5-b-DESIGNER",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"designer\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "designer",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_DETENTION_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-DETENTION-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"detention occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "detention occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_EXCAVATION : Rule :=
+  { id := "K1184-4.5-b-EXCAVATION",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"excavation\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "excavation",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_FIELD_REVIEW : Rule :=
+  { id := "K1184-4.5-b-FIELD-REVIEW",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"field review\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "field review",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_FIREWALL : Rule :=
+  { id := "K1184-4.5-b-FIREWALL",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"firewall\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "firewall",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_FIRST_STOREY : Rule :=
+  { id := "K1184-4.5-b-FIRST-STOREY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"first storey\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "first storey",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_GRADE : Rule :=
+  { id := "K1184-4.5-b-GRADE",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"grade\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "grade",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_HIGH_HAZARD_INDUSTRIAL_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-HIGH-HAZARD-INDUSTRIAL-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"high hazard industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "high hazard industrial occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_INDUSTRIAL_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-INDUSTRIAL-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "industrial occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_LOW_HAZARD_INDUSTRIAL_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-LOW-HAZARD-INDUSTRIAL-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"low hazard industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "low hazard industrial occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_MAJOR_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-MAJOR-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"major occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "major occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_MEDIUM_HAZARD_INDUSTRIAL_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-MEDIUM-HAZARD-INDUSTRIAL-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"medium hazard industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "medium hazard industrial occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_MERCANTILE_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-MERCANTILE-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"mercantile occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "mercantile occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_POST_DISASTER_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-POST-DISASTER-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"post-disaster occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "post-disaster occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_PRIVATE_SEWAGE_DISPOSAL_SYSTEM : Rule :=
+  { id := "K1184-4.5-b-PRIVATE-SEWAGE-DISPOSAL-SYSTEM",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"private sewage disposal system\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "private sewage disposal system",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_REGISTERED_PROFESSIONAL : Rule :=
+  { id := "K1184-4.5-b-REGISTERED-PROFESSIONAL",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"registered professional\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "registered professional",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_RESIDENTIAL_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-RESIDENTIAL-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"residential occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "residential occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_TREATMENT_OCCUPANCY : Rule :=
+  { id := "K1184-4.5-b-TREATMENT-OCCUPANCY",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"treatment occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "treatment occupancy",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
+
+def rule_K1184_4_5_b_UNSAFE_CONDITION : Rule :=
+  { id := "K1184-4.5-b-UNSAFE-CONDITION",
+    provision := "4.5(b)",
+    sectionLabel := "4.5",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "\"unsafe condition\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
+    overrides := [
+    ],
+    quote := "unsafe condition",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.2-a", "K1184-4.2-b"] }
 
 def rule_K1184_4_6 : Rule :=
   { id := "K1184-4.6",
@@ -190,7 +595,7 @@ def rule_K1184_4_6_ACCEPTED : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Accepted means, for the Building Official's functions, reviewed by the Building Official under the applicable provisions of the Building Code and this bylaw.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means, in respect of the functions of the Building Official, reviewed by the Building Official under the applicable provisions of the Building Code and this bylaw.",
@@ -205,13 +610,13 @@ def rule_K1184_4_6_ADDITION : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Addition means an Alteration that increases a Building's total aggregate floor area or its building height in storeys. It includes two or more separate buildings with openings between them for intercommunication, and any addition to a plumbing system by adding new plumbing fixtures, plumbing systems or piping systems.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means an Alteration to any Building which will increase the total aggregate floor area or the building height (in storeys)",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-ALTERATION", "K1184-4.6-BUILDING", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-ALTERATION", "K1184-4.6-BUILDING", "K1184-4.5-b-BUILDING-HEIGHT"] }
 
 def rule_K1184_4_6_AGENT : Rule :=
   { id := "K1184-4.6-AGENT",
@@ -220,13 +625,13 @@ def rule_K1184_4_6_AGENT : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Agent includes a firm, corporation or other person representing the Owner by written designation or contract, and a hired tradesperson or Constructor who may be granted a Permit for Work within the limits of their licence.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "includes a firm, corporation, or other person representing the Owner by written designation or contract",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-PERMIT", "K1184-4.6-WORK", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-PERMIT", "K1184-4.6-WORK", "K1184-4.5-b-CONSTRUCTOR"] }
 
 def rule_K1184_4_6_ALTERATION : Rule :=
   { id := "K1184-4.6-ALTERATION",
@@ -235,13 +640,13 @@ def rule_K1184_4_6_ALTERATION : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Alteration means a change, repair or modification of the Construction, arrangement or use of a Building or Structure, or of an occupancy the bylaw regulates, and any change, repair, relocation, removal or modification of plumbing On-site Services, plumbing systems or piping systems.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means a change, repair or modification of the Construction or arrangement of or use of any Building or Structure",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-ON-SITE-SERVICES", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-ON-SITE-SERVICES", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_4_6_BUILDING : Rule :=
   { id := "K1184-4.6-BUILDING",
@@ -250,13 +655,13 @@ def rule_K1184_4_6_BUILDING : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Building means any Construction used or intended for supporting or sheltering any use or occupancy, including a Mobile Home (\"Mobile Home\" is not defined).",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means any Construction used or intended for supporting or sheltering any use or occupancy, including a Mobile Home.",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_4_6_BUILDING_OFFICIAL : Rule :=
   { id := "K1184-4.6-BUILDING-OFFICIAL",
@@ -265,7 +670,7 @@ def rule_K1184_4_6_BUILDING_OFFICIAL : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Building Official means the person the City designates or appoints to that position, and the assistants that person designates from time to time.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means the person designated in or appointed to that position by the City",
@@ -280,7 +685,7 @@ def rule_K1184_4_6_CHANGE_OF_USE : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Change of Use or Occupancy means changing the use of a Building, or part of one, to another use, even if no Construction or Alteration is anticipated.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means changing the use of a Building, or portion of a building, to an alternative use, even if no Construction or Alterations are anticipated.",
@@ -295,7 +700,7 @@ def rule_K1184_4_6_CITY : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "City means the City of Kamloops.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "\"City\" means the City of Kamloops.",
@@ -310,7 +715,7 @@ def rule_K1184_4_6_CONSTRUCTION : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Construct or Construction includes to build, erect, install, repair, alter, add, enlarge, move, locate, relocate, reconstruct, demolish, remove, excavate or shore.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "includes to build, erect, install, repair, alter, add, enlarge, move, locate, relocate, reconstruct, demolish, remove, excavate, or shore.",
@@ -325,7 +730,7 @@ def rule_K1184_4_6_CRANE : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Crane means a freestanding or self-erecting machine for raising, shifting and lowering heavy weights by a projecting swinging arm, or with the hoisting apparatus on an overhead track.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means a machine (either freestanding or self-erecting) for raising, shifting, and lowering heavy weights",
@@ -340,7 +745,7 @@ def rule_K1184_4_6_EXISTING : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Existing, for a Building, means the part of the building constructed before a Permit application required under this bylaw is submitted.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means the portion of a building constructed prior to the submission of a Permit application required under this bylaw.",
@@ -355,7 +760,7 @@ def rule_K1184_4_6_EXPIRE : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Expire means a condition of Permit issuance under which the Owner's rights under the Permit end, typically through the passage of time.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means a condition of Permit issuance where the rights of the Owner under that Permit are terminated",
@@ -370,13 +775,28 @@ def rule_K1184_4_6_FOUNDATION : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Foundation means a system or arrangement of foundation units that transfers a Building's loads directly to supporting soil or rock, including the parts of the exterior walls below the finished grade immediately next to the Building.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means a system or arrangement of foundation units through which the loads from a Building are transferred directly to supporting soil or rock",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-BUILDING", "K1184-4.5-b-GRADE"] }
+
+def rule_K1184_4_6_HOT_TUB : Rule :=
+  { id := "K1184-4.6-HOT-TUB",
+    provision := "4.6",
+    sectionLabel := "4.6",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "Hot Tub means a Structure or Constructed depression used or intended for swimming, bathing or wading, designed to contain water and deeper than 600 mm at any point. The definition ends by including an in-ground Pool and Hot Tub up to a maximum area of 7.5 m2: the area limit sits in that closing inclusion, and the definition names Hot Tub inside itself. The Pool definition in turn includes Hot Tub, so the two definitions refer to each other.",
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
+    overrides := [
+    ],
+    quote := "including an in-ground Pool and Hot Tub to a maximum area of 7.5 m2",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.6-STRUCTURE", "K1184-4.6-CONSTRUCTION", "K1184-4.6-POOL"] }
 
 def rule_K1184_4_6_INTER_MODAL_CONTAINERS : Rule :=
   { id := "K1184-4.6-INTER-MODAL-CONTAINERS",
@@ -384,9 +804,10 @@ def rule_K1184_4_6_INTER_MODAL_CONTAINERS : Rule :=
     sectionLabel := "4.6",
     kind := .definition,
     actor := "the bylaw",
-    statement := "Inter-modal Containers means large metal shipping boxes designed and used to carry goods by road, rail, sea or air. One used for storage is a Structure.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    statement := "Inter-modal Containers means a large metal box in the shape of a rectangular parallelepiped, designed and used to transport goods from one port to another by road, rail, sea or air (freight shipping). One used for storage is treated as a Structure.",
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
+      { kind := .deeming, target := "an Inter-modal Container used for storage", targetEncoded := false, words := "except when used for storage it is considered a Structure", note := "Deeming: a container used for storage is treated as a Structure, and so falls within the rules that reach Structures." },
     ],
     quote := "except when used for storage it is considered a Structure, as defined by this bylaw.",
     formula := none,
@@ -399,8 +820,8 @@ def rule_K1184_4_6_MANUFACTURED_HOME : Rule :=
     sectionLabel := "4.6",
     kind := .definition,
     actor := "the bylaw",
-    statement := "Manufactured Home means a factory-built home built to CSA-Z240MH Series-16 or a preceding or replacement standard.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    statement := "Manufactured Home means a factory-built home built to CSA-Z240MH Series-16 or a preceding or replacement standard, also known as a prefabricated home. The Modular Home definition uses the same alias; the two definitions name different standards.",
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means a factory-built home constructed to the requirements of the CSA-Z240MH Series-16 or any preceding or replacement standard",
@@ -414,8 +835,8 @@ def rule_K1184_4_6_MODULAR_HOME : Rule :=
     sectionLabel := "4.6",
     kind := .definition,
     actor := "the bylaw",
-    statement := "Modular Home means a home conforming to CSA A277 (certification of prefabricated buildings, modules and panels) or a preceding or replacement standard for certified factory-built homes.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    statement := "Modular Home means a home conforming to CSA A277 (certification of prefabricated buildings, modules and panels) or a preceding or replacement standard for certified factory-built homes, also known as a prefabricated home. The Manufactured Home definition uses the same alias; the two definitions name different standards.",
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "or any preceding or replacement standard for certified factory-built homes",
@@ -430,13 +851,13 @@ def rule_K1184_4_6_ON_SITE_SERVICES : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "On-site Services means the utilities and features that service a Project within its own property, including water service piping and distribution, storm and sanitary sewer collection, access roads, natural gas, electric and communication cables.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means utilities and features, which provide for servicing a Project within the property on which it is located",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := ["K1184-4.6-PROJECT"] }
 
 def rule_K1184_4_6_OWNER : Rule :=
   { id := "K1184-4.6-OWNER",
@@ -445,7 +866,7 @@ def rule_K1184_4_6_OWNER : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Owner means the registered owner of an estate in fee simple, or an Agent authorized by the Owner in writing in the prescribed form; and, where the context or circumstances require, a tenant for life under a registered life estate, a registered holder of an agreement for sale, a holder or occupier of land held in the manner the Community Charter provides, or a lessee with authority to build.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means the registered Owner of an estate in fee simple of land, or an Agent duly authorized by the Owner in writing in the prescribed form",
@@ -460,7 +881,7 @@ def rule_K1184_4_6_PERMIT : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Permit means written permission or authorization by the Building Official to perform Work the bylaw regulates, and, for an occupancy inspection notice, to occupy a Building or part of one.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means permission or authorization in writing by the Building Official to perform Work regulated by this bylaw",
@@ -475,13 +896,28 @@ def rule_K1184_4_6_POOL : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Pool means a Structure or Constructed depression used or intended for swimming, bathing, wading or diving, designed to contain water and deeper than 600 mm at any point, including an in-ground Pool and Hot Tub.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means a Structure or Constructed depression used or intended to be used for swimming, bathing, wading, or diving",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-STRUCTURE", "K1184-4.6-CONSTRUCTION"] }
+    defLinks := ["K1184-4.6-STRUCTURE", "K1184-4.6-CONSTRUCTION", "K1184-4.6-HOT-TUB"] }
+
+def rule_K1184_4_6_PROJECT : Rule :=
+  { id := "K1184-4.6-PROJECT",
+    provision := "4.6",
+    sectionLabel := "4.6",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "Project means any Construction operation.",
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
+    overrides := [
+    ],
+    quote := "\"Project\" means any Construction operation.",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.6-CONSTRUCTION"] }
 
 def rule_K1184_4_6_RETAINING_WALL : Rule :=
   { id := "K1184-4.6-RETAINING-WALL",
@@ -490,7 +926,7 @@ def rule_K1184_4_6_RETAINING_WALL : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Retaining Wall means any Structure, other than a Building, that holds or retains soil or other earth material behind it.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means any Structure other than a Building that holds or retains soil or other earth material behind it.",
@@ -505,7 +941,7 @@ def rule_K1184_4_6_STEP_CODE : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Step Code means the BC Energy Step Code as referenced in British Columbia Building Code Section 9.36.6, as amended from time to time. With section 21.3 (outside this slice), it is one of only two places the bylaw names the British Columbia Building Code (generator check).",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means the BC Energy Step Code as referenced in the British Columbia Building Code Section 9.36.6 as amended from time to time.",
@@ -520,7 +956,7 @@ def rule_K1184_4_6_STORAGE_RACKING : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Storage Racking means free-standing, floor-mounted storage racks holding materials typically loaded by forklift, with or without pallets.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means free-standing, floor-mounted, storage racks containing materials typically loaded by forklift, with or without pallets.",
@@ -535,7 +971,7 @@ def rule_K1184_4_6_STRUCTURE : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Structure means Construction or part of it, of any kind, fixed to, supported by or sunk into land, airspace or water, including Foundations or framework for exterior signs, equipment and machinery, interior storage racking over 2.6 m high, tents, Retaining Walls, Inter-modal Containers and Pool fences, but excluding paving, fences and landscaping.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "but specifically excludes paving, fences and landscaping.",
@@ -550,7 +986,7 @@ def rule_K1184_4_6_TEMPORARY_BUILDING : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Temporary Building includes a temporary sales office, a Construction office, or a Structure in which tools are stored during Construction of a Building or other Structure.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "includes any temporary sales office, Construction office or a Structure in which tools are stored during Construction of a Building or other Structure.",
@@ -565,7 +1001,7 @@ def rule_K1184_4_6_WORK : Rule :=
     kind := .definition,
     actor := "the bylaw",
     statement := "Work means the same as Construct or Construction.",
-    conditions := ["Applies in this bylaw unless the word or phrase is used in its common meaning (section 4.6 opening words)."],
+    conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "means the same as Construct or Construction as defined in this bylaw.",
@@ -598,7 +1034,8 @@ def rule_K1184_5_2 : Rule :=
     statement := "Every Permit issued under the bylaw is issued expressly subject to Part 5.",
     conditions := [],
     overrides := [
-      { kind := .subjectTo, target := "5.3", targetEncoded := true, words := "is issued expressly subject to the provisions of this part", note := "Every Permit carries the Part 5 purpose limits; the one phrase carries an edge to each operative Part 5 provision." },
+      { kind := .subjectTo, target := "5.1", targetEncoded := true, words := "is issued expressly subject to the provisions of this part", note := "Every Permit carries Part 5: the interpretation rule (5.1) and the purpose limits. The one phrase carries an edge to each other Part 5 provision." },
+      { kind := .subjectTo, target := "5.3", targetEncoded := true, words := "is issued expressly subject to the provisions of this part", note := "" },
       { kind := .subjectTo, target := "5.4(a)", targetEncoded := true, words := "is issued expressly subject to the provisions of this part", note := "" },
       { kind := .subjectTo, target := "5.4(b)", targetEncoded := true, words := "is issued expressly subject to the provisions of this part", note := "" },
       { kind := .subjectTo, target := "5.4(c)", targetEncoded := true, words := "is issued expressly subject to the provisions of this part", note := "" },
@@ -638,7 +1075,7 @@ def rule_K1184_5_4_a : Rule :=
     quote := "the protection of Owners, designers, Constructors, or any other persons from economic loss;",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.5-b-DESIGNER", "K1184-4.5-b-CONSTRUCTOR"] }
 
 def rule_K1184_5_4_b : Rule :=
   { id := "K1184-5.4-b",
@@ -646,14 +1083,14 @@ def rule_K1184_5_4_b : Rule :=
     sectionLabel := "5.4",
     kind := .definition,
     actor := "the bylaw",
-    statement := "The bylaw's purpose does not extend to the City or a Building Official taking on any responsibility for ensuring that the Owner, the Owner's Agents, employees, Constructors or designers comply with the Building Code, the bylaw, or other enactments, codes or standards.",
+    statement := "The bylaw's purpose does not extend to the City or a Building Official taking on any responsibility for ensuring that an Owner, the Owner's Agents, or any employees, Constructors or designers the Owner retains, comply with the Building Code, the bylaw, or other applicable enactments, codes or standards.",
     conditions := [],
     overrides := [
     ],
     quote := "the assumption by the City or any Building Official of any responsibility for ensuring the compliance by any Owner",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-CITY", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-OWNER", "K1184-4.6-AGENT", "K1184-4.5-b", "K1184-4.2-a"] }
+    defLinks := ["K1184-4.6-CITY", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-OWNER", "K1184-4.6-AGENT", "K1184-4.5-b-CONSTRUCTOR", "K1184-4.5-b-DESIGNER", "K1184-4.2-a"] }
 
 def rule_K1184_5_4_c : Rule :=
   { id := "K1184-5.4-c",
@@ -721,14 +1158,14 @@ def rule_K1184_6_2 : Rule :=
     sectionLabel := "6.2",
     kind := .definition,
     actor := "the bylaw",
-    statement := "The bylaw applies to the design, Construction and occupancy of new Buildings and Structures, and to the Alteration, reconstruction, demolition, removal, relocation, occupancy, or change of use or occupancy of existing buildings and Structures, including Farm Buildings \"as regulated by the National Farm Code\". Marked gap: \"Farm Buildings\" and the \"National Farm Code\" are not defined or identified by edition; how that code relates to the Building Code reference in 7.1(a) is contestable point C7.",
+    statement := "The bylaw applies to the design, Construction and occupancy of new Buildings and Structures, and to the Alteration, reconstruction, demolition, removal, relocation, occupancy, or change of use or occupancy of existing buildings and Structures, including Farm Buildings, which it describes by reference to the National Farm Code. Marked gap: \"Farm Buildings\" and the National Farm Code are not defined or identified by edition. Whether the farm-code reference adds a standard for farm buildings or only describes which farm buildings are in scope is contestable point C7. \"existing buildings\" is in lower case here and is not linked to the defined term Existing.",
     conditions := [],
     overrides := [
     ],
     quote := "This bylaw applies to the design, Construction, and occupancy of new Buildings or Structures",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-ALTERATION", "K1184-4.6-CHANGE-OF-USE"] }
+    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-ALTERATION", "K1184-4.6-CHANGE-OF-USE", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_6_3 : Rule :=
   { id := "K1184-6.3",
@@ -750,16 +1187,19 @@ def rule_K1184_6_4_a : Rule :=
     provision := "6.4(a)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to a fence, except as Part 19 provides (pool fences).",
     conditions := ["The thing is a fence.", "Part 19 (pool permits, not encoded here) still applies to the fence as it provides."],
     overrides := [
-      { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "Whole-bylaw exemption for the listed thing. The first edge records the literal reach; the others name the permit requirements (7.1(b), 9.1, 12.1, 13.1) and the conformity prohibition (7.1(a)). The exemption is from this bylaw only: it does not say that the Building Code itself does not apply, and section 4.3 keeps other enactments in force." },
+      { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "Whole-bylaw exemption for the listed thing. The first edge records the literal reach; the others name every encoded permit requirement (7.1(b), 7.9, 9.1, 12.1, 13.1), the occupancy gates (7.2(a), 9.14) and the conformity prohibition (7.1(a)). The exemption reaches every other provision of the bylaw too; the named edges are the ones a reader combines with it first. It is from this bylaw only: it does not say that the Building Code itself does not apply, and section 4.3 keeps other enactments in force. Part 24 (24.1, not encoded) is expressly without limiting 6.4." },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "Part 19", targetEncoded := false, words := "except as set out in Part 19 of this bylaw", note := "Exception to the exemption: Part 19 reaches fences (pool fences). Part 19 is not encoded in this slice." },
     ],
     quote := "a fence, except as set out in Part 19 of this bylaw;",
@@ -772,16 +1212,19 @@ def rule_K1184_6_4_b : Rule :=
     provision := "6.4(b)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to an accessory building with a floor area under 10 m2 that has no electrical or plumbing facilities.",
     conditions := ["The building is an accessory building.", "Its floor area is less than 10 m2 (strict).", "It contains no electrical or plumbing facilities."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "an accessory building with a floor area of less than 10m2 and does not contain electrical or plumbing facilities;",
     formula := none,
@@ -793,16 +1236,19 @@ def rule_K1184_6_4_c : Rule :=
     provision := "6.4(c)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to a trellis or arbour.",
     conditions := ["The thing is a trellis or arbour."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "a trellis or arbour;",
     formula := none,
@@ -814,37 +1260,43 @@ def rule_K1184_6_4_d : Rule :=
     provision := "6.4(d)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
-    statement := "The bylaw does not apply to a Retaining Wall supporting soil that is less than 1.2 m high; or is one of a sequence of Retaining Walls each less than 1.2 m high and spaced at more than two horizontal to one vertical; or, in the Building Official's opinion, does not constitute a potentially unsafe condition. Whether the third limb stands alone or qualifies the first two is contestable point C6.",
-    conditions := ["The thing is a Retaining Wall supporting soil.", "Limb (i): it is less than 1.2 m in height (strict).", "Limb (ii): it is one of a sequence of Retaining Walls, each less than 1.2 m in height and spaced greater than two horizontal to one vertical.", "Limb (iii): in the opinion of the Building Official it does not constitute a potentially unsafe condition.", "The limbs are joined by \"or\". Whether limb (iii) is an independent alternative is contestable point C6."],
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
+    statement := "The bylaw does not apply to a Retaining Wall supporting soil that is less than 1.2 m high; or is one of a sequence of Retaining Walls each less than 1.2 m high and spaced at more than two horizontal to one vertical; or, in the Building Official's opinion, does not constitute a potentially unsafe condition. The three limbs are parallel alternatives joined by \"or\", so the opinion limb stands alone. Whether a low wall that belongs to a sequence failing the spacing test can still rely on limb (i) is contestable point C6.",
+    conditions := ["The thing is a Retaining Wall supporting soil.", "Limb (i): it is less than 1.2 m in height (strict).", "Limb (ii): it is one of a sequence of Retaining Walls, each less than 1.2 m in height and spaced greater than two horizontal to one vertical.", "Limb (iii): in the opinion of the Building Official it does not constitute a potentially unsafe condition.", "Any one limb suffices. Whether a wall in a sequence that fails the spacing in limb (ii) may rely on limb (i) is contestable point C6."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "a Retaining Wall supporting soil that is:",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-RETAINING-WALL", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-RETAINING-WALL", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.5-b-UNSAFE-CONDITION"] }
 
 def rule_K1184_6_4_e : Rule :=
   { id := "K1184-6.4-e",
     provision := "6.4(e)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to landscaping or other surfacing of land, except when it creates a public parking lot.",
     conditions := ["The Work is landscaping or other surfacing of land.", "It does not create a public parking lot."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "landscaping or other surfacing of land, except when creating a public parking lot;",
     formula := none,
@@ -856,16 +1308,19 @@ def rule_K1184_6_4_f : Rule :=
     provision := "6.4(f)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to bridges, other than pedestrian and vehicular bridges attached to Buildings.",
     conditions := ["The thing is a bridge.", "It is not a pedestrian or vehicular bridge attached to a Building."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "bridges other than pedestrian and vehicular bridges attached to Buildings;",
     formula := none,
@@ -877,16 +1332,19 @@ def rule_K1184_6_4_g : Rule :=
     provision := "6.4(g)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to docks or wharves.",
     conditions := ["The thing is a dock or wharf."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "docks or wharves;",
     formula := none,
@@ -898,37 +1356,43 @@ def rule_K1184_6_4_h : Rule :=
     provision := "6.4(h)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to a deck or patio less than 600 mm from the ground or finished grade, not attached to a Building, and with no walls or roof.",
     conditions := ["The thing is a deck or patio.", "It is less than 600 mm from the ground or finished grade (strict).", "It is not attached to a Building.", "It has no walls or roofs."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "decks or patios which are less than 600mm from the ground or finished grade",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-BUILDING", "K1184-4.5-b-GRADE"] }
 
 def rule_K1184_6_4_i : Rule :=
   { id := "K1184-6.4-i",
     provision := "6.4(i)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to Manufactured Homes and components complying with the CAN/CSA-Z240 MH Series standard. The exemption does not extend to on-site preparations (Foundations, anchorage), connection to services, or installation of appliances.",
     conditions := ["The thing is a Manufactured Home or component complying with the CAN/CSA-Z240 MH Series standard.", "The Work is not on-site preparation (Foundations, anchorage), connection to services, or installation of appliances."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "Manufactured Homes and components complying with CAN/CSA-Z240 MH",
     formula := none,
@@ -940,16 +1404,19 @@ def rule_K1184_6_4_j : Rule :=
     provision := "6.4(j)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to repair and maintenance of lawfully conforming Structures, where the level of life safety and building performance is not decreased below the existing level.",
     conditions := ["The Work is repair and maintenance.", "The Structure is lawfully conforming.", "The level of life safety and building performance is not decreased below the level that already exists."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "repair and maintenance of lawfully conforming Structures where the level of life safety and building performance shall not be decreased below a level that",
     formula := none,
@@ -961,16 +1428,19 @@ def rule_K1184_6_4_k_1 : Rule :=
     provision := "6.4(k)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
     statement := "The bylaw does not apply to cleaning or repairing mechanical heating and ventilation systems, other than commercial ventilation systems. Paragraph (k) has a second, unlabelled limb (K1184-6.4-k-2).",
     conditions := ["The Work is cleaning or repair of a mechanical heating or ventilation system.", "The system is not a commercial ventilation system."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "the cleaning or repair of mechanical heating and ventilation systems other than commercial ventilation systems",
     formula := none,
@@ -982,16 +1452,19 @@ def rule_K1184_6_4_k_2 : Rule :=
     provision := "6.4(k)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
-    statement := "The bylaw does not apply to clearing stoppages or repairing leaks in pipes, valves or fixtures, or replacing tubs, showers, toilets, lavatories or sinks, if the Work does not involve or require rearranging valves, pipes, fixtures or hot water tanks. This is the second, unlabelled limb of paragraph (k).",
-    conditions := ["The Work is clearing a stoppage, repairing a leak in a pipe, valve or fixture, or replacing a tub, shower, toilet, lavatory or sink.", "The Work does not involve or require the rearrangement of valves, pipes or fixtures, or hot water tanks."],
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
+    statement := "The bylaw does not apply to clearing stoppages or repairing leaks in pipes, valves or fixtures, or replacing tubs, showers, toilets, lavatories or sinks, where the no-rearrangement condition is met. This is the second, unlabelled limb of paragraph (k). Whether the condition (no rearrangement of valves, pipes, fixtures or hot water tanks) qualifies all three activities or only fixture replacement, its nearest antecedent, is contestable point C16. Hot water tanks appear only as a thing not to be rearranged; replacing a tank is not among the listed activities.",
+    conditions := ["The Work is clearing a stoppage, repairing a leak in a pipe, valve or fixture, or replacing a tub, shower, toilet, lavatory or sink.", "The Work does not involve or require the rearrangement of valves, pipes or fixtures, or hot water tanks. Reading A of C16: this applies to all three activities. Reading B: it applies only to fixture replacement."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "the clearing of stoppages or the repairing of leaks in pipes, valves or fixtures",
     formula := none,
@@ -1003,16 +1476,19 @@ def rule_K1184_6_4_l : Rule :=
     provision := "6.4(l)",
     sectionLabel := "6.4",
     kind := .exemption,
-    actor := "any person doing Work on the listed thing",
-    statement := "The bylaw does not apply to a Storage Racking system less than 2.4 m high that is not machine loaded. The Structure definition lists interior storage racking over 2.6 m; non-machine-loaded racking from 2.4 m to 2.6 m falls in neither (contestable point C15).",
+    actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
+    statement := "The bylaw does not apply to a Storage Racking system less than 2.4 m high that is not machine loaded. The Structure definition lists interior storage racking over 2.6 m. Non-machine-loaded racking from 2.4 m to 2.6 m is in neither list, but it is not exempt: installing it is Construction, 9.1(c) requires a Permit for Alterations including racking, and Part 24 (24.1, not encoded) requires a Permit to install or use a storage racking system. The band is a drafting gap, not two readings (C15, closed).",
     conditions := ["The thing is a Storage Racking system.", "It is less than 2.4 m in height (strict).", "It is not machine loaded."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(b)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.9", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "9.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "12.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "7.2(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
+      { kind := .exception, target := "9.14", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
     ],
     quote := "a Storage Racking system less than 2.4m in height that is not machine",
     formula := none,
@@ -1029,10 +1505,9 @@ def rule_K1184_6_5 : Rule :=
     conditions := ["The Existing Building was constructed before the enactment of this bylaw.", "To the extent the Existing Building is under Construction, or does not have an occupancy Permit, the limit does not apply.", "The Building Code does not provide otherwise.", "No provision of this or another bylaw, regulation or statute expressly requires the reconstruction or alteration."],
     overrides := [
       { kind := .exception, target := "the Building Code", targetEncoded := false, words := "Except as provided in the Building Code", note := "The existing-building limit yields to the Building Code's own provisions for existing buildings." },
-      { kind := .exception, target := "6.7", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "Express provisions prevail over the limit. Within this slice, 6.7, 6.8, 6.9 and 6.10 are the provisions that expressly require work on Existing Buildings." },
+      { kind := .exception, target := "6.7", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "Express provisions prevail over the limit. Within this slice, 6.7 and 6.8 expressly require the entire Building to be made to comply. Section 6.9 is not one: it governs how an Alteration the owner chooses to make must comply, and orders no work." },
       { kind := .exception, target := "6.8", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "" },
-      { kind := .exception, target := "6.9", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "" },
-      { kind := .exception, target := "6.10", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "" },
+      { kind := .exception, target := "6.10", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "Only under Reading A of contestable point C5, which supplies the missing consequence of 6.10. Under Reading B, 6.10 is inoperative and this edge has nothing to act on." },
       { kind := .exception, target := "another bylaw, regulation, or statute", targetEncoded := false, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "" },
     ],
     quote := "the enactment of this bylaw shall not be interpreted to require the building be reconstructed or altered",
@@ -1104,9 +1579,9 @@ def rule_K1184_6_10 : Rule :=
   { id := "K1184-6.10",
     provision := "6.10",
     sectionLabel := "6.10",
-    kind := .duty,
-    actor := "the Owner of the damaged building (inferred; the sentence names no actor)",
-    statement := "Marked gap: the section, as printed in the consolidation, has no main clause. It names a building damaged by fire, decay, storm or otherwise to more than 75% of its assessed value upon its Foundations, and \"unless in every respect the whole of the building is made to comply with the Building Code\", but does not say what may not be done unless that happens. Contestable point C5: Reading A, the whole building must be made to comply before it is repaired or used; Reading B, the section is inoperative as printed. No reading is chosen.",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "Marked gap: the section, as printed in the consolidation, has no main clause. It names a building damaged by fire, decay, storm or otherwise to more than 75% of its assessed value upon its Foundations, and a condition that the whole building be made to comply with the Building Code in every respect, but does not say what may not be done unless that happens, or who bears it. Recorded as kind definition by the descriptive convention used for 1.2: only the threshold and the unresolved consequence are recorded, and no obligor is inferred. Contestable point C5: Reading A, the whole building must be made to comply before it is repaired or used; Reading B, the section is inoperative as printed. No reading is chosen.",
     conditions := ["The building is damaged by fire, decay, storm or otherwise.", "The damage exceeds 75% of the building's assessed value upon its Foundations (strict).", "The operative consequence is missing from the printed text (contestable point C5)."],
     overrides := [
     ],
@@ -1128,7 +1603,7 @@ def rule_K1184_7_1_a : Rule :=
     quote := "except in conformity with the requirements of the Building Code and this bylaw; and",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-ALTERATION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-WORK", "K1184-4.2-a", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-ALTERATION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-WORK", "K1184-4.2-a", "K1184-4.5-b-OCCUPANCY", "K1184-4.5-b-EXCAVATION"] }
 
 def rule_K1184_7_1_b : Rule :=
   { id := "K1184-7.1-b",
@@ -1143,7 +1618,7 @@ def rule_K1184_7_1_b : Rule :=
     quote := "unless a Building Official has issued a valid Permit for the Work under this bylaw.",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-ALTERATION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-WORK", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-PERMIT", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-ALTERATION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-WORK", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-PERMIT", "K1184-4.5-b-OCCUPANCY", "K1184-4.5-b-EXCAVATION"] }
 
 def rule_K1184_7_2_a : Rule :=
   { id := "K1184-7.2-a",
@@ -1158,7 +1633,7 @@ def rule_K1184_7_2_a : Rule :=
     quote := "unless a valid occupancy inspection notice has been issued by a Building",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-PERMIT", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-PERMIT", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_7_2_b : Rule :=
   { id := "K1184-7.2-b",
@@ -1173,7 +1648,7 @@ def rule_K1184_7_2_b : Rule :=
     quote := "in contrary to the terms of any Permit issued or any notice given by a Building Official.",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-PERMIT", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-PERMIT", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_7_3 : Rule :=
   { id := "K1184-7.3",
@@ -1196,8 +1671,8 @@ def rule_K1184_7_4 : Rule :=
     sectionLabel := "7.4",
     kind := .prohibition,
     actor := "any person",
-    statement := "Except in accordance with the bylaw, no person may erase, alter or modify plans and supporting documents filed with the Building Official, including after they have been accepted or a Permit has been issued.",
-    conditions := ["The change is not made in accordance with this bylaw."],
+    statement := "Except in accordance with the bylaw, no person may erase, alter or modify plans and supporting documents filed for reference with the Building Official. Marked gap: the section ends with an including-clause about acceptance of revised plans or supporting documents after they have been accepted or a Permit has been issued, which does not fit as something a person may not do. Contestable point C18: Reading A, the clause extends the bar to changes made after acceptance or issuance; Reading B, the clause describes the lawful route (acceptance of revised plans) that the opening exception refers to. No reading is chosen.",
+    conditions := ["The change is not made in accordance with this bylaw.", "The role of the closing clause on revised plans is contestable point C18."],
     overrides := [
     ],
     quote := "Except in accordance with this bylaw, a person shall not erase, alter, or modify plans and supporting documents filed for reference with the Building Official",
@@ -1241,7 +1716,7 @@ def rule_K1184_7_7 : Rule :=
     sectionLabel := "7.7",
     kind := .prohibition,
     actor := "any person",
-    statement := "No person may interfere with or obstruct the entry of a Building Official or other authorized City official onto property in administering the bylaw. Its relation to the \"reasonable time\" limit in 9.4 is contestable point C12.",
+    statement := "No person may interfere with or obstruct the entry of a Building Official or other authorized City official onto property in administering the bylaw. Whether declining access outside a reasonable time (the limit on the Owner's duty in 9.4) is obstruction, given entry under 8.6 and 8.7(b) is not so limited, is contestable point C12.",
     conditions := ["The entry is in the administration of this bylaw."],
     overrides := [
     ],
@@ -1278,7 +1753,7 @@ def rule_K1184_7_9 : Rule :=
     quote := "A person shall not change the use, occupancy or both of a Building or Structure or a part of it without first applying for and obtaining a Building Permit under this bylaw.",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-PERMIT", "K1184-4.6-CHANGE-OF-USE"] }
+    defLinks := ["K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-PERMIT", "K1184-4.6-CHANGE-OF-USE", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_7_10 : Rule :=
   { id := "K1184-7.10",
@@ -1353,7 +1828,7 @@ def rule_K1184_7_13_B : Rule :=
     quote := "all projects shall be subject to a continuous and effective program of dust control during the various phases of Construction.",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-CONSTRUCTION"] }
+    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-PROJECT"] }
 
 def rule_K1184_7_14 : Rule :=
   { id := "K1184-7.14",
@@ -1390,8 +1865,8 @@ def rule_K1184_7_15_B : Rule :=
     provision := "7.15",
     sectionLabel := "7.15",
     kind := .duty,
-    actor := "any person doing Work",
-    statement := "A person must ensure that the Work does not adversely affect adjacent properties.",
+    actor := "any person (the subject of section 7.15; the duty is not limited to the person doing the Work)",
+    statement := "A person must ensure that the Work does not adversely affect adjacent properties. The subject is the same \"person\" as in the first clause; the text does not limit it to whoever performs the Work.",
     conditions := [],
     overrides := [
     ],
@@ -1406,8 +1881,8 @@ def rule_K1184_7_16 : Rule :=
     sectionLabel := "7.16",
     kind := .prohibition,
     actor := "any person",
-    statement := "No person may place water in a Pool until a swimming Pool fence, or equivalent temporary barrier, inspected and Accepted by a Building Official is in place.",
-    conditions := ["No swimming Pool fence or equivalent temporary barrier, inspected and Accepted by a Building Official, is in place."],
+    statement := "No person may place water in a Pool until a swimming Pool fence, or equivalent temporary barrier, inspected and Accepted by a Building Official is in place. Part 19 (not encoded) relieves some properties of the fence requirement (19.7: certain zones, pool 45 m or more from the nearest property line) and lets a locking cover replace a fence for a spa or Hot Tub (19.10). Whether those reliefs also lift this filling bar is contestable point C19.",
+    conditions := ["No swimming Pool fence or equivalent temporary barrier, inspected and Accepted by a Building Official, is in place.", "Whether 19.7 or 19.10 displaces this condition is contestable point C19."],
     overrides := [
     ],
     quote := "A person shall not place water within a Pool until a swimming Pool fence or equivalent temporary barrier inspected and Accepted by a Building Official is put in",
@@ -1451,8 +1926,8 @@ def rule_K1184_7_19_A : Rule :=
     sectionLabel := "7.19",
     kind := .prohibition,
     actor := "any person",
-    statement := "No person may allow a Building or Structure to be occupied if its electricity or natural gas supply has been disconnected because of a hazardous or potentially hazardous situation in it, until a Building Official allows it. Part 33 sets separate conditions (contestable point C13).",
-    conditions := ["The supply of electricity or natural gas has been disconnected due to a hazardous or potentially hazardous situation in the Building or Structure or part of it.", "A Building Official has not allowed the use or occupancy."],
+    statement := "No person may allow a Building or Structure to be occupied if its electricity or natural gas supply has been disconnected because of a hazardous or potentially hazardous situation in it. This first clause has no release term of its own; the release (\"until allowed by a Building Official\") is written in the second clause, K1184-7.19-B. Section 33.1 is a separate bar that also applies (C13, closed).",
+    conditions := ["The supply of electricity or natural gas has been disconnected due to a hazardous or potentially hazardous situation in the Building or Structure or part of it."],
     overrides := [
     ],
     quote := "A person shall not allow a Building or Structure to be occupied if the supply of electricity or natural gas has been disconnected",
@@ -1466,7 +1941,7 @@ def rule_K1184_7_19_B : Rule :=
     sectionLabel := "7.19",
     kind := .prohibition,
     actor := "any person",
-    statement := "Where the electricity or natural gas supply has been disconnected for a hazardous or potentially hazardous situation, it must not be reconnected, and the Building or Structure must not be used or occupied, until a Building Official allows it.",
+    statement := "Where the electricity or natural gas supply has been disconnected for a hazardous or potentially hazardous situation, it must not be reconnected, and the Building or Structure must not be used or occupied, until a Building Official allows it. Section 33.1 separately bars reconnection and occupancy of the Building until its four steps are met; both bars apply (C13, closed). This section alone reaches use, and Structures.",
     conditions := ["The supply of electricity or natural gas has been disconnected due to a hazardous or potentially hazardous situation in the Building or Structure or part of it.", "A Building Official has not allowed the reconnection, use or occupancy."],
     overrides := [
     ],
@@ -1481,7 +1956,7 @@ def rule_K1184_7_20 : Rule :=
     sectionLabel := "7.20",
     kind := .duty,
     actor := "a person doing Work under a Permit",
-    statement := "A person must cease work, or request a Permit extension, \"within 30-days of the Permit expiration date\". Whether the 30 days run before or after the expiration date is contestable point C8.",
+    statement := "A person must cease work, or request a Permit extension, within 30 days of the date the Permit expires. Whether the 30 days run before or after that date is contestable point C8. Compliance with this section is distinct from eligibility for an extension, which 13.59(a) and 13.60(a) tie to an application at least 30 days before expiry, and from 13.57, under which Work ceases once the Permit has expired (Part 13, not encoded).",
     conditions := ["The Permit has an expiration date.", "Whether the period runs before or after that date is not stated (contestable point C8)."],
     overrides := [
     ],
@@ -1542,8 +2017,8 @@ def rule_K1184_8_2_c : Rule :=
     sectionLabel := "8.2",
     kind := .power,
     actor := "a Building Official",
-    statement := "A Building Official may establish, or require an Owner to establish, whether a method or type of Construction or material complies with the bylaw and the Building Code.",
-    conditions := [],
+    statement := "A Building Official may establish, or require an Owner to establish, whether a method or type of Construction, or a material used in the Construction of a Building or Structure, complies with the bylaw and the Building Code.",
+    conditions := ["The method or type of Construction, or the material, is used in the Construction of a Building or Structure."],
     overrides := [
     ],
     quote := "establish or require an Owner to establish whether a method or type of",
@@ -1557,8 +2032,8 @@ def rule_K1184_8_2_d : Rule :=
     sectionLabel := "8.2",
     kind := .power,
     actor := "a Building Official",
-    statement := "A Building Official may direct tests of materials, equipment, devices, Construction methods, structural assemblies or Foundations, or require the Owner to submit evidence or proof, at the Owner's sole expense, where needed to determine compliance with the bylaw and the Building Code.",
-    conditions := ["The evidence or proof is necessary to determine whether the material, equipment, device, Construction or Foundation condition complies with this bylaw and the Building Code."],
+    statement := "A Building Official may direct that tests of materials, equipment, devices, Construction methods, structural assemblies or Foundations be carried out, or direct that sufficient evidence or proof be submitted by the Owner, or at the Owner's sole expense, where the evidence or proof is necessary to determine whether the material, equipment, device, Construction or Foundation condition complies with the bylaw and the Building Code. Whether the closing phrase on the Owner's sole expense reaches the tests as well as the evidence or proof is contestable point C17.",
+    conditions := ["For the evidence-or-proof limb: the evidence or proof is sufficient, and is necessary to determine whether the material, equipment, device, Construction or Foundation condition complies with this bylaw and the Building Code.", "The evidence or proof is submitted by the Owner, or at the Owner's sole expense: two alternatives, not cumulative.", "Whether the tests are also at the Owner's sole expense is contestable point C17."],
     overrides := [
     ],
     quote := "direct that tests of materials, equipment, devices, Construction methods,",
@@ -1603,7 +2078,7 @@ def rule_K1184_8_4_a : Rule :=
     kind := .power,
     actor := "a Building Official",
     statement := "A Building Official may refuse to issue a Permit where the proposed Work will contravene the Building Code or this or any other City bylaw. The duty to state reasons in writing is K1184-8.4-a-R.",
-    conditions := ["The proposed Work will contravene the requirements of the Building Code or the provisions of this or any other bylaw of the City.", "Whether the listed grounds are the only grounds for refusal is contestable point C9."],
+    conditions := ["The proposed Work will contravene the requirements of the Building Code or the provisions of this or any other bylaw of the City.", "Refusal on a reason outside this list needs another provision that authorizes it, such as an unmet condition of 13.31 (not encoded); 8.1 adds no free-standing ground (C9, closed)."],
     overrides := [
     ],
     quote := "the proposed Work will contravene the requirements of the Building Code or",
@@ -1618,7 +2093,7 @@ def rule_K1184_8_4_b : Rule :=
     kind := .power,
     actor := "a Building Official",
     statement := "A Building Official may refuse to issue a Permit where test results on materials, devices, Construction methods, structural assemblies or Foundation conditions are not satisfactory to the Building Official.",
-    conditions := ["The test results are not satisfactory to the Building Official.", "Whether the listed grounds are the only grounds for refusal is contestable point C9."],
+    conditions := ["The test results are not satisfactory to the Building Official.", "Refusal on a reason outside this list needs another provision that authorizes it, such as an unmet condition of 13.31 (not encoded); 8.1 adds no free-standing ground (C9, closed)."],
     overrides := [
     ],
     quote := "the results of the tests on materials, devices, Construction methods,",
@@ -1633,7 +2108,7 @@ def rule_K1184_8_4_c : Rule :=
     kind := .power,
     actor := "a Building Official",
     statement := "A Building Official may refuse to issue a Permit where the parcel in the application does not have vehicular access, or does not meet the requirements of other City bylaws.",
-    conditions := ["The parcel does not have vehicular access, or does not meet requirements of other City bylaws.", "Whether the listed grounds are the only grounds for refusal is contestable point C9."],
+    conditions := ["The parcel does not have vehicular access, or does not meet requirements of other City bylaws.", "Refusal on a reason outside this list needs another provision that authorizes it, such as an unmet condition of 13.31 (not encoded); 8.1 adds no free-standing ground (C9, closed)."],
     overrides := [
     ],
     quote := "the parcel referred to in the Permit application does not",
@@ -1648,13 +2123,13 @@ def rule_K1184_8_4_d : Rule :=
     kind := .power,
     actor := "a Building Official",
     statement := "A Building Official may refuse to issue a Permit where the applicant or Owner has been notified of an unremedied violation of this or another City bylaw about the Construction, occupancy or use of a Building or Structure.",
-    conditions := ["The applicant or Owner has been notified of a violation of this or another City bylaw regarding the Construction, occupancy or use of a Building, Structure or part.", "The violation has not been remedied.", "Whether the listed grounds are the only grounds for refusal is contestable point C9."],
+    conditions := ["The applicant or Owner has been notified of a violation of this or another City bylaw regarding the Construction, occupancy or use of a Building, Structure or part.", "The violation has not been remedied.", "Refusal on a reason outside this list needs another provision that authorizes it, such as an unmet condition of 13.31 (not encoded); 8.1 adds no free-standing ground (C9, closed)."],
     overrides := [
     ],
     quote := "the applicant or Owner has been notified of a violation of this or any other",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-PERMIT", "K1184-4.6-OWNER", "K1184-4.6-CONSTRUCTION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-CITY"] }
+    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-PERMIT", "K1184-4.6-OWNER", "K1184-4.6-CONSTRUCTION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.6-CITY", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_8_4_a_R : Rule :=
   { id := "K1184-8.4-a-R",
@@ -1662,7 +2137,7 @@ def rule_K1184_8_4_a_R : Rule :=
     sectionLabel := "8.4",
     kind := .duty,
     actor := "a Building Official",
-    statement := "A Building Official who refuses a Permit under 8.4(a) must state the reasons in writing. The words sit in paragraph (a); whether they reach refusals on the other grounds is contestable point C10.",
+    statement := "A Building Official who refuses a Permit under 8.4(a) must state the reasons in writing. The words sit inside paragraph (a) and attach to that ground. Separately, 13.28 (not encoded) requires the Building Official, on a completed application, to confirm in writing that the City will issue the Permit or refuse it with reasons, whatever the ground (C10, closed).",
     conditions := ["The Building Official refuses to issue a Permit on the ground in paragraph (a)."],
     overrides := [
     ],
@@ -1707,7 +2182,7 @@ def rule_K1184_8_5_1_c : Rule :=
     sectionLabel := "8.5.1",
     kind := .power,
     actor := "a Building Official",
-    statement := "A Building Official may revoke a Permit issued in error. The chapeau speaks of \"a violation of\", which does not fit grounds (c) to (f); they are read as grounds for revocation.",
+    statement := "A Building Official may revoke a Permit issued in error. The chapeau frames the list as violations, which does not fit grounds (c) to (f); they are read as grounds for revocation.",
     conditions := ["The Permit was issued in error."],
     overrides := [
     ],
@@ -1752,8 +2227,8 @@ def rule_K1184_8_5_1_f : Rule :=
     sectionLabel := "8.5.1",
     kind := .power,
     actor := "a Building Official",
-    statement := "A Building Official may revoke a Permit if the results of tests carried out are not satisfactory to the Building Official.",
-    conditions := ["The results of tests carried out are not satisfactory to the Building Official."],
+    statement := "A Building Official may revoke a Permit if the results of tests carried out are not satisfactory to the Building Official. Marked gap: the paragraph says the tests are carried out \"pursuant\" without saying pursuant to what; the provision authorizing the tests is not identified and no reading is chosen.",
+    conditions := ["The results of tests carried out (under an authority the text leaves unstated) are not satisfactory to the Building Official."],
     overrides := [
     ],
     quote := "the results of any tests carried out pursuant are not satisfactory to the",
@@ -1782,7 +2257,7 @@ def rule_K1184_8_6 : Rule :=
     sectionLabel := "8.6",
     kind := .power,
     actor := "a Building Official",
-    statement := "Subject to Community Charter section 16, a Building Official may enter any property at any time to check whether the bylaw is being met, or where they have reason to believe an unsafe condition exists. Its relation to the \"reasonable time\" in 9.4 is contestable point C12.",
+    statement := "Subject to Community Charter section 16, a Building Official may enter any property at any time to check whether the bylaw is being met, or where they have reason to believe an unsafe condition exists. Whether declining access outside a reasonable time (the limit on the Owner's duty in 9.4) is obstruction under 7.7 is contestable point C12.",
     conditions := ["The entry is to ascertain whether the requirements of this bylaw are being met, or the Building Official has reason to believe an unsafe condition exists."],
     overrides := [
       { kind := .subjectTo, target := "Section 16 of the Community Charter", targetEncoded := false, words := "Subject to Section 16 of the Community Charter", note := "Provincial limits on municipal entry; not encoded." },
@@ -1790,7 +2265,7 @@ def rule_K1184_8_6 : Rule :=
     quote := "a Building Official has the authority to enter on or into any property at any time",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.5-b-UNSAFE-CONDITION"] }
 
 def rule_K1184_8_7_a : Rule :=
   { id := "K1184-8.7-a",
@@ -1814,7 +2289,7 @@ def rule_K1184_8_7_b : Rule :=
     sectionLabel := "8.7",
     kind := .power,
     actor := "a Building Official",
-    statement := "A Building Official may, by written notice, require an Owner to stop Work on a Building or Structure if the Work contravenes the bylaw, the Building Code, or another City or applicable enactment, or if an unsafe condition is deemed to exist, and may enter property to post a stop Work order in the prescribed form.",
+    statement := "A Building Official may, by written notice, require an Owner to stop Work on a Building or Structure, or any part of one, if the Work is proceeding in contravention of the bylaw, the Building Code, or another City or applicable enactment, or if an unsafe condition is deemed to exist. The separate power in the same paragraph to enter property to post the order is K1184-8.7-b-E.",
     conditions := ["The Work is proceeding in contravention of this bylaw, the Building Code, or another City or applicable enactment, or an unsafe condition is deemed to exist.", "Section 8.8 extends \"owner\" in section 8.7 to the owner's agent or constructor."],
     overrides := [
       { kind := .subjectTo, target := "applicable enactments", targetEncoded := false, words := "Subject to applicable enactments, a Building Official may, by notice in writing", note := "" },
@@ -1822,7 +2297,7 @@ def rule_K1184_8_7_b : Rule :=
     quote := "an Owner to stop Work on a Building or Structure, or any part thereof, if the",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-OWNER", "K1184-4.6-WORK", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.2-a", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-OWNER", "K1184-4.6-WORK", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.2-a", "K1184-4.5-b-UNSAFE-CONDITION"] }
 
 def rule_K1184_8_7_c : Rule :=
   { id := "K1184-8.7-c",
@@ -1831,7 +2306,7 @@ def rule_K1184_8_7_c : Rule :=
     kind := .power,
     actor := "a Building Official",
     statement := "A Building Official may, by written notice, require an Owner to remove or prevent an unauthorized encroachment on a public parcel, a statutory right of way or easement, or a setback or yard required under an enactment.",
-    conditions := ["There is, or is about to be, an unauthorized encroachment on a public parcel, a statutory right of way or easement, or a required setback or yard.", "Section 8.8 extends \"owner\" in section 8.7 to the owner's agent or constructor."],
+    conditions := ["For removal, an unauthorized encroachment exists; for prevention, the order is directed at an unauthorized encroachment not yet made. The text sets no imminence test.", "Section 8.8 extends \"owner\" in section 8.7 to the owner's agent or constructor."],
     overrides := [
       { kind := .subjectTo, target := "applicable enactments", targetEncoded := false, words := "Subject to applicable enactments, a Building Official may, by notice in writing", note := "" },
     ],
@@ -1862,7 +2337,7 @@ def rule_K1184_8_7_e : Rule :=
     sectionLabel := "8.7",
     kind := .power,
     actor := "a Building Official",
-    statement := "A Building Official may, by written notice, require an Owner to have Work inspected before covering.",
+    statement := "A Building Official may, by written notice, require an Owner to have Work inspected by a Building Official before covering.",
     conditions := ["The Work is to be covered.", "Section 8.8 extends \"owner\" in section 8.7 to the owner's agent or constructor."],
     overrides := [
       { kind := .subjectTo, target := "applicable enactments", targetEncoded := false, words := "Subject to applicable enactments, a Building Official may, by notice in writing", note := "" },
@@ -1902,7 +2377,7 @@ def rule_K1184_8_7_g : Rule :=
     quote := "a person to cease any use or occupancy in contravention of a provision of",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_8_7_h : Rule :=
   { id := "K1184-8.7-h",
@@ -1918,7 +2393,7 @@ def rule_K1184_8_7_h : Rule :=
     quote := "a person to cease any use or occupancy if any unsafe condition exists",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-WORK", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-WORK", "K1184-4.5-b-OCCUPANCY", "K1184-4.5-b-UNSAFE-CONDITION"] }
 
 def rule_K1184_8_7_i : Rule :=
   { id := "K1184-8.7-i",
@@ -1934,7 +2409,7 @@ def rule_K1184_8_7_i : Rule :=
     quote := "an Owner to correct any unsafe condition; and",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-OWNER", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-OWNER", "K1184-4.5-b-UNSAFE-CONDITION"] }
 
 def rule_K1184_8_7_j : Rule :=
   { id := "K1184-8.7-j",
@@ -1952,6 +2427,22 @@ def rule_K1184_8_7_j : Rule :=
     amounts := [],
     defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-OWNER", "K1184-4.6-WORK", "K1184-4.2-a"] }
 
+def rule_K1184_8_7_b_E : Rule :=
+  { id := "K1184-8.7-b-E",
+    provision := "8.7(b)",
+    sectionLabel := "8.7",
+    kind := .power,
+    actor := "a Building Official",
+    statement := "A Building Official may enter any property to affix or post a stop Work order in the prescribed form. This is a second power in paragraph (b), separate from the order itself (K1184-8.7-b). It is not limited to a reasonable time; see contestable point C12 on entry.",
+    conditions := ["The entry is to affix or post a stop Work order in the prescribed form."],
+    overrides := [
+      { kind := .subjectTo, target := "applicable enactments", targetEncoded := false, words := "Subject to applicable enactments, a Building Official may, by notice in writing", note := "" },
+    ],
+    quote := "and may enter any property to affix or post a stop Work order in the prescribed form;",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-WORK"] }
+
 def rule_K1184_8_8 : Rule :=
   { id := "K1184-8.8",
     provision := "8.8",
@@ -1966,7 +2457,7 @@ def rule_K1184_8_8 : Rule :=
     quote := "Every reference to \"owner\" in section 8.7 includes a reference to the owner's agent or constructor.",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-AGENT", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-AGENT", "K1184-4.5-b-CONSTRUCTOR"] }
 
 def rule_K1184_8_9 : Rule :=
   { id := "K1184-8.9",
@@ -1989,10 +2480,10 @@ def rule_K1184_9_1 : Rule :=
     sectionLabel := "9.1",
     kind := .duty,
     actor := "every Owner",
-    statement := "Subject to Part 12, every Owner must apply for and obtain a Permit before any of the fifteen listed classes of Work. What in Part 12 qualifies the duty is not stated (contestable point C11).",
+    statement := "Subject to Part 12, every Owner must apply for and obtain a Permit before any of the fifteen listed classes of Work. Part 12 contains nothing that narrows the duty (C11, closed).",
     conditions := ["The Work is one of: (a) Construction or replacement of new Buildings and Structures, including Manufactured and Modular Homes; (b) Additions to Buildings or Structures; (c) interior and exterior Alterations of Buildings and Structures, including racking; (d) Construction of Foundations for, and installation of, Manufactured Homes; (e) installation of plumbing systems; (f) Alterations and Additions to plumbing systems, including solar hot water systems; (g) installation and Alteration of fire alarm and fire protection sprinkler systems; (h) installation of Temporary Buildings, including fabric-covered structures; (i) installation or Alteration of commercial cooking exhaust and fire protection systems under NFPA 96; (j) installation or Alteration of spray booths or spray room equipment under NFPA 33, and wood dust collection systems to NFPA 664; (k) Construction, installation, Alteration or removal of chimneys or fireplaces; (l) installation of solid fuel burning appliances; (m) installation of a Pool, Retaining Walls, and site grading; (n) installation of an onsite freestanding Crane; (o) Construction, Additions or Alterations of On-site Services for Manufactured Home parks, campgrounds, recreation vehicle parks or Strata properties.", "The Permit must be applied for and obtained before the Work starts."],
     overrides := [
-      { kind := .subjectTo, target := "12.1", targetEncoded := true, words := "Subject to Part 12 of this bylaw", note := "The phrase carries an edge to each encoded Part 12 provision. Part 12 contains no exception to the permit duty; what it qualifies is contestable point C11." },
+      { kind := .subjectTo, target := "12.1", targetEncoded := true, words := "Subject to Part 12 of this bylaw", note := "The phrase carries an edge to each encoded Part 12 provision. Part 12 contains no provision that cuts down the permit duty; the duty is read with the Part 12 conditions, which do not narrow it. No second reading has textual support (C11, closed)." },
       { kind := .subjectTo, target := "12.2", targetEncoded := true, words := "Subject to Part 12 of this bylaw", note := "" },
       { kind := .subjectTo, target := "12.3", targetEncoded := true, words := "Subject to Part 12 of this bylaw", note := "" },
       { kind := .subjectTo, target := "12.4", targetEncoded := true, words := "Subject to Part 12 of this bylaw", note := "" },
@@ -2012,11 +2503,26 @@ def rule_K1184_9_2_a : Rule :=
     sectionLabel := "9.2",
     kind := .duty,
     actor := "every Owner",
-    statement := "Every Owner must comply with the Building Code, the bylaw and the conditions of a Permit, and must not omit any Work they require.",
+    statement := "Every Owner must comply with the Building Code, the bylaw and the conditions of a Permit. The separately worded bar on omitting required Work is K1184-9.2-a-P.",
     conditions := [],
     overrides := [
     ],
     quote := "comply with the Building Code, the requirements of this bylaw, and the",
+    formula := none,
+    amounts := [],
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.2-a", "K1184-4.6-PERMIT"] }
+
+def rule_K1184_9_2_a_P : Rule :=
+  { id := "K1184-9.2-a-P",
+    provision := "9.2(a)",
+    sectionLabel := "9.2",
+    kind := .prohibition,
+    actor := "every Owner",
+    statement := "An Owner must not omit any Work required by the Building Code, the bylaw or the conditions of a Permit.",
+    conditions := ["The Work is required by the Building Code, this bylaw, or the conditions of a Permit."],
+    overrides := [
+    ],
+    quote := "shall not omit any Work required by the Building Code, this bylaw, or the conditions of a Permit",
     formula := none,
     amounts := [],
     defLinks := ["K1184-4.6-OWNER", "K1184-4.2-a", "K1184-4.6-PERMIT", "K1184-4.6-WORK"] }
@@ -2027,14 +2533,14 @@ def rule_K1184_9_2_b : Rule :=
     sectionLabel := "9.2",
     kind := .duty,
     actor := "every Owner",
-    statement := "Every Owner must keep all Permits, plans, specifications and supporting documents, municipal inspection certificates and professional field reviews available at the site for inspection during the Building Official's working hours, and keep all Permits conspicuously posted on site for the whole of the Work.",
-    conditions := [],
+    statement := "Every Owner must ensure that all Permits, the plans, specifications and supporting documents on which a Permit is based, all municipal inspection certificates and all professional field reviews are available at the site of the Work for inspection during the Building Official's working hours, and that all Permits are conspicuously posted on the site during the entire execution of the Work.",
+    conditions := ["The plans, specifications and supporting documents are those on which a Permit is based.", "Availability limit: during the working hours of the Building Official.", "Posting limit: Permits are posted for the entire execution of the Work."],
     overrides := [
     ],
     quote := "ensure that all Permits, plans, specifications, and supporting documents on",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-PERMIT", "K1184-4.6-WORK", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-PERMIT", "K1184-4.6-WORK", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.5-b-FIELD-REVIEW"] }
 
 def rule_K1184_9_2_c : Rule :=
   { id := "K1184-9.2-c",
@@ -2057,7 +2563,7 @@ def rule_K1184_9_3 : Rule :=
     sectionLabel := "9.3",
     kind := .saving,
     actor := "the bylaw",
-    statement := "Issuing a Permit, reviewing plans and supporting documents, and inspections by a Building Official or registered professional do not relieve the Owner of full and sole responsibility to do the Work in strict accordance with the bylaw, the Building Code and all other applicable codes, standards and enactments. Section 12.5(a) restates this.",
+    statement := "Issuing a Permit, reviewing plans and supporting documents, and inspections by a Building Official or registered professional do not relieve the Owner of full and sole responsibility to do the Work in strict accordance with the bylaw, the Building Code and all other applicable codes, standards and enactments. Section 12.5(a) overlaps; it names inspections by or on behalf of the City.",
     conditions := ["A Permit has been issued, plans or supporting documents reviewed, or inspections made."],
     overrides := [
       { kind := .exception, target := "9.2(a)", targetEncoded := true, words := "shall relieve the Owner from full and sole responsibility to perform the", note := "Saving: preserves the Owner's duty to comply (9.2(a)) against any inference from issuance, review or inspection." },
@@ -2065,7 +2571,7 @@ def rule_K1184_9_3 : Rule :=
     quote := "shall relieve the Owner from full and sole responsibility to perform the",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-PERMIT", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-OWNER", "K1184-4.6-WORK", "K1184-4.2-a", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-PERMIT", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-OWNER", "K1184-4.6-WORK", "K1184-4.2-a", "K1184-4.5-b-REGISTERED-PROFESSIONAL"] }
 
 def rule_K1184_9_4 : Rule :=
   { id := "K1184-9.4",
@@ -2073,7 +2579,7 @@ def rule_K1184_9_4 : Rule :=
     sectionLabel := "9.4",
     kind := .duty,
     actor := "every Owner",
-    statement := "Every Owner must allow a Building Official to enter any Building or premises at any reasonable time to administer and enforce the bylaw. The Building Official's own power in 8.6 is \"at any time\" (contestable point C12).",
+    statement := "Every Owner must allow a Building Official to enter any Building or premises at any reasonable time to administer and enforce the bylaw. The Building Official's own power in 8.6 is not limited to a reasonable time; whether 7.7 reaches declining access outside one is contestable point C12.",
     conditions := ["The entry is at a reasonable time.", "The entry is to administer and enforce this bylaw."],
     overrides := [
     ],
@@ -2179,22 +2685,22 @@ def rule_K1184_9_7_a : Rule :=
     kind := .duty,
     actor := "every Owner",
     statement := "If damage occurs, the Owner must pay the City the cost to repair damage to public property or Works on public property, within 30 days of receiving the City's invoice and before Occupancy.",
-    conditions := ["Damage to public property, or Works on public property, has occurred, arising directly or indirectly from Work for which a Permit was issued.", "The City has invoiced the Owner.", "Payment is due within 30 days of receipt of the invoice and before Occupancy, whichever is earlier."],
+    conditions := ["Damage to public property, or Works on public property, has occurred during, and arises directly or indirectly from, the Work authorized by the Permit (from the 9.7 chapeau). The paragraph's own words on causation are garbled: they speak of damage arising directly or indirectly \"for which a Permit was issued\".", "The City has invoiced the Owner.", "Payment is due within 30 days of receipt of the invoice and before Occupancy, whichever is earlier. \"Occupancy\" is capitalized here and read with the code term occupancy (4.5(b))."],
     overrides := [
     ],
     quote := "the Owner shall pay to the City, within 30 days of receiving an invoice for",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-CITY", "K1184-4.6-WORK", "K1184-4.6-PERMIT"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-CITY", "K1184-4.6-WORK", "K1184-4.6-PERMIT", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_9_7_b : Rule :=
   { id := "K1184-9.7-b",
     provision := "9.7(b)",
     sectionLabel := "9.7",
-    kind := .power,
-    actor := "the City (inferred; the clause is passive)",
-    statement := "If the invoice for the cleanup is not paid within 30 days, the amount will be added to the Owner's property taxes. Paragraph (a) speaks of repair, (b) of cleanup; whether (b) reaches a repair invoice is contestable point C14.",
-    conditions := ["The City has invoiced the Owner for cleanup under 9.7.", "The invoice has not been paid within 30 days."],
+    kind := .duty,
+    actor := "the City (inferred; the clause is passive and mandatory)",
+    statement := "If the invoice for the cleanup is not paid within 30 days, the amount will be added to the Owner's property taxes. The consequence is stated as automatic, not as a discretion. Paragraph (a) speaks of repair, (b) of cleanup; whether (b) reaches a repair invoice is contestable point C14. The paragraph does not say when its 30 days start.",
+    conditions := ["The City has invoiced the Owner for cleanup under 9.7.", "The invoice has not been paid within 30 days; the start of that period is not stated."],
     overrides := [
     ],
     quote := "if the invoice for the cleanup is not paid within 30 days, the amount will be added to the Owner's property taxes.",
@@ -2230,7 +2736,7 @@ def rule_K1184_9_9 : Rule :=
     quote := "Every Owner shall provide a written or online notice to a Building Official of any",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-CONSTRUCTION", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-CONSTRUCTION", "K1184-4.5-b-REGISTERED-PROFESSIONAL", "K1184-4.5-b-COORDINATING-REGISTERED-PROFESSIONAL"] }
 
 def rule_K1184_9_10 : Rule :=
   { id := "K1184-9.10",
@@ -2245,7 +2751,7 @@ def rule_K1184_9_10 : Rule :=
     quote := "the Owner shall terminate all Work under a Building Permit until the Owner has engaged",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-WORK", "K1184-4.6-PERMIT", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.2-a", "K1184-4.5-b"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-WORK", "K1184-4.6-PERMIT", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.2-a", "K1184-4.5-b-REGISTERED-PROFESSIONAL", "K1184-4.5-b-COORDINATING-REGISTERED-PROFESSIONAL"] }
 
 def rule_K1184_9_11_a : Rule :=
   { id := "K1184-9.11-a",
@@ -2261,7 +2767,7 @@ def rule_K1184_9_11_a : Rule :=
     quote := "of intent to do Work that is required or ordered to be corrected during",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-WORK"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-WORK", "K1184-4.6-CONSTRUCTION"] }
 
 def rule_K1184_9_11_b : Rule :=
   { id := "K1184-9.11-b",
@@ -2269,8 +2775,8 @@ def rule_K1184_9_11_b : Rule :=
     sectionLabel := "9.11",
     kind := .duty,
     actor := "every Owner",
-    statement := "Every Owner must give a Building Official at least 24 hours' notice of intent to cover Work that must be, or has been ordered to be, inspected before covering.",
-    conditions := ["The Work is required, or has been ordered, to be inspected before covering.", "The notice is at least 24 hours, online or written."],
+    statement := "Every Owner must give a Building Official at least 24 hours' notice of intent to cover Work that this bylaw requires to be inspected before covering, or that has been ordered to be inspected before covering.",
+    conditions := ["The Work is required under this bylaw to be inspected before covering, or has been ordered to be.", "The notice is at least 24 hours, online or written."],
     overrides := [
       { kind := .forGreaterCertainty, target := "Sections 13.38 to 13.44", targetEncoded := false, words := "Without limiting Sections 13.38 to 13.44 of this bylaw", note := "" },
     ],
@@ -2293,7 +2799,7 @@ def rule_K1184_9_11_c : Rule :=
     quote := "when Work has been completed so that an occupancy inspection can be",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-WORK"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-WORK", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_9_12 : Rule :=
   { id := "K1184-9.12",
@@ -2301,7 +2807,7 @@ def rule_K1184_9_12 : Rule :=
     sectionLabel := "9.12",
     kind := .duty,
     actor := "every Owner",
-    statement := "Every Owner must give a Building Official written notice, and pay the non-refundable fee in Fees and Charges Bylaw No. 44-14, immediately on any change in ownership or in the Owner's address before an occupancy Permit issues (amended by Bylaw 44-13). The fee amount is not encoded.",
+    statement := "Every Owner must give a Building Official written notice, and pay the non-refundable fee in Fees and Charges Bylaw No. 44-14 as amended or re-enacted from time to time, immediately on any change in ownership or in the Owner's address before an occupancy Permit issues (amended by Bylaw 44-13). The reference to the fee bylaw is a rolling one. The fee amount is not encoded.",
     conditions := ["The ownership, or the Owner's address, changes before an occupancy Permit is issued."],
     overrides := [
     ],
@@ -2338,7 +2844,7 @@ def rule_K1184_9_14 : Rule :=
     quote := "Every Owner shall obtain, prior to the occupancy of a Building or part thereof, written",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-BUILDING"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-BUILDING", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_12_1 : Rule :=
   { id := "K1184-12.1",
@@ -2360,9 +2866,9 @@ def rule_K1184_12_2_A : Rule :=
     provision := "12.2",
     sectionLabel := "12.2",
     kind := .prohibition,
-    actor := "the Owner",
-    statement := "A Building Permit, or an application for one in process, may not be transferred or assigned until the Owner has notified the Building Official in writing, the Building Official has authorized the transfer in writing, and the Owner has paid the non-refundable fee in Fees and Charges Bylaw No. 44-14 (amended by Bylaw 44-13). The fee amount is not encoded.",
-    conditions := ["Any of these is missing: written notice from the Owner to the Building Official; the Building Official's written authorization; payment of the fee."],
+    actor := "any person transferring or assigning a Building Permit or an application in process (inferred; the section is passive)",
+    statement := "A Building Permit, or an application for one in process, may not be transferred or assigned until the Owner has notified the Building Official in writing, the Building Official has authorized that transfer or assignment in writing, and the Owner has paid the non-refundable fee in Fees and Charges Bylaw No. 44-14 (amended by Bylaw 44-13). The bar is passive: it reaches whoever transfers or assigns, while the notice and fee are the Owner's. The fee amount is not encoded.",
+    conditions := ["Any of these is missing: written notice from the Owner to the Building Official; the Building Official's written authorization of the particular transfer or assignment; payment of the fee by the Owner."],
     overrides := [
     ],
     quote := "may not be transferred or assigned until the Owner has notified the Building Official in writing",
@@ -2391,7 +2897,7 @@ def rule_K1184_12_3 : Rule :=
     sectionLabel := "12.3",
     kind := .saving,
     actor := "the bylaw",
-    statement := "Reviewing plans and issuing a Building Permit do not prevent the Building Official from later requiring errors in the plans to be corrected, or from prohibiting Construction or occupancy carried on in violation of this or another bylaw.",
+    statement := "Reviewing plans and supporting documents and issuing a Building Permit do not prevent the Building Official from later requiring errors in the plans and supporting documents to be corrected, or from prohibiting building Construction or occupancy carried on in violation of this or another bylaw.",
     conditions := ["Plans and supporting documents have been reviewed, or a Building Permit issued."],
     overrides := [
       { kind := .exception, target := "8.7(j)", targetEncoded := true, words := "do not prevent the Building Official from subsequently requiring the correction of errors", note := "Saving: preserves the Building Official's correction and prohibition powers after review and issuance. The edges name the nearest encoded powers." },
@@ -2401,7 +2907,7 @@ def rule_K1184_12_3 : Rule :=
     quote := "do not prevent the Building Official from subsequently requiring the correction of errors",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-PERMIT", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-CONSTRUCTION"] }
+    defLinks := ["K1184-4.6-PERMIT", "K1184-4.6-BUILDING-OFFICIAL", "K1184-4.6-CONSTRUCTION", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_12_4 : Rule :=
   { id := "K1184-12.4",
@@ -2424,8 +2930,8 @@ def rule_K1184_12_5_a : Rule :=
     sectionLabel := "12.5",
     kind := .saving,
     actor := "the bylaw",
-    statement := "Permit issuance, acceptance or review of plans and documents, and inspections by or for the City do not relieve the Owner of full and sole responsibility to perform the Work in strict compliance with the bylaw, the Building Code, and other applicable codes, standards and enactments. Restates 9.3.",
-    conditions := ["A Permit has been issued, plans or documents accepted or reviewed, or inspections made by or on behalf of the City."],
+    statement := "Permit issuance, acceptance or review of plans, drawings, specifications or supporting documents, and inspections by or on behalf of the City do not relieve the Owner of full and sole responsibility to perform the Work in respect of which the Permit was issued in strict compliance with the bylaw, the Building Code, and other applicable codes, standards and enactments. Overlaps 9.3, which names inspections by a Building Official or a registered professional rather than inspections by or on behalf of the City, and is not limited to the permitted Work.",
+    conditions := ["A Permit has been issued, plans or documents accepted or reviewed, or inspections made by or on behalf of the City.", "The responsibility saved is for the Work in respect of which the Permit was issued."],
     overrides := [
       { kind := .exception, target := "9.2(a)", targetEncoded := true, words := "relieve the Owner from full and sole responsibility to perform the Work in", note := "Saving: preserves the Owner's duty to comply (9.2(a))." },
     ],
@@ -2500,21 +3006,21 @@ def rule_K1184_13_3 : Rule :=
     sectionLabel := "13.3",
     kind := .power,
     actor := "a Building Official (inferred; the section names no actor)",
-    statement := "Where required, separate Permits and inspections may be required for: building moves (Part 14), demolition (Part 15), fire alarms (Part 16), commercial mechanical ventilation (Part 17), plumbing and fire suppression (Part 18), pools (Part 19), Retaining Walls (Part 20), solar hot water and photovoltaic systems (Part 21), Temporary Buildings (Part 22), cranes (Part 23), solid fuel-burning appliances (Part 25) and Storage Racking (Part 24). Those Parts are not encoded.",
+    statement := "Where required, separate Permits and inspections may be required for: building moves (Part 14), demolition or partial demolition of Buildings (Part 15), fire alarms (Part 16), commercial mechanical ventilation (Part 17), plumbing and fire suppression (Part 18), pools (Part 19), Retaining Walls (Part 20), solar hot water and photovoltaic systems (Part 21), Temporary Buildings (Part 22), erecting a Crane (Part 23), solid fuel-burning appliances (Part 25) and Storage Racking (Part 24). Those Parts are not encoded.",
     conditions := ["The case is one of the twelve listed, each governed by its own Part (14 to 25)."],
     overrides := [
     ],
     quote := "Where required, separate Permits and inspections may be required in the following",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-PERMIT", "K1184-4.6-RETAINING-WALL", "K1184-4.6-TEMPORARY-BUILDING", "K1184-4.6-STORAGE-RACKING", "K1184-4.6-POOL", "K1184-4.6-CRANE"] }
+    defLinks := ["K1184-4.6-PERMIT", "K1184-4.6-RETAINING-WALL", "K1184-4.6-TEMPORARY-BUILDING", "K1184-4.6-STORAGE-RACKING", "K1184-4.6-POOL", "K1184-4.6-CRANE", "K1184-4.6-BUILDING"] }
 
 def rule_K1184_32_1 : Rule :=
   { id := "K1184-32.1",
     provision := "32.1",
     sectionLabel := "32.1",
     kind := .penalty,
-    actor := "any person who violates, permits a violation of, or neglects a requirement of the bylaw",
+    actor := "any person who violates a provision of the bylaw, permits, suffers or allows any act to be done in violation of a provision, or neglects to do anything a provision requires",
     statement := "A person who violates the bylaw, permits, suffers or allows an act in violation of it, or neglects to do anything it requires, commits an offence and on summary conviction is liable to a fine of not more than $10,000, imprisonment of not more than three months, or both, plus the costs of prosecution. This is without limiting Part 7.",
     conditions := ["The person violated a provision of this bylaw, permitted, suffered or allowed an act in violation of it, or neglected to do anything it requires.", "The person is convicted on summary conviction by a court of competent jurisdiction.", "The fine is at most $10,000 and the term of imprisonment at most three months, or both, in addition to the costs of prosecution. No minimum is stated."],
     overrides := [
@@ -2545,11 +3051,12 @@ def rule_K1184_32_2 : Rule :=
   { id := "K1184-32.2",
     provision := "32.2",
     sectionLabel := "32.2",
-    kind := .prohibition,
-    actor := "any person",
-    statement := "A person who fails to comply with an order or notice of a Building Official, or allows a violation of the bylaw to continue, contravenes the bylaw.",
+    kind := .definition,
+    actor := "the bylaw",
+    statement := "A person who fails to comply with an order or notice of a Building Official, or allows a violation of the bylaw to continue, contravenes the bylaw. The section declares these failures to be contraventions, so 32.1 reaches them; the duty to comply with a Part 8 notice is in 8.9.",
     conditions := ["The person failed to comply with an order or notice issued by a Building Official, or allowed a violation of this bylaw to continue."],
     overrides := [
+      { kind := .deeming, target := "failure to comply with an order or notice, or allowing a violation to continue", targetEncoded := false, words := "contravenes this bylaw", note := "Treated as a contravention of the bylaw, and so an offence under 32.1." },
     ],
     quote := "Every person who fails to comply with any order or notice issued by a Building Official, or who allows a violation of this bylaw to continue, contravenes this bylaw.",
     formula := none,
@@ -2586,7 +3093,7 @@ def rule_K1184_32_4 : Rule :=
     quote := "An Owner is deemed to have knowledge of and be liable for a violation of this",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-CONSTRUCTION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-CONSTRUCTION", "K1184-4.6-BUILDING", "K1184-4.6-STRUCTURE", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_32_5 : Rule :=
   { id := "K1184-32.5",
@@ -2602,7 +3109,7 @@ def rule_K1184_32_5 : Rule :=
     quote := "No person is liable for a violation of this bylaw under Section 32.4 who establishes,",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-CONSTRUCTION"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.6-CONSTRUCTION", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_32_6_a : Rule :=
   { id := "K1184-32.6-a",
@@ -2611,7 +3118,7 @@ def rule_K1184_32_6_a : Rule :=
     kind := .saving,
     actor := "the bylaw",
     statement := "Section 32.5 does not affect the City's right to require an owner to correct work done in violation of the bylaw before they became the owner.",
-    conditions := ["The work, construction or change of use or occupancy occurred before the person became the owner of the parcel."],
+    conditions := ["The work was undertaken in violation of this bylaw before the person became the owner of the parcel."],
     overrides := [
       { kind := .exception, target := "32.5", targetEncoded := true, words := "Nothing in Section 32.5 affects:", note := "Saving: 32.5 does not reach what is listed in 32.6." },
       { kind := .exception, target := "8.7(j)", targetEncoded := true, words := "Nothing in Section 32.5 affects:", note := "Preserves the correction power (nearest encoded provision, 8.7(j))." },
@@ -2619,7 +3126,7 @@ def rule_K1184_32_6_a : Rule :=
     quote := "the City's right to require an owner to correct work that was undertaken",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-CITY"] }
+    defLinks := ["K1184-4.6-CITY", "K1184-4.6-OWNER"] }
 
 def rule_K1184_32_6_b : Rule :=
   { id := "K1184-32.6-b",
@@ -2628,7 +3135,7 @@ def rule_K1184_32_6_b : Rule :=
     kind := .saving,
     actor := "the bylaw",
     statement := "Section 32.5 does not affect the owner's obligation to obtain a Permit to correct work done in violation of the bylaw before they became the owner.",
-    conditions := ["The work, construction or change of use or occupancy occurred before the person became the owner of the parcel."],
+    conditions := ["The work was undertaken in violation of this bylaw before the person became the owner of the parcel."],
     overrides := [
       { kind := .exception, target := "32.5", targetEncoded := true, words := "Nothing in Section 32.5 affects:", note := "" },
       { kind := .exception, target := "13.1", targetEncoded := true, words := "Nothing in Section 32.5 affects:", note := "Preserves the permit duty (13.1)." },
@@ -2636,7 +3143,7 @@ def rule_K1184_32_6_b : Rule :=
     quote := "the owner's obligation to obtain a Permit to correct work that was undertaken",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-PERMIT"] }
+    defLinks := ["K1184-4.6-PERMIT", "K1184-4.6-OWNER"] }
 
 def rule_K1184_32_6_c : Rule :=
   { id := "K1184-32.6-c",
@@ -2645,7 +3152,7 @@ def rule_K1184_32_6_c : Rule :=
     kind := .saving,
     actor := "the bylaw",
     statement := "Section 32.5 does not affect the Owner's obligation otherwise to comply with the bylaw for construction or a change of use or occupancy that occurred before they became the owner.",
-    conditions := ["The work, construction or change of use or occupancy occurred before the person became the owner of the parcel."],
+    conditions := ["The construction or change of use or occupancy occurred before the person became the owner of the parcel."],
     overrides := [
       { kind := .exception, target := "32.5", targetEncoded := true, words := "Nothing in Section 32.5 affects:", note := "" },
       { kind := .exception, target := "9.2(a)", targetEncoded := true, words := "Nothing in Section 32.5 affects:", note := "Preserves the duty to comply (9.2(a))." },
@@ -2653,7 +3160,7 @@ def rule_K1184_32_6_c : Rule :=
     quote := "the obligation of the Owner to otherwise comply with this bylaw in respect of",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-OWNER"] }
+    defLinks := ["K1184-4.6-OWNER", "K1184-4.5-b-OCCUPANCY"] }
 
 def rule_K1184_32_7 : Rule :=
   { id := "K1184-32.7",
@@ -2676,7 +3183,7 @@ def rule_K1184_33_1 : Rule :=
     sectionLabel := "33.1",
     kind := .prohibition,
     actor := "any person",
-    statement := "Where electricity or natural gas has been disconnected for a hazardous or potentially hazardous situation, the supply must not be reconnected and the Building must not be occupied until: (a) the Owner has applied for a special safety inspection and paid the fees; (b) the Building Official, and the Fire Chief if the Building Official considers it necessary, has inspected it; (c) the Owner has obtained the Permits needed for the remedial Works; and (d) those Works are complete and the building complies. Its relation to the \"until allowed\" rule in 7.19 is contestable point C13.",
+    statement := "Where electricity or natural gas has been disconnected for a hazardous or potentially hazardous situation, the supply must not be reconnected and the Building must not be occupied until: (a) the Owner has applied for a special safety inspection and paid the fees; (b) the Building Official, and the Fire Chief if the Building Official considers it necessary, has inspected it; (c) the Owner has obtained the Permits needed for the remedial Works; and (d) those Works are complete and the building complies. Section 7.19 is a separate bar, and both apply: a Building Official's allowance under 7.19 and the four steps here are each needed (C13, closed).",
     conditions := ["The supply of electricity or natural gas has been disconnected due to a hazardous or potentially hazardous situation in the Building or Structure or part of it.", "Any of (a) to (d) is not yet met: (a) the Owner has applied to the Building Official for a special safety inspection and paid the required fees; (b) the Building Official (and, if the Building Official considers it necessary, the City Fire Chief) has inspected for compliance with this bylaw and other building, electrical, gas or fire safety bylaws, statutes and regulations; (c) the Owner has obtained the Permits required for the Works needed to bring it into compliance; (d) all those Works are complete and it has been brought into compliance."],
     overrides := [
     ],
@@ -2700,7 +3207,7 @@ def rule_K1184_34_1 : Rule :=
     amounts := [],
     defLinks := [] }
 
-def rules : List Rule := [rule_K1184_1_1, rule_K1184_1_2, rule_K1184_3_1, rule_K1184_4_1, rule_K1184_4_2_a, rule_K1184_4_2_b, rule_K1184_4_3, rule_K1184_4_4, rule_K1184_4_5_a, rule_K1184_4_5_b, rule_K1184_4_6, rule_K1184_4_6_ACCEPTED, rule_K1184_4_6_ADDITION, rule_K1184_4_6_AGENT, rule_K1184_4_6_ALTERATION, rule_K1184_4_6_BUILDING, rule_K1184_4_6_BUILDING_OFFICIAL, rule_K1184_4_6_CHANGE_OF_USE, rule_K1184_4_6_CITY, rule_K1184_4_6_CONSTRUCTION, rule_K1184_4_6_CRANE, rule_K1184_4_6_EXISTING, rule_K1184_4_6_EXPIRE, rule_K1184_4_6_FOUNDATION, rule_K1184_4_6_INTER_MODAL_CONTAINERS, rule_K1184_4_6_MANUFACTURED_HOME, rule_K1184_4_6_MODULAR_HOME, rule_K1184_4_6_ON_SITE_SERVICES, rule_K1184_4_6_OWNER, rule_K1184_4_6_PERMIT, rule_K1184_4_6_POOL, rule_K1184_4_6_RETAINING_WALL, rule_K1184_4_6_STEP_CODE, rule_K1184_4_6_STORAGE_RACKING, rule_K1184_4_6_STRUCTURE, rule_K1184_4_6_TEMPORARY_BUILDING, rule_K1184_4_6_WORK, rule_K1184_5_1, rule_K1184_5_2, rule_K1184_5_3, rule_K1184_5_4_a, rule_K1184_5_4_b, rule_K1184_5_4_c, rule_K1184_5_4_d, rule_K1184_5_4_e, rule_K1184_6_1, rule_K1184_6_2, rule_K1184_6_3, rule_K1184_6_4_a, rule_K1184_6_4_b, rule_K1184_6_4_c, rule_K1184_6_4_d, rule_K1184_6_4_e, rule_K1184_6_4_f, rule_K1184_6_4_g, rule_K1184_6_4_h, rule_K1184_6_4_i, rule_K1184_6_4_j, rule_K1184_6_4_k_1, rule_K1184_6_4_k_2, rule_K1184_6_4_l, rule_K1184_6_5, rule_K1184_6_6, rule_K1184_6_7, rule_K1184_6_8, rule_K1184_6_9, rule_K1184_6_10, rule_K1184_7_1_a, rule_K1184_7_1_b, rule_K1184_7_2_a, rule_K1184_7_2_b, rule_K1184_7_3, rule_K1184_7_4, rule_K1184_7_5, rule_K1184_7_6, rule_K1184_7_7, rule_K1184_7_8, rule_K1184_7_9, rule_K1184_7_10, rule_K1184_7_11, rule_K1184_7_12, rule_K1184_7_13_A, rule_K1184_7_13_B, rule_K1184_7_14, rule_K1184_7_15_A, rule_K1184_7_15_B, rule_K1184_7_16, rule_K1184_7_17, rule_K1184_7_18, rule_K1184_7_19_A, rule_K1184_7_19_B, rule_K1184_7_20, rule_K1184_8_1, rule_K1184_8_2_a, rule_K1184_8_2_b, rule_K1184_8_2_c, rule_K1184_8_2_d, rule_K1184_8_2_e, rule_K1184_8_3, rule_K1184_8_4_a, rule_K1184_8_4_b, rule_K1184_8_4_c, rule_K1184_8_4_d, rule_K1184_8_4_a_R, rule_K1184_8_5_1_a, rule_K1184_8_5_1_b, rule_K1184_8_5_1_c, rule_K1184_8_5_1_d, rule_K1184_8_5_1_e, rule_K1184_8_5_1_f, rule_K1184_8_5_2, rule_K1184_8_6, rule_K1184_8_7_a, rule_K1184_8_7_b, rule_K1184_8_7_c, rule_K1184_8_7_d, rule_K1184_8_7_e, rule_K1184_8_7_f, rule_K1184_8_7_g, rule_K1184_8_7_h, rule_K1184_8_7_i, rule_K1184_8_7_j, rule_K1184_8_8, rule_K1184_8_9, rule_K1184_9_1, rule_K1184_9_2_a, rule_K1184_9_2_b, rule_K1184_9_2_c, rule_K1184_9_3, rule_K1184_9_4, rule_K1184_9_5_a, rule_K1184_9_5_b, rule_K1184_9_5_c, rule_K1184_9_5_d, rule_K1184_9_6, rule_K1184_9_7, rule_K1184_9_7_a, rule_K1184_9_7_b, rule_K1184_9_8, rule_K1184_9_9, rule_K1184_9_10, rule_K1184_9_11_a, rule_K1184_9_11_b, rule_K1184_9_11_c, rule_K1184_9_12, rule_K1184_9_13, rule_K1184_9_14, rule_K1184_12_1, rule_K1184_12_2_A, rule_K1184_12_2_B, rule_K1184_12_3, rule_K1184_12_4, rule_K1184_12_5_a, rule_K1184_12_5_b, rule_K1184_12_5_c, rule_K1184_12_6, rule_K1184_13_1, rule_K1184_13_3, rule_K1184_32_1, rule_K1184_32_1_DAY, rule_K1184_32_2, rule_K1184_32_3, rule_K1184_32_4, rule_K1184_32_5, rule_K1184_32_6_a, rule_K1184_32_6_b, rule_K1184_32_6_c, rule_K1184_32_7, rule_K1184_33_1, rule_K1184_34_1]
+def rules : List Rule := [rule_K1184_1_1, rule_K1184_1_2, rule_K1184_3_1, rule_K1184_4_1, rule_K1184_4_2_a, rule_K1184_4_2_b, rule_K1184_4_3, rule_K1184_4_4, rule_K1184_4_5_a, rule_K1184_4_5_b_ACCESSIBLE, rule_K1184_4_5_b_ASSEMBLY_OCCUPANCY, rule_K1184_4_5_b_BUILDING_AREA, rule_K1184_4_5_b_BUILDING_HEIGHT, rule_K1184_4_5_b_BUSINESS_AND_PERSONAL_SERVICES_OCCUPANCY, rule_K1184_4_5_b_CARE_OCCUPANCY, rule_K1184_4_5_b_CONSTRUCTOR, rule_K1184_4_5_b_COORDINATING_REGISTERED_PROFESSIONAL, rule_K1184_4_5_b_DESIGNER, rule_K1184_4_5_b_DETENTION_OCCUPANCY, rule_K1184_4_5_b_EXCAVATION, rule_K1184_4_5_b_FIELD_REVIEW, rule_K1184_4_5_b_FIREWALL, rule_K1184_4_5_b_FIRST_STOREY, rule_K1184_4_5_b_GRADE, rule_K1184_4_5_b_HIGH_HAZARD_INDUSTRIAL_OCCUPANCY, rule_K1184_4_5_b_INDUSTRIAL_OCCUPANCY, rule_K1184_4_5_b_LOW_HAZARD_INDUSTRIAL_OCCUPANCY, rule_K1184_4_5_b_MAJOR_OCCUPANCY, rule_K1184_4_5_b_MEDIUM_HAZARD_INDUSTRIAL_OCCUPANCY, rule_K1184_4_5_b_MERCANTILE_OCCUPANCY, rule_K1184_4_5_b_OCCUPANCY, rule_K1184_4_5_b_POST_DISASTER_OCCUPANCY, rule_K1184_4_5_b_PRIVATE_SEWAGE_DISPOSAL_SYSTEM, rule_K1184_4_5_b_REGISTERED_PROFESSIONAL, rule_K1184_4_5_b_RESIDENTIAL_OCCUPANCY, rule_K1184_4_5_b_TREATMENT_OCCUPANCY, rule_K1184_4_5_b_UNSAFE_CONDITION, rule_K1184_4_6, rule_K1184_4_6_ACCEPTED, rule_K1184_4_6_ADDITION, rule_K1184_4_6_AGENT, rule_K1184_4_6_ALTERATION, rule_K1184_4_6_BUILDING, rule_K1184_4_6_BUILDING_OFFICIAL, rule_K1184_4_6_CHANGE_OF_USE, rule_K1184_4_6_CITY, rule_K1184_4_6_CONSTRUCTION, rule_K1184_4_6_CRANE, rule_K1184_4_6_EXISTING, rule_K1184_4_6_EXPIRE, rule_K1184_4_6_FOUNDATION, rule_K1184_4_6_HOT_TUB, rule_K1184_4_6_INTER_MODAL_CONTAINERS, rule_K1184_4_6_MANUFACTURED_HOME, rule_K1184_4_6_MODULAR_HOME, rule_K1184_4_6_ON_SITE_SERVICES, rule_K1184_4_6_OWNER, rule_K1184_4_6_PERMIT, rule_K1184_4_6_POOL, rule_K1184_4_6_PROJECT, rule_K1184_4_6_RETAINING_WALL, rule_K1184_4_6_STEP_CODE, rule_K1184_4_6_STORAGE_RACKING, rule_K1184_4_6_STRUCTURE, rule_K1184_4_6_TEMPORARY_BUILDING, rule_K1184_4_6_WORK, rule_K1184_5_1, rule_K1184_5_2, rule_K1184_5_3, rule_K1184_5_4_a, rule_K1184_5_4_b, rule_K1184_5_4_c, rule_K1184_5_4_d, rule_K1184_5_4_e, rule_K1184_6_1, rule_K1184_6_2, rule_K1184_6_3, rule_K1184_6_4_a, rule_K1184_6_4_b, rule_K1184_6_4_c, rule_K1184_6_4_d, rule_K1184_6_4_e, rule_K1184_6_4_f, rule_K1184_6_4_g, rule_K1184_6_4_h, rule_K1184_6_4_i, rule_K1184_6_4_j, rule_K1184_6_4_k_1, rule_K1184_6_4_k_2, rule_K1184_6_4_l, rule_K1184_6_5, rule_K1184_6_6, rule_K1184_6_7, rule_K1184_6_8, rule_K1184_6_9, rule_K1184_6_10, rule_K1184_7_1_a, rule_K1184_7_1_b, rule_K1184_7_2_a, rule_K1184_7_2_b, rule_K1184_7_3, rule_K1184_7_4, rule_K1184_7_5, rule_K1184_7_6, rule_K1184_7_7, rule_K1184_7_8, rule_K1184_7_9, rule_K1184_7_10, rule_K1184_7_11, rule_K1184_7_12, rule_K1184_7_13_A, rule_K1184_7_13_B, rule_K1184_7_14, rule_K1184_7_15_A, rule_K1184_7_15_B, rule_K1184_7_16, rule_K1184_7_17, rule_K1184_7_18, rule_K1184_7_19_A, rule_K1184_7_19_B, rule_K1184_7_20, rule_K1184_8_1, rule_K1184_8_2_a, rule_K1184_8_2_b, rule_K1184_8_2_c, rule_K1184_8_2_d, rule_K1184_8_2_e, rule_K1184_8_3, rule_K1184_8_4_a, rule_K1184_8_4_b, rule_K1184_8_4_c, rule_K1184_8_4_d, rule_K1184_8_4_a_R, rule_K1184_8_5_1_a, rule_K1184_8_5_1_b, rule_K1184_8_5_1_c, rule_K1184_8_5_1_d, rule_K1184_8_5_1_e, rule_K1184_8_5_1_f, rule_K1184_8_5_2, rule_K1184_8_6, rule_K1184_8_7_a, rule_K1184_8_7_b, rule_K1184_8_7_c, rule_K1184_8_7_d, rule_K1184_8_7_e, rule_K1184_8_7_f, rule_K1184_8_7_g, rule_K1184_8_7_h, rule_K1184_8_7_i, rule_K1184_8_7_j, rule_K1184_8_7_b_E, rule_K1184_8_8, rule_K1184_8_9, rule_K1184_9_1, rule_K1184_9_2_a, rule_K1184_9_2_a_P, rule_K1184_9_2_b, rule_K1184_9_2_c, rule_K1184_9_3, rule_K1184_9_4, rule_K1184_9_5_a, rule_K1184_9_5_b, rule_K1184_9_5_c, rule_K1184_9_5_d, rule_K1184_9_6, rule_K1184_9_7, rule_K1184_9_7_a, rule_K1184_9_7_b, rule_K1184_9_8, rule_K1184_9_9, rule_K1184_9_10, rule_K1184_9_11_a, rule_K1184_9_11_b, rule_K1184_9_11_c, rule_K1184_9_12, rule_K1184_9_13, rule_K1184_9_14, rule_K1184_12_1, rule_K1184_12_2_A, rule_K1184_12_2_B, rule_K1184_12_3, rule_K1184_12_4, rule_K1184_12_5_a, rule_K1184_12_5_b, rule_K1184_12_5_c, rule_K1184_12_6, rule_K1184_13_1, rule_K1184_13_3, rule_K1184_32_1, rule_K1184_32_1_DAY, rule_K1184_32_2, rule_K1184_32_3, rule_K1184_32_4, rule_K1184_32_5, rule_K1184_32_6_a, rule_K1184_32_6_b, rule_K1184_32_6_c, rule_K1184_32_7, rule_K1184_33_1, rule_K1184_34_1]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
@@ -2712,14 +3219,17 @@ theorem def_links_resolve : defLinksResolve definitionIds rules = true := by dec
 
 theorem golden_permit_prohibition_split : (rule_K1184_7_1_a.kind == .prohibition && rule_K1184_7_1_b.kind == .prohibition) = true := by decide
 theorem golden_twelve_paragraphs_thirteen_exemptions : (rules.filter (fun r => r.sectionLabel == "6.4")).length = 13 := by decide
-theorem golden_exemptions_reach_every_permit_requirement : (rules.filter (fun r => r.sectionLabel == "6.4")).all (fun r => r.kind == .exemption && ["7.1(b)", "9.1", "12.1", "13.1"].all (fun t => r.overrides.any (fun o => o.target == t && o.kind == .exception && o.targetEncoded))) = true := by decide
-theorem golden_building_code_reference_is_a_definition : (rule_K1184_4_2_a.kind == .definition && rule_K1184_4_5_a.kind == .definition && rule_K1184_4_5_b.kind == .definition) = true := by decide
+theorem golden_exemptions_reach_every_permit_requirement : (rules.filter (fun r => r.sectionLabel == "6.4")).all (fun r => r.kind == .exemption && ["7.1(b)", "7.9", "9.1", "12.1", "13.1", "7.2(a)", "9.14"].all (fun t => r.overrides.any (fun o => o.target == t && o.kind == .exception && o.targetEncoded))) = true := by decide
+theorem golden_building_code_reference_is_a_definition : (rule_K1184_4_2_a.kind == .definition && rule_K1184_4_5_a.kind == .definition && (rules.filter (fun r => r.provision == "4.5(b)")).all (fun r => r.kind == .definition)) = true := by decide
+theorem golden_twenty_eight_code_terms_one_rule_each : (rules.filter (fun r => r.provision == "4.5(b)")).length = 28 := by decide
 theorem golden_building_code_links : (rules.filter (fun r => r.defLinks.contains "K1184-4.2-a")).length ≥ 20 := by decide
-theorem golden_existing_building_limit_yields_to_express_provisions : (rule_K1184_6_5.overrides.filter (fun o => o.targetEncoded)).map (·.target) = ["6.7", "6.8", "6.9", "6.10"] := by decide
+theorem golden_existing_building_limit_yields_to_express_provisions : (rule_K1184_6_5.overrides.filter (fun o => o.targetEncoded)).map (·.target) = ["6.7", "6.8", "6.10"] := by decide
 theorem golden_offence_and_daily_deeming : (rule_K1184_32_1.kind == .penalty && rule_K1184_32_1_DAY.overrides.any (fun o => o.kind == .deeming)) = true := by decide
 theorem golden_owner_deeming_has_two_edges : (rule_K1184_32_4.overrides.filter (fun o => o.kind == .deeming)).length = 2 := by decide
 theorem combo_6_4_h_exempts_permit_prohibition : edgeExists rules "K1184-6.4-h" "7.1(b)" .exception = true := by decide
 theorem combo_6_4_j_exempts_13_1_repair : edgeExists rules "K1184-6.4-j" "13.1" .exception = true := by decide
+theorem combo_6_4_b_exempts_change_of_use_permit : edgeExists rules "K1184-6.4-b" "7.9" .exception = true := by decide
+theorem combo_6_5_not_overridden_by_6_9 : edgeExists rules "K1184-6.5" "6.9" .exception = false := by decide
 theorem combo_6_4_a_excepts_part_19 : edgeExists rules "K1184-6.4-a" "Part 19" .exception = true := by decide
 theorem combo_6_5_yields_to_6_7 : edgeExists rules "K1184-6.5" "6.7" .exception = true := by decide
 theorem combo_6_5_yields_to_building_code : edgeExists rules "K1184-6.5" "the Building Code" .exception = true := by decide
