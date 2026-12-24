@@ -181,6 +181,7 @@ set_option maxHeartbeats 1000000
                 mp["typed"] = "x.typedGate = true"
             expr = " & ".join(mp)
             prop = " ∧\n    ".join(mp.values()).replace("x.typedGate", "typedGate x")
+            assoc = ", and_assoc" if len(mp) > 3 else ""
             scope = f"{b} {r['provision']} ({rid}). Local {r['kind']} disposition on supplied findings subject to named defeaters, testing {expr}."
             text += f"""
 namespace {n}
@@ -199,7 +200,7 @@ def reference (x : CaseFacts) : Prop :=
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, {rule}, and_assoc]
+  simp [reference, evaluate, disposition, {rule}{assoc}]
 
 end {n}
 """
