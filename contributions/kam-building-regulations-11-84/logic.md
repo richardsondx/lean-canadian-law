@@ -4,15 +4,15 @@ This lift turns the [Rules review](rules.md) for this block into a decision proc
 
 Claim: none yet · Proposed block `kam-building-regulations-11-84`
 
-Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). Two independent second readings by separate model runs (GPT-6.3 Astra, and Claude Opus 5.5 in a separate session) were done on December 23, 2026, and the drafter actioned them in this revision. No human has reviewed this record, and no independent approval is asserted.
+Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). Two independent second readings by separate model runs (GPT-6.3 Astra, and Claude Opus 5.5 in a separate session) were done on December 23, 2026, and the drafter actioned them and the readers' re-judgements of that revision. No human has reviewed this record, and no independent approval is asserted.
 
 ## Evaluation order
 
 1. **Scope.** Is the thing in the City (§ 6.1), and is the activity one the bylaw reaches (§§ 6.2 and 6.6: new work, Alteration, demolition, relocation, change of use or occupancy, or a move into or within the City)? If not, every later step returns not applicable.
-2. **Exemptions under § 6.4.** Check each paragraph's own conditions. Paragraphs (b), (d), (h) and (l) have measured limits, all strict. In paragraph (d) any one limb suffices; a low wall in a sequence that fails the spacing test depends on contestable point C6. In paragraph (k)'s second limb, the reach of the no-rearrangement condition is contestable point C16. Racking from 2.4 m to 2.6 m is not exempt under (l) (C15, closed). Record the paragraph relied on. If an exemption holds, the bylaw's other steps return not applicable for that thing. The finding notes that the Building Code is not disapplied by § 6.4 (§ 4.3).
+2. **Exemptions under § 6.4.** Check each paragraph's own conditions. Paragraphs (b), (d), (h) and (l) have measured limits, all strict. In paragraph (d), limb (iii) suffices on its own; limb (i) or (ii) suffices under Reading A of contestable point C6; under Reading B, a wall in a sequence must meet limb (ii) or (iii). In paragraph (k)'s second limb, the reach of the no-rearrangement condition is contestable point C16. Racking from 2.4 m to 2.6 m is not exempt under (l) (C15, closed). Record the paragraph relied on. If an exemption holds, the bylaw's other steps return not applicable for that thing. The finding notes that the Building Code is not disapplied by § 6.4 (§ 4.3).
 3. **The Building Code and its edition.**
    - General references (§ 4.2(a)): the edition current on the date of application for the Building Permit. With no application date, the text fixes no edition (marked gap C2), and the finding says so.
-   - The § 4.5 terms: the adoption-date edition under Reading A of C3, or, under Reading B, the successor provisions that § 4.2(b) carries forward into the edition fixed by § 4.2(a). Report both when they differ.
+   - The § 4.5 terms: § 4.5 fixes the edition of meaning at adoption. Whether § 4.2(b) carries the section citation forward is C3. Under Reading A, read the cited section of the adoption-date edition. Under Reading B, read its successor section, at a reading date the text does not fix; that date is a hypothetical caller input, not the § 4.2(a) application date, and without it the finding is incomplete. Report both when they differ.
    - The instrument itself is not named (marked gap C1), and the gap is reported with any finding that turns on conformity.
 4. **The § 7.1 gate.** The activity is satisfied only if:
    - (a) it conforms with the Building Code (step 3's edition) and the bylaw; and
@@ -27,7 +27,7 @@ Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, vi
    - the Building Code does not provide otherwise;
    - no express provision applies.
 
-   Sections 6.7 and 6.8 are express provisions, and § 6.10 is one only under Reading A of contestable point C5. Section 6.9 is not: it governs how a chosen Alteration complies and orders no work. For an Alteration (§ 6.7) or Addition (§ 6.8), record the extent of new health and safety issues: the whole-building upgrade reaches that far and no further. For damage over the § 6.10 threshold, report the threshold finding and C5. No consequence is drawn.
+   Sections 6.7 and 6.8 are express provisions. Whether § 6.10 is one is contestable point C5, and it is never assumed. Section 6.9 is not: it governs how a chosen Alteration complies and orders no work. For an Alteration (§ 6.7) or Addition (§ 6.8), record the extent of new health and safety issues: the whole-building upgrade reaches that far and no further. For damage over the § 6.10 threshold, report the threshold finding and C5 as unresolved. No consequence, trigger or obligor is drawn.
 6. **Other Part 7 prohibitions.** Each is its own finding:
    - occupancy (§ 7.2 (a) and (b) separately; § 7.12);
    - change of use without a Building Permit (§ 7.9);
@@ -38,7 +38,7 @@ Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, vi
    - disconnection (§ 7.19 and § 33.1, both bars, C13 closed);
    - permit expiry (§ 7.20, see C8).
 7. **The Building Official's decisions.**
-   - Refusal under § 8.4: record the ground or grounds. A reason outside the list authorizes refusal only if another provision supports it, such as an unmet § 13.31 condition (C9, closed). Written reasons are required for a refusal on ground (a), and, under § 13.28, with the refusal of a completed application (C10, closed).
+   - Refusal under § 8.4: record the ground or grounds. A reason outside the list authorizes refusal only if another provision authorizes it; none is identified in the slice, and an unmet § 13.31 condition is not shown to be one (C9, closed). Written reasons are required for a refusal on ground (a). Separately, on a completed application, § 13.28 requires written confirmation that the City will issue or refuse with reasons for the denial; that is a confirmation duty, reported apart from the § 8.4(a) one (C10, closed).
    - Revocation under § 8.5.1, with notice under § 8.5.2.
    - Orders under § 8.7, each subject to applicable enactments, and reaching the owner's agent or constructor (§ 8.8).
    - Compliance with a served notice under § 8.9.
@@ -53,7 +53,7 @@ Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, vi
    - The savings in §§ 9.3, 12.3 and 12.5 are checked as a rule against inference. No finding of compliance may rest on a Permit, a plan review or an inspection alone.
 9. **Offences.**
    - Under § 32.1, count one offence per violation, and one per day it continues, with at least one per violation. The maximum fine is per offence; no minimum is stated.
-   - Under § 32.4, an Owner is deemed liable for a violation concerning Construction on their parcel, or a change of use or occupancy of a building on it, unless § 32.5 is proved on a balance of probabilities. With no such violation, there is no deemed liability.
+   - Under § 32.4, an Owner is deemed liable for a violation concerning Construction on their parcel, or a change in the use or occupancy (or both) of a Building or Structure, or part of one, on it, unless § 32.5 is proved on a balance of probabilities. With no such violation, there is no deemed liability.
    - Under § 32.6, correction orders, the need for a Permit to correct, and the duty otherwise to comply survive that proof.
 
 A finding is one of: satisfied, not satisfied, incomplete (a required input or step is missing), unresolved (a contestable point decides it and no reading is chosen), or not applicable (the step does not reach this thing). No step's finding is evidence for another step.
@@ -86,20 +86,31 @@ def currentEdition (eds : List Edition) (date : Nat) : Option Nat :=
 def codeEdition (eds : List Edition) (applicationDate : Option Nat) : Option Nat :=
   applicationDate.bind (currentEdition eds)
 
-/-- Contestable point C3, as an input: do the § 4.5 terms freeze at the
-    adoption-date edition, or float with § 4.2(a)? -/
+/-- Contestable point C3, as an input. § 4.5 fixes the edition of meaning
+    at adoption; the question is whether § 4.2(b) carries the section
+    citation forward to its successor sections. -/
 inductive TermReading
-  | frozenAtAdoption
-  | floating
+  | adoptionEdition
+  | successorSection
   deriving DecidableEq
 
-/-- The edition that gives a § 4.5 term its meaning. `adoption` is the
-    adoption date from the signing block, supplied by the caller. -/
-def termEdition (r : TermReading) (eds : List Edition) (adoption : Nat)
-    (applicationDate : Option Nat) : Option Nat :=
+/-- Where a § 4.5 meaning is read: an edition label and a section number. -/
+structure CodeSource where
+  edition : Nat
+  sectionNo : Nat
+  deriving DecidableEq
+
+/-- The source of a § 4.5 meaning. `adoption` is the adoption date from the
+    signing block, supplied by the caller. `successor e s` resolves cited
+    section `s` in edition `e` (a caller fact; citation resolution is kept
+    apart from edition selection). Under Reading B, `readingDate` is
+    hypothetical: the text fixes no date for reading the successor section,
+    so it is a caller input, not the § 4.2(a) application date. -/
+def termSource (r : TermReading) (eds : List Edition) (adoption : Nat)
+    (successor : Nat → Nat → Nat) (cited : Nat) (readingDate : Option Nat) : Option CodeSource :=
   match r with
-  | .frozenAtAdoption => currentEdition eds adoption
-  | .floating => codeEdition eds applicationDate
+  | .adoptionEdition => (currentEdition eds adoption).map (fun e => ⟨e, cited⟩)
+  | .successorSection => (readingDate.bind (currentEdition eds)).map (fun e => ⟨e, successor e cited⟩)
 
 /-- § 7.1 and § 7.11. A § 6.4 exemption disapplies the bylaw. Otherwise
     the § 7.1 gate (inside its chapeau, the Work must conform with the
@@ -135,8 +146,8 @@ def retainingWallExempt (r : WallReading) (heightMm : Nat) (inSequence sequenceO
     Existing portion built before enactment (C4 decides the date; the
     caller supplies the result), not under Construction, with an occupancy
     Permit, where neither the Building Code nor an express provision
-    (§§ 6.7 and 6.8, § 6.10 only under Reading A of C5, or another
-    enactment) requires the work. -/
+    (§§ 6.7 and 6.8, or another enactment; whether § 6.10 is one is C5,
+    and the caller decides it) requires the work. -/
 def existingLimitApplies (existing builtBefore underConstruction hasOccupancyPermit
     codeProvides expressProvision : Bool) : Bool :=
   existing && builtBefore && !underConstruction && hasOccupancyPermit && !codeProvides && !expressProvision
@@ -160,13 +171,13 @@ end KamloopsBuilding
 
 What each definition models:
 - `currentEdition` and `codeEdition`: the § 4.2(a) step, with the C2 gap returned as `none`.
-- `termEdition`: the § 4.5 step, with C3 as an input.
+- `termSource`: the § 4.5 step, with C3 as an input and citation resolution kept apart from edition selection.
 - `workLawful`: the § 7.1 gate and § 7.11 (step 4), after the step 2 exemption.
 - `deckExempt` and `retainingWallExempt`: two step 2 exemptions, with C6 as an input.
 - `existingLimitApplies`: the § 6.5 limit for one portion (step 5).
 - `offenceCount` and `ownerDeemedLiable`: step 9.
 
-The other prohibitions, the refusal and order powers, the owner's notice duties and the reconnection rule are specified in prose above and in the Rules review. They are not modelled here. The full implementation in this branch models refusal and written reasons (C9 and C10, closed), reconnection under both bars (C13, closed), the expiry windows (C8), the racking band (C15, closed), the accessory-building and racking exemptions, the per-portion § 6.5 limit and the § 6.10 threshold.
+The other prohibitions, the refusal and order powers, the owner's notice duties and the reconnection rule are specified in prose above and in the Rules review. They are not modelled here. The full implementation in this branch models refusal, the § 8.4(a) reasons duty and the separate § 13.28 confirmation duty (C9 and C10, closed), reconnection under both bars (C13, closed), the expiry windows (C8), the racking band (C15, closed), the accessory-building and racking exemptions, the per-portion § 6.5 limit and the § 6.10 threshold.
 
 ## Limits
 

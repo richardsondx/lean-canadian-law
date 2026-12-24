@@ -4,14 +4,14 @@ This file states what the [Logic](logic.md) predicates establish, and what they 
 
 Claim: none yet · Proposed block `kam-building-regulations-11-84`
 
-Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). Two independent second readings by separate model runs (GPT-6.3 Astra, and Claude Opus 5.5 in a separate session) were done on December 23, 2026, and the drafter actioned them in this revision. No human has reviewed this record, and no independent approval is asserted.
+Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). Two independent second readings by separate model runs (GPT-6.3 Astra, and Claude Opus 5.5 in a separate session) were done on December 23, 2026, and the drafter actioned them and the readers' re-judgements of that revision. No human has reviewed this record, and no independent approval is asserted.
 
 ## Paired observations
 
 | Logic branch | Positive and negative cases | Expected distinction |
 | --- | --- | --- |
 | Edition, § 4.2(a) (step 3) | An application before, on, and after the date a second test edition becomes current. No application at all. | The first edition before, the second on and after. No edition without an application (gap C2). |
-| Edition, § 4.5 (step 3) | The same late application under each reading of C3. An early application under each reading. | The readings give different editions for the late application and the same one for the early. |
+| Edition, § 4.5 (step 3) | A cited section that a later test edition renumbers, read late under each reading of C3, and read early. Reading B with no reading date. | The readings give different sources late and the same one early. With no reading date, Reading B gives none: no date is borrowed. |
 | § 7.1 gate (step 4) | Conforming Work with and without a Permit. Permitted Work that does not conform. | Only conforming, permitted Work is lawful. A Permit does not cure non-conformity. |
 | § 7.11 (step 4) | Conforming, permitted Work under a posted Stop Work Order, remedial and not. Work outside the § 7.1 chapeau under a posted order, continuing and not yet begun. | Only the remedial Work may continue. The order is checked on its own, not behind the § 7.1 gate, and bars continuing, not commencing. |
 | § 6.4 exemption (step 2) | Non-conforming, unpermitted Work on an exempt thing. The same Work on a regulated thing. | The bylaw's gate does not reach the exempt thing. It blocks the regulated one. |
@@ -31,11 +31,14 @@ example : codeEdition eds (some 20251231) = some 1 := by decide
 example : codeEdition eds (some 20260101) = some 2 := by decide
 example : codeEdition eds (some 20260601) = some 2 := by decide
 example : codeEdition eds none = none := by decide
--- § 4.5 and C3: the readings diverge after a new edition, and agree before it
-example : termEdition .frozenAtAdoption eds 20250304 (some 20260601) = some 1 := by decide
-example : termEdition .floating eds 20250304 (some 20260601) = some 2 := by decide
-example : termEdition .frozenAtAdoption eds 20250304 (some 20250601) =
-    termEdition .floating eds 20250304 (some 20250601) := by decide
+-- § 4.5 and C3: a test renumbering in edition 2; the readings diverge after
+-- it, agree before it, and Reading B borrows no date when none is given
+def renum (e s : Nat) : Nat := if e = 2 then s + 1 else s
+example : termSource .adoptionEdition eds 20250304 renum 1412 (some 20260601) = some ⟨1, 1412⟩ := by decide
+example : termSource .successorSection eds 20250304 renum 1412 (some 20260601) = some ⟨2, 1413⟩ := by decide
+example : termSource .adoptionEdition eds 20250304 renum 1412 (some 20250601) =
+    termSource .successorSection eds 20250304 renum 1412 (some 20250601) := by decide
+example : termSource .successorSection eds 20250304 renum 1412 none = none := by decide
 -- § 7.1: both paragraphs are needed
 -- arguments: exempt regulated conforms permitIssued continuing stopWorkPosted remedialOnly
 example : workLawful false true true true true false false = true := by decide
@@ -76,7 +79,7 @@ example : ownerDeemedLiable true false = true := by decide
 example : ownerDeemedLiable false false = false := by decide
 ```
 
-The edition labels and dates in `eds`, the heights and the day counts are supplied test inputs. They exercise both sides of each boundary. The deck and wall heights at 600 mm and 1.2 m are the bylaw's own limits, used to test strictness. No reading of the test editions as real Building Code editions is supported.
+The edition labels and dates in `eds`, the renumbering `renum`, the heights and the day counts are supplied test inputs. They exercise both sides of each boundary. The deck and wall heights at 600 mm and 1.2 m are the bylaw's own limits, used to test strictness. No reading of the test editions as real Building Code editions is supported.
 
 ## What this establishes, and what it does not
 
@@ -87,12 +90,12 @@ The edition labels and dates in `eds`, the heights and the day counts are suppli
   - apply the § 6.5 limit to a portion only with all its conditions;
   - select the Building Code edition by the application date, and return no edition without one.
 - They also show that the C3 and C6 readings give different results on concrete inputs, so neither can be chosen silently. The general properties (for example, that the § 7.20 readings meet only on the expiry day) are proved over all inputs in the Properties module, not here.
-- They establish nothing about the content of any provision: whether Work conforms to a code, which code "Building Code" names (C1), which editions exist, the fee amounts, or what § 6.10 requires (C5). A wrong input fact produces a correctly routed but wrong finding, and this layer does not catch that.
+- They establish nothing about the content of any provision: whether Work conforms to a code, which code "Building Code" names (C1), which editions exist or how they number their sections, the fee amounts, or what § 6.10 requires (C5). A wrong input fact produces a correctly routed but wrong finding, and this layer does not catch that.
 - None of the open contestable points is settled. The open review below lists them.
 
 ## Open review
 
-- C1 to C19, listed in the Rules review. Two second readings were actioned in this revision: five points (C9, C10, C11, C13, C15) were closed as clear on the text, two (C1, C2) were reframed as marked gaps, and four (C16 to C19) were added. A Layer 6 adjudication of the open contestable points is still to be done. Points an adjudication cannot settle stay as marked contestable points on the affected rules.
+- C1 to C19, listed in the Rules review. Two second readings, and their re-judgements, were actioned: five points (C9, C10, C11, C13, C15) were closed as clear on the text, two (C1, C2) were reframed as marked gaps, and four (C16 to C19) were added. A Layer 6 adjudication of the open contestable points is still to be done. Points an adjudication cannot settle stay as marked contestable points on the affected rules.
 - Obtain the original Bylaw No. 11-84 and the amending Bylaw No. 44-13 from the City, and confirm the consolidation against them, before any later work treats it as authoritative. Check § 6.10 first.
 - Confirm against the pinned `bc-building-code-2024` source that the Building Code provisions § 4.5 cites state the listed meanings, and which edition was current on March 4, 2025.
 - Pin the instruments the bylaw names without numbers or editions before a result relies on them. The Text file lists them.

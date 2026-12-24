@@ -7,19 +7,20 @@ Hand-written companion to the generated slice `CaLaw.Rules.KamBuilding1184`.
 It lifts the parts of the bylaw's slice that carry checkable structure:
 
 * how the bylaw points at the Building Code: the edition fixed by the date
-  of application for the Building Permit (4.2(a)), and the edition frozen
-  at adoption for the 4.5 terms, with the C2 gap returned as `none` and
-  contestable point C3 carried as an explicit input, never settled;
+  of application for the Building Permit (4.2(a)), with the C2 gap returned
+  as `none`; and, for the 4.5 terms, the adoption-date edition of meaning
+  kept apart from the 4.2(b) successor-section citation, with contestable
+  point C3 carried as an explicit input, never settled;
 * the permit gate of 7.1: conformity and a valid Permit are both needed,
   unless a 6.4 exemption takes the thing out of the bylaw;
 * the 6.4 exemptions that carry measurements (accessory buildings, decks,
   retaining walls, storage racking), with their strict limits in metric
   units (6.3 gives metric precedence), and contestable point C6;
 * the existing-building limit of 6.5 and its exceptions, evaluated per
-  portion of the building, and the 75% damage threshold of 6.10 (whose
-  operative clause is missing, C5);
-* refusal of a Permit under 8.4 and the written-reasons requirements
-  (C9 and C10, both closed on the text);
+  portion of the building, and the 75% damage threshold of 6.10 (a
+  fragment: its consequence is a marked gap, and what it requires is C5);
+* refusal of a Permit under 8.4, the 8.4(a) written-reasons duty, and the
+  separate 13.28 confirmation duty (C9 and C10, both closed on the text);
 * reconnection after a hazardous disconnection: 7.19 and 33.1 are both
   bars (C13, closed);
 * the offence count and maximum fine of 32.1, and the owner's deemed
@@ -72,27 +73,49 @@ def currentEdition (eds : List Edition) (date : Nat) : Option Nat :=
 def codeEditionFor (eds : List Edition) (applicationDate : Option Nat) : Option Nat :=
   applicationDate.bind (currentEdition eds)
 
-/-- Contestable point C3: the 4.5 terms take their meaning from the code
-    "as of the date of the adoption of this bylaw", while 4.2(a) makes every
-    Building Code reference float with the application date. -/
+/-- Contestable point C3. Two things are kept apart. The edition of meaning:
+    4.5 takes its terms from the code "as of the date of the adoption of this
+    bylaw", which nobody contests. The citation: 4.2(b) makes a reference to
+    a section of the code a reference to its successor sections, as the code
+    or section is amended or re-enacted. The open question is whether 4.2(b)
+    carries a 4.5 citation, and so the meaning, forward. -/
 inductive TermReading where
-  /-- Reading A: 4.5 freezes its terms at the edition current on adoption. -/
-  | frozenAtAdoption
-  /-- Reading B: 4.2(a) governs every reference, including 4.5's. -/
-  | floating
+  /-- Reading A: the 4.5 meaning is read at the cited section of the
+      adoption-date edition; 4.2(b) does not move it. -/
+  | adoptionEdition
+  /-- Reading B: 4.2(b) carries the citation to its successor section as
+      amended, and the meaning is read there. -/
+  | successorSection
   deriving DecidableEq, Repr
 
-/-- The edition that gives a 4.5 term its meaning, under the chosen reading. -/
-def termEditionFor (r : TermReading) (eds : List Edition) (applicationDate : Option Nat) :
-    Option Nat :=
+/-- Where a 4.5 meaning is read: an edition label and a section within it
+    (a section number such as 1412 for 1.4.1.2). -/
+structure CodeSource where
+  edition : Nat
+  sectionNo : Nat
+  deriving DecidableEq, Repr
+
+/-- The source of a 4.5 meaning under each reading. Citation resolution is
+    separate from edition selection: `successor e s` is the section of
+    edition `e` that succeeds cited section `s` (a caller-supplied fact about
+    the code). Under Reading B, `readingDate` is the date at which the
+    successor section is read. It is hypothetical: 4.2(b) says "from time to
+    time" and fixes no date, so it is a caller input, not the 4.2(a)
+    application date, and with none the lift returns `none`. -/
+def termSource (r : TermReading) (eds : List Edition) (successor : Nat → Nat → Nat)
+    (cited : Nat) (readingDate : Option Nat) : Option CodeSource :=
   match r with
-  | .frozenAtAdoption => currentEdition eds adoptionDate
-  | .floating => codeEditionFor eds applicationDate
+  | .adoptionEdition => (currentEdition eds adoptionDate).map (fun e => ⟨e, cited⟩)
+  | .successorSection =>
+      (readingDate.bind (currentEdition eds)).map (fun e => ⟨e, successor e cited⟩)
 
 /-- Two hypothetical editions, labelled 1 and 2; edition 2 becomes current
     after the bylaw's adoption. The dates are test inputs, not facts about
     any real code. -/
 def twoEditions : List Edition := [⟨1, 20240101⟩, ⟨2, 20260101⟩]
+
+/-- A hypothetical renumbering: edition 2 moves the cited section on by one. -/
+def renumbered (e s : Nat) : Nat := if e = 2 then s + 1 else s
 
 /-- 4.2(a): the application date picks the edition. -/
 theorem edition_follows_application_date :
@@ -104,22 +127,28 @@ theorem edition_follows_application_date :
 /-- C2: with no Building Permit application, the lift fixes no edition. -/
 theorem no_application_no_edition (eds : List Edition) : codeEditionFor eds none = none := rfl
 
-/-- Under Reading A of C3, the 4.5 meaning does not depend on the
-    application date at all. -/
-theorem frozen_terms_ignore_application (eds : List Edition) (a b : Option Nat) :
-    termEditionFor .frozenAtAdoption eds a = termEditionFor .frozenAtAdoption eds b := rfl
+/-- Under Reading A of C3, the 4.5 source depends on neither the successor
+    map nor any reading date. -/
+theorem adoption_reading_ignores_successor_and_date (eds : List Edition)
+    (f g : Nat → Nat → Nat) (c : Nat) (a b : Option Nat) :
+    termSource .adoptionEdition eds f c a = termSource .adoptionEdition eds g c b := rfl
 
-/-- The two readings of C3 come apart as soon as a new edition becomes
-    current between adoption and the application date. -/
+/-- Under Reading B, with no reading date the text fixes none, and the lift
+    returns none rather than borrowing the 4.2(a) application date. -/
+theorem successor_reading_needs_a_date (eds : List Edition) (f : Nat → Nat → Nat) (c : Nat) :
+    termSource .successorSection eds f c none = none := rfl
+
+/-- The readings come apart when a later edition renumbers the section. -/
 theorem term_readings_diverge :
-    termEditionFor .frozenAtAdoption twoEditions (some 20260601) = some 1 ∧
-    termEditionFor .floating twoEditions (some 20260601) = some 2 := by decide
+    termSource .adoptionEdition twoEditions renumbered 1412 (some 20260601) = some ⟨1, 1412⟩ ∧
+    termSource .successorSection twoEditions renumbered 1412 (some 20260601) = some ⟨2, 1413⟩ := by
+  decide
 
-/-- And they agree for an application made while the adoption-date edition
-    is still current. -/
+/-- And they agree when the reading date falls while the adoption-date
+    edition is still current. -/
 theorem term_readings_agree_before_new_edition :
-    termEditionFor .frozenAtAdoption twoEditions (some 20250601) =
-      termEditionFor .floating twoEditions (some 20250601) := by decide
+    termSource .adoptionEdition twoEditions renumbered 1412 (some 20250601) =
+      termSource .successorSection twoEditions renumbered 1412 (some 20250601) := by decide
 
 /-! ## Section 6.4: measured exemptions (metric, 6.3) -/
 
@@ -293,8 +322,9 @@ structure Portion where
   hasOccupancyPermit : Bool
   /-- The Building Code provides otherwise for this portion. -/
   codeProvides : Bool
-  /-- An express provision requires work on this portion: 6.7 or 6.8 (6.10
-      only under Reading A of C5; 6.9 is not one), or another enactment. -/
+  /-- An express provision requires work on this portion: 6.7 or 6.8, or
+      another enactment. 6.9 is not one. Whether 6.10 is one is C5; no
+      reading is chosen, so it is never assumed here. -/
   expressProvision : Bool
   deriving DecidableEq, Repr
 
@@ -351,27 +381,40 @@ inductive Ground where
   deriving DecidableEq, Repr
 
 /-- C9 (closed): a refusal needs a listed 8.4 ground, or another provision
-    that authorizes withholding the Permit (for example an unmet condition
-    of 13.31, not encoded). Section 8.1 makes the power administrative; it
-    supplies no free-standing ground. `otherProvision` is that caller fact. -/
+    that authorizes refusing the Permit. None is identified in this slice:
+    an unmet condition of 13.31 (not encoded) removes the duty to issue but
+    is not shown to be a power to refuse. Section 8.1 makes the power
+    administrative; it supplies no free-standing ground. `otherProvision` is
+    the caller fact that some such provision applies. -/
 def refusalAuthorized (grounds : List Ground) (otherProvision : Bool) : Bool :=
   !grounds.isEmpty || otherProvision
 
-/-- C10 (closed): written reasons are required under 8.4(a) for a refusal
-    on ground (a); and, separately, 13.28 (not encoded) requires reasons
-    with the written confirmation of a refusal of a completed application,
-    whatever the ground. -/
-def writtenReasonsRequired (grounds : List Ground) (completedApplication : Bool) : Bool :=
-  grounds.contains .contravention || completedApplication
+/-- C10 (closed): the 8.4(a) duty to state reasons in writing attaches to a
+    refusal on ground (a) only. -/
+def writtenReasonsRequired (grounds : List Ground) : Bool :=
+  grounds.contains .contravention
+
+/-- Section 13.28 (not encoded) is a different duty: on a completed
+    application, written confirmation, within a set time, that the City will
+    issue the Permit or refuse it with reasons for the denial. It turns on
+    completeness, not on the ground, and is not the 8.4(a) format duty. -/
+def confirmationRequired (completedApplication : Bool) : Bool := completedApplication
 
 theorem refusal_needs_authority :
     refusalAuthorized [] false = false ∧ refusalAuthorized [] true = true ∧
     refusalAuthorized [.parcel] false = true := by decide
 
 theorem reasons_examples :
-    writtenReasonsRequired [.failedTests] false = false ∧
-    writtenReasonsRequired [.failedTests] true = true ∧
-    writtenReasonsRequired [.parcel, .contravention] false = true := by decide
+    writtenReasonsRequired [.failedTests] = false ∧
+    writtenReasonsRequired [.parcel, .contravention] = true := by decide
+
+/-- A completed application refused for failed tests calls for the 13.28
+    confirmation but not the 8.4(a) duty; an incomplete one refused on
+    ground (a) calls for the 8.4(a) duty but not the confirmation. -/
+theorem reasons_and_confirmation_distinct :
+    (confirmationRequired true = true ∧ writtenReasonsRequired [.failedTests] = false) ∧
+    (confirmationRequired false = false ∧ writtenReasonsRequired [.contravention] = true) := by
+  decide
 
 /-- A listed ground always authorizes the refusal. -/
 theorem listed_ground_authorizes (g : Ground) (gs : List Ground) (o : Bool) :
@@ -398,8 +441,10 @@ def SafetySteps.allMet (s : SafetySteps) : Bool :=
 def reconnectionLawful (allowedByOfficial : Bool) (s : SafetySteps) : Bool :=
   allowedByOfficial && s.allMet
 
-/-- 7.19 alone reaches use, and Structures; 33.1 speaks of occupying the
-    Building. For use of a Structure, only the allowance is in issue. -/
+/-- Both bars forbid reconnection of the supply to the Building or
+    Structure. 7.19 alone reaches use, and occupancy of a Structure; 33.1
+    speaks of occupying the Building. For use of a Structure, only the
+    allowance is in issue. -/
 def structureUseLawful (allowedByOfficial : Bool) : Bool := allowedByOfficial
 
 /-- Without the Building Official's allowance, completed steps do not
@@ -433,7 +478,8 @@ theorem max_fine_scales (ds : List Nat) : maxFine ds = 10000 * offenceCount ds :
 
 /-- Sections 32.4 and 32.5: an Owner is deemed liable for a violation of
     the bylaw that concerns Construction on the parcel they own, or a change
-    in the use or occupancy of a Building or Structure on it, unless they
+    in the use or occupancy (or both) of a Building or Structure, or part of
+    one, on it, unless they
     prove, on a balance of probabilities, that the Construction or change
     happened before they became Owner. -/
 def deemedLiable (violationConcernsOwnedParcel provedPriorToOwnership : Bool) : Bool :=

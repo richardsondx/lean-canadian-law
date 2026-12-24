@@ -144,7 +144,7 @@ def rule_K1184_4_5_a : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"Alternative solutions\" has the meaning set out in the Building Code at Section 1.2.1.1, as the code stood on the date the bylaw was adopted (March 4, 2025, per the signing block). Marked gap: section 4.2(b) makes every reference to a section of the Building Code a reference to its successor sections as the code is amended or re-enacted; how that rule meets the adoption-date anchor here is contestable point C3. Whether the code states this meaning at the cited provision was not checked against the code.",
+    statement := "\"Alternative solutions\" has the meaning set out in the Building Code at Section 1.2.1.1, as the code stood on the date the bylaw was adopted (March 4, 2025, per the signing block). Section 4.5 fixes the edition of meaning at adoption. Section 4.2(b) separately makes every reference to a section of the Building Code a reference to its successor sections as the code is amended or re-enacted; whether that carries this citation, and so the meaning, forward is contestable point C3. Whether the code states this meaning at the cited provision was not checked against the code.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -159,7 +159,7 @@ def rule_K1184_4_5_b_ACCESSIBLE : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"accessible\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"accessible\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -174,7 +174,7 @@ def rule_K1184_4_5_b_ASSEMBLY_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"assembly occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"assembly occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -189,7 +189,7 @@ def rule_K1184_4_5_b_BUILDING_AREA : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"building area\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"building area\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -204,7 +204,7 @@ def rule_K1184_4_5_b_BUILDING_HEIGHT : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"building height\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"building height\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -219,7 +219,7 @@ def rule_K1184_4_5_b_BUSINESS_AND_PERSONAL_SERVICES_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"business and personal services occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"business and personal services occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -234,7 +234,7 @@ def rule_K1184_4_5_b_CARE_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"care occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"care occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -249,7 +249,7 @@ def rule_K1184_4_5_b_CONSTRUCTOR : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"Constructor\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"Constructor\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -264,7 +264,7 @@ def rule_K1184_4_5_b_COORDINATING_REGISTERED_PROFESSIONAL : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"Coordinating Registered Professional\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"Coordinating Registered Professional\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -279,7 +279,7 @@ def rule_K1184_4_5_b_DESIGNER : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"designer\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"designer\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -294,7 +294,7 @@ def rule_K1184_4_5_b_DETENTION_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"detention occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"detention occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -309,7 +309,7 @@ def rule_K1184_4_5_b_EXCAVATION : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"excavation\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"excavation\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -324,7 +324,7 @@ def rule_K1184_4_5_b_FIELD_REVIEW : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"field review\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"field review\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -339,7 +339,7 @@ def rule_K1184_4_5_b_FIREWALL : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"firewall\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"firewall\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -354,7 +354,7 @@ def rule_K1184_4_5_b_FIRST_STOREY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"first storey\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"first storey\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -369,7 +369,7 @@ def rule_K1184_4_5_b_GRADE : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"grade\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"grade\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -384,7 +384,7 @@ def rule_K1184_4_5_b_HIGH_HAZARD_INDUSTRIAL_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"high hazard industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"high hazard industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -399,7 +399,7 @@ def rule_K1184_4_5_b_INDUSTRIAL_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -414,7 +414,7 @@ def rule_K1184_4_5_b_LOW_HAZARD_INDUSTRIAL_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"low hazard industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"low hazard industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -429,7 +429,7 @@ def rule_K1184_4_5_b_MAJOR_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"major occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"major occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -444,7 +444,7 @@ def rule_K1184_4_5_b_MEDIUM_HAZARD_INDUSTRIAL_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"medium hazard industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"medium hazard industrial occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -459,7 +459,7 @@ def rule_K1184_4_5_b_MERCANTILE_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"mercantile occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"mercantile occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -474,7 +474,7 @@ def rule_K1184_4_5_b_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -489,7 +489,7 @@ def rule_K1184_4_5_b_POST_DISASTER_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"post-disaster occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"post-disaster occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -504,7 +504,7 @@ def rule_K1184_4_5_b_PRIVATE_SEWAGE_DISPOSAL_SYSTEM : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"private sewage disposal system\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"private sewage disposal system\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -519,7 +519,7 @@ def rule_K1184_4_5_b_REGISTERED_PROFESSIONAL : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"registered professional\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"registered professional\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -534,7 +534,7 @@ def rule_K1184_4_5_b_RESIDENTIAL_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"residential occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"residential occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -549,7 +549,7 @@ def rule_K1184_4_5_b_TREATMENT_OCCUPANCY : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"treatment occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"treatment occupancy\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -564,7 +564,7 @@ def rule_K1184_4_5_b_UNSAFE_CONDITION : Rule :=
     sectionLabel := "4.5",
     kind := .definition,
     actor := "the bylaw",
-    statement := "\"unsafe condition\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Marked gap: how the successor-section rule in 4.2(b) meets the adoption-date anchor is contestable point C3; the code's definition is not encoded here.",
+    statement := "\"unsafe condition\" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code's definition is not encoded here.",
     conditions := ["The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted."],
     overrides := [
     ],
@@ -970,14 +970,14 @@ def rule_K1184_4_6_STRUCTURE : Rule :=
     sectionLabel := "4.6",
     kind := .definition,
     actor := "the bylaw",
-    statement := "Structure means Construction or part of it, of any kind, fixed to, supported by or sunk into land, airspace or water, including Foundations or framework for exterior signs, equipment and machinery, interior storage racking over 2.6 m high, tents, Retaining Walls, Inter-modal Containers and Pool fences, but excluding paving, fences and landscaping.",
+    statement := "Structure means Construction or part of it, of any kind, fixed to, supported by or sunk into land, airspace or water, including Foundations or framework for exterior signs, equipment and machinery, interior storage racking over 2.6 m high, tents, Retaining Walls, Inter-modal Containers and Pool fences, but excluding paving, fences and landscaping. Marked gap: the racking item is in lower case, and the bylaw is not consistent in capitalizing this term (Part 24 uses both cases for the same racking system, lines 2840, 2844 and 2870). Whether the item carries the Storage Racking definition (free-standing, floor-mounted, forklift-loaded) or the common meaning of storage racking is not settled by the text; the link to Storage Racking is recorded and no reading is chosen.",
     conditions := ["Displaces the common meaning of the word or phrase to the extent the definition changes, modifies or expands it (section 4.6 opening words)."],
     overrides := [
     ],
     quote := "but specifically excludes paving, fences and landscaping.",
     formula := none,
     amounts := [],
-    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-FOUNDATION", "K1184-4.6-RETAINING-WALL", "K1184-4.6-INTER-MODAL-CONTAINERS", "K1184-4.6-POOL"] }
+    defLinks := ["K1184-4.6-CONSTRUCTION", "K1184-4.6-FOUNDATION", "K1184-4.6-RETAINING-WALL", "K1184-4.6-INTER-MODAL-CONTAINERS", "K1184-4.6-POOL", "K1184-4.6-STORAGE-RACKING"] }
 
 def rule_K1184_4_6_TEMPORARY_BUILDING : Rule :=
   { id := "K1184-4.6-TEMPORARY-BUILDING",
@@ -1158,7 +1158,7 @@ def rule_K1184_6_2 : Rule :=
     sectionLabel := "6.2",
     kind := .definition,
     actor := "the bylaw",
-    statement := "The bylaw applies to the design, Construction and occupancy of new Buildings and Structures, and to the Alteration, reconstruction, demolition, removal, relocation, occupancy, or change of use or occupancy of existing buildings and Structures, including Farm Buildings, which it describes by reference to the National Farm Code. Marked gap: \"Farm Buildings\" and the National Farm Code are not defined or identified by edition. Whether the farm-code reference adds a standard for farm buildings or only describes which farm buildings are in scope is contestable point C7. \"existing buildings\" is in lower case here and is not linked to the defined term Existing.",
+    statement := "The bylaw applies to the design, Construction and occupancy of new Buildings and Structures, and to the Alteration, reconstruction, demolition, removal, relocation, occupancy, or change of use or occupancy of existing buildings and Structures, including Farm Buildings, which it describes by reference to the National Farm Code. Marked gap: \"Farm Buildings\" and the National Farm Code are not defined or identified by edition. Whether the farm-code reference adds a standard for farm buildings or only describes which farm buildings are in scope is contestable point C7. \"existing buildings\" is not linked to the defined term Existing: here the word qualifies Structures as well as buildings and is set against new Buildings or Structures, while Existing is defined only in respect of a Building, as the portion built before a Permit application.",
     conditions := [],
     overrides := [
     ],
@@ -1261,8 +1261,8 @@ def rule_K1184_6_4_d : Rule :=
     sectionLabel := "6.4",
     kind := .exemption,
     actor := "any person, as to the listed thing or activity (the bylaw does not apply to it)",
-    statement := "The bylaw does not apply to a Retaining Wall supporting soil that is less than 1.2 m high; or is one of a sequence of Retaining Walls each less than 1.2 m high and spaced at more than two horizontal to one vertical; or, in the Building Official's opinion, does not constitute a potentially unsafe condition. The three limbs are parallel alternatives joined by \"or\", so the opinion limb stands alone. Whether a low wall that belongs to a sequence failing the spacing test can still rely on limb (i) is contestable point C6.",
-    conditions := ["The thing is a Retaining Wall supporting soil.", "Limb (i): it is less than 1.2 m in height (strict).", "Limb (ii): it is one of a sequence of Retaining Walls, each less than 1.2 m in height and spaced greater than two horizontal to one vertical.", "Limb (iii): in the opinion of the Building Official it does not constitute a potentially unsafe condition.", "Any one limb suffices. Whether a wall in a sequence that fails the spacing in limb (ii) may rely on limb (i) is contestable point C6."],
+    statement := "The bylaw does not apply to a Retaining Wall supporting soil that is less than 1.2 m high; or is one of a sequence of Retaining Walls each less than 1.2 m high and spaced at more than two horizontal to one vertical; or, in the Building Official's opinion, does not constitute a potentially unsafe condition. Limb (iii) suffices on its own on both readings of C6. Limb (i) or (ii) suffices under Reading A of C6; under Reading B, a wall in a sequence must meet limb (ii) or (iii) (contestable point C6).",
+    conditions := ["The thing is a Retaining Wall supporting soil.", "Limb (i): it is less than 1.2 m in height (strict).", "Limb (ii): it is one of a sequence of Retaining Walls, each less than 1.2 m in height and spaced greater than two horizontal to one vertical.", "Limb (iii): in the opinion of the Building Official it does not constitute a potentially unsafe condition.", "Limb (iii) suffices on its own. Limb (i) or (ii) suffices under Reading A of C6. Under Reading B, a wall in a sequence must meet limb (ii) or (iii)."],
     overrides := [
       { kind := .exception, target := "this bylaw", targetEncoded := false, words := "This bylaw does not apply to", note := "" },
       { kind := .exception, target := "7.1(a)", targetEncoded := true, words := "This bylaw does not apply to", note := "" },
@@ -1505,9 +1505,8 @@ def rule_K1184_6_5 : Rule :=
     conditions := ["The Existing Building was constructed before the enactment of this bylaw.", "To the extent the Existing Building is under Construction, or does not have an occupancy Permit, the limit does not apply.", "The Building Code does not provide otherwise.", "No provision of this or another bylaw, regulation or statute expressly requires the reconstruction or alteration."],
     overrides := [
       { kind := .exception, target := "the Building Code", targetEncoded := false, words := "Except as provided in the Building Code", note := "The existing-building limit yields to the Building Code's own provisions for existing buildings." },
-      { kind := .exception, target := "6.7", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "Express provisions prevail over the limit. Within this slice, 6.7 and 6.8 expressly require the entire Building to be made to comply. Section 6.9 is not one: it governs how an Alteration the owner chooses to make must comply, and orders no work." },
+      { kind := .exception, target := "6.7", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "Express provisions prevail over the limit. Within this slice, 6.7 and 6.8 expressly require the entire Building to be made to comply. Section 6.9 is not one: it governs how an Alteration the owner chooses to make must comply, and orders no work. No edge is drawn to 6.10: its printed sentence states no consequence, so whether it expressly requires anything is contestable point C5." },
       { kind := .exception, target := "6.8", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "" },
-      { kind := .exception, target := "6.10", targetEncoded := true, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "Only under Reading A of contestable point C5, which supplies the missing consequence of 6.10. Under Reading B, 6.10 is inoperative and this edge has nothing to act on." },
       { kind := .exception, target := "another bylaw, regulation, or statute", targetEncoded := false, words := "unless it is expressly so provided by this or another bylaw, regulation, or statute", note := "" },
     ],
     quote := "the enactment of this bylaw shall not be interpreted to require the building be reconstructed or altered",
@@ -1581,8 +1580,8 @@ def rule_K1184_6_10 : Rule :=
     sectionLabel := "6.10",
     kind := .definition,
     actor := "the bylaw",
-    statement := "Marked gap: the section, as printed in the consolidation, has no main clause. It names a building damaged by fire, decay, storm or otherwise to more than 75% of its assessed value upon its Foundations, and a condition that the whole building be made to comply with the Building Code in every respect, but does not say what may not be done unless that happens, or who bears it. Recorded as kind definition by the descriptive convention used for 1.2: only the threshold and the unresolved consequence are recorded, and no obligor is inferred. Contestable point C5: Reading A, the whole building must be made to comply before it is repaired or used; Reading B, the section is inoperative as printed. No reading is chosen.",
-    conditions := ["The building is damaged by fire, decay, storm or otherwise.", "The damage exceeds 75% of the building's assessed value upon its Foundations (strict).", "The operative consequence is missing from the printed text (contestable point C5)."],
+    statement := "Marked gap: the section, as printed in the consolidation, has no main clause. It names a building damaged by fire, decay, storm or otherwise to more than 75% of its assessed value upon its Foundations, and a condition that the whole building be made to comply with the Building Code in every respect, but does not say what may not be done unless that happens, or who bears it. Recorded as a fragment, kind definition by the descriptive convention used for 1.2: only the threshold is recorded, the consequence is a marked gap, and no trigger or obligor is supplied. Contestable point C5 is what, if anything, the section requires: Reading A, it expressly requires whole-building compliance with the Building Code past the threshold, so 6.5 yields to it; Reading B, with no main clause it requires nothing as printed. No reading is chosen, and 6.5 has no edge to it.",
+    conditions := ["The building is damaged by fire, decay, storm or otherwise.", "The damage exceeds 75% of the building's assessed value upon its Foundations (strict).", "Marked gap: the operative consequence, and who bears it, are missing from the printed text (contestable point C5)."],
     overrides := [
     ],
     quote := "Where a building is damaged by fire, decay, storm, or otherwise to an extent greater than 75% of its assessed value upon its Foundations unless in every respect the whole of the building is made to comply with the Building Code.",
@@ -1941,7 +1940,7 @@ def rule_K1184_7_19_B : Rule :=
     sectionLabel := "7.19",
     kind := .prohibition,
     actor := "any person",
-    statement := "Where the electricity or natural gas supply has been disconnected for a hazardous or potentially hazardous situation, it must not be reconnected, and the Building or Structure must not be used or occupied, until a Building Official allows it. Section 33.1 separately bars reconnection and occupancy of the Building until its four steps are met; both bars apply (C13, closed). This section alone reaches use, and Structures.",
+    statement := "Where the electricity or natural gas supply has been disconnected for a hazardous or potentially hazardous situation, it must not be reconnected, and the Building or Structure must not be used or occupied, until a Building Official allows it. Section 33.1 separately bars reconnection of the supply to the Building or Structure, and occupancy of the Building, until its four steps are met; both bars apply (C13, closed). Both reconnection bars cover Buildings and Structures. This section alone reaches use, and occupancy of a Structure.",
     conditions := ["The supply of electricity or natural gas has been disconnected due to a hazardous or potentially hazardous situation in the Building or Structure or part of it.", "A Building Official has not allowed the reconnection, use or occupancy."],
     overrides := [
     ],
@@ -2078,7 +2077,7 @@ def rule_K1184_8_4_a : Rule :=
     kind := .power,
     actor := "a Building Official",
     statement := "A Building Official may refuse to issue a Permit where the proposed Work will contravene the Building Code or this or any other City bylaw. The duty to state reasons in writing is K1184-8.4-a-R.",
-    conditions := ["The proposed Work will contravene the requirements of the Building Code or the provisions of this or any other bylaw of the City.", "Refusal on a reason outside this list needs another provision that authorizes it, such as an unmet condition of 13.31 (not encoded); 8.1 adds no free-standing ground (C9, closed)."],
+    conditions := ["The proposed Work will contravene the requirements of the Building Code or the provisions of this or any other bylaw of the City.", "Refusal on a reason outside this list needs another provision that authorizes it; none is identified in this slice. An unmet condition of 13.31 (not encoded) removes the duty to issue but is not shown to be a power to refuse. 8.1 adds no free-standing ground (C9, closed)."],
     overrides := [
     ],
     quote := "the proposed Work will contravene the requirements of the Building Code or",
@@ -2093,7 +2092,7 @@ def rule_K1184_8_4_b : Rule :=
     kind := .power,
     actor := "a Building Official",
     statement := "A Building Official may refuse to issue a Permit where test results on materials, devices, Construction methods, structural assemblies or Foundation conditions are not satisfactory to the Building Official.",
-    conditions := ["The test results are not satisfactory to the Building Official.", "Refusal on a reason outside this list needs another provision that authorizes it, such as an unmet condition of 13.31 (not encoded); 8.1 adds no free-standing ground (C9, closed)."],
+    conditions := ["The test results are not satisfactory to the Building Official.", "Refusal on a reason outside this list needs another provision that authorizes it; none is identified in this slice. An unmet condition of 13.31 (not encoded) removes the duty to issue but is not shown to be a power to refuse. 8.1 adds no free-standing ground (C9, closed)."],
     overrides := [
     ],
     quote := "the results of the tests on materials, devices, Construction methods,",
@@ -2108,7 +2107,7 @@ def rule_K1184_8_4_c : Rule :=
     kind := .power,
     actor := "a Building Official",
     statement := "A Building Official may refuse to issue a Permit where the parcel in the application does not have vehicular access, or does not meet the requirements of other City bylaws.",
-    conditions := ["The parcel does not have vehicular access, or does not meet requirements of other City bylaws.", "Refusal on a reason outside this list needs another provision that authorizes it, such as an unmet condition of 13.31 (not encoded); 8.1 adds no free-standing ground (C9, closed)."],
+    conditions := ["The parcel does not have vehicular access, or does not meet requirements of other City bylaws.", "Refusal on a reason outside this list needs another provision that authorizes it; none is identified in this slice. An unmet condition of 13.31 (not encoded) removes the duty to issue but is not shown to be a power to refuse. 8.1 adds no free-standing ground (C9, closed)."],
     overrides := [
     ],
     quote := "the parcel referred to in the Permit application does not",
@@ -2123,7 +2122,7 @@ def rule_K1184_8_4_d : Rule :=
     kind := .power,
     actor := "a Building Official",
     statement := "A Building Official may refuse to issue a Permit where the applicant or Owner has been notified of an unremedied violation of this or another City bylaw about the Construction, occupancy or use of a Building or Structure.",
-    conditions := ["The applicant or Owner has been notified of a violation of this or another City bylaw regarding the Construction, occupancy or use of a Building, Structure or part.", "The violation has not been remedied.", "Refusal on a reason outside this list needs another provision that authorizes it, such as an unmet condition of 13.31 (not encoded); 8.1 adds no free-standing ground (C9, closed)."],
+    conditions := ["The applicant or Owner has been notified of a violation of this or another City bylaw regarding the Construction, occupancy or use of a Building, Structure or part.", "The violation has not been remedied.", "Refusal on a reason outside this list needs another provision that authorizes it; none is identified in this slice. An unmet condition of 13.31 (not encoded) removes the duty to issue but is not shown to be a power to refuse. 8.1 adds no free-standing ground (C9, closed)."],
     overrides := [
     ],
     quote := "the applicant or Owner has been notified of a violation of this or any other",
@@ -2137,7 +2136,7 @@ def rule_K1184_8_4_a_R : Rule :=
     sectionLabel := "8.4",
     kind := .duty,
     actor := "a Building Official",
-    statement := "A Building Official who refuses a Permit under 8.4(a) must state the reasons in writing. The words sit inside paragraph (a) and attach to that ground. Separately, 13.28 (not encoded) requires the Building Official, on a completed application, to confirm in writing that the City will issue the Permit or refuse it with reasons, whatever the ground (C10, closed).",
+    statement := "A Building Official who refuses a Permit under 8.4(a) must state the reasons in writing. The words sit inside paragraph (a) and attach to that ground. Section 13.28 (not encoded) is a different duty: on a completed application, written confirmation that the City will issue the Permit or refuse it with reasons for the denial, within a set time. That confirmation duty is not this duty to state reasons in writing, and is not modelled as one (C10, closed).",
     conditions := ["The Building Official refuses to issue a Permit on the ground in paragraph (a)."],
     overrides := [
     ],
@@ -2699,7 +2698,7 @@ def rule_K1184_9_7_b : Rule :=
     sectionLabel := "9.7",
     kind := .duty,
     actor := "the City (inferred; the clause is passive and mandatory)",
-    statement := "If the invoice for the cleanup is not paid within 30 days, the amount will be added to the Owner's property taxes. The consequence is stated as automatic, not as a discretion. Paragraph (a) speaks of repair, (b) of cleanup; whether (b) reaches a repair invoice is contestable point C14. The paragraph does not say when its 30 days start.",
+    statement := "If the invoice for the cleanup is not paid within 30 days, the amount will be added to the Owner's property taxes. The consequence is stated as automatic, not as a discretion. Whether (b) reaches only an invoice for cleanup, as its words say, or also the repair invoice of (a), the only invoice the section introduces, is contestable point C14. The paragraph does not say when its 30 days start.",
     conditions := ["The City has invoiced the Owner for cleanup under 9.7.", "The invoice has not been paid within 30 days; the start of that period is not stated."],
     overrides := [
     ],
@@ -3084,7 +3083,7 @@ def rule_K1184_32_4 : Rule :=
     sectionLabel := "32.4",
     kind := .definition,
     actor := "the bylaw",
-    statement := "An Owner is deemed to know of, and to be liable for, a violation of the bylaw for any Construction on a parcel they own, and any change in the use or occupancy of a Building or Structure on it, and is subject to the 32.1 penalties.",
+    statement := "An Owner is deemed to know of, and to be liable for, a violation of the bylaw for any Construction on a parcel they own, and any change in the use or occupancy (or both) of a Building or Structure, or part of one, on it, and is subject to the 32.1 penalties.",
     conditions := ["The violation concerns Construction on the parcel the Owner owns, or a change in the use, occupancy or both of a Building or Structure or part of one on that parcel."],
     overrides := [
       { kind := .deeming, target := "the Owner's knowledge of a violation", targetEncoded := false, words := "is deemed to have knowledge of", note := "First deeming: knowledge." },
@@ -3183,7 +3182,7 @@ def rule_K1184_33_1 : Rule :=
     sectionLabel := "33.1",
     kind := .prohibition,
     actor := "any person",
-    statement := "Where electricity or natural gas has been disconnected for a hazardous or potentially hazardous situation, the supply must not be reconnected and the Building must not be occupied until: (a) the Owner has applied for a special safety inspection and paid the fees; (b) the Building Official, and the Fire Chief if the Building Official considers it necessary, has inspected it; (c) the Owner has obtained the Permits needed for the remedial Works; and (d) those Works are complete and the building complies. Section 7.19 is a separate bar, and both apply: a Building Official's allowance under 7.19 and the four steps here are each needed (C13, closed).",
+    statement := "Where electricity or natural gas has been disconnected for a hazardous or potentially hazardous situation, the supply to the Building or Structure must not be reconnected and the Building must not be occupied until: (a) the Owner has applied for a special safety inspection and paid the fees; (b) the Building Official, and the Fire Chief if the Building Official considers it necessary, has inspected it; (c) the Owner has obtained the Permits needed for the remedial Works; and (d) those Works are complete and the building complies. Section 7.19 is a separate bar, and both apply: a Building Official's allowance under 7.19 and the four steps here are each needed (C13, closed).",
     conditions := ["The supply of electricity or natural gas has been disconnected due to a hazardous or potentially hazardous situation in the Building or Structure or part of it.", "Any of (a) to (d) is not yet met: (a) the Owner has applied to the Building Official for a special safety inspection and paid the required fees; (b) the Building Official (and, if the Building Official considers it necessary, the City Fire Chief) has inspected for compliance with this bylaw and other building, electrical, gas or fire safety bylaws, statutes and regulations; (c) the Owner has obtained the Permits required for the Works needed to bring it into compliance; (d) all those Works are complete and it has been brought into compliance."],
     overrides := [
     ],
@@ -3223,13 +3222,14 @@ theorem golden_exemptions_reach_every_permit_requirement : (rules.filter (fun r 
 theorem golden_building_code_reference_is_a_definition : (rule_K1184_4_2_a.kind == .definition && rule_K1184_4_5_a.kind == .definition && (rules.filter (fun r => r.provision == "4.5(b)")).all (fun r => r.kind == .definition)) = true := by decide
 theorem golden_twenty_eight_code_terms_one_rule_each : (rules.filter (fun r => r.provision == "4.5(b)")).length = 28 := by decide
 theorem golden_building_code_links : (rules.filter (fun r => r.defLinks.contains "K1184-4.2-a")).length ≥ 20 := by decide
-theorem golden_existing_building_limit_yields_to_express_provisions : (rule_K1184_6_5.overrides.filter (fun o => o.targetEncoded)).map (·.target) = ["6.7", "6.8", "6.10"] := by decide
+theorem golden_existing_building_limit_yields_to_express_provisions : (rule_K1184_6_5.overrides.filter (fun o => o.targetEncoded)).map (·.target) = ["6.7", "6.8"] := by decide
 theorem golden_offence_and_daily_deeming : (rule_K1184_32_1.kind == .penalty && rule_K1184_32_1_DAY.overrides.any (fun o => o.kind == .deeming)) = true := by decide
 theorem golden_owner_deeming_has_two_edges : (rule_K1184_32_4.overrides.filter (fun o => o.kind == .deeming)).length = 2 := by decide
 theorem combo_6_4_h_exempts_permit_prohibition : edgeExists rules "K1184-6.4-h" "7.1(b)" .exception = true := by decide
 theorem combo_6_4_j_exempts_13_1_repair : edgeExists rules "K1184-6.4-j" "13.1" .exception = true := by decide
 theorem combo_6_4_b_exempts_change_of_use_permit : edgeExists rules "K1184-6.4-b" "7.9" .exception = true := by decide
 theorem combo_6_5_not_overridden_by_6_9 : edgeExists rules "K1184-6.5" "6.9" .exception = false := by decide
+theorem combo_6_5_no_edge_to_fragment_6_10 : edgeExists rules "K1184-6.5" "6.10" .exception = false := by decide
 theorem combo_6_4_a_excepts_part_19 : edgeExists rules "K1184-6.4-a" "Part 19" .exception = true := by decide
 theorem combo_6_5_yields_to_6_7 : edgeExists rules "K1184-6.5" "6.7" .exception = true := by decide
 theorem combo_6_5_yields_to_building_code : edgeExists rules "K1184-6.5" "the Building Code" .exception = true := by decide
