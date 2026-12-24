@@ -55,3 +55,7 @@ Added Dec 23, 2026, same owner waiver, for the Meaning layer of the Toronto tree
 Added Dec 23, 2026, same owner waiver, for the Text layer of the Toronto green roof block, kept as a historical block on the owner's decision of Dec 23, 2026 (Chapter 492 is no longer in effect; the Province removed the City's authority on November 3, 2025, Order in Council 1374/2025). Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-green-roof-text.md). The entry pins one exact pull request head:
 
 - `tor-green-roof-ch492`, text, head `6e4b64bceb5c4a242643d00d356255256378b8a3`, claim #2152.
+
+Added Dec 23, 2026, same owner waiver, for the Rules layer of the Toronto green roof block, kept as a historical block on the owner's decision of Dec 23, 2026 (Chapter 492 is no longer in effect; the Province removed the City's authority on November 3, 2025, Order in Council 1374/2025). Steward, a separate model check, reviewed the pinned file (work/steward-review-tor-green-roof-rules.md). The entry pins one exact pull request head:
+
+- `tor-green-roof-ch492`, rules, head `0dd93a52b1524ac46273c06cacfc8d2bc0529f26`, claim #2154.
