@@ -286,3 +286,5 @@ import CaLaw.RebateCalculations
 import CaLaw.Meaning.DangerousOffenders
 import CaLaw.Rules.KamTrees501
 import CaLaw.Rules.KamTrees501Properties
+import CaLaw.Rules.KamBuilding1184
+import CaLaw.Rules.KamBuilding1184Properties
