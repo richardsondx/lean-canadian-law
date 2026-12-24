@@ -181,6 +181,7 @@ TORONTO_ROUND = {
     ("tor-trees-ch813", "logic"): "6495acd9f9dbf1255ff85cec1e9200f723b92236",
     ("tor-trees-ch813", "meaning"): "e913877f254dba0d5a7620aeb7fcdd2ee6bd1aff",
     ("tor-green-roof-ch492", "text"): "6e4b64bceb5c4a242643d00d356255256378b8a3",
+    ("tor-green-roof-ch492", "rules"): "0dd93a52b1524ac46273c06cacfc8d2bc0529f26",
 }
 
 def toronto_round(get, full, pr, key, layer, files, reviews):
