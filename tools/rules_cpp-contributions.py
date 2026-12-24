@@ -454,6 +454,11 @@ DATA = [
             'paragraph (h): employment in Canada by an employer who employs persons in Canada but under the terms of a reciprocal agreement between the Government of Canada and the government of another country is exempt from liability to make the contributions imposed on an employer by this Act',
             'paragraph (j.1): employment of an Indian, as defined in the Indian Act, in respect of which the earnings are not included in computing income for purposes of the Income Tax Act',
         ],
+        overrides=[
+            edge('exception', 'any other Act of Parliament',
+                 'except as provided by any other Act of Parliament',
+                 'Paragraph (g): employment as a member of the Canadian Forces or the Royal Canadian Mounted Police.'),
+        ],
         quote='Excepted employment is (a) employment in agriculture or an agricultural enterprise, horticulture, fishing, hunting, trapping, forestry, logging or lumbering by an employer who either pays the employee less than two hundred and fifty dollars in cash remuneration in a year or employs the employee, on terms providing for payment of cash remuneration, for a period of less than twenty-five working days in a year;',
         amounts=[('250 dollars', 250, 1), ('25 working days', 25, 1)],
         def_links=['CPP-2-PENSIONABLEEMP'],
