@@ -2377,7 +2377,38 @@ statement; there is no complete mechanical form for checking that
 each qualifier survives the paraphrase, so the second reading is
 required.
 
-### 123. Statutory monetary fines and percentage fine rates omitted from `amounts` due to narrow unit validation
+### 123. XML tagging and label-match artifacts counted as internal dangling references
+
+`<XRefInternal>` elements that do not reference a missing section of
+the host instrument are counted as internal faults when the generator
+matches raw tag text directly against exact section labels. In the
+federal corpus census (Finding #1068, `results/faults-internal.csv`),
+99 of 101 reported internal faults were artifacts across ten classes:
+`<Reserved>` range notes (28 rows, e.g., `SOR/96-433` `900.10`),
+citations of another instrument / enabling Act / incorporated standard
+(18 rows, e.g., `B-8.05` `180`, `DORS/96-433` `421.40`), letter
+prefixes left outside the tag (15 rows, e.g., `C.R.C., c. 870`
+`B.` + `25.013`), rule-worded labels such as `RULE 19` / `RÈGLE 19`
+(12 rows, `SOR/86-959` / `DORS/86-959`), trailing punctuation or
+provision-kind words inside the tag (7 rows, e.g., `SOR/2022-209`
+`3,`, `DORS/2026-135` `paragraphe 1`), amending-schedule
+`<OriginatingRef>` tags in `type="amending"` headings (4 rows,
+`J-0.7`), schedule-table item ranges followed by `de l’annexe`
+(4 rows, `DORS/2019-150`), split numbers across a tag boundary
+(4 rows, e.g., `P-7.01` `2` + `9.04`, `C-3` `11.` + `3`), relative
+references such as `(1)`, `(f)`, `q)` (4 rows), and French attached
+paragraph letters such as `32a` and `2.01b)(i)` (3 rows). Only 2 rows
+(`SI/2016-34` and `TR/2016-34`, rule `16.01` citing `16.05`) are real
+dangling references. Check: in `tools/generate.py`, skip `<Reserved>`
+and `type="amending"` `<ScheduleFormHeading>` tags, stitch adjacent
+prefix/split-number text when the joined label exists, normalize
+leading words / trailing punctuation / unmatched `)` / French
+paragraph letters, resolve rule-prefixed labels, drop relative
+references, and suppress unresolved non-host citations only after the
+existing cross-instrument resolver runs so `results/cross-refs.csv`
+is preserved.
+
+### 124. Statutory monetary fines and percentage fine rates omitted from `amounts` due to narrow unit validation
 
 A generator's local amount-in-quote validator only accepts
 `"{value:,} {unit}"` with denominator `1`, so dollar fines (`$N`)

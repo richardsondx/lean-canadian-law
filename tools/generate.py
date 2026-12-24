@@ -266,8 +266,88 @@ def historical_difference(en, fr, side, label):
     return bool(matches) and all(s["repealOnly"] for s in matches)
 
 
+_REF_WORD_RE = re.compile(
+    r"^(?:paragraphe|sous-alinéa|alinéa|article|subsection|"
+    r"subparagraph|paragraph|section|rule|règle)\s+", re.I)
+_REL_REF_RE = re.compile(
+    r"^(?:\([A-Za-z0-9.]+\)(?:\([A-Za-z0-9.]+\))*|[a-z]\))$")
+_FR_PARA_RE = re.compile(r"^(\d+(?:\.\d+)*)[a-z](?:\)|\([a-z0-9]+\))*$")
+_ADJ_PREFIX_RE = re.compile(r"(?<![A-Za-z0-9])([A-Za-z]+\.|\d+)$")
+_ADJ_SUFFIX_RE = re.compile(r"^(\d+[A-Za-z0-9.]*)")
+_RULE_PREFIXES = ("RULES ", "RÈGLES ", "RULE ", "RÈGLE ")
+_AFTER_NONHOST_RE = re.compile(
+    r"^(?:[A-Za-z0-9.,;\s()–-]|à|et|ou|and|or){0,80}?"
+    r"(?:de\s+la\s+Norme\b|of\s+Standard\b|"
+    r"de\s+l['’]annexe\b|of\s+the\s+schedule\b)", re.I)
+_AFTER_REG_ACT_RE = re.compile(
+    r"^(?:[A-Za-z0-9.,;\s()–-]|à|et|ou|and|or){0,80}?"
+    r"(?:of\s+the\s+Act\b|de\s+la\s+Loi\b)", re.I)
+_ANAPHOR_SEC_RE = re.compile(
+    r"(?:that\s+section|cet\s+article)\s*$", re.I)
+
+
+def norm_ref_target(raw):
+    """Strip tagging noise from an XRefInternal target string:
+    leading provision-kind words, trailing commas/periods, an
+    unmatched trailing ')', or a French attached paragraph letter
+    ('32a' -> '32', '2.01b)(i)' -> '2.01')."""
+    t = _REF_WORD_RE.sub("", raw.strip()).strip()
+    t = t.rstrip(",.").strip()
+    m = _FR_PARA_RE.match(t)
+    if m:
+        return m.group(1)
+    while t.endswith(")") and t.count(")") > t.count("("):
+        t = t[:-1].strip()
+    t = t.rstrip(",.").strip()
+    m = _FR_PARA_RE.match(t)
+    if m:
+        t = m.group(1)
+    return t
+
+
+def _non_host_ref(parent, idx, is_reg):
+    """True when the words around child `idx` (an XRefInternal)
+    show it cites another instrument, an incorporated standard,
+    or a schedule table item rather than a host section."""
+    children = list(parent)
+    e = children[idx]
+    # Collect plain text of following siblings (plus their tags)
+    # up to the next clause boundary; check immediately following
+    # XRefExternal after "of the" / "de la" / "du" / "de l'".
+    tail_parts = [e.tail or ""]
+    for j in range(idx + 1, len(children)):
+        c = children[j]
+        prev_txt = "".join(tail_parts)
+        if c.tag == "XRefExternal" and re.search(
+                r"(?:of(?:\s+the)?|de\s+la|du|de\s+l['’]|d['’])\s*$",
+                prev_txt, re.I):
+            return True
+        if c.tag != "XRefInternal" and len(prev_txt) > 80:
+            break
+        if c.tag == "XRefInternal":
+            tail_parts.append(txt(c))
+            tail_parts.append(c.tail or "")
+            continue
+        tail_parts.append(txt(c))
+        tail_parts.append(c.tail or "")
+        if len("".join(tail_parts)) > 120:
+            break
+    after = " ".join("".join(tail_parts).split())
+    if _AFTER_NONHOST_RE.search(after):
+        return True
+    if is_reg and _AFTER_REG_ACT_RE.search(after):
+        return True
+    # "as amended by that section [[180]]" in a provision that
+    # names an external amending Act
+    prev_txt = (parent.text or "") if idx == 0 else (children[idx - 1].tail or "")
+    if _ANAPHOR_SEC_RE.search(prev_txt) and parent.find(".//XRefExternal") is not None:
+        return True
+    return False
+
+
 def parse_file(path, lang=None):
     root = ET.parse(path).getroot()
+    is_reg = bool(re.search(r"/(?:regulations|reglements)/", path.replace("\\", "/")))
     chapter = ""
     for tag in ("ConsolidatedNumber", "InstrumentNumber"):
         e = root.find(f".//{tag}")
@@ -282,6 +362,7 @@ def parse_file(path, lang=None):
             break
     sections, defs = [], []
     internal, external, defrefs = [], [], []
+    internal_meta = []  # parallel to internal: (raw, stitched_cands, non_host)
     url_refs = []
     block_sections, block_refs = [], []
     table_refs = []
@@ -290,6 +371,8 @@ def parse_file(path, lang=None):
     block = {"depth": 0, "heading": ""}
     tbl = {"depth": 0}
     quoted = {"depth": 0, "tag": ""}
+    reserved = {"depth": 0}
+    amending_heading = {"depth": 0}
     last_heading = [""]
     ctx_stack = []
     sec_depth = [0]
@@ -330,7 +413,7 @@ def parse_file(path, lang=None):
                 break
         return nearest, section
 
-    def add_internal(site, raw, context, where):
+    def add_internal(site, raw, context, where, stitched=(), non_host=False):
         # an internal reference names section designations; a
         # combined or subdivided form ("10 and 15",
         # "317(1) and (2)", "13(2), 14(2)") is checked as the
@@ -340,6 +423,7 @@ def parse_file(path, lang=None):
         if cons is not None:
             for c in cons:
                 internal.append([site, c, context, where])
+                internal_meta.append((raw, stitched, non_host))
             return
         if "(" in raw:
             heads = []
@@ -351,16 +435,32 @@ def parse_file(path, lang=None):
             if heads:
                 for h in heads:
                     internal.append([site, h, context, where])
+                    internal_meta.append((raw, stitched, non_host))
                 return
         internal.append([site, raw, context, where])
+        internal_meta.append((raw, stitched, non_host))
 
-    def walk(e, ctx, cur_site, where="text"):
+    def walk(e, ctx, cur_site, where="text", parent=None, idx=0):
         if e.tag == "MarginalNote":
             where = "marginalNote"
         elif e.tag == "Heading":
             where = "heading"
         elif e.tag == "Footnote":
             where = "footnote"
+        if e.tag == "Reserved":
+            # reserved-range marker ("[900.10 to 900.12 reserved]"),
+            # not a citation to an enacted provision
+            reserved["depth"] += 1
+            for ci, c in enumerate(e):
+                walk(c, ctx, cur_site, where, e, ci)
+            reserved["depth"] -= 1
+            return
+        if e.tag == "ScheduleFormHeading" and e.get("type") == "amending":
+            amending_heading["depth"] += 1
+            for ci, c in enumerate(e):
+                walk(c, ctx, cur_site, where, e, ci)
+            amending_heading["depth"] -= 1
+            return
         if e.tag == "RelatedOrNotInForce":
             # reprinted or not-in-force material: not the host's
             # in-force text (see the module docstring)
@@ -370,15 +470,15 @@ def parse_file(path, lang=None):
                     block["heading"] = txt(c)
                     break
             block["depth"] += 1
-            for c in e:
-                walk(c, ctx, cur_site, where)
+            for ci, c in enumerate(e):
+                walk(c, ctx, cur_site, where, e, ci)
             block["depth"] -= 1
             block["heading"] = saved
             return
         if e.tag in ("TableGroup", "table"):
             tbl["depth"] += 1
-            for c in e:
-                walk(c, ctx, cur_site, where)
+            for ci, c in enumerate(e):
+                walk(c, ctx, cur_site, where, e, ci)
             tbl["depth"] -= 1
             return
         if e.tag in ("ConventionAgreementTreaty", "ReadAsText",
@@ -391,8 +491,8 @@ def parse_file(path, lang=None):
             saved_tag = quoted["tag"]
             quoted["tag"] = e.tag
             quoted["depth"] += 1
-            for c in e:
-                walk(c, ctx, cur_site, where)
+            for ci, c in enumerate(e):
+                walk(c, ctx, cur_site, where, e, ci)
             quoted["depth"] -= 1
             quoted["tag"] = saved_tag
             return
@@ -406,8 +506,8 @@ def parse_file(path, lang=None):
             sched_state["part"] = 0
             sched_state["mode"] = mode
             ctx0 = base + ("p0" if mode else "")
-            for c in e:
-                walk(c, ctx0, site_of(ctx0, ""), where)
+            for ci, c in enumerate(e):
+                walk(c, ctx0, site_of(ctx0, ""), where, e, ci)
             sched_state["base"] = saved[0]
             sched_state["part"] = saved[1]
             sched_state["mode"] = saved[2]
@@ -493,9 +593,30 @@ def parse_file(path, lang=None):
             elif tbl["depth"] > 0:
                 table_refs.append([cur_site, txt(e),
                                    last_heading[0]])
+            elif reserved["depth"] > 0 or amending_heading["depth"] > 0:
+                pass
             else:
                 _near, _sec = naming_contexts()
-                add_internal(cur_site, txt(e), (_near, _sec), where)
+                raw = txt(e)
+                stitched = []
+                non_host = False
+                if parent is not None:
+                    sibs = list(parent)
+                    prev_txt = (parent.text or "") if idx == 0 else (sibs[idx - 1].tail or "")
+                    if prev_txt and not prev_txt[-1].isspace():
+                        m = _ADJ_PREFIX_RE.search(prev_txt)
+                        if m:
+                            stitched.append(m.group(1) + raw)
+                    elif idx > 0 and prev_txt == "" and sibs[idx - 1].tag == "XRefInternal":
+                        stitched.append(txt(sibs[idx - 1]) + raw)
+                    tail = e.tail or ""
+                    if raw.endswith(".") and tail and not tail[0].isspace():
+                        m = _ADJ_SUFFIX_RE.match(tail)
+                        if m:
+                            stitched.append(raw + m.group(1))
+                    non_host = _non_host_ref(parent, idx, is_reg)
+                add_internal(cur_site, raw, (_near, _sec), where,
+                             stitched=tuple(stitched), non_host=non_host)
         elif e.tag == "XRefExternal":
             if in_block:
                 block_refs.append(["external", cur_site,
@@ -531,8 +652,8 @@ def parse_file(path, lang=None):
         is_sec = e.tag == "Section"
         if is_sec:
             sec_depth[0] += 1
-        for c in e:
-            walk(c, ctx, cur_site, where)
+        for ci, c in enumerate(e):
+            walk(c, ctx, cur_site, where, e, ci)
         if is_sec:
             sec_depth[0] -= 1
         if pushed:
@@ -579,6 +700,48 @@ def parse_file(path, lang=None):
                 expanded.append({"ctx": s["ctx"], "label": c,
                                  "subs": s["subs"] if i == 0 else [],
                                  "t": s.get("t", 0), "repealOnly": s["repealOnly"]})
+    # Resolve tagging/label-match artifacts on internal references
+    # against the host's expanded section labels so Lean proofs
+    # remain exact (ls.get? pos == some label).
+    exp_labels = {s["label"] for s in expanded}
+    rule_map = {}
+    for s in expanded:
+        lab = s["label"]
+        up = lab.upper()
+        for p in _RULE_PREFIXES:
+            if up.startswith(p):
+                bare = lab[len(p):].strip()
+                if bare and bare not in exp_labels:
+                    rule_map.setdefault(bare, lab)
+                break
+    resolved_internal = []
+    for ref, (raw, stitched, non_host) in zip(internal, internal_meta):
+        target = ref[1]
+        if target in exp_labels:
+            resolved_internal.append(ref)
+            continue
+        # 1. Dropped prefix or split number stitched from adjacent XML text
+        hit = next((cand for cand in stitched if cand in exp_labels), None)
+        if hit is None:
+            # 2. Tagging punctuation, leading word, or French paragraph letter
+            norm = norm_ref_target(target)
+            if norm in exp_labels:
+                hit = norm
+            elif norm in rule_map:
+                hit = rule_map[norm]
+            elif target in rule_map:
+                hit = rule_map[target]
+        if hit is not None:
+            resolved_internal.append([ref[0], hit, ref[2], ref[3]])
+            continue
+        # 3. Relative reference ("(1)", "(f)", "q)") or non-host citation
+        if _REL_REF_RE.match(raw.strip()) or _REL_REF_RE.match(target.strip()):
+            continue
+        if non_host:
+            resolved_internal.append([ref[0], ref[1], ref[2], ref[3], "non_host"])
+            continue
+        resolved_internal.append(ref)
+    internal = resolved_internal
     return {"chapter": chapter, "title": title, "sections": expanded,
             "repealed": root.find("Repealed") is not None,
             "defs": defs, "internalRefs": internal, "externalRefs": external,
@@ -1010,7 +1173,7 @@ def faults(rec, chpos, nchapters, resolver=None):
     lset = set(labels)
     tomb_labels = {s["label"] for s in rec["sections"] if s.get("t")}
     live_labels = {s["label"] for s in rec["sections"] if not s.get("t")}
-    internal, cross = [], []
+    internal, cross, dropped = [], [], set()
     for i, r in enumerate(rec["internalRefs"]):
         if r[1] in lset:
             continue
@@ -1049,6 +1212,9 @@ def faults(rec, chpos, nchapters, resolver=None):
                     hit = ch
                     break
         if hit is None:
+            if len(r) > 4 and r[4] == "non_host":
+                dropped.add(i)
+                continue
             internal.append(r)
         else:
             cross.append([i, r[0], r[1], hit, "resolves"])
@@ -1057,7 +1223,7 @@ def faults(rec, chpos, nchapters, resolver=None):
     defrefs = [r for r in rec["defRefs"] if r[1] not in dset]
     totomb = [r for r in rec["internalRefs"]
               if r[1] in tomb_labels and r[1] not in live_labels]
-    return internal, external, defrefs, cross, totomb
+    return internal, external, defrefs, cross, totomb, dropped
 
 def weight(rec):
     nsubs = sum(len(s["subs"]) for s in rec["sections"])
@@ -1169,10 +1335,10 @@ def emit(cache, outdir, only=None):
             for rec in shard:
                 if only and rec["chapter"] != only:
                     continue
-                fi, fe, fd, cross, totomb = faults(
+                fi, fe, fd, cross, totomb, dropped = faults(
                     rec, chpos, len(chapters[lang]),
                     resolver=resolvers[lang])
-                cross_idx = {c[0] for c in cross}
+                cross_idx = {c[0] for c in cross} | dropped
                 ext_triples = []
                 for r in rec["externalRefs"]:
                     site, link = r[0], r[1]
@@ -1212,7 +1378,7 @@ def emit(cache, outdir, only=None):
                 theorems.append("")
                 results["sections"] += len(rec["sections"])
                 results["subdivisions"] += sum(len(s["subs"]) for s in rec["sections"])
-                results["internalRefs"] += len(rec["internalRefs"]) - len(cross)
+                results["internalRefs"] += len(rec["internalRefs"]) - len(cross_idx)
                 results["externalRefs"] += len(rec["externalRefs"])
                 results["defRefs"] += len(rec["defRefs"])
                 results["tombstoneSections"] += sum(
