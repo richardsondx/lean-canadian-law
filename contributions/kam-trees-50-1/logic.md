@@ -14,25 +14,25 @@ Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, vi
    - it falls in one of the three listed classes;
    - where the City proposes to cut or to carry out a Tree-damaging Activity, the Director reviewed and approved the work first.
 
-   If the exemption holds, the bylaw's other provisions return not applicable for this work, subject to contestable points E2 and E3 for §§ 9.3 and 9.4, which are reported with the finding. If it fails, evaluation continues as for any Person.
+   If the exemption holds, the bylaw's other provisions return not applicable for this work, with one exception: § 5.2 reaches § 9.3 (E3), but City work on a Boulevard tree that § 9.4 covers still waits for the cost-sharing agreement (E2). If it fails, evaluation continues as for any Person.
 3. **Boulevard.** For anyone but exempt City work, cutting, planting, pruning, spraying and Tree-damaging Activity on a Boulevard are not satisfied under §§ 9.2 and 9.3. No permit or exemption changes that. A request routes to the Department. If the tree is non-City, self-seeded or straddling, the § 9.4 cost-sharing precondition attaches to the City's work.
-4. **Schedule "A" on City Lands.** For a tree on a Boulevard or other City Lands next to construction or development activity, the first-part guidelines apply. Cutting or Tree-damaging Activity is not satisfied, and the protection, security and relocation duties attach to the Person undertaking construction. The second-part construction-site guidelines are evaluated as their own checks. Their reach to private sites is contestable point E4, and the result records which reading was applied.
+4. **Schedule "A" on City Lands.** For a tree on a Boulevard or other City Lands next to construction or development activity, the first-part guidelines apply. Cutting or Tree-damaging Activity is not satisfied, and the protection, security and relocation duties attach to the Person undertaking construction. The second-part construction-site guidelines are evaluated as their own checks, for the same Boulevard and City Lands trees. They do not reach private construction sites (E4).
 5. **Permit override under § 6.5.** If the tree is identified in an issued Tree Cutting Permit, it may be cut only strictly per that permit. A cut outside the permit is not satisfied, whatever other route the Person claims, including § 5.1.
 6. **The § 4.1 gate.** Cutting, or Tree-damaging Activity, is satisfied only through one of three routes, each recorded:
    - (i) a § 5.1 ground, for a Person on their own Private Lands, with the ground named;
    - (ii) a permit obtained first that specifically permits the Person to cut the tree, with every term complied with;
    - (iii) compliance with a Director requirement under Division Seven.
 
-   § 5.1 is never available off the Person's own Private Lands. For Tree-damaging Activity, route (ii) is contestable point E7.
-7. **Permit path.** Application under § 6.1: the form, the fee (amounts are outside this procedure), no fee for Division Seven hazards, and one permit per parcel. Then the Director's optional steps under § 6.3. Then the decision under § 6.2: issued, issued with conditions, or refused. A refusal records whether it was made under § 6.4. That classification decides step 9.
+   § 5.1 is never available off the Person's own Private Lands. For Tree-damaging Activity, a permit that covers the activity satisfies route (ii), read with § 6.5 (E7).
+7. **Permit path.** Application under § 6.1: the form, the fee (amounts are outside this procedure), no fee for Division Seven hazards, and one permit per parcel. Then the Director's optional steps under § 6.3. Then the decision under § 6.2: issued, issued with conditions, or refused. A refusal is reconsiderable under step 9, whichever section the Director cites (E8).
 8. **Hazard path.** Division Seven runs on a Director determination that a Private Lands tree is a Hazardous Tree:
    - Notice under § 7.1 is served personally or by registered mail.
    - For mail, receipt is deemed the stated number of business days after posting. Business days skip weekends.
-   - The removal deadline runs from delivery. When delivery falls for a mailed notice is contestable point E9.
+   - The removal deadline runs from delivery. For a mailed notice, delivery is the deemed receipt date (E9).
    - After the deadline, § 7.2 allows a Director request to Council for a remedial action requirement. It is a separate finding.
-9. **Reconsideration.** Only a § 6.4 refusal or a § 7.1 notice is reconsiderable under § 8.1 (contestable point E8 for a § 6.2-only refusal). A request is in time under § 8.2(a) if it is made on or after the day of receipt and within the window after it. It must also carry the § 8.2(b) particulars. Both parts are checked.
+9. **Reconsideration.** A permit refusal or a § 7.1 notice is reconsiderable under § 8.1. Every refusal counts as a § 6.4 refusal (E8). A request is in time under § 8.2(a) if it is made on or after the day of receipt and within the window after it. It must also carry the § 8.2(b) particulars. Both parts are checked.
 10. **After a contravention.** These are separate findings, each in addition to any offence:
-    - Replacement under § 10.1 follows the land class: plant and maintain on Private Lands, pay the Replacement Cost Amount for City Lands. The causal link is contestable point E5.
+    - Replacement under § 10.1 follows the land class: plant and maintain on Private Lands, pay the Replacement Cost Amount for City Lands. Any contravention that contributes to the cutting is enough (E5).
     - Root damage costs fall under § 11.1.
     - Offences are counted under §§ 12.3 and 12.4: per tree, and per day for each tree, with at least one per tree.
 
@@ -92,18 +92,24 @@ def cuttingLawful (land : LandClass) (cityExempt adjacentActivity
         if identifiedInPermit && !cutPerPermit then false
         else section41Allows ownerExempt permitCovers permitComplied hazardDirected
 
-/-- § 8.1: the decisions open to reconsideration. A refusal recorded as made
-    under § 6.4 and a § 7.1 hazard notice are listed; anything else is not.
-    Whether a bare § 6.2 refusal is a § 6.4 decision is contestable point E8
-    and is a caller-supplied classification, not settled here. -/
+/-- § 9.4 against § 5.2 (E2): City work on a Boulevard tree that § 9.4
+    covers (not planted by the City, self-seeded, or straddling the property
+    line) proceeds only once the cost-sharing agreement is in place, even when
+    `cityWorkExempt` holds. -/
+def cityBoulevardWorkMayProceed (section94Applies costSharingAgreed : Bool) : Bool :=
+  !section94Applies || costSharingAgreed
+
+/-- § 8.1: the decisions open to reconsideration. Every permit refusal is a
+    § 6.4 refusal, since § 6.4 covers refusal for any reason (E8), so any
+    refusal is listed, as is a § 7.1 hazard notice; anything else is not. -/
 inductive Decision
-  | refusalUnder64
+  | refusal
   | hazardNotice71
   | other
   deriving DecidableEq
 
 def reconsiderable : Decision → Bool
-  | .refusalUnder64 => true
+  | .refusal => true
   | .hazardNotice71 => true
   | .other => false
 
@@ -139,6 +145,7 @@ What each definition models:
 - `cityWorkExempt`: step 2.
 - `cuttingLawful`: the order of steps 2 to 6 for a cutting.
 - `section41Allows`: the step 6 gate.
+- `cityBoulevardWorkMayProceed`: the § 9.4 gate on exempt City Boulevard work in step 2.
 - `reconsiderable`: step 9's list.
 - `requestInTime`: the § 8.2(a) window, with the window length as a parameter.
 - `offenceCount`: step 10's offence count.
@@ -149,7 +156,7 @@ The permit application path, the hazard notice timing in business days, the § 9
 ## Limits
 
 - The predicates take every exemption ground, permit fact and hazard fact as an input. They decide routing, not whether a ground is made out on real facts.
-- Contestable points E1 to E12 are not settled by these predicates. Where a predicate depends on one, its docstring says so and takes the classification as an input. E8 is an example.
+- The predicates follow the nine adjudicated readings (E2, E3, E4, E5, E7, E8, E9, E10, E12). The three open points (E1, E6, E11) do not affect any modelled branch.
 - The full implementation in this PR (`CaLaw/Rules/KamTrees501.lean` and `KamTrees501Properties.lean`) is described in the Rules review. These predicates are a smaller, self-contained model of the same routing.
 
 ## Reproduction

@@ -25,16 +25,15 @@ parcel's zoning, or whether a permit was complied with are inputs. This file
 does not prove them; it proves what follows from them. Prose-only conditions
 (open-textured refusal grounds, "appropriate" terms) stay in the slice.
 
-Not modelled: the interaction between the Section 5.2 whole-bylaw exemption
-and the Section 9.4 cost-sharing precondition for City Boulevard work. Read
-literally, 5.2 disapplies 9.4 as well, which would leave 9.4 nothing to
-govern; the text does not resolve this, so the decision below does not
-consult 9.4. The same applies to the 9.3 rule that only the City's Parks,
-Recreation, and Cultural Services Department may do Boulevard tree work:
-`cuttingLawful` follows the literal 5.2 reading, so approved work under City
-authority (an outside contractor, say) is lawful on a Boulevard even if the
-Department does not do it. Whether 9.3 survives 5.2 is not settled by the
-text, and no theorem here depends on it. Trees straddling a property line are also not modelled beyond
+Escalations E1-E12 (see contributions/kam-trees-50-1/rules.md) went to a
+Layer 6 adjudication by a third model family. This file follows the settled
+readings: 5.2 reaches the 9.3 rule that only the Department may do Boulevard
+work (E3), so approved work under City authority is lawful on a Boulevard;
+5.2 does not lift the 9.4 cost-sharing precondition (E2), so City work on a
+Boulevard tree that 9.4 covers waits for the agreement; a mailed 7.1 notice
+is delivered on its deemed receipt date (E9); every permit refusal is a 6.4
+refusal and so reconsiderable (E8); and 5.1 extends to a Person acting for
+the owner on the owner's lands (E10). Trees straddling a property line are also not modelled beyond
 the Boolean inputs: the 50% trunk rule in 4.3 and 11.1 is local to those
 sections and is not applied to Section 5.1.
 -/
@@ -43,8 +42,9 @@ namespace CaLaw.Rules.KamTrees501
 
 /-- Where the tree stands, from the point of view of the Person acting. -/
 inductive Land where
-  /-- Private Lands owned by the Person acting. Section 5.1 can apply, if the
-      Person is also on those lands (`TreeCase.personOnOwnLand`). -/
+  /-- Private Lands owned by the Person acting, or by the owner they act for.
+      Section 5.1 can apply, if the Person is also on those lands
+      (`TreeCase.personOnOwnLand`). -/
   | ownPrivate
   /-- Private Lands of someone else (Section 5.1 cannot apply). -/
   | otherPrivate
@@ -60,9 +60,9 @@ inductive Land where
     named in its comment; this file takes it as given. -/
 structure TreeCase where
   land : Land
-  /-- 5.1: the Person acting is on their own Private Lands (the Tree's
-      location alone does not establish this). Defaults to false: it must be
-      supplied. -/
+  /-- 5.1: the Person acting is on their own Private Lands, or is acting for
+      that owner there (E10, settled). The Tree's location alone does not
+      establish this. Defaults to false: it must be supplied. -/
   personOnOwnLand : Bool := false
   heightCm : Nat
   diameterMm : Nat
@@ -118,6 +118,12 @@ structure TreeCase where
   cityProposed : Bool := true
   /-- 5.2 proviso: the Director first reviewed and approved the proposed work. -/
   directorApproved : Bool := false
+  /-- 9.4: the City was asked under 9.3 to cut a Boulevard Tree it did not
+      plant, that self-seeded, or that straddles the property line. -/
+  section94Applies : Bool := false
+  /-- 9.4: the City and the adjacent owner have entered a cost-sharing
+      agreement. -/
+  costSharingAgreed : Bool := false
   deriving Repr
 
 /-- Section 5.1(c): less than 5 m tall AND less than 10 cm in diameter. -/
@@ -167,7 +173,9 @@ def section41Allows (c : TreeCase) : Bool :=
   only 4.1).
 * Otherwise Section 4.1 and its exceptions decide. -/
 def cuttingLawful (c : TreeCase) : Bool :=
-  if cityExempt c then true
+  if cityExempt c then
+    -- 9.4 binds the City despite 5.2 (E2, settled)
+    !(c.land == .boulevard && c.section94Applies) || c.costSharingAgreed
   else if c.land == .boulevard then false
   else if c.land == .otherCity && c.adjacentActivity then false
   else if c.identifiedInIssuedPermit && !c.cutPerIssuedPermit then false
@@ -208,6 +216,22 @@ theorem city_work_needs_director_approval (c : TreeCase)
     (hApp : c.directorApproved = false) :
     cuttingLawful c = false := by
   simp [cuttingLawful, cityExempt, hLand, hProp, hApp]
+
+/-- 9.4 binds the City despite 5.2 (E2, settled): approved City work on a
+    Boulevard Tree that 9.4 covers is lawful only once the cost-sharing
+    agreement is in place. -/
+theorem city_boulevard_work_waits_for_cost_sharing :
+    cuttingLawful { land := .boulevard, heightCm := 1000, diameterMm := 500, parcelAreaM2 := 0, cityAuthority := true, directorApproved := true, section94Applies := true } = false ∧
+    cuttingLawful { land := .boulevard, heightCm := 1000, diameterMm := 500, parcelAreaM2 := 0, cityAuthority := true, directorApproved := true, section94Applies := true, costSharingAgreed := true } = true ∧
+    cuttingLawful { land := .boulevard, heightCm := 1000, diameterMm := 500, parcelAreaM2 := 0, cityAuthority := true, directorApproved := true } = true := by
+  decide
+
+/-- The lift matches E2: the 5.2 exemption carries no edge to 9.4, and keeps
+    its edge to 9.3 (E3). -/
+theorem lift_matches_5_2_reach :
+    ("9.4" ∈ rule_K501_5_2_A.overrides.map (·.target)) = false ∧
+    ("9.3" ∈ rule_K501_5_2_A.overrides.map (·.target)) = true := by
+  decide
 
 /-- The proviso reaches only City proposals: public-service work under City
     authority that someone else proposed is exempt without Director approval. -/
@@ -354,11 +378,10 @@ theorem court_fine_range_ordered (daysPerTree : List Nat) :
 
 /-- Director decisions the bylaw provides for. Both 6.2 and 6.4 let the
     Director refuse a permit; 8.1 names only 6.4. Because 6.4 allows refusal
-    "for any reason", whether a refusal can ever rest on 6.2 alone is not
-    settled by the text; `permitRefusedUnder62Only` marks that case. -/
+    "for any reason", every refusal is a 6.4 refusal (E8, settled), so there
+    is one refusal case. -/
 inductive Decision where
   | permitRefused        -- 6.4
-  | permitRefusedUnder62Only -- 6.2 alone (uncertain whether this case exists)
   | permitConditions     -- 6.2
   | hazardNotice         -- 7.1
   | replacementNotice    -- 10.1
@@ -373,7 +396,6 @@ def reconsiderable : Decision → Bool
 
 theorem only_refusals_and_hazard_notices_reconsiderable :
     reconsiderable .permitConditions = false ∧
-    reconsiderable .permitRefusedUnder62Only = false ∧
     reconsiderable .replacementNotice = false ∧
     reconsiderable .repairCostNotice = false := by decide
 
@@ -402,8 +424,8 @@ inductive Service where
 
 /-- The day the notice counts as delivered and received. Personal service:
     that day. Registered mail: deemed received five business days after
-    posting. The bylaw runs the 21-day period from "delivery"; treating the
-    deemed receipt as delivery for mail is this file's reading. -/
+    posting. The bylaw runs the 21-day period from "delivery"; for mail the
+    deemed receipt fixes delivery (E9, settled). -/
 def receiptDay : Service → Nat
   | .personal d => d
   | .registeredMail p => addBusinessDays p 5
@@ -448,8 +470,8 @@ theorem mailed_notice_windows :
 /-- The lifted reconsideration list agrees with the encoded rule's condition. -/
 theorem reconsideration_rule_names_6_4_and_7_1 :
     rule_K501_8_1.conditions.head? =
-      some "The decision was made under section 6.4 or section 7.1. Decisions under section 6.2, including permit conditions, are not listed." := by
-  decide
+      some "The decision is a refusal of a Tree Cutting Permit or a section 7.1 notice. Every refusal is a section 6.4 refusal, since 6.4 covers refusal for any reason (escalation E8, settled by the Layer 6 adjudication). Permit conditions under section 6.2 are not listed." := by
+  rfl
 
 /-! ## Agreement between the lift and the encoding -/
 
