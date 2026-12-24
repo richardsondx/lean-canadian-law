@@ -4,7 +4,7 @@ This file states what the [Logic](logic.md) predicates establish, and what they 
 
 Claim: none yet · Proposed block `kam-trees-50-1`
 
-Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). The Rules review and the pinned implementation had two second readings by separate model runs (Claude and GPT-6.3 Astra). No human has reviewed this record, and no independent approval is asserted.
+Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). The Rules review and the implementation had two second readings by separate model runs (Claude and GPT-6.3 Astra). No human has reviewed this record, and no independent approval is asserted.
 
 ## Paired observations
 

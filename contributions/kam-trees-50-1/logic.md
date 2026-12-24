@@ -4,7 +4,7 @@ This lift turns the [Rules review](rules.md) for this block into a decision proc
 
 Claim: none yet · Proposed block `kam-trees-50-1`
 
-Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). The Rules review and the pinned implementation had two second readings by separate model runs (Claude and GPT-6.3 Astra). No human has reviewed this record, and no independent approval is asserted.
+Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). The Rules review and the implementation had two second readings by separate model runs (Claude and GPT-6.3 Astra). No human has reviewed this record, and no independent approval is asserted.
 
 ## Evaluation order
 
@@ -144,13 +144,13 @@ What each definition models:
 - `offenceCount`: step 10's offence count.
 - `replacementRoute`: the § 10.1 split.
 
-The permit application path, the hazard notice timing in business days, the § 9.4 cost split, the Schedule "A" duties and the setback rule are specified in prose above and in the Rules review. They are not modelled here. The pinned implementation named in the Rules review models the business-day timing and the setback rule.
+The permit application path, the hazard notice timing in business days, the § 9.4 cost split, the Schedule "A" duties and the setback rule are specified in prose above and in the Rules review. They are not modelled here. The full implementation in this PR models the business-day timing, and its generator checks the setback rows.
 
 ## Limits
 
 - The predicates take every exemption ground, permit fact and hazard fact as an input. They decide routing, not whether a ground is made out on real facts.
 - Contestable points E1 to E12 are not settled by these predicates. Where a predicate depends on one, its docstring says so and takes the classification as an input. E8 is an example.
-- The implementation that checked this procedure is not part of this submission. It is pinned in the Rules review.
+- The full implementation in this PR (`CaLaw/Rules/KamTrees501.lean` and `KamTrees501Properties.lean`) is described in the Rules review. These predicates are a smaller, self-contained model of the same routing.
 
 ## Reproduction
 

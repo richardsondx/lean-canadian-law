@@ -284,3 +284,5 @@ import CaLaw.LiftTime
 import CaLaw.ItaSpecifiedShareholder
 import CaLaw.RebateCalculations
 import CaLaw.Meaning.DangerousOffenders
+import CaLaw.Rules.KamTrees501
+import CaLaw.Rules.KamTrees501Properties

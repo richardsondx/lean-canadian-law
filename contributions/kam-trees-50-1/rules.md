@@ -104,9 +104,9 @@ Days and business days stay separate fields. Only the § 7.1 registered-mail dee
 
 ## Contestable points
 
-Each point below has two readings that the source supports. They were raised by the drafter or by one of the second readers. An implementation must not settle them silently. The last column says how the pinned implementation carries each one. "Marked" means the rule states the open question in its conditions or edge note, and no reading is chosen.
+Each point below has two readings that the source supports. They were raised by the drafter or by one of the second readers. An implementation must not settle them silently. The last column says how the implementation carries each one. "Marked" means the rule states the open question in its conditions or edge note, and no reading is chosen.
 
-| Point | Question | Reading A | Reading B | Pinned implementation |
+| Point | Question | Reading A | Reading B | Implementation |
 | --- | --- | --- | --- | --- |
 | E1 | Setback table rows that depart from the stated rule, and trees above the last row | The stated rule governs, and the table illustrates it | The printed rows govern, and the last row caps the setback | Marked gap on the setback rule. A generator check reports the off-rule rows. |
 | E2 | Does § 5.2 lift the § 9.4 cost-sharing precondition? | Yes, literally: § 5.2 reaches the whole bylaw | No: § 9.4 is the specific rule for City Boulevard work | The § 5.2 edge records the literal reach, marked as unresolved. The tension is stated in the properties module. |
@@ -146,13 +146,15 @@ These checks use test inputs supplied by the reviewer. A day count or dimension 
 | Two trees cut, one offence continuing for several days | Separate offences per tree, and per day for the continuing one. A tree cut on a single day still counts once. |
 | Mailed § 7.1 notice posted on a Friday | Deemed receipt counts business days only. Weekends do not count. |
 
-## Implementation revision
+## Implementation
 
-A rule-by-rule implementation of this block was checked against this review: generator `tools/rules_kam-trees-50-1.py`, rendered rules `CaLaw/Rules/KamTrees501.lean`, and hand-written properties `CaLaw/Rules/KamTrees501Properties.lean`. It is on branch `impl/kam-trees-50-1` of yharaskrik/lean-canadian-law, at commit `9361285cd35b473d94ad4f32fdf4885b39e4b718`.
-- 96 rules (30 of them definitions) and 82 override edges.
-- `lake build CaLaw` passes on Lean 4.23.0, with no `sorry` and no `native_decide`.
+The rule-by-rule implementation of this block is in this PR and was checked against this review:
+- `tools/rules_kam-trees-50-1.py`, the generator. It checks every rule's quote against the source, every override's trigger words, section coverage, and the Schedule "A" setback rows against the stated rule.
+- `CaLaw/Rules/KamTrees501.lean`, the rendered rules: 96 rules (30 of them definitions) and 82 override edges, with kernel theorems proved `by decide`.
+- `CaLaw/Rules/KamTrees501Properties.lean`, hand-written properties: the cutting order, the § 5.2 proviso, the § 6.5 override, notice timing in business days, reconsideration windows, and offence counts.
+- `results/kam-trees-50-1-rules.json`, the generated rule data.
 
-The implementation is not part of this submission. It is pinned here so that a reviewer can run the checks above against a fixed revision.
+`lake build CaLaw` passes on Lean 4.23.0, with no `sorry` and no `native_decide`. The block is not yet in `docs/rules-blocks.json`, because it has no claim.
 
 ## Reproduction
 
