@@ -1158,6 +1158,16 @@ provision before treating a section-level substring hit as confirmation.
 
 ## Published board counts
 
+### Live issue records omitted from a generated view
+
+The federal picture published an empty findings array while the
+same generator had already fetched open issues with discovery
+methods in the finding template. Instance: [finding #594](https://github.com/richardsondx/lean-canadian-law/issues/594)
+and its [independent determination](https://github.com/richardsondx/lean-canadian-law/issues/594#issuecomment-7627988782).
+Check: run the generator with a live finding carrying a supported
+method and check that Layer 4 contains its title, method and URL.
+Use blank and unknown methods and a closed issue as controls.
+
 ### 56. Unclaimed sizing estimates counted as written rules
 
 An unclaimed block without an exported rules file may still mention an estimated rule count in its registry notes. Counting that number as written rules falsely labels the block as ready for checks. Prefer the actual exported list. With no export on an unclaimed row, count zero. Keep the legacy fallback for completed records. Regression cases exercise both an estimate-only row and an unclaimed row with a real export. Source: confirmed finding #1142.
