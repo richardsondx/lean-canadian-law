@@ -4,19 +4,19 @@ This file states what the [Logic](logic.md) predicates establish, and what they 
 
 Claim: none yet · Proposed block `kam-building-regulations-11-84`
 
-Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). Two independent second readings by separate model runs (GPT-6.3 Astra, and Claude Opus 5.5 in a separate session) were done on December 23, 2026, and the drafter actioned them and the readers' re-judgements of that revision. No human has reviewed this record, and no independent approval is asserted.
+Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). The Rules review and the implementation had two second readings by separate model runs (Claude and GPT-6.3 Astra); each finding was closed and re-judged by the reader who raised it. The twelve open contestable points went to a Layer 6 adjudication by a third model family (Gemini Helium, via Antigravity), which settled seven (C3, C5, C6, C7, C16, C17, C19) and left five open (C4, C8, C12, C14, C18). No human has reviewed this record, and no independent approval is asserted.
 
 ## Paired observations
 
 | Logic branch | Positive and negative cases | Expected distinction |
 | --- | --- | --- |
 | Edition, § 4.2(a) (step 3) | An application before, on, and after the date a second test edition becomes current. No application at all. | The first edition before, the second on and after. No edition without an application (gap C2). |
-| Edition, § 4.5 (step 3) | A cited section that a later test edition renumbers, read late under each reading of C3, and read early. Reading B with no reading date. | The readings give different sources late and the same one early. With no reading date, Reading B gives none: no date is borrowed. |
+| Edition, § 4.5 (step 3) | A cited section, with a later test edition also listed. The same with only the earlier edition. The same with only an edition that became current after adoption. | The cited section of the adoption-date edition in the first two cases: the later edition does not move it (C3, settled). None in the third: no listed edition was current at adoption. |
 | § 7.1 gate (step 4) | Conforming Work with and without a Permit. Permitted Work that does not conform. | Only conforming, permitted Work is lawful. A Permit does not cure non-conformity. |
 | § 7.11 (step 4) | Conforming, permitted Work under a posted Stop Work Order, remedial and not. Work outside the § 7.1 chapeau under a posted order, continuing and not yet begun. | Only the remedial Work may continue. The order is checked on its own, not behind the § 7.1 gate, and bars continuing, not commencing. |
 | § 6.4 exemption (step 2) | Non-conforming, unpermitted Work on an exempt thing. The same Work on a regulated thing. | The bylaw's gate does not reach the exempt thing. It blocks the regulated one. |
 | § 6.4(h) (step 2) | A detached, open deck at 599 mm and at 600 mm. A 300 mm deck that is attached, or has a roof. | Exempt only at 599 mm, detached and open. The limit is strict. |
-| § 6.4(d) (step 2) | A 2 m wall with a favourable opinion. A 1 m wall in a sequence that fails the spacing test, with no opinion. A lone 1 m wall. A lone wall at exactly 1.2 m, with no sequence and no opinion. | The opinion alone exempts, on both readings. The sequence member is exempt under Reading A of C6 and not under Reading B. The lone 1 m wall is exempt on both. The 1.2 m wall is not exempt: the limit is strict. |
+| § 6.4(d) (step 2) | A 2 m wall with a favourable opinion, alone and in a sequence. A 1 m wall in a sequence that fails the spacing test, with no opinion. The same wall in a compliant sequence. A lone 1 m wall. A lone wall at exactly 1.2 m, with no sequence and no opinion. | The opinion alone exempts. The member of a failing sequence is not exempt; in a compliant sequence it is (C6, settled). The lone 1 m wall is exempt. The 1.2 m wall is not exempt: the limit is strict. |
 | § 6.5 (step 5) | A pre-enactment Existing portion with an occupancy Permit and no exception. The same portion without an occupancy Permit. The same portion where an express provision applies. A portion that is not Existing. | The limit holds only in the first case. |
 | § 32.1 (step 9) | Three one-day violations. One violation on a single day and one continuing four days. | Three offences; five offences. A violation that does not continue still counts once. |
 | §§ 32.4–32.5 (step 9) | A qualifying violation on the Owner's parcel, where the Owner proves it came before their ownership, and where they do not. No qualifying violation. | No deemed liability for the first. Deemed liability for the second. None for the third. |
@@ -31,14 +31,11 @@ example : codeEdition eds (some 20251231) = some 1 := by decide
 example : codeEdition eds (some 20260101) = some 2 := by decide
 example : codeEdition eds (some 20260601) = some 2 := by decide
 example : codeEdition eds none = none := by decide
--- § 4.5 and C3: a test renumbering in edition 2; the readings diverge after
--- it, agree before it, and Reading B borrows no date when none is given
-def renum (e s : Nat) : Nat := if e = 2 then s + 1 else s
-example : termSource .adoptionEdition eds 20250304 renum 1412 (some 20260601) = some ⟨1, 1412⟩ := by decide
-example : termSource .successorSection eds 20250304 renum 1412 (some 20260601) = some ⟨2, 1413⟩ := by decide
-example : termSource .adoptionEdition eds 20250304 renum 1412 (some 20250601) =
-    termSource .successorSection eds 20250304 renum 1412 (some 20250601) := by decide
-example : termSource .successorSection eds 20250304 renum 1412 none = none := by decide
+-- § 4.5 and C3 (settled): the cited section of the adoption-date edition,
+-- even when a later edition is current; with only that later edition, none
+example : termSource eds 20250304 1412 = some ⟨1, 1412⟩ := by decide
+example : termSource [⟨20240101, 1⟩] 20250304 1412 = some ⟨1, 1412⟩ := by decide
+example : termSource [⟨20260101, 2⟩] 20250304 1412 = none := by decide
 -- § 7.1: both paragraphs are needed
 -- arguments: exempt regulated conforms permitIssued continuing stopWorkPosted remedialOnly
 example : workLawful false true true true true false false = true := by decide
@@ -57,14 +54,13 @@ example : deckExempt 599 false false false = true := by decide
 example : deckExempt 600 false false false = false := by decide
 example : deckExempt 300 true false false = false := by decide
 example : deckExempt 300 false false true = false := by decide
--- § 6.4(d) and C6; arguments: reading height inSequence sequenceOk opinion
-example : retainingWallExempt .eachWallAlone 2000 false false true = true := by decide
-example : retainingWallExempt .sequenceMustBeSpaced 2000 false false true = true := by decide
-example : retainingWallExempt .eachWallAlone 1000 true false false = true := by decide
-example : retainingWallExempt .sequenceMustBeSpaced 1000 true false false = false := by decide
-example : retainingWallExempt .sequenceMustBeSpaced 1000 false false false = true := by decide
-example : retainingWallExempt .eachWallAlone 1200 false false false = false := by decide
-example : retainingWallExempt .sequenceMustBeSpaced 1200 false false false = false := by decide
+-- § 6.4(d) and C6 (settled); arguments: height inSequence sequenceOk opinion
+example : retainingWallExempt 2000 false false true = true := by decide
+example : retainingWallExempt 2000 true false true = true := by decide
+example : retainingWallExempt 1000 true false false = false := by decide
+example : retainingWallExempt 1000 true true false = true := by decide
+example : retainingWallExempt 1000 false false false = true := by decide
+example : retainingWallExempt 1200 false false false = false := by decide
 -- § 6.5, one portion: needs an Existing portion and an occupancy Permit, and yields to express provisions
 example : existingLimitApplies true true false true false false = true := by decide
 example : existingLimitApplies true true false false false false = false := by decide
@@ -79,7 +75,7 @@ example : ownerDeemedLiable true false = true := by decide
 example : ownerDeemedLiable false false = false := by decide
 ```
 
-The edition labels and dates in `eds`, the renumbering `renum`, the heights and the day counts are supplied test inputs. They exercise both sides of each boundary. The deck and wall heights at 600 mm and 1.2 m are the bylaw's own limits, used to test strictness. No reading of the test editions as real Building Code editions is supported.
+The edition labels and dates in `eds`, the heights and the day counts are supplied test inputs. They exercise both sides of each boundary. The deck and wall heights at 600 mm and 1.2 m are the bylaw's own limits, used to test strictness. No reading of the test editions as real Building Code editions is supported.
 
 ## What this establishes, and what it does not
 
@@ -89,13 +85,14 @@ The edition labels and dates in `eds`, the renumbering `renum`, the heights and 
   - honour a Stop Work Order, separately from the § 7.1 gate;
   - apply the § 6.5 limit to a portion only with all its conditions;
   - select the Building Code edition by the application date, and return no edition without one.
-- They also show that the C3 and C6 readings give different results on concrete inputs, so neither can be chosen silently. The general properties (for example, that the § 7.20 readings meet only on the expiry day) are proved over all inputs in the Properties module, not here.
-- They establish nothing about the content of any provision: whether Work conforms to a code, which code "Building Code" names (C1), which editions exist or how they number their sections, the fee amounts, or what § 6.10 requires (C5). A wrong input fact produces a correctly routed but wrong finding, and this layer does not catch that.
-- None of the open contestable points is settled. The open review below lists them.
+- They also show the settled readings of C3 and C6 at work: a later edition does not move a § 4.5 meaning, and a low wall in a failing sequence is not exempt. The general properties (for example, that the § 7.20 readings meet only on the expiry day) are proved over all inputs in the Properties module, not here.
+- They establish nothing about the content of any provision: whether Work conforms to a code, which code "Building Code" names (C1), which editions exist or how they number their sections, the fee amounts, or what the original text of § 6.10 says. A wrong input fact produces a correctly routed but wrong finding, and this layer does not catch that.
+- None of the five points the Layer 6 adjudication left open is settled here. The open review below lists them.
 
 ## Open review
 
-- C1 to C19, listed in the Rules review. Two second readings, and their re-judgements, were actioned: five points (C9, C10, C11, C13, C15) were closed as clear on the text, two (C1, C2) were reframed as marked gaps, and four (C16 to C19) were added. A Layer 6 adjudication of the open contestable points is still to be done. Points an adjudication cannot settle stay as marked contestable points on the affected rules.
+- C4 (the date of enactment in § 6.5), C8 (the direction of the § 7.20 period), C12 (whether declining entry outside a reasonable time is obstruction), C14 (whether § 9.7(b) reaches a repair invoice) and C18 (the closing clause of § 7.4) were left open by the Layer 6 adjudication. They stay as marked contestable points on their rules. A human reviewer, or the original bylaw text, may settle them. For C12, the adjudicator noted that Community Charter § 16 limits entry under §§ 8.6 and 8.7; that limit is external and not encoded.
+- Marked gap: whether the lower-case "existing buildings" in § 6.2 carries the defined term Existing is not settled.
 - Obtain the original Bylaw No. 11-84 and the amending Bylaw No. 44-13 from the City, and confirm the consolidation against them, before any later work treats it as authoritative. Check § 6.10 first.
 - Confirm against the pinned `bc-building-code-2024` source that the Building Code provisions § 4.5 cites state the listed meanings, and which edition was current on March 4, 2025.
 - Pin the instruments the bylaw names without numbers or editions before a result relies on them. The Text file lists them.

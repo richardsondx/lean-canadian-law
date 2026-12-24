@@ -19,9 +19,12 @@ regulations-11-84/text.md and are not encoded.
 # Drafter: Anthropic Claude (claude-opus-5-5), rule drafter, 2026-12-23.
 # Reader: two independent second readings, 2026-12-23 (GPT-6.3 Astra, 57
 #   findings; Claude Opus 5.5 in a separate run, 17 findings). The drafter
-#   actioned both in this revision; no human review has been done. The
-#   contestable points and closed points are listed as C1-C19 in
-#   contributions/kam-building-regulations-11-84/rules.md.
+#   actioned both, and both readers' re-judgements; no human review has been
+#   done. Adjudicator: Layer 6 adjudication of the twelve open contestable
+#   points by a third model family (Gemini Helium, via Antigravity): C3, C5,
+#   C6, C7, C16, C17 and C19 settled and encoded here; C4, C8, C12, C14 and
+#   C18 left open and marked on their rules. The points are listed as C1-C19
+#   in contributions/kam-building-regulations-11-84/rules.md.
 # Source: City of Kamloops, "Consolidated Bylaw No. 11-84" (Building
 #   Regulation Bylaw No. 11-84, 2025, consolidated with Bylaw 44-13), fetched
 #   2026-12-23 from https://kamloops.civicweb.net/document/204248/ ;
@@ -114,6 +117,10 @@ def ex64(first=False):
             tuple(('exception', t, EX64, '') for t in EX64_TARGETS))
 
 
+C3_NOTE = ('Section 4.5\'s express adoption-date anchor is specific and displaces the general successor-section '
+           'rule in 4.2(b) for the 29 citations 4.5 makes: each meaning is read at the cited section of the '
+           'edition current at adoption (C3, settled by the Layer 6 adjudication: Reading A). The same edge is '
+           'on each 4.5(b) term rule.')
 SUBJ87 = 'Subject to applicable enactments, a Building Official may, by notice in writing'
 OWN88 = ('Section 8.8 extends "owner" in section 8.7 to the owner\'s agent or constructor.')
 WL911 = 'Without limiting Sections 13.38 to 13.44 of this bylaw'
@@ -161,14 +168,18 @@ DATA = [
       'have the meanings commonly assigned to them in the context in which they are used in this bylaw',
       c=('The word or phrase is not defined in Part 4.',)),
     R(AS, '4.5(a)', 'definition', 'the bylaw',
-      '"Alternative solutions" has the meaning set out in the Building Code at Section 1.2.1.1, as the code stood on the date the bylaw was adopted (March 4, 2025, per the signing block). Section 4.5 fixes the edition of meaning at adoption. Section 4.2(b) separately makes every reference to a section of the Building Code a reference to its successor sections as the code is amended or re-enacted; whether that carries this citation, and so the meaning, forward is contestable point C3. Whether the code states this meaning at the cited provision was not checked against the code.',
+      '"Alternative solutions" has the meaning set out in the Building Code at Section 1.2.1.1, as the code stood on the date the bylaw was adopted (March 4, 2025, per the signing block). Section 4.5 fixes the edition of meaning at adoption, and its express adoption-date anchor displaces the successor-section rule in 4.2(b) for this citation: the meaning is read at Section 1.2.1.1 of the adoption-date edition, not at a successor section (C3, settled by the Layer 6 adjudication: Reading A). Section 4.2(b) keeps its full effect for the bylaw\'s other Building Code section references. Whether the code states this meaning at the cited provision was not checked against the code.',
       'Section 1.2.1.1: alternative solutions',
-      c=('The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted.',),
+      c=('The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted.',
+         'The meaning is read at the cited section of that edition; 4.2(b) does not carry the citation to a successor section (C3, settled by the Layer 6 adjudication).'),
+      o=(('exception', '4.2(b)', 'as of the date of the adoption of this bylaw', C3_NOTE),),
       d=(BC, BCS)),
 ] + [
     R(CTT[t], '4.5(b)', 'definition', 'the bylaw',
-      f'"{t}" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption; whether the successor-section rule in 4.2(b) carries the citation, and so the meaning, forward is contestable point C3. The code\'s definition is not encoded here.',
-      t, c=('The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted.',),
+      f'"{t}" has the meaning set out in the Building Code at Section 1.4.1.2, as the code stood on the date the bylaw was adopted (March 4, 2025). Section 4.5(b) adopts 28 terms this way; each has its own rule. Section 4.5 fixes the edition of meaning at adoption, and its express anchor displaces the successor-section rule in 4.2(b) for this citation, so the meaning is read at Section 1.4.1.2 of the adoption-date edition (C3, settled by the Layer 6 adjudication: Reading A). The code\'s definition is not encoded here.',
+      t, c=('The meaning is the one set out in the Building Code as it stood on the date this bylaw was adopted.',
+            'The meaning is read at the cited section of that edition; 4.2(b) does not carry the citation to a successor section (C3, settled by the Layer 6 adjudication).'),
+      o=(('exception', '4.2(b)', 'as of the date of the adoption of this bylaw', ''),),
       d=(BC, BCS))
     for t in CT_TERMS
 ] + [
@@ -271,7 +282,7 @@ DATA = [
       'This bylaw applies to the geographical area of the City and to land, the surface of water, air space, Buildings, or Structures in the City.',
       d=(CITY, BLDG, STRUCT)),
     R('K1184-6.2', '6.2', 'definition', 'the bylaw',
-      'The bylaw applies to the design, Construction and occupancy of new Buildings and Structures, and to the Alteration, reconstruction, demolition, removal, relocation, occupancy, or change of use or occupancy of existing buildings and Structures, including Farm Buildings, which it describes by reference to the National Farm Code. Marked gap: "Farm Buildings" and the National Farm Code are not defined or identified by edition. Whether the farm-code reference adds a standard for farm buildings or only describes which farm buildings are in scope is contestable point C7. "existing buildings" is not linked to the defined term Existing: here the word qualifies Structures as well as buildings and is set against new Buildings or Structures, while Existing is defined only in respect of a Building, as the portion built before a Permit application.',
+      'The bylaw applies to the design, Construction and occupancy of new Buildings and Structures, and to the Alteration, reconstruction, demolition, removal, relocation, occupancy, or change of use or occupancy of existing buildings and Structures, including Farm Buildings, which it describes by reference to the National Farm Code. Marked gap: "Farm Buildings" and the National Farm Code are not defined or identified by edition. The farm-code reference only describes which farm buildings are in scope; it adds no standard for farm buildings, and the 7.1(a) conformity test is unchanged (C7, settled by the Layer 6 adjudication: Reading B). Marked gap: whether "existing" here carries the defined term Existing is not settled. The word is lower case, qualifies Structures as well as buildings, and is set against new Buildings or Structures, while Existing is defined only in respect of a Building, as the portion built before a Permit application. No reading is chosen.',
       'This bylaw applies to the design, Construction, and occupancy of new Buildings or Structures',
       d=(CON, BLDG, STRUCT, ALT, COU, OCC)),
     R('K1184-6.3', '6.3', 'definition', 'the bylaw',
@@ -291,13 +302,13 @@ DATA = [
          ('The building is an accessory building.', 'Its floor area is less than 10 m2 (strict).', 'It contains no electrical or plumbing facilities.'), (), ()),
         ('K1184-6.4-c', 'c', 'The bylaw does not apply to a trellis or arbour.', 'a trellis or arbour;',
          ('The thing is a trellis or arbour.',), (), ()),
-        ('K1184-6.4-d', 'd', 'The bylaw does not apply to a Retaining Wall supporting soil that is less than 1.2 m high; or is one of a sequence of Retaining Walls each less than 1.2 m high and spaced at more than two horizontal to one vertical; or, in the Building Official\'s opinion, does not constitute a potentially unsafe condition. Limb (iii) suffices on its own on both readings of C6. Limb (i) or (ii) suffices under Reading A of C6; under Reading B, a wall in a sequence must meet limb (ii) or (iii) (contestable point C6).',
+        ('K1184-6.4-d', 'd', 'The bylaw does not apply to a Retaining Wall supporting soil that is less than 1.2 m high; or is one of a sequence of Retaining Walls each less than 1.2 m high and spaced at more than two horizontal to one vertical; or, in the Building Official\'s opinion, does not constitute a potentially unsafe condition. Limb (iii) suffices on its own. A wall that is not one of a sequence may rely on limb (i). A wall that is one of a sequence must meet limb (ii) or (iii), and cannot rely on limb (i) alone, or limb (ii) would have no work to do and 20.3(b) (not encoded) on closely spaced sequences would be undercut (C6, settled by the Layer 6 adjudication: Reading B).',
          'a Retaining Wall supporting soil that is:',
          ('The thing is a Retaining Wall supporting soil.',
           'Limb (i): it is less than 1.2 m in height (strict).',
           'Limb (ii): it is one of a sequence of Retaining Walls, each less than 1.2 m in height and spaced greater than two horizontal to one vertical.',
           'Limb (iii): in the opinion of the Building Official it does not constitute a potentially unsafe condition.',
-          'Limb (iii) suffices on its own. Limb (i) or (ii) suffices under Reading A of C6. Under Reading B, a wall in a sequence must meet limb (ii) or (iii).'),
+          'Limb (iii) suffices on its own. A wall not in a sequence may rely on limb (i). A wall in a sequence must meet limb (ii) or (iii) (C6, settled by the Layer 6 adjudication).'),
          (), (RW, BO, UNSAFE)),
         ('K1184-6.4-e', 'e', 'The bylaw does not apply to landscaping or other surfacing of land, except when it creates a public parking lot.',
          'landscaping or other surfacing of land, except when creating a public parking lot;',
@@ -324,17 +335,17 @@ DATA = [
         ('K1184-6.4-k-1', 'k', 'The bylaw does not apply to cleaning or repairing mechanical heating and ventilation systems, other than commercial ventilation systems. Paragraph (k) has a second, unlabelled limb (K1184-6.4-k-2).',
          'the cleaning or repair of mechanical heating and ventilation systems other than commercial ventilation systems',
          ('The Work is cleaning or repair of a mechanical heating or ventilation system.', 'The system is not a commercial ventilation system.'), (), ()),
-        ('K1184-6.4-k-2', 'k', 'The bylaw does not apply to clearing stoppages or repairing leaks in pipes, valves or fixtures, or replacing tubs, showers, toilets, lavatories or sinks, where the no-rearrangement condition is met. This is the second, unlabelled limb of paragraph (k). Whether the condition (no rearrangement of valves, pipes, fixtures or hot water tanks) qualifies all three activities or only fixture replacement, its nearest antecedent, is contestable point C16. Hot water tanks appear only as a thing not to be rearranged; replacing a tank is not among the listed activities.',
+        ('K1184-6.4-k-2', 'k', 'The bylaw does not apply to clearing stoppages or repairing leaks in pipes, valves or fixtures, or replacing tubs, showers, toilets, lavatories or sinks, where the Work does not involve or require the rearrangement of valves, pipes, fixtures or hot water tanks. This is the second, unlabelled limb of paragraph (k). The no-rearrangement condition qualifies all three activities (clearing stoppages, repairing leaks and replacing fixtures), not only fixture replacement (C16, settled by the Layer 6 adjudication: Reading A). Hot water tanks appear only as a thing not to be rearranged; replacing a tank is not among the listed activities.',
          'the clearing of stoppages or the repairing of leaks in pipes, valves or fixtures',
          ('The Work is clearing a stoppage, repairing a leak in a pipe, valve or fixture, or replacing a tub, shower, toilet, lavatory or sink.',
-          'The Work does not involve or require the rearrangement of valves, pipes or fixtures, or hot water tanks. Reading A of C16: this applies to all three activities. Reading B: it applies only to fixture replacement.'), (), (WORK,)),
+          'The Work does not involve or require the rearrangement of valves, pipes or fixtures, or hot water tanks. This applies to all three activities (C16, settled by the Layer 6 adjudication).'), (), (WORK,)),
         ('K1184-6.4-l', 'l', 'The bylaw does not apply to a Storage Racking system less than 2.4 m high that is not machine loaded. The Structure definition lists interior storage racking over 2.6 m. Non-machine-loaded racking from 2.4 m to 2.6 m is in neither list, but it is not exempt: installing it is Construction, 9.1(c) requires a Permit for Alterations including racking, and Part 24 (24.1, not encoded) requires a Permit to install or use a storage racking system. The band is a drafting gap, not two readings (C15, closed).',
          'a Storage Racking system less than 2.4m in height that is not machine',
          ('The thing is a Storage Racking system.', 'It is less than 2.4 m in height (strict).', 'It is not machine loaded.'), (), (RACK,)),
     ]
 ] + [
     R('K1184-6.5', '6.5', 'exemption', 'the Owner of an Existing Building constructed before the bylaw\'s enactment',
-      'Enacting the bylaw does not require an Existing Building constructed before its enactment to be reconstructed or altered, unless this or another bylaw, regulation or statute expressly provides so. The limit does not apply where the Building Code provides otherwise, or to the extent the building is under Construction or has no occupancy Permit. Whether "enactment" means adoption (March 4, 2025) or the effective date (April 1, 2025) is contestable point C4.',
+      'Enacting the bylaw does not require an Existing Building constructed before its enactment to be reconstructed or altered, unless this or another bylaw, regulation or statute expressly provides so. The limit does not apply where the Building Code provides otherwise, or to the extent the building is under Construction or has no occupancy Permit. Contestable point (C4, left open by the Layer 6 adjudication): whether "enactment" means adoption (March 4, 2025) or the effective date (April 1, 2025). No reading is chosen; the date is a caller input.',
       'the enactment of this bylaw shall not be interpreted to require the building be reconstructed or altered',
       c=('The Existing Building was constructed before the enactment of this bylaw.',
          'To the extent the Existing Building is under Construction, or does not have an occupancy Permit, the limit does not apply.',
@@ -343,7 +354,7 @@ DATA = [
       o=(('exception', 'the Building Code', 'Except as provided in the Building Code',
           'The existing-building limit yields to the Building Code\'s own provisions for existing buildings.'),
          ('exception', '6.7', 'unless it is expressly so provided by this or another bylaw, regulation, or statute',
-          'Express provisions prevail over the limit. Within this slice, 6.7 and 6.8 expressly require the entire Building to be made to comply. Section 6.9 is not one: it governs how an Alteration the owner chooses to make must comply, and orders no work. No edge is drawn to 6.10: its printed sentence states no consequence, so whether it expressly requires anything is contestable point C5.'),
+          'Express provisions prevail over the limit. Within this slice, 6.7 and 6.8 expressly require the entire Building to be made to comply. Section 6.9 is not one: it governs how an Alteration the owner chooses to make must comply, and orders no work. No edge is drawn to 6.10: its printed sentence has no main clause and requires nothing, so it is not an express provision (C5, settled by the Layer 6 adjudication).'),
          ('exception', '6.8', 'unless it is expressly so provided by this or another bylaw, regulation, or statute', ''),
          ('exception', 'another bylaw, regulation, or statute', 'unless it is expressly so provided by this or another bylaw, regulation, or statute', '')),
       d=(EXIST, BLDG, CON, PERMIT, BC)),
@@ -370,11 +381,11 @@ DATA = [
       c=('An Alteration is made to an Existing Building, its plumbing system or its fire suppression system.',),
       d=(ALT, EXIST, BLDG, BC)),
     R('K1184-6.10', '6.10', 'definition', 'the bylaw',
-      'Marked gap: the section, as printed in the consolidation, has no main clause. It names a building damaged by fire, decay, storm or otherwise to more than 75% of its assessed value upon its Foundations, and a condition that the whole building be made to comply with the Building Code in every respect, but does not say what may not be done unless that happens, or who bears it. Recorded as a fragment, kind definition by the descriptive convention used for 1.2: only the threshold is recorded, the consequence is a marked gap, and no trigger or obligor is supplied. Contestable point C5 is what, if anything, the section requires: Reading A, it expressly requires whole-building compliance with the Building Code past the threshold, so 6.5 yields to it; Reading B, with no main clause it requires nothing as printed. No reading is chosen, and 6.5 has no edge to it.',
+      'Marked gap: the section, as printed in the consolidation, has no main clause. It names a building damaged by fire, decay, storm or otherwise to more than 75% of its assessed value upon its Foundations, and a condition that the whole building be made to comply with the Building Code in every respect, but does not say what may not be done unless that happens, or who bears it. As printed it requires nothing: a sentence without its main clause is not the express provision 6.5 needs, and cannot ground an offence under 32.1 (C5, settled by the Layer 6 adjudication: Reading B). Recorded as a fragment, kind definition by the descriptive convention used for 1.2: only the threshold is recorded, and no trigger, obligation or obligor is supplied. 6.5 has no edge to it. The original bylaw should be checked for an omitted clause.',
       'Where a building is damaged by fire, decay, storm, or otherwise to an extent greater than 75% of its assessed value upon its Foundations unless in every respect the whole of the building is made to comply with the Building Code.',
       c=('The building is damaged by fire, decay, storm or otherwise.',
          'The damage exceeds 75% of the building\'s assessed value upon its Foundations (strict).',
-         'Marked gap: the operative consequence, and who bears it, are missing from the printed text (contestable point C5).'),
+         'Marked gap: the operative consequence, and who bears it, are missing from the printed text; as printed, the section requires nothing (C5, settled by the Layer 6 adjudication).'),
       d=(FND, BC)),
     # Part 7 - Prohibitions
     R('K1184-7.1-a', '7.1(a)', 'prohibition', 'any person',
@@ -405,9 +416,9 @@ DATA = [
       c=('The person knows the information is false or misleading.', 'The information relates to a Permit application or Construction under this bylaw.'),
       d=(BO, PERMIT, CON)),
     R('K1184-7.4', '7.4', 'prohibition', 'any person',
-      'Except in accordance with the bylaw, no person may erase, alter or modify plans and supporting documents filed for reference with the Building Official. Marked gap: the section ends with an including-clause about acceptance of revised plans or supporting documents after they have been accepted or a Permit has been issued, which does not fit as something a person may not do. Contestable point C18: Reading A, the clause extends the bar to changes made after acceptance or issuance; Reading B, the clause describes the lawful route (acceptance of revised plans) that the opening exception refers to. No reading is chosen.',
+      'Except in accordance with the bylaw, no person may erase, alter or modify plans and supporting documents filed for reference with the Building Official. Marked gap: the section ends with an including-clause about acceptance of revised plans or supporting documents after they have been accepted or a Permit has been issued, which does not fit as something a person may not do. Contestable point (C18, left open by the Layer 6 adjudication): Reading A, the clause extends the bar to changes made after acceptance or issuance; Reading B, the clause describes the lawful route (acceptance of revised plans) that the opening exception refers to. The adjudicator found the clause scrambled, so that neither reading fits as printed. No reading is chosen; the original bylaw should be checked.',
       'Except in accordance with this bylaw, a person shall not erase, alter, or modify plans and supporting documents filed for reference with the Building Official',
-      c=('The change is not made in accordance with this bylaw.', 'The role of the closing clause on revised plans is contestable point C18.'),
+      c=('The change is not made in accordance with this bylaw.', 'Contestable point (C18, left open by the Layer 6 adjudication): the role of the closing clause on revised plans.'),
       d=(BO, PERMIT)),
     R('K1184-7.5', '7.5', 'prohibition', 'any person',
       'No person may reverse, alter, deface, cover, remove or otherwise tamper with a notice, Permit or certificate posted or affixed to a Building or Structure under the bylaw, unless a Building Official authorizes it in writing.',
@@ -420,9 +431,10 @@ DATA = [
       c=('A Permit has been issued for the Building, Structure or other Works.', 'The variance is substantial.', 'No Building Official has authorized the variance in writing.'),
       d=(WORK, ACC, BLDG, STRUCT, PERMIT, BO)),
     R('K1184-7.7', '7.7', 'prohibition', 'any person',
-      'No person may interfere with or obstruct the entry of a Building Official or other authorized City official onto property in administering the bylaw. Whether declining access outside a reasonable time (the limit on the Owner\'s duty in 9.4) is obstruction, given entry under 8.6 and 8.7(b) is not so limited, is contestable point C12.',
+      'No person may interfere with or obstruct the entry of a Building Official or other authorized City official onto property in administering the bylaw. Contestable point (C12, left open by the Layer 6 adjudication): whether declining access outside a reasonable time (the limit on the Owner\'s duty in 9.4) is obstruction, given entry under 8.6 and 8.7(b) is not so limited by the bylaw\'s own words. The adjudicator noted that Community Charter section 16, which 8.6 names and which reaches 8.7 through its opening words on applicable enactments, limits entry to a reasonable time except in an emergency; that limit is external and not encoded.',
       'A person shall not interfere with or obstruct the entry of a Building Official or other authorized City official on property in the administration of this bylaw.',
-      c=('The entry is in the administration of this bylaw.',),
+      c=('The entry is in the administration of this bylaw.',
+         'Contestable point (C12, left open by the Layer 6 adjudication): whether declining access outside a reasonable time is obstruction.'),
       d=(BO, CITY)),
     R('K1184-7.8', '7.8', 'prohibition', 'any person',
       'No person may Construct on a parcel unless the civic address is conspicuously posted on the front of the premises or on a signpost, easily read from the public highway the parcel takes its address from.',
@@ -466,10 +478,10 @@ DATA = [
       'A person must ensure that the Work does not adversely affect adjacent properties. The subject is the same "person" as in the first clause; the text does not limit it to whoever performs the Work.',
       'ensure that the Work does not adversely affect adjacent properties.', d=(WORK,)),
     R('K1184-7.16', '7.16', 'prohibition', 'any person',
-      'No person may place water in a Pool until a swimming Pool fence, or equivalent temporary barrier, inspected and Accepted by a Building Official is in place. Part 19 (not encoded) relieves some properties of the fence requirement (19.7: certain zones, pool 45 m or more from the nearest property line) and lets a locking cover replace a fence for a spa or Hot Tub (19.10). Whether those reliefs also lift this filling bar is contestable point C19.',
+      'No person may place water in a Pool until a swimming Pool fence, or equivalent temporary barrier, inspected and Accepted by a Building Official is in place. The section is read with Part 19 (not encoded): where 19.7 relieves the fence requirement (certain zones, pool 45 m or more from the nearest property line), the filling bar does not apply, and for a spa or Hot Tub a locking cover allowed under 19.10 in lieu of a fence takes the fence\'s place (C19, settled by the Layer 6 adjudication: Reading B).',
       'A person shall not place water within a Pool until a swimming Pool fence or equivalent temporary barrier inspected and Accepted by a Building Official is put in',
       c=('No swimming Pool fence or equivalent temporary barrier, inspected and Accepted by a Building Official, is in place.',
-         'Whether 19.7 or 19.10 displaces this condition is contestable point C19.'),
+         'Part 19 requires a fence for this Pool: the bar does not apply where 19.7 relieves the fence requirement, and a locking cover used under 19.10 for a spa or Hot Tub takes the fence\'s place (C19, settled by the Layer 6 adjudication; Part 19 not encoded).'),
       d=(POOL, ACC, BO)),
     R('K1184-7.17', '7.17', 'prohibition', 'any person',
       'No person may allow a direct connection between any sewer or other drainage system and any line connected to a Pool.',
@@ -491,9 +503,9 @@ DATA = [
          'A Building Official has not allowed the reconnection, use or occupancy.'),
       d=(BLDG, STRUCT, BO)),
     R('K1184-7.20', '7.20', 'duty', 'a person doing Work under a Permit',
-      'A person must cease work, or request a Permit extension, within 30 days of the date the Permit expires. Whether the 30 days run before or after that date is contestable point C8. Compliance with this section is distinct from eligibility for an extension, which 13.59(a) and 13.60(a) tie to an application at least 30 days before expiry, and from 13.57, under which Work ceases once the Permit has expired (Part 13, not encoded).',
+      'A person must cease work, or request a Permit extension, within 30 days of the date the Permit expires. Contestable point (C8, left open by the Layer 6 adjudication): whether the 30 days run before or after that date. No reading is chosen. Compliance with this section is distinct from eligibility for an extension, which 13.59(a) and 13.60(a) tie to an application at least 30 days before expiry, and from 13.57, under which Work ceases once the Permit has expired (Part 13, not encoded).',
       'A person shall cease work or request a Permit extension within 30-days of the Permit expiration date.',
-      c=('The Permit has an expiration date.', 'Whether the period runs before or after that date is not stated (contestable point C8).'),
+      c=('The Permit has an expiration date.', 'Contestable point (C8, left open by the Layer 6 adjudication): whether the period runs before or after that date is not stated.'),
       d=(PERMIT, EXPIRE)),
     # Part 8 - Powers of a Building Official
     R('K1184-8.1', '8.1', 'definition', 'the bylaw',
@@ -515,11 +527,11 @@ DATA = [
       c=('The method or type of Construction, or the material, is used in the Construction of a Building or Structure.',),
       d=(BO, OWNER, CON, BLDG, STRUCT, BC)),
     R('K1184-8.2-d', '8.2(d)', 'power', 'a Building Official',
-      'A Building Official may direct that tests of materials, equipment, devices, Construction methods, structural assemblies or Foundations be carried out, or direct that sufficient evidence or proof be submitted by the Owner, or at the Owner\'s sole expense, where the evidence or proof is necessary to determine whether the material, equipment, device, Construction or Foundation condition complies with the bylaw and the Building Code. Whether the closing phrase on the Owner\'s sole expense reaches the tests as well as the evidence or proof is contestable point C17.',
+      'A Building Official may direct that tests of materials, equipment, devices, Construction methods, structural assemblies or Foundations be carried out, or direct that sufficient evidence or proof be submitted by the Owner, or at the Owner\'s sole expense, where the evidence or proof is necessary to determine whether the material, equipment, device, Construction or Foundation condition complies with the bylaw and the Building Code. The phrase on the Owner\'s sole expense belongs to the evidence-or-proof limb only; this paragraph does not put the tests at the Owner\'s expense (C17, settled by the Layer 6 adjudication: Reading A).',
       'direct that tests of materials, equipment, devices, Construction methods,',
       c=('For the evidence-or-proof limb: the evidence or proof is sufficient, and is necessary to determine whether the material, equipment, device, Construction or Foundation condition complies with this bylaw and the Building Code.',
          'The evidence or proof is submitted by the Owner, or at the Owner\'s sole expense: two alternatives, not cumulative.',
-         'Whether the tests are also at the Owner\'s sole expense is contestable point C17.'),
+         'The tests are not, by this paragraph, at the Owner\'s expense; the sole-expense phrase attaches to the evidence or proof (C17, settled by the Layer 6 adjudication).'),
       d=(BO, CON, FND, OWNER, BC)),
     R('K1184-8.2-e', '8.2(e)', 'permission', 'a Building Official',
       'A Building Official may carry credentials confirming their status.',
@@ -575,7 +587,7 @@ DATA = [
       'deliver the revocation of such Permit by a written notice to the Owner.',
       c=('The Building Official has revoked the Permit under 8.5.1.',), d=(BO, PERMIT, OWNER)),
     R('K1184-8.6', '8.6', 'power', 'a Building Official',
-      'Subject to Community Charter section 16, a Building Official may enter any property at any time to check whether the bylaw is being met, or where they have reason to believe an unsafe condition exists. Whether declining access outside a reasonable time (the limit on the Owner\'s duty in 9.4) is obstruction under 7.7 is contestable point C12.',
+      'Subject to Community Charter section 16, a Building Official may enter any property at any time to check whether the bylaw is being met, or where they have reason to believe an unsafe condition exists. Contestable point (C12, left open by the Layer 6 adjudication): whether declining access outside a reasonable time (the limit on the Owner\'s duty in 9.4) is obstruction under 7.7. Community Charter section 16 (external, not encoded) limits entry to a reasonable time except in an emergency.',
       'a Building Official has the authority to enter on or into any property at any time',
       c=('The entry is to ascertain whether the requirements of this bylaw are being met, or the Building Official has reason to believe an unsafe condition exists.',),
       o=(('subjectTo', 'Section 16 of the Community Charter', 'Subject to Section 16 of the Community Charter',
@@ -620,7 +632,7 @@ DATA = [
     ]
 ] + [
     R('K1184-8.7-b-E', '8.7(b)', 'power', 'a Building Official',
-      'A Building Official may enter any property to affix or post a stop Work order in the prescribed form. This is a second power in paragraph (b), separate from the order itself (K1184-8.7-b). It is not limited to a reasonable time; see contestable point C12 on entry.',
+      'A Building Official may enter any property to affix or post a stop Work order in the prescribed form. This is a second power in paragraph (b), separate from the order itself (K1184-8.7-b). The bylaw\'s own words do not limit it to a reasonable time; Community Charter section 16 (external, not encoded) reaches it through 8.7\'s opening words on applicable enactments. Contestable point (C12, left open by the Layer 6 adjudication): whether declining that entry outside a reasonable time is obstruction under 7.7.',
       'and may enter any property to affix or post a stop Work order in the prescribed form;',
       c=('The entry is to affix or post a stop Work order in the prescribed form.',),
       o=(('subjectTo', 'applicable enactments', SUBJ87, ''),),
@@ -673,7 +685,7 @@ DATA = [
           'Saving: preserves the Owner\'s duty to comply (9.2(a)) against any inference from issuance, review or inspection.'),),
       d=(PERMIT, BO, OWNER, WORK, BC, REGPRO)),
     R('K1184-9.4', '9.4', 'duty', 'every Owner',
-      'Every Owner must allow a Building Official to enter any Building or premises at any reasonable time to administer and enforce the bylaw. The Building Official\'s own power in 8.6 is not limited to a reasonable time; whether 7.7 reaches declining access outside one is contestable point C12.',
+      'Every Owner must allow a Building Official to enter any Building or premises at any reasonable time to administer and enforce the bylaw. The Building Official\'s own power in 8.6 is not limited to a reasonable time by the bylaw\'s own words. Contestable point (C12, left open by the Layer 6 adjudication): whether 7.7 reaches declining access outside a reasonable time.',
       'Every Owner shall allow a Building Official to enter any Building or premises at any reasonable time to administer and enforce this bylaw.',
       c=('The entry is at a reasonable time.', 'The entry is to administer and enforce this bylaw.'),
       d=(OWNER, BO, BLDG)),
@@ -708,9 +720,9 @@ DATA = [
          'The City has invoiced the Owner.', 'Payment is due within 30 days of receipt of the invoice and before Occupancy, whichever is earlier. "Occupancy" is capitalized here and read with the code term occupancy (4.5(b)).'),
       d=(OWNER, CITY, WORK, PERMIT, OCC)),
     R('K1184-9.7-b', '9.7(b)', 'duty', 'the City (inferred; the clause is passive and mandatory)',
-      'If the invoice for the cleanup is not paid within 30 days, the amount will be added to the Owner\'s property taxes. The consequence is stated as automatic, not as a discretion. Whether (b) reaches only an invoice for cleanup, as its words say, or also the repair invoice of (a), the only invoice the section introduces, is contestable point C14. The paragraph does not say when its 30 days start.',
+      'If the invoice for the cleanup is not paid within 30 days, the amount will be added to the Owner\'s property taxes. The consequence is stated as automatic, not as a discretion. Contestable point (C14, left open by the Layer 6 adjudication): Reading A, (b) reaches only an invoice for cleanup, which is the invoice it names; Reading B, it also reaches the repair invoice of (a), to which its definite article may refer back. No reading is chosen. The paragraph does not say when its 30 days start.',
       'if the invoice for the cleanup is not paid within 30 days, the amount will be added to the Owner\'s property taxes.',
-      c=('The City has invoiced the Owner for cleanup under 9.7.', 'The invoice has not been paid within 30 days; the start of that period is not stated.'),
+      c=('The City has invoiced the Owner for cleanup under 9.7. Contestable point (C14, left open by the Layer 6 adjudication): whether a repair invoice under 9.7(a) also qualifies.', 'The invoice has not been paid within 30 days; the start of that period is not stated.'),
       d=(OWNER, CITY)),
     R('K1184-9.8', '9.8', 'duty', 'every Owner',
       'Every Owner must give a Building Official written or online notice of the intended start date of Work at least 24 hours before starting Work at a Building site.',
@@ -899,13 +911,13 @@ _ENC = [{'term': r['id'].split('4.6-')[-1].replace('-', ' ').lower(), 'ruleId': 
     {'term': f'{t} (Building Code meaning)', 'ruleId': CTT[t]} for t in CT_TERMS]
 _GAPS = [
     {'term': 'Building Code', 'definedAt': 'not defined in the bylaw (4.2(a) fixes the edition, not the instrument)', 'reason': 'Marked gap C1: the instrument is not named; the provincial instrument is outside this slice (`bc-building-code-2024`).'},
-    {'term': 'the 28 terms in 4.5(b) and alternative solutions in 4.5(a)', 'definedAt': 'Building Code Section 1.4.1.2 and Section 1.2.1.1, edition as of adoption', 'reason': 'Code meanings not encoded; contestable point C3 on whether 4.2(b) carries the citation forward.'},
+    {'term': 'the 28 terms in 4.5(b) and alternative solutions in 4.5(a)', 'definedAt': 'Building Code Section 1.4.1.2 and Section 1.2.1.1, edition as of adoption', 'reason': 'Code meanings not encoded. Each is read at the cited section of the adoption-date edition; 4.2(b) does not carry the citation forward (C3, settled by the Layer 6 adjudication).'},
     {'term': 'Mobile Home', 'definedAt': 'not defined (used inside "Building")', 'reason': 'Not encoded.'},
-    {'term': 'Farm Buildings; National Farm Code', 'definedAt': 'not defined or identified by edition (6.2)', 'reason': 'Contestable point C7.'},
+    {'term': 'Farm Buildings; National Farm Code', 'definedAt': 'not defined or identified by edition (6.2)', 'reason': 'Not encoded. The reference describes which farm buildings are in scope and adds no standard (C7, settled by the Layer 6 adjudication).'},
     {'term': 'occupancy inspection notice; occupancy Permit', 'definedAt': 'Part 13 (not encoded beyond 13.1 and 13.3)', 'reason': 'Used by 7.2, 9.14 and the Permit definition.'},
     {'term': 'Stop Work Order; Do Not Occupy Notice', 'definedAt': 'not defined; posted under 13.47 (stop work order notice, with 13.49 deeming one) and 13.53 (Do Not Occupy Notice, with the duty to cease in 13.54), Part 13, not encoded', 'reason': 'Not encoded as terms. 8.7(b) is a related written-notice power to stop Work.'},
     {'term': 'storage racking (lower case, Structure definition)', 'definedAt': 'linked to the defined term Storage Racking; Part 24 uses both cases for the same thing', 'reason': 'Marked gap: whether the definition\'s free-standing, floor-mounted and forklift limits narrow the Structure item is not settled by the text.'},
-    {'term': 'existing buildings (lower case, 6.2)', 'definedAt': 'not linked to the defined term Existing, which is capitalized and used with Building in 6.5 to 6.9', 'reason': 'Read in its common meaning: in 6.2 the word qualifies Structures as well as buildings and is set against new Buildings or Structures, while Existing is defined only in respect of a Building and relative to a Permit application.'},
+    {'term': 'existing buildings (lower case, 6.2)', 'definedAt': 'not linked to the defined term Existing, which is capitalized and used with Building in 6.5 to 6.9', 'reason': 'Marked gap: whether "existing" in 6.2 carries the defined term Existing is not settled. In 6.2 the word qualifies Structures as well as buildings and is set against new Buildings or Structures, while Existing is defined only in respect of a Building and relative to a Permit application.'},
     {'term': 'Registered Professional (capitalized)', 'definedAt': 'not defined; 4.5(b) adopts the lower-case code term', 'reason': 'Used by 9.10.'},
     {'term': 'owner (lower case, 8.8 and 32.6)', 'definedAt': 'not defined; read with the Owner definition', 'reason': 'Not encoded separately.'},
     {'term': 'Fees and Charges Bylaw No. 44-14', 'definedAt': 'separate City bylaw', 'reason': 'Fee and deposit amounts are not encoded.'},
@@ -921,7 +933,7 @@ CLOSURE = {
         {'instrument': 'Building Code (edition current at the date of application for the Building Permit, 4.2(a))', 'usedBy': '7.1(a), 9.2(a) and every rule linking K1184-4.2-a'},
         {'instrument': 'Building Code as of March 4, 2025 (adoption), Sections 1.2.1.1 and 1.4.1.2', 'usedBy': '4.5'},
         {'instrument': 'British Columbia Building Code Section 9.36.6 (BC Energy Step Code)', 'usedBy': 'Step Code definition'},
-        {'instrument': 'National Farm Code (edition not stated)', 'usedBy': '6.2'},
+        {'instrument': 'National Farm Code (edition not stated)', 'usedBy': '6.2 (scope description only; C7)'},
         {'instrument': 'CSA-Z240MH Series-16; CSA A277', 'usedBy': 'Manufactured Home, Modular Home, 6.4(i)'},
         {'instrument': 'NFPA 96; NFPA 33; NFPA 664', 'usedBy': '9.1(i), (j)'},
         {'instrument': 'Community Charter s. 16 (entry); s. 264 (ticketing)', 'usedBy': '8.6; 32.7'},
@@ -955,6 +967,7 @@ COMBOS = [
     ('combo_6_5_not_overridden_by_6_9', 'edgeExists rules "K1184-6.5" "6.9" .exception = false'),
     ('combo_6_5_no_edge_to_fragment_6_10', 'edgeExists rules "K1184-6.5" "6.10" .exception = false'),
     ('combo_6_4_a_excepts_part_19', 'edgeExists rules "K1184-6.4-a" "Part 19" .exception = true'),
+    ('combo_4_5_anchor_excepts_successor_rule', '((rules.filter (fun r => r.sectionLabel == "4.5")).all (fun r => r.overrides.any (fun o => o.target == "4.2(b)" && o.kind == .exception && o.targetEncoded))) = true'),
     ('combo_6_5_yields_to_6_7', 'edgeExists rules "K1184-6.5" "6.7" .exception = true'),
     ('combo_6_5_yields_to_building_code', 'edgeExists rules "K1184-6.5" "the Building Code" .exception = true'),
     ('combo_5_2_permits_subject_to_purpose', '(edgeExists rules "K1184-5.2" "5.3" .subjectTo && edgeExists rules "K1184-5.2" "5.4(b)" .subjectTo) = true'),

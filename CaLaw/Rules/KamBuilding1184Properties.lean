@@ -8,24 +8,29 @@ It lifts the parts of the bylaw's slice that carry checkable structure:
 
 * how the bylaw points at the Building Code: the edition fixed by the date
   of application for the Building Permit (4.2(a)), with the C2 gap returned
-  as `none`; and, for the 4.5 terms, the adoption-date edition of meaning
-  kept apart from the 4.2(b) successor-section citation, with contestable
-  point C3 carried as an explicit input, never settled;
+  as `none`; and, for the 4.5 terms, the cited section of the
+  adoption-date edition, which 4.2(b) does not move (C3, settled by the
+  Layer 6 adjudication: Reading A);
 * the permit gate of 7.1: conformity and a valid Permit are both needed,
   unless a 6.4 exemption takes the thing out of the bylaw;
 * the 6.4 exemptions that carry measurements (accessory buildings, decks,
   retaining walls, storage racking), with their strict limits in metric
-  units (6.3 gives metric precedence), and contestable point C6;
+  units (6.3 gives metric precedence), with C6 settled by the Layer 6
+  adjudication (Reading B: a wall in a sequence must meet limb (ii));
 * the existing-building limit of 6.5 and its exceptions, evaluated per
-  portion of the building, and the 75% damage threshold of 6.10 (a
-  fragment: its consequence is a marked gap, and what it requires is C5);
+  portion of the building, with the enactment date (contestable point
+  C4, left open by the Layer 6 adjudication) as an input, and the 75%
+  damage threshold of 6.10 (a fragment that, as printed, requires nothing:
+  C5, settled by the Layer 6 adjudication);
 * refusal of a Permit under 8.4, the 8.4(a) written-reasons duty, and the
   separate 13.28 confirmation duty (C9 and C10, both closed on the text);
 * reconnection after a hazardous disconnection: 7.19 and 33.1 are both
   bars (C13, closed);
 * the offence count and maximum fine of 32.1, and the owner's deemed
   liability under 32.4 with the 32.5 defence and the 32.6 saving;
-* the 7.20 windows under both readings of C8, proved for every day.
+* the open contestable points the adjudication left open, each under both
+  readings: the 7.20 windows (C8), proved for every day; obstruction of
+  entry under 7.7 (C12); and the 9.7(b) tax-roll reach (C14).
 
 Facts such as "the Building Official is of the opinion the wall is not a
 potentially unsafe condition", whether Work conforms to the Building Code,
@@ -73,21 +78,6 @@ def currentEdition (eds : List Edition) (date : Nat) : Option Nat :=
 def codeEditionFor (eds : List Edition) (applicationDate : Option Nat) : Option Nat :=
   applicationDate.bind (currentEdition eds)
 
-/-- Contestable point C3. Two things are kept apart. The edition of meaning:
-    4.5 takes its terms from the code "as of the date of the adoption of this
-    bylaw", which nobody contests. The citation: 4.2(b) makes a reference to
-    a section of the code a reference to its successor sections, as the code
-    or section is amended or re-enacted. The open question is whether 4.2(b)
-    carries a 4.5 citation, and so the meaning, forward. -/
-inductive TermReading where
-  /-- Reading A: the 4.5 meaning is read at the cited section of the
-      adoption-date edition; 4.2(b) does not move it. -/
-  | adoptionEdition
-  /-- Reading B: 4.2(b) carries the citation to its successor section as
-      amended, and the meaning is read there. -/
-  | successorSection
-  deriving DecidableEq, Repr
-
 /-- Where a 4.5 meaning is read: an edition label and a section within it
     (a section number such as 1412 for 1.4.1.2). -/
 structure CodeSource where
@@ -95,27 +85,20 @@ structure CodeSource where
   sectionNo : Nat
   deriving DecidableEq, Repr
 
-/-- The source of a 4.5 meaning under each reading. Citation resolution is
-    separate from edition selection: `successor e s` is the section of
-    edition `e` that succeeds cited section `s` (a caller-supplied fact about
-    the code). Under Reading B, `readingDate` is the date at which the
-    successor section is read. It is hypothetical: 4.2(b) says "from time to
-    time" and fixes no date, so it is a caller input, not the 4.2(a)
-    application date, and with none the lift returns `none`. -/
-def termSource (r : TermReading) (eds : List Edition) (successor : Nat → Nat → Nat)
-    (cited : Nat) (readingDate : Option Nat) : Option CodeSource :=
-  match r with
-  | .adoptionEdition => (currentEdition eds adoptionDate).map (fun e => ⟨e, cited⟩)
-  | .successorSection =>
-      (readingDate.bind (currentEdition eds)).map (fun e => ⟨e, successor e cited⟩)
+/-- Section 4.5: the meaning is read at the cited section of the edition
+    current on the adoption date. Contestable point C3, settled by the Layer
+    6 adjudication (Reading A): 4.5's express adoption-date anchor displaces
+    the general successor-section rule in 4.2(b) for these citations, so no
+    successor map and no later reading date enter. The rejected Reading B
+    (carry the citation to its successor section, read at a date the text
+    does not fix) is not modelled. -/
+def termSource (eds : List Edition) (cited : Nat) : Option CodeSource :=
+  (currentEdition eds adoptionDate).map (fun e => ⟨e, cited⟩)
 
 /-- Two hypothetical editions, labelled 1 and 2; edition 2 becomes current
     after the bylaw's adoption. The dates are test inputs, not facts about
     any real code. -/
 def twoEditions : List Edition := [⟨1, 20240101⟩, ⟨2, 20260101⟩]
-
-/-- A hypothetical renumbering: edition 2 moves the cited section on by one. -/
-def renumbered (e s : Nat) : Nat := if e = 2 then s + 1 else s
 
 /-- 4.2(a): the application date picks the edition. -/
 theorem edition_follows_application_date :
@@ -127,28 +110,18 @@ theorem edition_follows_application_date :
 /-- C2: with no Building Permit application, the lift fixes no edition. -/
 theorem no_application_no_edition (eds : List Edition) : codeEditionFor eds none = none := rfl
 
-/-- Under Reading A of C3, the 4.5 source depends on neither the successor
-    map nor any reading date. -/
-theorem adoption_reading_ignores_successor_and_date (eds : List Edition)
-    (f g : Nat → Nat → Nat) (c : Nat) (a b : Option Nat) :
-    termSource .adoptionEdition eds f c a = termSource .adoptionEdition eds g c b := rfl
+/-- C3 (settled): a 4.5 meaning stays at the cited section of the
+    adoption-date edition, even once a later edition is current and a
+    Building Permit application picks that later edition for general
+    references under 4.2(a). -/
+theorem term_source_fixed_at_adoption :
+    termSource twoEditions 1412 = some ⟨1, 1412⟩ ∧
+    codeEditionFor twoEditions (some 20260601) = some 2 := by decide
 
-/-- Under Reading B, with no reading date the text fixes none, and the lift
-    returns none rather than borrowing the 4.2(a) application date. -/
-theorem successor_reading_needs_a_date (eds : List Edition) (f : Nat → Nat → Nat) (c : Nat) :
-    termSource .successorSection eds f c none = none := rfl
-
-/-- The readings come apart when a later edition renumbers the section. -/
-theorem term_readings_diverge :
-    termSource .adoptionEdition twoEditions renumbered 1412 (some 20260601) = some ⟨1, 1412⟩ ∧
-    termSource .successorSection twoEditions renumbered 1412 (some 20260601) = some ⟨2, 1413⟩ := by
-  decide
-
-/-- And they agree when the reading date falls while the adoption-date
-    edition is still current. -/
-theorem term_readings_agree_before_new_edition :
-    termSource .adoptionEdition twoEditions renumbered 1412 (some 20250601) =
-      termSource .successorSection twoEditions renumbered 1412 (some 20250601) := by decide
+/-- C3 (settled): the 4.5 source does not depend on any application date;
+    it is a function of the edition list and the cited section alone. -/
+theorem term_source_is_the_adoption_edition (eds : List Edition) (c : Nat) :
+    termSource eds c = (codeEditionFor eds (some adoptionDate)).map (fun e => ⟨e, c⟩) := rfl
 
 /-! ## Section 6.4: measured exemptions (metric, 6.3) -/
 
@@ -162,28 +135,15 @@ def accessoryExempt (floorAreaCm2 : Nat) (electricalOrPlumbing : Bool) : Bool :=
 def deckExempt (heightMm : Nat) (attached hasWalls hasRoof : Bool) : Bool :=
   decide (heightMm < 600) && !attached && !hasWalls && !hasRoof
 
-/-- Contestable point C6. The three limbs of 6.4(d) are parallel
-    alternatives joined by "or", so the opinion limb (iii) stands alone on
-    either reading. The open question is a low wall that belongs to a
-    sequence of walls failing the spacing test of limb (ii). -/
-inductive WallReading where
-  /-- Reading A: every wall under 1.2 m is exempt under limb (i), even in a
-      sequence that fails the spacing test (limb (ii) is then surplus). -/
-  | eachWallAlone
-  /-- Reading B: a wall in a sequence must meet limb (ii); limb (i) covers
-      a wall that is not part of a sequence. -/
-  | sequenceMustBeSpaced
-  deriving DecidableEq, Repr
-
 /-- 6.4(d): a Retaining Wall supporting soil. `inSequence` says the wall is
     one of a sequence; `sequenceOk` is limb (ii) (each wall in the sequence
     under 1.2 m and spaced more than two horizontal to one vertical);
-    `notUnsafeOpinion` is limb (iii). -/
-def retainingWallExempt (r : WallReading) (heightMm : Nat) (inSequence sequenceOk notUnsafeOpinion : Bool) : Bool :=
-  match r with
-  | .eachWallAlone => decide (heightMm < 1200) || (inSequence && sequenceOk) || notUnsafeOpinion
-  | .sequenceMustBeSpaced =>
-      (if inSequence then sequenceOk else decide (heightMm < 1200)) || notUnsafeOpinion
+    `notUnsafeOpinion` is limb (iii). The opinion limb stands alone. C6,
+    settled by the Layer 6 adjudication (Reading B): a wall in a sequence
+    must meet limb (ii) or (iii), and cannot rely on limb (i) alone; limb
+    (i) covers a wall that is not part of a sequence. -/
+def retainingWallExempt (heightMm : Nat) (inSequence sequenceOk notUnsafeOpinion : Bool) : Bool :=
+  (if inSequence then sequenceOk else decide (heightMm < 1200)) || notUnsafeOpinion
 
 /-- 6.4(l): Storage Racking under 2.4 m that is not machine loaded. -/
 def rackingExempt (heightMm : Nat) (machineLoaded : Bool) : Bool :=
@@ -200,31 +160,29 @@ theorem deck_boundary :
     deckExempt 599 false false false = true ∧ deckExempt 600 false false false = false ∧
     deckExempt 300 true false false = false ∧ deckExempt 300 false false true = false := by decide
 
-/-- The opinion limb stands alone on both readings: a 2 m wall the
-    Building Official considers not potentially unsafe is exempt. -/
-theorem wall_opinion_limb_independent (r : WallReading) (h : Nat) (i s : Bool) :
-    retainingWallExempt r h i s true = true := by
-  cases r <;> cases i <;> simp [retainingWallExempt]
+/-- The opinion limb stands alone: a 2 m wall the Building Official
+    considers not potentially unsafe is exempt, in a sequence or not. -/
+theorem wall_opinion_limb_independent (h : Nat) (i s : Bool) :
+    retainingWallExempt h i s true = true := by
+  cases i <;> simp [retainingWallExempt]
 
-/-- C6: the readings differ for a 1 m wall in a sequence that fails the
-    spacing test, with no opinion; and agree for a lone 1 m wall. -/
-theorem wall_readings_diverge :
-    retainingWallExempt .eachWallAlone 1000 true false false = true ∧
-    retainingWallExempt .sequenceMustBeSpaced 1000 true false false = false ∧
-    retainingWallExempt .eachWallAlone 1000 false false false = true ∧
-    retainingWallExempt .sequenceMustBeSpaced 1000 false false false = true := by decide
+/-- C6 (settled): a 1 m wall in a sequence that fails the spacing test,
+    with no opinion, is not exempt; a lone 1 m wall is; a 1 m wall in a
+    compliant sequence is. -/
+theorem wall_sequence_must_be_spaced :
+    retainingWallExempt 1000 true false false = false ∧
+    retainingWallExempt 1000 false false false = true ∧
+    retainingWallExempt 1000 true true false = true := by decide
 
-/-- The 1.2 m limit is strict on both readings. -/
+/-- C6 (settled), for every input: a wall in a sequence that fails limb
+    (ii), with no favourable opinion, is never exempt, whatever its height. -/
+theorem wall_in_failing_sequence_not_exempt (h : Nat) :
+    retainingWallExempt h true false false = false := rfl
+
+/-- The 1.2 m limit is strict. -/
 theorem wall_boundary_strict :
-    retainingWallExempt .eachWallAlone 1200 false false false = false ∧
-    retainingWallExempt .sequenceMustBeSpaced 1200 false false false = false ∧
-    retainingWallExempt .eachWallAlone 1199 false false false = true := by decide
-
-/-- Reading B never exempts a wall that Reading A does not. -/
-theorem wall_reading_b_narrower (h : Nat) (i s o : Bool) :
-    retainingWallExempt .sequenceMustBeSpaced h i s o = true →
-      retainingWallExempt .eachWallAlone h i s o = true := by
-  cases i <;> cases s <;> cases o <;> simp [retainingWallExempt] <;> omega
+    retainingWallExempt 1200 false false false = false ∧
+    retainingWallExempt 1199 false false false = true := by decide
 
 /-- C15 (closed): non-machine-loaded racking from 2.4 m to 2.6 m is neither
     exempt under 6.4(l) nor within the racking limb of the "Structure"
@@ -316,15 +274,18 @@ theorem stop_work_order_independent_of_gate :
 structure Portion where
   /-- The portion was constructed before the Permit application (Existing). -/
   existing : Bool
-  /-- It was constructed before enactment (contestable point C4 fixes the date). -/
+  /-- It was constructed before enactment. Contestable point C4, left open
+      by the Layer 6 adjudication: whether enactment is adoption or the
+      effective date. The caller supplies the result for the date chosen. -/
   builtBeforeEnactment : Bool
   underConstruction : Bool
   hasOccupancyPermit : Bool
   /-- The Building Code provides otherwise for this portion. -/
   codeProvides : Bool
   /-- An express provision requires work on this portion: 6.7 or 6.8, or
-      another enactment. 6.9 is not one. Whether 6.10 is one is C5; no
-      reading is chosen, so it is never assumed here. -/
+      another enactment. 6.9 is not one. 6.10 is not one either: as printed
+      it has no main clause and requires nothing (C5, settled by the Layer 6
+      adjudication). -/
   expressProvision : Bool
   deriving DecidableEq, Repr
 
@@ -355,15 +316,16 @@ theorem portions_independent (ps qs : List Portion) (p : Portion) :
       existingLimitByPortion ps ++ existingLimitApplies p :: existingLimitByPortion qs := by
   simp [existingLimitByPortion]
 
-/-- C4: the two candidate dates leave a window (March 4 to March 31, 2025)
+/-- C4 (left open): the two candidate dates leave a window (March 4 to March 31, 2025)
     in which a building completed counts as built before enactment on one
     reading and not the other. -/
 theorem enactment_window : adoptionDate < effectiveDate ∧ adoptionDate < 20250331 ∧ 20250331 < effectiveDate := by decide
 
 /-- Section 6.10: damage greater than 75% of the assessed value upon the
     Foundations. Strict: exactly 75% does not meet it. Amounts are in any
-    common unit. What follows when it is met is missing from the printed
-    text (contestable point C5); the lift states only the threshold. -/
+    common unit. Nothing follows when it is met: the printed sentence has
+    no main clause, and as printed it requires nothing (C5, settled by the
+    Layer 6 adjudication). The lift states only the threshold. -/
 def damageOver75 (damage assessedValue : Nat) : Bool := decide (75 * assessedValue < 100 * damage)
 
 theorem damage_threshold_strict :
@@ -502,7 +464,9 @@ theorem defence_leaves_obligations_unchanged (b p : Bool) : obligationAfterDefen
 
 /-! ## Timing readings (7.20, C8) -/
 
-/-- Contestable point C8: "within 30-days of the Permit expiration date". -/
+/-- Contestable point C8, left open by the Layer 6 adjudication: whether
+    the 7.20 period runs before or after the Permit expiration date. Both
+    readings are kept. -/
 inductive WindowReading where
   | beforeExpiry
   | afterExpiry
@@ -528,6 +492,71 @@ theorem expiry_window_examples :
     withinExpiryWindow .beforeExpiry 100 130 = false ∧ withinExpiryWindow .afterExpiry 100 130 = true := by
   decide
 
+/-! ## Entry and obstruction (7.7, 8.6, 9.4; C12) -/
+
+/-- Contestable point C12, left open by the Layer 6 adjudication: whether
+    declining a Building Official access outside a reasonable time is
+    obstruction under 7.7. Community Charter section 16, which limits entry
+    to a reasonable time except in an emergency, is external and not
+    encoded; the adjudicator noted that neither reading reflects it. -/
+inductive EntryReading where
+  /-- Reading A: 7.7 is read with 9.4, so only declining entry at a
+      reasonable time is obstruction. -/
+  | readWithOwnerDuty
+  /-- Reading B: 7.7 bars obstruction of any entry under 8.6 or 8.7(b),
+      which the bylaw's own words do not limit to a reasonable time. -/
+  | anyEntry
+  deriving DecidableEq, Repr
+
+/-- Whether declining an authorized entry is obstruction under 7.7, given
+    whether the entry was sought at a reasonable time. -/
+def decliningIsObstruction (r : EntryReading) (atReasonableTime : Bool) : Bool :=
+  match r with
+  | .readWithOwnerDuty => atReasonableTime
+  | .anyEntry => true
+
+/-- C12: the readings agree for an entry at a reasonable time, and differ
+    for one outside it. -/
+theorem entry_readings_diverge_only_outside_reasonable_time :
+    decliningIsObstruction .readWithOwnerDuty true = decliningIsObstruction .anyEntry true ∧
+    decliningIsObstruction .readWithOwnerDuty false = false ∧
+    decliningIsObstruction .anyEntry false = true := by decide
+
+/-! ## Tax-roll collection (9.7; C14) -/
+
+/-- The two invoices 9.7 speaks of: for repair (9.7(a)) and for cleanup. -/
+inductive InvoiceKind where
+  | repair
+  | cleanup
+  deriving DecidableEq, Repr
+
+/-- Contestable point C14, left open by the Layer 6 adjudication: which
+    unpaid invoices 9.7(b) adds to the Owner's property taxes. -/
+inductive TaxRollReading where
+  /-- Reading A: only an invoice for cleanup, the invoice (b) names. -/
+  | cleanupOnly
+  /-- Reading B: the repair invoice of (a) too, to which (b)'s definite
+      article may refer back. -/
+  | eitherInvoice
+  deriving DecidableEq, Repr
+
+/-- Whether the unpaid amount is added to the Owner's property taxes.
+    `unpaidAfter30` is the caller fact that the invoice was not paid within
+    30 days; when those days start is not stated. -/
+def addedToTaxes (r : TaxRollReading) (k : InvoiceKind) (unpaidAfter30 : Bool) : Bool :=
+  unpaidAfter30 && match r, k with
+    | .cleanupOnly, .repair => false
+    | _, _ => true
+
+/-- C14: the readings agree on a cleanup invoice and differ on a repair
+    invoice; a paid invoice goes to the tax roll on neither. -/
+theorem tax_roll_readings :
+    addedToTaxes .cleanupOnly .cleanup true = true ∧ addedToTaxes .eitherInvoice .cleanup true = true ∧
+    addedToTaxes .cleanupOnly .repair true = false ∧ addedToTaxes .eitherInvoice .repair true = true ∧
+    (∀ r k, addedToTaxes r k false = false) := by
+  refine ⟨rfl, rfl, rfl, rfl, ?_⟩
+  intro r k; simp [addedToTaxes]
+
 /-! ## Agreement between the lift and the encoding -/
 
 /-- The lift's measured exemptions correspond to encoded 6.4 rules. -/
@@ -549,6 +578,14 @@ theorem lift_matches_permit_gate :
 /-- 7.19 and 33.1 are both encoded as prohibitions: both bars apply (C13). -/
 theorem lift_matches_reconnection_rules :
     (rules.filter (fun r => (r.sectionLabel == "7.19" || r.sectionLabel == "33.1") && r.kind == .prohibition)).length = 3 := by
+  decide
+
+/-- C3 (settled): every encoded 4.5 rule carries the exception edge to
+    4.2(b), so the lift's fixed source matches the encoding. -/
+theorem lift_matches_term_anchor :
+    (rules.filter (fun r => r.sectionLabel == "4.5")).length = 29 ∧
+    (rules.filter (fun r => r.sectionLabel == "4.5")).all
+      (fun r => r.overrides.any (fun o => o.target == "4.2(b)" && o.kind == .exception)) = true := by
   decide
 
 /-- The 32.5 defence is encoded as an exemption aimed at 32.4 only. -/

@@ -29,7 +29,7 @@ Claim: none yet · Proposed block `kam-building-regulations-11-84` · [Task prop
 
 The block is proposed but not yet in `docs/claim-catalog.json`, and no Kamloops repository is listed in `docs/regional-sources.json`. This file is therefore the central submission for the task, as with the `kam-trees-50-1` task and the Toronto building tasks under `contributions/`. The Text, Rules review, Logic lift and Meaning layers for this block are submitted together as `text.md`, `rules.md`, `logic.md` and `meaning.md` in this folder.
 
-**Prerequisites and review status:** The proposal lists the two NBC tasks and `bc-building-code-2024` as prerequisites. They must be recorded in the central ledger before a claim for this block is eligible. This file was drafted by an AI agent (Claude Opus 5.5, via Claude Code). Two independent second readings by separate model runs (GPT-6.3 Astra, and Claude Opus 5.5 in a separate session) were done on December 23, 2026, and the drafter actioned them. No human has reviewed it, and no independent approval is asserted.
+**Prerequisites and review status:** The proposal lists the two NBC tasks and `bc-building-code-2024` as prerequisites. They must be recorded in the central ledger before a claim for this block is eligible. This file was drafted by an AI agent (Claude Opus 5.5, via Claude Code). Two second readings by separate model runs (Claude and GPT-6.3 Astra) were done on December 23, 2026; each finding was closed and re-judged by the reader who raised it. The twelve open contestable points in the Rules review went to a Layer 6 adjudication by a third model family (Gemini Helium, via Antigravity), which settled seven and left five open. No human has reviewed it, and no independent approval is asserted.
 
 ## Source fingerprint
 
@@ -64,7 +64,7 @@ This is the core of the brief. The text gives four answers, and they do not full
 3. **Edition, defined terms (§ 4.5).** Twenty-nine terms take their meaning from the Building Code as it stood when the bylaw was adopted. That is a fixed reference, to the code as it stood on March 4, 2025. Twenty-eight terms are taken from the code's Section 1.4.1.2, and alternative solutions from its Section 1.2.1.1.
 4. **Relation to other law (§§ 4.3 and 5.4(b)).** Complying with the bylaw does not relieve the Owner or their Agent of other provincial or City requirements. The bylaw also disclaims any City responsibility for ensuring that owners comply with the Building Code.
 
-Points 2 and 3 meet awkwardly for the 4.5 terms once a new edition is current, because § 4.2(b) also carries section citations forward to their successors. The Rules review records this as a contestable point. It also records, as marked gaps, that the bylaw does not name the instrument its Building Code refers to, and fixes no edition when there is no Building Permit application.
+Points 2 and 3 meet awkwardly for the 4.5 terms once a new edition is current, because § 4.2(b) also carries section citations forward to their successors. The Rules review records this as contestable point C3, which the Layer 6 adjudication settled: § 4.5's express adoption-date anchor governs its own citations, and § 4.2(b) does not carry them forward. The Rules review also records, as marked gaps, that the bylaw does not name the instrument its Building Code refers to, and fixes no edition when there is no Building Permit application.
 
 ## Provision locations
 
@@ -104,7 +104,7 @@ The table below locates the provisions used in this task. It gives titles only a
 
 - **Page headers.** Every page from page 3 carries the running header "BYLAW NO. 11-84 · PAGE N". Pages 16 to 23 are set with an extra left indent for the "(44-13)" margin marks. The generator drops the headers and the margin marks before matching quotes.
 - **A duplicate section number.** § 29.2 is printed twice, outside this slice. The generator joins the two texts under one label and fails if the duplicate list changes.
-- **An incomplete sentence.** § 6.10, as printed, has no main clause. It states a damage threshold and a compliance condition but no consequence. The Rules review records the two readings. The original bylaw should be checked for the missing words.
+- **An incomplete sentence.** § 6.10, as printed, has no main clause. It states a damage threshold and a compliance condition but no consequence. The Rules review records two readings (C5). The Layer 6 adjudication settled that, as printed, the section requires nothing. The original bylaw should be checked for the missing words.
 - **An unlabelled limb.** § 6.4(k) holds two exemptions, and the second has no letter. The Rules review encodes them as two rules under (k).
 - **Section and edition citations to the code.** § 4.5 cites "Section 1.2.1.1" and "Section 1.4.1.2." of the Building Code. Whether those provisions of the code in force on March 4, 2025 state the listed meanings was not checked against the code. A reviewer with the pinned `bc-building-code-2024` source should confirm them.
 - **Instruments named but not numbered.** The bylaw names the following without a number or edition. A Rules review must pin each one it relies on as its own source:
