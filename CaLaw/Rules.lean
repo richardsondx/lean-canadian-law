@@ -5776,6 +5776,7 @@ inductive ItaIbFact where
   | residesInCanadaNearUsBoundary
   | servicesCloserByAccessibleRouteThanInCanada
   | isBoardingSchoolOrCampOutsideCanada
+  | amountDeductedInPrecedingTaxationYear
   deriving DecidableEq, Repr
 
 /-- Typed case facts for `ita-income-basics` predicates. -/
