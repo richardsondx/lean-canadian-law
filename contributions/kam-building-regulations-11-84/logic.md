@@ -4,7 +4,7 @@ This lift turns the [Rules review](rules.md) for this block into a decision proc
 
 Claim: none yet · Proposed block `kam-building-regulations-11-84`
 
-Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). The Rules review and the implementation had two second readings by separate model runs (Claude and GPT-6.3 Astra); each finding was closed and re-judged by the reader who raised it. The twelve open contestable points went to a Layer 6 adjudication by a third model family (Gemini Helium, via Antigravity), which settled seven (C3, C5, C6, C7, C16, C17, C19) and left five open (C4, C8, C12, C14, C18). No human has reviewed this record, and no independent approval is asserted.
+Reviewer status, stated plainly: the drafter is an AI agent (Claude Opus 5.5, via Claude Code). The Rules review and the implementation had two second readings by separate model runs (Claude and GPT-6.3 Astra); each reader re-judged the fixes, and all findings are closed except two of Astra's, carried as open items (see the Rules review). The twelve open contestable points went to a Layer 6 adjudication by a third model family (Gemini Helium, via Antigravity), which settled seven (C3, C5, C6, C7, C16, C17, C19) and left five open (C4, C8, C12, C14, C18). No human has reviewed this record, and no independent approval is asserted.
 
 ## Evaluation order
 

@@ -6,7 +6,7 @@ Claim: none yet · Proposed block `kam-building-regulations-11-84`
 
 Reviewer status, stated plainly:
 - The drafter is an AI agent (Claude Opus 5.5, via Claude Code).
-- Two second readings by separate model runs checked a rule-by-rule implementation against the source on December 23, 2026: one by Claude (17 findings), one by GPT-6.3 Astra (57 findings). Each finding was closed and re-judged by the reader who raised it.
+- Two second readings by separate model runs checked a rule-by-rule implementation against the source on December 23, 2026: one by Claude (17 findings), one by GPT-6.3 Astra (57 findings). Each reader re-judged the fixes. All of Claude's findings are closed. Astra closed all but two, which are carried here as open items: whether "existing" in § 6.2 carries the defined term (a marked gap), and contestable point C14.
 - The twelve points where the source supports two readings (C3 to C8, C12, C14 and C16 to C19, below) went to a Layer 6 adjudication by a third model family: Gemini Helium, via Antigravity. It settled seven (C3, C5, C6, C7, C16, C17, C19). Five (C4, C8, C12, C14, C18) stay open as marked contestable points. The list also records two marked gaps and five points closed as clear on the text.
 - No human has reviewed this record, and no independent approval is asserted.
 
