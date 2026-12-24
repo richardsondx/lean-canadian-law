@@ -2434,3 +2434,17 @@ subsection 33(1), but neither field preserved those exclusions. Check:
 no complete mechanical form; for every counterfactual calculation,
 compare its full baseline and every named statutory exclusion in both
 official language texts with the rule's `statement` and `conditions`.
+
+### 126. Regulation source file keys treated as chapter labels in external index checks
+
+An external reference stores a Justice Canada regulation file key (`SOR-...`,
+`DORS-...`, or a C.R.C. filename key), while the federal index stores the
+enacting chapter citation from that file's `InstrumentNumber`. Comparing the
+link directly with chapter labels therefore reports a current regulation as
+`notInIndex`. Instance: all 31 rows in `results/faults-external.csv` identified
+in Finding #1069, including `SOR-2018-12187` in the Fuel Charge Regulations
+and `DORS-2010-1291` in the French Input Tax Credit Allocation Methods
+Regulations. Check: for a regulation file key, resolve the corresponding
+pinned-source XML and compare its `InstrumentNumber` with the same-language
+index chapter labels, preserving the existing direct-label and bilingual
+abbreviation checks.
