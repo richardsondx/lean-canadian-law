@@ -1,105 +1,100 @@
 {
  "unit": "F3 external fault classification (executable check, tools/classify-external.py)",
  "layer": "executable check over kernel-proved rows; Gen/, CaLaw/ and results/faults-external.csv untouched",
- "kernel_rows_total": 30537,
+ "kernel_rows_total": 28180,
  "kernel_classes": {
-  "missingLink": 25439,
-  "gazette": 4354,
-  "const": 542,
-  "notInIndex": 202
+  "missingLink": 23964,
+  "gazette": 3653,
+  "const": 532,
+  "notInIndex": 31
  },
  "classified_pool": {
   "definition": "missingLink + notInIndex rows of results/faults-external.csv",
-  "rows": 25641,
-  "missingLink": 25439,
-  "notInIndex": 202
+  "rows": 23995,
+  "missingLink": 23964,
+  "notInIndex": 31
  },
  "passthrough": {
-  "gazetteDesign_from_kernel_gazette": 4354,
-  "constDesign_from_kernel_const": 542
+  "gazetteDesign_from_kernel_gazette": 3653,
+  "constDesign_from_kernel_const": 532
  },
  "by_class": {
-  "unclassified": 6376,
-  "incorporatedStandard": 4757,
-  "gazetteDesign": 4693,
-  "otherFederalInstrument": 4322,
-  "provincialStatute": 3167,
-  "repealedInstrument": 2566,
-  "federalActByName": 2474,
-  "internationalOrForeign": 1440,
-  "constDesign": 742
+  "unclassified": 5864,
+  "incorporatedStandard": 4657,
+  "otherFederalInstrument": 4128,
+  "gazetteDesign": 3875,
+  "provincialStatute": 3031,
+  "repealedInstrument": 2367,
+  "federalActByName": 2290,
+  "internationalOrForeign": 1238,
+  "constDesign": 730
  },
  "by_class_pool_only": {
-  "unclassified": 6376,
-  "incorporatedStandard": 4757,
-  "otherFederalInstrument": 4322,
-  "provincialStatute": 3167,
-  "repealedInstrument": 2566,
-  "federalActByName": 2474,
-  "internationalOrForeign": 1440,
-  "gazetteDesign": 339,
-  "constDesign": 200
+  "unclassified": 5864,
+  "incorporatedStandard": 4657,
+  "otherFederalInstrument": 4128,
+  "provincialStatute": 3031,
+  "repealedInstrument": 2367,
+  "federalActByName": 2290,
+  "internationalOrForeign": 1238,
+  "gazetteDesign": 222,
+  "constDesign": 198
  },
  "by_class_per_language": {
   "en": {
-   "unclassified": 2853,
-   "incorporatedStandard": 2379,
-   "gazetteDesign": 2349,
-   "otherFederalInstrument": 2113,
-   "provincialStatute": 1557,
-   "repealedInstrument": 1451,
-   "federalActByName": 1142,
-   "internationalOrForeign": 683,
-   "constDesign": 387
+   "unclassified": 2623,
+   "incorporatedStandard": 2328,
+   "otherFederalInstrument": 2013,
+   "gazetteDesign": 1941,
+   "provincialStatute": 1495,
+   "repealedInstrument": 1305,
+   "federalActByName": 1081,
+   "internationalOrForeign": 582,
+   "constDesign": 382
   },
   "fr": {
-   "unclassified": 3523,
-   "incorporatedStandard": 2378,
-   "gazetteDesign": 2344,
-   "otherFederalInstrument": 2209,
-   "provincialStatute": 1610,
-   "federalActByName": 1332,
-   "repealedInstrument": 1115,
-   "internationalOrForeign": 757,
-   "constDesign": 355
+   "unclassified": 3241,
+   "incorporatedStandard": 2329,
+   "otherFederalInstrument": 2115,
+   "gazetteDesign": 1934,
+   "provincialStatute": 1536,
+   "federalActByName": 1209,
+   "repealedInstrument": 1062,
+   "internationalOrForeign": 656,
+   "constDesign": 348
   }
  },
  "by_rule": {
-  "no-rule": 6376,
-  "standard-type": 4438,
-  "kernel-gazette": 4354,
-  "other-type": 4094,
-  "title-match": 2165,
-  "province-in-context": 2139,
-  "former-name": 1285,
-  "treaty-or-foreign-text": 1220,
-  "province-in-text": 851,
-  "tops-match": 748,
-  "kernel-const": 542,
+  "no-rule": 5864,
+  "standard-type": 4410,
+  "other-type": 3950,
+  "kernel-gazette": 3653,
+  "province-in-context": 2106,
+  "title-match": 2003,
+  "former-name": 1250,
+  "treaty-or-foreign-text": 1042,
+  "province-in-text": 830,
+  "tops-match": 596,
+  "kernel-const": 532,
   "appropriation-form": 330,
-  "gazette-text": 329,
-  "year-form": 290,
-  "old-revision-context": 247,
-  "standard-text": 245,
-  "foreign-in-context": 210,
-  "const-text": 200,
+  "year-form": 286,
+  "old-revision-context": 227,
+  "gazette-text": 222,
+  "const-text": 198,
+  "foreign-in-context": 190,
+  "standard-text": 173,
   "treaty-implementation-act": 149,
-  "securities-instrument": 134,
+  "securities-instrument": 90,
   "standard-in-context": 74,
-  "url-federal": 50,
-  "province-url": 38,
-  "chapter-spelling-match": 10,
-  "url-gazette": 10,
-  "territory-ordinance-context": 5,
-  "url-foreign": 4
+  "territory-ordinance-context": 5
  },
  "former_names_table": {
   "entries": 46,
   "note": "Explicit former-name to class table in tools/classify-external.py; entries claiming a current title are asserted against the index at run time."
  },
  "unclassified_remainder": {
-  "before": 25641,
-  "after": 6376
+  "before": 23995,
+  "after": 5864
  },
  "unclassified_top_texts": [
   [
@@ -135,11 +130,11 @@
    22
   ],
   [
-   "National Insurance Act",
-   21
+   "Canadian Citizenship Act",
+   17
   ],
   [
-   "Canadian Citizenship Act",
+   "National Insurance Act",
    17
   ],
   [
@@ -197,6 +192,8 @@
    "gazetteDesign": 12,
    "internationalOrForeign": 12
   },
+  "historical": true,
+  "rows_present_in_current_corpus": 100,
   "judged": 145,
   "right": 130,
   "accuracy": 0.896551724137931,
