@@ -36,8 +36,9 @@ suite.
 
 The generator also reports, per comparator node, whether at
 least one generated case discriminates it: flipping that node
-(lesser to greater, greater to lesser, excess to bare sub,
-threshold T to T+1) changes the value at some generated point.
+(lesser and greater in either direction, excess and bare sub in
+either direction, or threshold T to T+1) changes the value
+at some generated point.
 A comparator no case can discriminate is reported, not hidden.
 
 Usage:
@@ -199,7 +200,7 @@ def apply_mutation(formula, path, kind):
     (op, args), = node.items()
     if kind == "flip":
         newop = {"lesser": "greater", "greater": "lesser",
-                 "excess": "sub"}.get(op)
+                 "excess": "sub", "sub": "excess"}.get(op)
         if newop is None:
             return None
         node.clear()
