@@ -260,14 +260,14 @@ theorem land_part_acb_nonneg (acb ratio : Amount)
     ale (Amount.ofInt 0) (landPartAcb acb ratio) :=
   mul_nonneg ha hr
 
-/-! ## 10. No-floor findings -/
+/-! ## 10. Nil-floor findings -/
 
-/-- The s. 39.1(1) exempt capital gains balance can be
-    negative on the text as encoded: the subtractions are
-    bare, with no floor words. -/
-theorem ecgb_balance_can_be_negative :
+/-- The s. 39.1(1) exempt capital gains balance is floored
+    at nil by s. 257, even when the bare subtraction is
+    negative. -/
+theorem ecgb_balance_nil_floor :
     amountEq (ecgbBalance (d 0) (d 1) (d 0) (d 0))
-      (Amount.ofInt (-1)) = true := by decide
+      (Amount.ofInt 0) = true := by decide
 
 /-- The s. 44(1)(f) deemed cost can be negative on the text
     as encoded: where the replacement property costs less
