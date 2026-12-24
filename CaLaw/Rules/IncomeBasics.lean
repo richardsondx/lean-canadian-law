@@ -1014,13 +1014,14 @@ def rule_ITA_56_2 : Rule :=
     sectionLabel := "56",
     kind := .definition,
     actor := "the Act",
-    statement := "A payment or transfer of property made pursuant to the direction of, or with the concurrence of, a taxpayer to another person for the benefit of the taxpayer, or as a benefit that the taxpayer desired to have conferred on the other person, shall be included in computing the taxpayer's income for a taxation year to the extent it would have been included if the payment or transfer had been made to the taxpayer, The subsection's one stated exclusion is a payment or transfer made by an assignment of any portion of a retirement pension under section 65.1 of the Canada Pension Plan or a comparable provision of a provincial pension plan as defined in section 3 of that Act.",
-    conditions := [],
+    statement := "A payment or transfer of property made pursuant to the direction of, or with the concurrence of, a taxpayer to another person for the benefit of the taxpayer, or as a benefit that the taxpayer desired to have conferred on the other person, shall be included in computing the taxpayer's income for a taxation year to the extent it would have been included if the payment or transfer had been made to the taxpayer. The subsection's one stated exclusion is a payment or transfer made by an assignment of any portion of a retirement pension under section 65.1 of the Canada Pension Plan or a comparable provision of a provincial pension plan as defined in section 3 of that Act.",
+    conditions := ["a payment or transfer of property is made pursuant to the direction of, or with the concurrence of, the taxpayer to another person", "the payment or transfer is made for the benefit of the taxpayer or as a benefit that the taxpayer desired to have conferred on the other person", "excluded: an assignment of any portion of a retirement pension under s. 65.1 of the Canada Pension Plan or a comparable provision of a provincial pension plan as defined in s. 3 of that Act", "included only to the extent that the payment or transfer would be included in computing the taxpayer's income if it had been made to the taxpayer"],
     overrides := [],
     quote := "A payment or transfer of property made pursuant to the direction of, or with the concurrence of, a taxpayer to another person for the benefit of the taxpayer or as a benefit that the taxpayer desired to have conferred on the other person",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    itaIbCond := some (ItaIbCond.and (ItaIbCond.and (ItaIbCond.and (ItaIbCond.fact .paymentOrTransferMadeByDirectionOrConcurrenceOfTaxpayer) (ItaIbCond.fact .forBenefitOfTaxpayerOrDesiredOnOther)) (ItaIbCond.fact .wouldBeIncludedInTaxpayersIncomeIfMadeToTaxpayer)) (ItaIbCond.not (ItaIbCond.fact .isCppOrProvincialPensionAssignment))) }
 
 def rule_ITA_56_4 : Rule :=
   { id := "ITA-56-4",
@@ -1497,6 +1498,11 @@ theorem cond_ib_56_1u_neg_5 : evalRuleItaIbCond rule_ITA_56_1U { facts := [.isMe
 theorem cond_ib_56_1x_pos_1 : evalRuleItaIbCond rule_ITA_56_1X { facts := [.receivedRcaAmountInRespectOfEmployment] } = true := by decide
 theorem cond_ib_56_1x_neg_1 : evalRuleItaIbCond rule_ITA_56_1X {} = false := by decide
 theorem cond_ib_56_1x_neg_2 : evalRuleItaIbCond rule_ITA_56_1X { facts := [.receivedRcaAmountInRespectOfEmployment, .requiredIncludedInOtherPersonIncomeS12_1n3] } = false := by decide
+theorem cond_ib_56_2_pos_1 : evalRuleItaIbCond rule_ITA_56_2 { facts := [.forBenefitOfTaxpayerOrDesiredOnOther, .paymentOrTransferMadeByDirectionOrConcurrenceOfTaxpayer, .wouldBeIncludedInTaxpayersIncomeIfMadeToTaxpayer] } = true := by decide
+theorem cond_ib_56_2_neg_1 : evalRuleItaIbCond rule_ITA_56_2 { facts := [.forBenefitOfTaxpayerOrDesiredOnOther, .wouldBeIncludedInTaxpayersIncomeIfMadeToTaxpayer] } = false := by decide
+theorem cond_ib_56_2_neg_2 : evalRuleItaIbCond rule_ITA_56_2 { facts := [.paymentOrTransferMadeByDirectionOrConcurrenceOfTaxpayer, .wouldBeIncludedInTaxpayersIncomeIfMadeToTaxpayer] } = false := by decide
+theorem cond_ib_56_2_neg_3 : evalRuleItaIbCond rule_ITA_56_2 { facts := [.forBenefitOfTaxpayerOrDesiredOnOther, .paymentOrTransferMadeByDirectionOrConcurrenceOfTaxpayer] } = false := by decide
+theorem cond_ib_56_2_neg_4 : evalRuleItaIbCond rule_ITA_56_2 { facts := [.forBenefitOfTaxpayerOrDesiredOnOther, .isCppOrProvincialPensionAssignment, .paymentOrTransferMadeByDirectionOrConcurrenceOfTaxpayer, .wouldBeIncludedInTaxpayersIncomeIfMadeToTaxpayer] } = false := by decide
 theorem cond_ib_56_4_pos_1 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.alsoTransferredOrAssignedProperty, .amountWouldOtherwiseBeIncludedInIncome, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = true := by decide
 theorem cond_ib_56_4_pos_2 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.amountWouldOtherwiseBeIncludedInIncome, .incomeIsFromProperty, .relatesToCanadianResidencePeriod, .transferredRightToNonArmsLengthBeforeYearEnd] } = true := by decide
 theorem cond_ib_56_4_neg_1 : evalRuleItaIbCond rule_ITA_56_4 { facts := [.amountWouldOtherwiseBeIncludedInIncome, .transferredRightToNonArmsLengthBeforeYearEnd] } = false := by decide
