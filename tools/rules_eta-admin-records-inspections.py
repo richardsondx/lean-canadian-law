@@ -492,6 +492,7 @@ DATA = [
         "ARI-290.2-1", "290.2", "290.2(1)", "applicationGate",
         "authorized person who has seized anything under a Criminal Code warrant, Criminal Code s. 487.11 or 489, or Part IX duties",
         "Subsection 290.2(2) applies to an authorized person who has seized anything (a) under a warrant issued under the Criminal Code, (b) under s. 487.11 or 489 of the Criminal Code, or (c) in the execution of duties under Part IX.",
+        overrides=[("subjectTo", "290.2(2)", "Subsection (2) applies")],
         def_links=["ARI-287-AP"],
         quote="Subsection (2) applies to an authorized person who has seized anything (a) under a warrant issued under the Criminal Code; (b) under section 487.11 or 489 of the Criminal Code; or (c) in the execution of duties under this Part.",
     ),

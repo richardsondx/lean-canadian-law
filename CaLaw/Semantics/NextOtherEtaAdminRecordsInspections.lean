@@ -677,11 +677,13 @@ def evaluate (x : CaseFacts) : Bool :=
 
 def reference (x : CaseFacts) : Prop :=
   x.actorInScope "authorized person who has seized anything under a Criminal Code warrant, Criminal Code s. 487.11 or 489, or Part IX duties" = true ∧
-    x.candidate "Subsection 290.2(2) applies to an authorized person who has seized anything (a) under a warrant issued under the Criminal Code, (b) under s. 487.11 or 489 of the Criminal Code, or (c) in the execution of duties under Part IX." = true
+    x.candidate "Subsection 290.2(2) applies to an authorized person who has seized anything (a) under a warrant issued under the Criminal Code, (b) under s. 487.11 or 489 of the Criminal Code, or (c) in the execution of duties under Part IX." = true ∧
+    !(x.defeats "290.2(2)")
 
 theorem correct (x : CaseFacts) :
     reference x ↔ evaluate x = true := by
-  simp [reference, evaluate, disposition, CaLaw.Rules.EtaAdminRecordsInspections.rule_ari_290p2_1, and_assoc]
+  by_cases h : x.defeats "290.2(2)" <;>
+    simp [reference, evaluate, disposition, CaLaw.Rules.EtaAdminRecordsInspections.rule_ari_290p2_1, h]
 
 end rule_ari_290p2_1
 

@@ -526,7 +526,7 @@ def rule_ari_290p2_1 : Rule :=
     actor := "authorized person who has seized anything under a Criminal Code warrant, Criminal Code s. 487.11 or 489, or Part IX duties",
     statement := "Subsection 290.2(2) applies to an authorized person who has seized anything (a) under a warrant issued under the Criminal Code, (b) under s. 487.11 or 489 of the Criminal Code, or (c) in the execution of duties under Part IX.",
     conditions := [],
-    overrides := [],
+    overrides := [{ kind := .subjectTo, target := "290.2(2)", targetEncoded := true, words := "Subsection (2) applies", note := "" }],
     quote := "Subsection (2) applies to an authorized person who has seized anything (a) under a warrant issued under the Criminal Code; (b) under section 487.11 or 489 of the Criminal Code; or (c) in the execution of duties under this Part.",
     formula := none,
     amounts := [],
