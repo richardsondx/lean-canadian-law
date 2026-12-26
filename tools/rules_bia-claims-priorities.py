@@ -66,8 +66,9 @@ DATA += [
     R("BIA-102-1", "102(1)", "102", "duty", "the trustee",
       "Subject to 102(1.1), the trustee must inquire into the names and "
       "addresses of the bankrupt's creditors and, within five days after "
-      "appointment, send the bankrupt, every known creditor and the "
-      "Superintendent notice of the bankruptcy and of the first meeting of "
+      "appointment, send in the prescribed manner to the bankrupt, every "
+      "known creditor and the Superintendent a notice in the prescribed "
+      "form of the bankruptcy and of the first meeting of "
       "creditors, to be held within 21 days after the appointment at the "
       "office of the official receiver in the bankrupt's locality (or "
       "another place the official receiver authorizes)." + PRESC,
