@@ -292,6 +292,46 @@ SASKATCHEWAN_OWNER_BLOCKS = frozenset({
     "sk-t-20-2-reg-1", "sk-f-8-001-reg-27",
 })
 
+# The project owner waived a separate approver for the verified Alberta and
+# British Columbia Text submissions listed here. The exception is exact-head,
+# one-file, and owner-attested; normal claim and layer sequencing still apply.
+PROVINCIAL_TEXT_OWNER_BLOCKS = {
+    "lean-alberta-law": frozenset({"ab-building-nbc-2023"}),
+    "lean-british-columbia-law": frozenset({
+        "bc-96103", "bc-25024", "bc-96117", "bc-96311", "bc-96337",
+        "bc-105-2022", "bc-264-84", "bc-133-2016", "bc-248-2024",
+        "bc-249-2024", "bc-133-2023", "bc-357-2005",
+    }),
+}
+
+def provincial_text_owner_round(get, full, pr, key, layer, files, reviews):
+    """Accept only the owner's exact-head attestation for the scoped Text set."""
+    repo = full.removeprefix("richardsondx/")
+    if (repo not in PROVINCIAL_TEXT_OWNER_BLOCKS
+            or key not in PROVINCIAL_TEXT_OWNER_BLOCKS[repo] or layer != "text"
+            or pr["user"]["id"] != 812376
+            or (pr.get("merged_by") or {}).get("id") != 812376
+            or len(files) != 1 or files[0]["status"] != "added"
+            or any(r["state"] == "CHANGES_REQUESTED" for r in reviews)):
+        return False
+    path = f"contributions/{key}/text.md"
+    if files[0]["filename"] != path:
+        return False
+    head = pr["head"]["sha"]
+    marker = f"Provincial owner approval: text {head}"
+    comments = get(f"{full}/issues/{pr['number']}/comments?per_page=100", True)
+    if not any(
+        (c.get("user") or {}).get("id") == 812376
+        and marker in (c.get("body") or "").splitlines()
+        and c.get("created_at") and c.get("updated_at")
+        and c["created_at"] <= pr["merged_at"] and c["updated_at"] <= pr["merged_at"]
+        for c in comments
+    ):
+        return False
+    def blob(ref):
+        return get(f"{full}/contents/{path}?ref={ref}")["sha"]
+    return blob(head) == blob(pr["merge_commit_sha"])
+
 def saskatchewan_owner_round(get, full, pr, key, layer, files, reviews):
     """Accept only an owner-attested final revision of a listed Saskatchewan block."""
     if (full != "richardsondx/lean-saskatchewan-law"
@@ -397,12 +437,16 @@ def reconcile(registry, repo, number, get=read):
                       and reason in (None,
                                      "The draft needs an independent reviewer.",
                                      "This draft is already reserved, complete or inherited. Use the independent review track."))
+    provincial_text_pinned = (
+        provincial_text_owner_round(get, full, pr, key, layer, files, reviews)
+        and reason in (None, "The draft needs an independent reviewer.")
+    )
     ontario_pinned = ontario_round(get, full, pr, key, layer, files, reviews)
     # A historical waiver can remove the owner/reviewer restriction only.
     # All sequence and prerequisite checks still run.
     if ontario_pinned:
         reason = registry.regional(key, layer, "")
-    if reason and not toronto_pinned:
+    if reason and not toronto_pinned and not provincial_text_pinned:
         return reason
     if independent(reviews,pr,task.get("holder")):
         pass
@@ -410,6 +454,8 @@ def reconcile(registry, repo, number, get=read):
         print(f"Owner-waived Ontario Steward review {key}/{layer} at {pr['head']['sha']}")
     elif toronto_pinned:
         print(f"Owner exception for agent-reviewed Toronto source artifact {key}/{layer} at {pr['head']['sha']}")
+    elif provincial_text_pinned:
+        print(f"Provincial owner waiver {key}/{layer} at {pr['head']['sha']}")
     elif municipal_owner_round(get, full, pr, key, layer, files, reviews):
         print(f"Municipal owner waiver {key}/{layer} at {pr['head']['sha']}")
     elif owner_round(get, full, pr, key, layer, files, reviews):

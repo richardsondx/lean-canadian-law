@@ -180,6 +180,45 @@ class MunicipalRound(unittest.TestCase):
             pr["merged_by"]["id"] = 812376
             pr["head"]["sha"] = "0"*40
             self.assertFalse(check())
+
+
+class ProvincialTextOwnerRound(unittest.TestCase):
+    def test_only_exact_owner_attested_text_additions(self):
+        for repo, keys in m.PROVINCIAL_TEXT_OWNER_BLOCKS.items():
+            for key in keys:
+                full = "richardsondx/" + repo
+                path = f"contributions/{key}/text.md"
+                head = "a" * 40
+                merge = "b" * 40
+                pr = dict(number=77, user=dict(id=812376), merged_by=dict(id=812376),
+                          head=dict(sha=head), merge_commit_sha=merge,
+                          merged_at="2026-12-28T12:00:00Z")
+                files = [dict(filename=path, status="added")]
+                marker = f"Provincial owner approval: text {head}"
+                comments = [dict(user=dict(id=812376), body=marker,
+                                 created_at="2026-12-28T11:00:00Z",
+                                 updated_at="2026-12-28T11:00:00Z")]
+                def get(url, many=False):
+                    if url.endswith("/issues/77/comments?per_page=100"):
+                        return comments
+                    return {"sha": "c" * 40 if url.endswith("?ref=" + head)
+                            or url.endswith("?ref=" + merge) else "d" * 40}
+                self.assertTrue(m.provincial_text_owner_round(
+                    get, full, pr, key, "text", files, []))
+                self.assertFalse(m.provincial_text_owner_round(
+                    get, full, pr, key, "rules", files, []))
+                self.assertFalse(m.provincial_text_owner_round(
+                    get, full, pr, key, "text", files * 2, []))
+                self.assertFalse(m.provincial_text_owner_round(
+                    get, full, pr, key, "text", files,
+                    [dict(state="CHANGES_REQUESTED")]))
+                pr["merged_by"]["id"] = 1
+                self.assertFalse(m.provincial_text_owner_round(
+                    get, full, pr, key, "text", files, []))
+                pr["merged_by"]["id"] = 812376
+                comments.clear()
+                self.assertFalse(m.provincial_text_owner_round(
+                    get, full, pr, key, "text", files, []))
 class OntarioRound(unittest.TestCase):
     def test_pins_are_unique_and_paths_resolve(self):
         pins = m.ontario_pins()
