@@ -3003,9 +3003,7 @@ def rule_DIV_129_1B : Rule :=
     actor := "Minister",
     statement := "Where a corporation's Part I return is filed within 3 years after year-end, the Minister shall with all due dispatch make the dividend refund after sending the notice of assessment if the corporation applies in writing within the period within which the Minister would be allowed (i) under subsection 152(4) (read without reference to paragraph 152(4)(a)) to assess Part I tax for the year, or (ii) under subsection 152(4.31) to assess Part IV tax for the year if the Minister has assessed the corporation's Part IV tax for the year under subsection 152(4.31).",
     conditions := ["corporation's Part I return of income for the taxation year is filed within 3 years after the end of the year", "notice of assessment for the year has been sent", "corporation made a written application for the dividend refund within the period in which the Minister would be allowed (i) under subsection 152(4) (read without paragraph 152(4)(a)) to assess Part I tax for the year, or (ii) under subsection 152(4.31) to assess Part IV tax for the year where the Minister has assessed Part IV tax under subsection 152(4.31)"],
-    overrides := [
-      { kind := .exception, target := "152(4)", targetEncoded := false, words := "if that subsection were read without reference to paragraph 152(4)(a)", note := "counterfactual reading s. 152(4) without para (a) to include all non-para-(a) assessment periods" },
-    ],
+    overrides := [],
     quote := "shall, with all due dispatch, make the dividend refund after sending the notice of assessment if an application for it has been made in writing by the corporation within the period within which the Minister would be allowed",
     formula := none,
     amounts := [],
