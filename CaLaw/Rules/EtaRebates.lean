@@ -1094,7 +1094,7 @@ def rule_ETA_254_2_1_F : Rule :=
       { kind := .subjectTo, target := "254(3)", targetEncoded := true, words := "subject to subsection (3)", note := "" },
     ],
     quote := "in addition to the rebate, if any, payable under subsection (2)",
-    formula := some (Expr.sub (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.var "ordinaryEntitlement")),
+    formula := some (Expr.excess (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.var "ordinaryEntitlement")),
     amounts := [],
     defLinks := ["ETA-254-SINGLE", "ETA-123-RES-CONDO-UNIT", "ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-CONSIDERATION", "ETA-123-INDIVIDUAL"] }
 
@@ -1279,7 +1279,7 @@ def rule_ETA_254_1_2_1_F : Rule :=
       { kind := .subjectTo, target := "254.1(3)", targetEncoded := true, words := "subject to subsection (3)", note := "" },
     ],
     quote := "the lesser of $50,000 and 4.77% of the total consideration",
-    formula := some (Expr.sub (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "buildingPrice"))) (Expr.var "ordinaryEntitlement")),
+    formula := some (Expr.excess (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "buildingPrice"))) (Expr.var "ordinaryEntitlement")),
     amounts := [],
     defLinks := ["ETA-254.1-LEASE", "ETA-254.1-REL", "ETA-254.1-SINGLE", "ETA-254.1-CONS", "ETA-123-FIRST-BUYER", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-CONSIDERATION", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-INDIVIDUAL"] }
 
@@ -1486,7 +1486,7 @@ def rule_ETA_255_2_1_F : Rule :=
       { kind := .subjectTo, target := "255(3)", targetEncoded := true, words := "subject to subsection (3)", note := "" },
     ],
     quote := "the lesser of $50,000 and 4.77% of the total consideration",
-    formula := some (Expr.sub (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "totalConsideration"))) (Expr.var "ordinaryEntitlement")),
+    formula := some (Expr.excess (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.rate ⟨477, 10000⟩ (Expr.var "totalConsideration"))) (Expr.var "ordinaryEntitlement")),
     amounts := [],
     defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-CONSIDERATION", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-COOPERATIVE-HOUSING-CORPORATION", "ETA-123-INDIVIDUAL", "ETA-123-RES-COMPLEX"] }
 
@@ -1680,7 +1680,7 @@ def rule_ETA_256_2_1 : Rule :=
       { kind := .subjectTo, target := "256(3)", targetEncoded := true, words := "subject to subsection (3)", note := "" },
     ],
     quote := "the earlier of the time at which the residential complex is first occupied",
-    formula := some (Expr.sub (Expr.mul (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.rate ⟨1, 500000⟩ (Expr.sub (Expr.lit ⟨1500000, 1⟩) (Expr.greater (Expr.lit ⟨1000000, 1⟩) (Expr.var "completionValue"))))) (Expr.var "ordinaryEntitlement")),
+    formula := some (Expr.excess (Expr.mul (Expr.lesser (Expr.lit ⟨50000, 1⟩) (Expr.var "taxPaid")) (Expr.rate ⟨1, 500000⟩ (Expr.sub (Expr.lit ⟨1500000, 1⟩) (Expr.greater (Expr.lit ⟨1000000, 1⟩) (Expr.var "completionValue"))))) (Expr.var "ordinaryEntitlement")),
     amounts := [],
     defLinks := ["ETA-123-FIRST-BUYER", "ETA-123-TAX", "ETA-123-DEF-SUBSTANTIAL-RENOVATION", "ETA-123-DEF-FAIR-MARKET-VALUE", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-RES-COMPLEX", "ETA-123-RES-CONDO-UNIT", "ETA-256-SINGLE"] }
 
@@ -1910,7 +1910,7 @@ def rule_ETA_256_1_1 : Rule :=
       { kind := .subjectTo, target := "256.1(2)", targetEncoded := true, words := "subject to subsection (2)", note := "" },
     ],
     quote := "each person (in this subsection referred to as the “landlord”)",
-    formula := some (Expr.sub (Expr.add (Expr.var "acquisitionTax") (Expr.var "improvementTax")) (Expr.var "otherEntitlements")),
+    formula := some (Expr.excess (Expr.add (Expr.var "acquisitionTax") (Expr.var "improvementTax")) (Expr.var "otherEntitlements")),
     amounts := [],
     defLinks := ["ETA-123-EXEMPT-SUPPLY", "ETA-123-IMPROVEMENT", "ETA-123-INDIVIDUAL", "ETA-123-MINISTER", "ETA-123-PARTICIPATING-PROV", "ETA-123-PERSON", "ETA-123-PROPERTY", "ETA-123-RES-COMPLEX", "ETA-123-RES-UNIT", "ETA-123-SERVICE", "ETA-123-SUPPLY", "ETA-123-TAX"] }
 
@@ -4780,7 +4780,7 @@ def rule_ETA_261_01_2 : Rule :=
     conditions := [],
     overrides := [],
     quote := "the pension rebate amount of the pension entity",
-    formula := some (Expr.sub (Expr.var "pensionAmount") (Expr.var "employerShares")),
+    formula := some (Expr.excess (Expr.var "pensionAmount") (Expr.var "employerShares")),
     amounts := [],
     defLinks := ["ETA-261.01-QUAL", "ETA-261.01-AMOUNT", "ETA-261.01-CLAIM", "ETA-261.01-QUAL-EMPLOYER", "ETA-123-DEF-EMPLOYER", "ETA-123-DEF-PENSION-ENTITY", "ETA-123-MINISTER"] }
 
@@ -5321,7 +5321,7 @@ def rule_ETA_261_01_REMAINDER : Rule :=
     conditions := [],
     overrides := [],
     quote := "remaining pension rebate amount",
-    formula := some (Expr.sub (Expr.var "pensionAmount") (Expr.var "separateExcess")),
+    formula := some (Expr.excess (Expr.var "pensionAmount") (Expr.var "separateExcess")),
     amounts := [],
     defLinks := ["ETA-261.01-EXCESS", "ETA-261.01-AMOUNT", "ETA-123-DEF-PENSION-ENTITY", "ETA-261.01-CLAIM"] }
 
@@ -6696,8 +6696,8 @@ def rule_ETA_123_SERVICE : Rule :=
     sectionLabel := "123",
     kind := .definition,
     actor := "the Act",
-    statement := "In section 121, Part IX and Schedules V to X, “service” means anything other than (a) property, (b) money, and (c) anything supplied to an employer by a person who is or agrees to become an employee in the course of or in relation to the office or employment ('money', 'employee', 'employer', and 'office' are outside this block).",
-    conditions := ["excludes (a) property, (b) money, and (c) employee services supplied to an employer in relation to office or employment"],
+    statement := "In section 121, Part IX and Schedules V to X, “service” means anything other than (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person ('money', 'employee', 'employer', and 'office' are outside this block).",
+    conditions := ["excludes (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person"],
     overrides := [],
     quote := "service means anything other than (a) property, (b) money, and (c) anything that is supplied to an employer by a person who is or agrees to become an employee of the employer in the course of or in relation to the office or employment of that person;",
     formula := none,
@@ -7104,13 +7104,13 @@ def rule_ETA_123_RES_COMPLEX : Rule :=
     sectionLabel := "123",
     kind := .definition,
     actor := "the Act",
-    statement := "In section 121, Part IX and Schedules V to X, “residential complex” means (a) that part of a building containing one or more residential units with common areas, appurtenances, and reasonably necessary contiguous/subjacent land, (b) a semi-detached house, rowhouse unit, residential condominium unit, or similar separate parcel of real property that is a residential unit with attributable land/common areas, (c) the whole of a para. (a) building or para. (b)(i) premises owned by or sold to an individual and used primarily as a place of residence of the individual, a related individual, or a former spouse/common-law partner, (d) a mobile home (with attributable land where affixed to land other than a site in a residential trailer park), and (e) a floating home; EXCLUDING a hotel, motel, inn, boarding house, lodging house, or similar premises not described in para. (c) where all or substantially all of the leases/licences/similar arrangements provide (or are expected to provide) for continuous possession or use of less than 60 days.",
-    conditions := ["includes (a) building part with residential unit(s), (b) semi-detached/rowhouse/condo unit, (c) whole building/premises owned by or sold to an individual used primarily as residence, (d) mobile home (excluding residential trailer park site land), (e) floating home", "excludes hotel, motel, inn, boarding house, lodging house, or similar premises where NOT described in para. (c) AND all or substantially all leases/licences provide or are expected to provide continuous possession or use of < 60 days"],
+    statement := "In section 121, Part IX and Schedules V to X, “residential complex” means (a) that part of a building in which one or more residential units are located, together with (i) that part of any common areas, other appurtenances to the building, and land immediately contiguous to the building that is reasonably necessary for the use and enjoyment of the building as a place of residence for individuals, and (ii) that proportion of the land subjacent to the building that that part of the building is of the whole building, (b) that part of a building that is (i) the whole or part of a semi-detached house, rowhouse unit, residential condominium unit, or other similar premises that is, or is intended to be, a separate parcel or other division of real property owned, or intended to be owned, apart from any other unit in the building, and (ii) a residential unit, together with that proportion of any common areas, other appurtenances to the building, and land subjacent or immediately contiguous to the building that is attributable to the unit and reasonably necessary for its use and enjoyment as a place of residence for individuals, (c) the whole of a para. (a) building, or the whole of a subpara. (b)(i) premises, owned by or supplied by way of sale to an individual and used primarily as a place of residence of the individual, a related individual, or a former spouse or common-law partner of the individual, together with (i) for a para. (a) building, any appurtenances to the building, the subjacent land, and that part of the immediately contiguous land that are reasonably necessary for the use and enjoyment of the building, and (ii) for a subpara. (b)(i) premises, that part of any common areas, other appurtenances to the building, and subjacent or immediately contiguous land that is attributable to the unit and reasonably necessary for its use and enjoyment, (d) a mobile home, together with any appurtenances and, where affixed to land (other than a site in a residential trailer park) for use and enjoyment as a place of residence for individuals, the attributable subjacent or immediately contiguous land reasonably necessary for that purpose, and (e) a floating home; EXCLUDING a building, or part of a building, that is a hotel, motel, inn, boarding house, lodging house, or other similar premises (and attributable land and appurtenances) where the building is not described in para. (c) and all or substantially all of the leases, licences, or similar arrangements under which residential units in the building or part are supplied provide, or are expected to provide, for periods of continuous possession or use of less than 60 days. ('common-law partner' and 'residential trailer park' (s. 123(1)), and 'related' persons (s. 126), are outside this block.)",
+    conditions := ["includes (a) building part with residential unit(s) plus reasonably necessary part of common areas/appurtenances/contiguous land for residential use and proportional subjacent land, (b) building part that is (i) whole/part of a semi-detached house, rowhouse unit, residential condo unit, or similar premises that is (or is intended to be) a separate parcel/division of real property owned (or intended to be owned) apart from other units AND (ii) a residential unit, with attributable reasonably necessary proportion of common areas/appurtenances/subjacent or contiguous land for residential use, (c) whole para. (a) building or subpara. (b)(i) premises owned by or supplied by sale to an individual and used primarily as residence of the individual, a related individual, or a former spouse/common-law partner (with para. (c)(i)-(ii) appurtenances/land for use/enjoyment of the building/unit), (d) mobile home with appurtenances and (if affixed to land other than a residential trailer park site for residential use) attributable reasonably necessary subjacent/contiguous land, or (e) floating home", "excludes a building or part of a building that is a hotel, motel, inn, boarding house, lodging house, or similar premises (and attributable land/appurtenances) where the building is NOT described in para. (c) AND all or substantially all leases, licences, or similar arrangements under which residential units in the building or part are supplied provide (or are expected to provide) for continuous possession or use of < 60 days"],
     overrides := [],
     quote := "residential complex means (a) that part of a building in which one or more residential units are located, together with",
     formula := none,
     amounts := [],
-    defLinks := ["ETA-123-RES-UNIT", "ETA-123-RES-CONDO-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE", "ETA-123-DEF-COMMON-LAW-PARTNER", "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK"] }
+    defLinks := ["ETA-123-RES-UNIT", "ETA-123-RES-CONDO-UNIT", "ETA-123-INDIVIDUAL", "ETA-123-MOBILE-HOME", "ETA-123-FLOATING-HOME", "ETA-123-PROPERTY", "ETA-123-REAL-PROPERTY", "ETA-123-SALE", "ETA-123-SUPPLY", "ETA-123-DEF-COMMON-LAW-PARTNER", "ETA-123-DEF-RESIDENTIAL-TRAILER-PARK"] }
 
 def rule_ETA_123_REPORTING_PERIOD : Rule :=
   { id := "ETA-123-REPORTING-PERIOD",
@@ -7132,9 +7132,19 @@ def rule_ETA_123_RELATED_CONV : Rule :=
     sectionLabel := "123",
     kind := .definition,
     actor := "the Act",
-    statement := "In section 121, Part IX and Schedules V to X, “related convention supplies” means property or services acquired, imported, or brought into a participating province exclusively for consumption, use, or supply in connection with a convention, excluding (a) transportation services, other than a chartered service acquired solely to transport attendees between convention facilities, attendees' lodging, or transportation terminals, (b) entertainment, (c) food, beverages, or catering (except for s. 167.2(1) and s. 252.4), and (d) property/services supplied in connection with the convention for consideration separate from the convention admission, unless the recipient acquires them exclusively for promoting property, services, or a business of the recipient at the convention.",
-    conditions := ["acquired, imported, or brought into a participating province exclusively for consumption, use, or supply in connection with a convention", "excludes (a) transportation services except chartered service acquired solely to transport attendees between convention facilities, lodging, or transportation terminals", "excludes (b) entertainment and (c) food/beverages/catering (except for s. 167.2(1) and s. 252.4)", "excludes (d) property/services supplied for consideration separate from admission consideration, UNLESS acquired by recipient exclusively to promote recipient's property, services, or business at the convention"],
-    overrides := [],
+    statement := "In section 121, Part IX and Schedules V to X, “related convention supplies” means property or services acquired, imported, or brought into a participating province by a person exclusively for consumption, use, or supply by the person in connection with a convention, excluding (a) transportation services, other than a chartered service acquired by the person solely to transport attendees between convention facilities, attendees' lodging, or transportation terminals, (b) entertainment, (c) except for the purposes of s. 167.2(1) and s. 252.4, property or services that are food or beverages or are supplied to the person under a contract for catering, and (d) property or services supplied by the person in connection with the convention for consideration separate from the convention admission, unless the recipient of the supply is acquiring the property or services exclusively for consumption or use in the course of promoting, at the convention, property or services supplied by, or a business of, the recipient. Bilingual divergence (R. v. Daoust escalation) in para. (d): official FR reads \"de biens ou de services fournis par lui ou par son entreprise\" (attaching \"par son entreprise\" to \"fournis\", narrowing promotion to goods or services supplied by the recipient or its business), whereas EN covers promoting \"property or services supplied by, or a business of, the recipient\" (supported at Step 2 by s. 167.2(2) EN and FR \"de son entreprise ou de biens ou de services qu’elle fournit\"); EN is provisionally encoded pending Layer 6 adjudication.",
+    conditions := ["acquired, imported, or brought into a participating province by a person exclusively for consumption, use, or supply by the person in connection with a convention", "excludes (a) transportation services except a chartered service acquired by the person solely to transport attendees between convention facilities, attendees' lodging, or transportation terminals", "excludes (b) entertainment and (c) (except for s. 167.2(1) and s. 252.4) property or services that are food or beverages or are supplied to the person under a contract for catering", "excludes (d) property or services supplied by the person in connection with the convention for consideration separate from admission consideration, UNLESS the recipient of the supply is acquiring the property or services exclusively for consumption or use in the course of promoting, at the convention, property or services supplied by, or a business of, the recipient"],
+    overrides := [
+      { kind := .exception, target := "167.2(1)", targetEncoded := false, words := "except for the purposes of subsection 167.2(1) and section 252.4", note := "preserves food, beverages, and catering-contract property/services within 'related convention supplies' for non-resident convention admission exclusions under s. 167.2(1) and convention rebates under s. 252.4 (unencoded)" },
+      { kind := .exception, target := "252.4", targetEncoded := false, words := "except for the purposes of subsection 167.2(1) and section 252.4", note := "" },
+      { kind := .exception, target := "252.4(0.1)", targetEncoded := true, words := "except for the purposes of subsection 167.2(1) and section 252.4", note := "Encoded subdivision of the cited parent." },
+      { kind := .exception, target := "252.4(1)(d)", targetEncoded := true, words := "except for the purposes of subsection 167.2(1) and section 252.4", note := "Encoded subdivision of the cited parent." },
+      { kind := .exception, target := "252.4(1)(e)", targetEncoded := true, words := "except for the purposes of subsection 167.2(1) and section 252.4", note := "Encoded subdivision of the cited parent." },
+      { kind := .exception, target := "252.4(2)", targetEncoded := true, words := "except for the purposes of subsection 167.2(1) and section 252.4", note := "Encoded subdivision of the cited parent." },
+      { kind := .exception, target := "252.4(3)", targetEncoded := true, words := "except for the purposes of subsection 167.2(1) and section 252.4", note := "Encoded subdivision of the cited parent." },
+      { kind := .exception, target := "252.4(4)", targetEncoded := true, words := "except for the purposes of subsection 167.2(1) and section 252.4", note := "Encoded subdivision of the cited parent." },
+      { kind := .exception, target := "252.4(5)", targetEncoded := true, words := "except for the purposes of subsection 167.2(1) and section 252.4", note := "Encoded subdivision of the cited parent." },
+    ],
     quote := "related convention supplies means property or services acquired, imported or brought into a participating province by a person exclusively for consumption, use or supply by the person in connection with a convention, but does not include",
     formula := none,
     amounts := [],

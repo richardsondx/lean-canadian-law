@@ -81,13 +81,13 @@ theorem boundary_ETA_264_1_1 : amountEq (evalExpr [("paidOrApplied", ⟨100000, 
 
 -- ETA-254-2.1-F (254(2.1)(f)): 8 cases
 theorem boundary_ETA_254_2_1_F_0 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ETA_254_2_1_F_1 : amountEq (evalExpr [("taxPaid", ⟨600000, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-550000, 1⟩ = true := by decide
+theorem boundary_ETA_254_2_1_F_1 : amountEq (evalExpr [("taxPaid", ⟨600000, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_254_2_1_F_2 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨49999, 1⟩ = true := by decide
-theorem boundary_ETA_254_2_1_F_3 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-550001, 1⟩ = true := by decide
+theorem boundary_ETA_254_2_1_F_3 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_254_2_1_F_4 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_254_2_1_F_5 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-550000, 1⟩ = true := by decide
+theorem boundary_ETA_254_2_1_F_5 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_254_2_1_F_6 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_254_2_1_F_7 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-550000, 1⟩ = true := by decide
+theorem boundary_ETA_254_2_1_F_7 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ETA-254-2.1-G (254(2.1)(g)): 8 cases
 theorem boundary_ETA_254_2_1_G_0 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("totalConsideration", ⟨0, 1⟩)] (rule_ETA_254_2_1_G.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
@@ -115,13 +115,13 @@ theorem boundary_ETA_254_1_2_I_7 : amountEq (evalExpr [("buildingPrice", ⟨7000
 
 -- ETA-254.1-2.1-F (254.1(2.1)(f)): 8 cases
 theorem boundary_ETA_254_1_2_1_F_0 : amountEq (evalExpr [("buildingPrice", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ETA_254_1_2_1_F_1 : amountEq (evalExpr [("buildingPrice", ⟨600000, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-571380, 1⟩ = true := by decide
+theorem boundary_ETA_254_1_2_1_F_1 : amountEq (evalExpr [("buildingPrice", ⟨600000, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_254_1_2_1_F_2 : amountEq (evalExpr [("buildingPrice", ⟨499999523, 477⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨499999523, 10000⟩ = true := by decide
-theorem boundary_ETA_254_1_2_1_F_3 : amountEq (evalExpr [("buildingPrice", ⟨499999523, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-5500000477, 10000⟩ = true := by decide
+theorem boundary_ETA_254_1_2_1_F_3 : amountEq (evalExpr [("buildingPrice", ⟨499999523, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_254_1_2_1_F_4 : amountEq (evalExpr [("buildingPrice", ⟨500000000, 477⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_254_1_2_1_F_5 : amountEq (evalExpr [("buildingPrice", ⟨500000000, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-550000, 1⟩ = true := by decide
+theorem boundary_ETA_254_1_2_1_F_5 : amountEq (evalExpr [("buildingPrice", ⟨500000000, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_254_1_2_1_F_6 : amountEq (evalExpr [("buildingPrice", ⟨500000477, 477⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_254_1_2_1_F_7 : amountEq (evalExpr [("buildingPrice", ⟨500000477, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-550000, 1⟩ = true := by decide
+theorem boundary_ETA_254_1_2_1_F_7 : amountEq (evalExpr [("buildingPrice", ⟨500000477, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_254_1_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ETA-254.1-2.1-G (254.1(2.1)(g)): 8 cases
 theorem boundary_ETA_254_1_2_1_G_0 : amountEq (evalExpr [("buildingPrice", ⟨0, 1⟩), ("possessionValue", ⟨0, 1⟩)] (rule_ETA_254_1_2_1_G.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
@@ -154,13 +154,13 @@ theorem boundary_ETA_255_2_H_4 : amountEq (evalExpr [("totalConsideration", ⟨7
 
 -- ETA-255-2.1-F (255(2.1)(f)): 8 cases
 theorem boundary_ETA_255_2_1_F_0 : amountEq (evalExpr [("totalConsideration", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ETA_255_2_1_F_1 : amountEq (evalExpr [("totalConsideration", ⟨600000, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-571380, 1⟩ = true := by decide
+theorem boundary_ETA_255_2_1_F_1 : amountEq (evalExpr [("totalConsideration", ⟨600000, 1⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_255_2_1_F_2 : amountEq (evalExpr [("totalConsideration", ⟨499999523, 477⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨499999523, 10000⟩ = true := by decide
-theorem boundary_ETA_255_2_1_F_3 : amountEq (evalExpr [("totalConsideration", ⟨499999523, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-5500000477, 10000⟩ = true := by decide
+theorem boundary_ETA_255_2_1_F_3 : amountEq (evalExpr [("totalConsideration", ⟨499999523, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_255_2_1_F_4 : amountEq (evalExpr [("totalConsideration", ⟨500000000, 477⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_255_2_1_F_5 : amountEq (evalExpr [("totalConsideration", ⟨500000000, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-550000, 1⟩ = true := by decide
+theorem boundary_ETA_255_2_1_F_5 : amountEq (evalExpr [("totalConsideration", ⟨500000000, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_255_2_1_F_6 : amountEq (evalExpr [("totalConsideration", ⟨500000477, 477⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_255_2_1_F_7 : amountEq (evalExpr [("totalConsideration", ⟨500000477, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-550000, 1⟩ = true := by decide
+theorem boundary_ETA_255_2_1_F_7 : amountEq (evalExpr [("totalConsideration", ⟨500000477, 477⟩), ("ordinaryEntitlement", ⟨600000, 1⟩)] (rule_ETA_255_2_1_F.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ETA-255-2.1-G (255(2.1)(g)): 5 cases
 theorem boundary_ETA_255_2_1_G_0 : amountEq (evalExpr [("totalConsideration", ⟨0, 1⟩)] (rule_ETA_255_2_1_G.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
@@ -231,31 +231,31 @@ theorem boundary_ETA_256_2_MIXED_25 : amountEq (evalExpr [("taxPaid", ⟨4600000
 
 -- ETA-256-2.1 (256(2.1)): 26 cases
 theorem boundary_ETA_256_2_1_0 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_1 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-16460000, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_1 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_256_2_1_2 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨49999, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_3 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-15050001, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_4 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-6799864, 5⟩ = true := by decide
-theorem boundary_ETA_256_2_1_5 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-82299864, 5⟩ = true := by decide
+theorem boundary_ETA_256_2_1_3 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_4 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_5 : amountEq (evalExpr [("taxPaid", ⟨49999, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_256_2_1_6 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_7 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-15050000, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_8 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-1360000, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_9 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-16460000, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_7 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_8 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_9 : amountEq (evalExpr [("taxPaid", ⟨50000, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_256_2_1_10 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_11 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-15050000, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_12 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-1360000, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_13 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-16460000, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_11 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("completionValue", ⟨0, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_12 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_13 : amountEq (evalExpr [("taxPaid", ⟨50001, 1⟩), ("completionValue", ⟨15100000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_256_2_1_14 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨999999, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_15 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨999999, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-15100000, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_15 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨999999, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_256_2_1_16 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨999999, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_17 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨999999, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-15050000, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_17 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨999999, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_256_2_1_18 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨1000000, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_19 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨1000000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-15100000, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_19 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨1000000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_256_2_1_20 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨1000000, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨50000, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_21 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨1000000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-15050000, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_21 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨1000000, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_256_2_1_22 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨1000001, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ETA_256_2_1_23 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨1000001, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-15100000, 1⟩ = true := by decide
+theorem boundary_ETA_256_2_1_23 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("completionValue", ⟨1000001, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 theorem boundary_ETA_256_2_1_24 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨1000001, 1⟩), ("ordinaryEntitlement", ⟨0, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨499999, 10⟩ = true := by decide
-theorem boundary_ETA_256_2_1_25 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨1000001, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-150500001, 10⟩ = true := by decide
+theorem boundary_ETA_256_2_1_25 : amountEq (evalExpr [("taxPaid", ⟨15100000, 1⟩), ("completionValue", ⟨1000001, 1⟩), ("ordinaryEntitlement", ⟨15100000, 1⟩)] (rule_ETA_256_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ETA-259-4-A (259(4)(a)): 2 cases
 theorem boundary_ETA_259_4_A_0 : amountEq (evalExpr [("federalRate", ⟨0, 1⟩), ("weightedFederalBase", ⟨0, 1⟩)] (rule_ETA_259_4_A.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
