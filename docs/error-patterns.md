@@ -886,6 +886,20 @@ whose enacted text introduces prerequisites with `"where"`, `"if"`,
 XML to verify that every trigger, nexus qualifier, and scope limit
 appears explicitly in `conditions` as well as `statement`.
 
+### 46. Alternative property in a secured pool narrowed to ownership
+
+A rule describing security over property "of or held by" a person is
+paraphrased as covering only that person's property, dropping property in
+the person's possession without ownership. Instance: BIA s. 81.2(1)
+(`BIA-81.2-1`, Finding #450): the pre-fix statement said "all the
+purchaser's inventory," while official English covers "all the inventory
+of or held by the purchaser" and French says "la totalité du stock
+appartenant à l’acheteur ou détenu par lui." This understates the inventory
+securing the farmer, fisherman, or aquaculturist claim. Check: compare each
+operative property phrase in a secured-pool rule with both official language
+texts, preserving alternatives between title and possession (including "or
+held by" / "ou détenu par").
+
 ### 47. Enumerated proxyholders omitted from the actor field
 
 A prohibition names several people whose acts are covered, but the
