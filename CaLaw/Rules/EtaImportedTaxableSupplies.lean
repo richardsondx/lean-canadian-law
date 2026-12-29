@@ -643,7 +643,7 @@ def rule_ITS_218_1_2 : Rule :=
     sectionLabel := "218.1",
     kind := .exemption,
     actor := "a selected listed financial institution",
-    statement := "If tax under subsec. (1) or (1.2) would become payable by a person when the person is a selected listed financial institution, the tax is not payable unless it is an amount described in para. (a), (b) or (c) (a prescribed amount for the s. 225.2(2) F description, an amount for property or a service acquired otherwise than in the course of an endeavour, or a prescribed amount).",
+    statement := "If tax under subsec. (1) or (1.2) would, in the absence of subsec. (2), become payable by a person when the person is a selected listed financial institution, the tax is not payable unless it is an amount described in para. (a), (b) or (c) (a prescribed amount for the s. 225.2(2) F description, an amount in respect of an imported taxable supply of property or a service acquired otherwise than for consumption, use or supply in the course of an endeavour, or a prescribed amount).",
     conditions := [],
     overrides := [
       { kind := .exception, target := "218.1(1)", targetEncoded := true, words := "that tax is not payable unless it is an amount of tax that", note := "" },
