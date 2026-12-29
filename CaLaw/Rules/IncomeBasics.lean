@@ -775,7 +775,7 @@ def rule_ITA_8_10 : Rule :=
     kind := .prohibition,
     actor := "a taxpayer with income from an office or employment",
     statement := "An amount otherwise deductible for a taxation year under para. 8(1)(c), (f), (h) or (h.1), or subpara. 8(1)(i)(ii) or (iii), shall not be deducted unless the taxpayer's employer confirms in prescribed form that the conditions set out in the applicable provision were met in the year in respect of the taxpayer and the form is filed with the taxpayer's return of income for the year (the prescribed-form confirmation, form T2200 in practice; the form itself lives outside the Act).",
-    conditions := ["the employer confirms in prescribed form that the conditions set out in the applicable provision were met in the year in respect of the taxpayer", "the form is filed with the taxpayer's return of income for the year"],
+    conditions := ["deduction barred unless BOTH prerequisites hold (bar triggers if either is absent): the taxpayer's employer has NOT confirmed in prescribed form that the conditions set out in the applicable provision were met in the year in respect of the taxpayer, OR", "the prescribed form is NOT filed with the taxpayer's return of income for the year"],
     overrides := [
       { kind := .exception, target := "8(1)(c)", targetEncoded := true, words := "An amount otherwise deductible for a taxation year under paragraph (1)(c), (f), (h) or (h.1) or subparagraph (1)(i)(ii) or (iii) by a taxpayer shall not be deducted unless", note := "the gate applies to paras. (c), (f), (h), (h.1) and parts of (i); this edge carries the first-named target, the rest are in the statement." },
     ],
