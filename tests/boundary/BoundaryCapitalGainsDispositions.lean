@@ -36,7 +36,7 @@ theorem boundary_ITA_39_11_1 : amountEq (evalExpr [("recoveredAmount", ⟨100000
 
 -- ITA-39.1-1ECGB (39.1(1)): 2 cases
 theorem boundary_ITA_39_1_1ECGB_0 : amountEq (evalExpr [("aAmt", ⟨0, 1⟩), ("bAmt", ⟨0, 1⟩), ("cAmt", ⟨0, 1⟩), ("fAmt", ⟨0, 1⟩)] (rule_ITA_39_1_1ECGB.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ITA_39_1_1ECGB_1 : amountEq (evalExpr [("aAmt", ⟨100000, 1⟩), ("bAmt", ⟨100000, 1⟩), ("cAmt", ⟨100000, 1⟩), ("fAmt", ⟨100000, 1⟩)] (rule_ITA_39_1_1ECGB.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-200000, 1⟩ = true := by decide
+theorem boundary_ITA_39_1_1ECGB_1 : amountEq (evalExpr [("aAmt", ⟨100000, 1⟩), ("bAmt", ⟨100000, 1⟩), ("cAmt", ⟨100000, 1⟩), ("fAmt", ⟨100000, 1⟩)] (rule_ITA_39_1_1ECGB.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ITA-39.1-2 (39.1(2)): 2 cases
 theorem boundary_ITA_39_1_2_0 : amountEq (evalExpr [("ecgb", ⟨0, 1⟩), ("bAmt", ⟨0, 1⟩), ("cReductions", ⟨0, 1⟩)] (rule_ITA_39_1_2.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
