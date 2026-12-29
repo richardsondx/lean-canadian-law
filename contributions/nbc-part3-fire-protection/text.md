@@ -50,6 +50,18 @@ National Research Council Canada, 15th edition, 2020, first printing, published 
 - Read 3.2.3.1.(1) with 3.2.3.2 and the exceptions in 3.2.3.10–12. Preserve the sprinkler and occupancy branches when selecting B/C or D/E. Keep the continued pages of B and C with their headings.
 - Keep the individual area test in 3.2.3.1.(5) separate from the aggregate limits. Distinguish square metres, percentages and distances. Carry the construction requirements of 3.2.3.7 separately from opening limits.
 
+### Boundary checks for 3.2.3.1.(5)–(8)
+
+The English (PDF pp. 217–218) and French (PDF p. 230) first-printing text separate three checks at the start of this subsection:
+
+| Sentence | What to preserve in the later Rules review |
+| --- | --- |
+| (5) | The individual-opening limit is distinct from the aggregate opening limit. It applies at a limiting distance of **2 m or less**, with an exception for sprinklered buildings. The formula alternative requires a limiting distance of **at least 1.2 m**. |
+| (6)–(7) | Do not encode one undifferentiated spacing rule. The horizontal rule refers to the same face and the same single room or space. The vertical rule also includes another room or space on the same storey. For this purpose (7) defines what counts as a single room or space; its adjacent-space branch requires the separation wall to extend **less than 1.5 m**. |
+| (8) | The fire-response half-distance input is for **Tables 3.2.3.1.-B and -C**. Do not apply it to Table -A, -D or -E under this sentence. It requires more than 10 minutes to first vehicle arrival for at least 10% of all calls to the building, and at least one unsprinklered storey. |
+
+Source transcription controls: exactly 2 m falls inside the distance condition in (5), whereas a distance above 2 m does not. Exactly 1.2 m satisfies its formula threshold. Ten of 100 calls taking 11 minutes meet the response threshold in (8); ten taking exactly 10 minutes do not, assuming all other calls take at most 10 minutes. The table and scope distinctions are national baseline Text evidence, not an Ontario or project compliance result.
+
 ## Reproduction
 
 Download both linked PDFs and run `shasum -a 256` on each. Confirm the printing on the publication page. Use `pdftotext -layout -f N -l N file.pdf -` with the PDF page numbers above to locate each heading. Check column groups, notes and continuation pages visually in the PDF before transcribing any cells. This record indexes the text and tables without reproducing them or evaluating a building plan.
