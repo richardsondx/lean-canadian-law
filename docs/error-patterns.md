@@ -720,6 +720,26 @@ only the anchored chapeau; second-reading checks must read every nested
 subparagraph inside `"read-as"` / `"remplacé par"` blocks end-to-end
 against both English and French XML for closing `"except to the extent"`
 (`"sauf dans la mesure où"`) carve-outs.
+### 36. A material bilingual payor divergence omitted from a rule
+
+A rule records one language's payors without noting that the
+other official language adds a payor or changes who may pay
+together. Instance: Bankruptcy and Insolvency Act s. 96(1),
+`BIA-96-1`, whose English text names a party or person privy to
+the transfer (or all those persons), while French names the
+debtor as able to pay alone or with all or some parties or
+persons interested in the transaction. Check: the second
+reading checks both directions independently: it compares each
+official language's operative actor and payor scope against the
+rule statement, then flags any material actor or scope stated
+in either language but absent from the encoding. For this
+instance, it must detect omission of the French mandatory
+debtor and omission of the French category “persons interested
+in the transaction” (which must not be replaced by English
+“privy”), as well as omission of the English party-or-privy
+payors. A one-way check that only asks whether the English
+statement appears in the French text does not detect this
+pattern.
 
 ### 40. An application gate omits its edge to the gated rule
 
