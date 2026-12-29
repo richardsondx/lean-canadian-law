@@ -1,0 +1,1225 @@
+{
+  "runHeader": {
+    "block": "cc-conditional-sentence-conditions",
+    "title": "Conditional sentence conditions",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (one blind reader, adjudicated by the run agent)",
+    "layer": "second-reading",
+    "sameFamilyAsDrafter": "not recorded: the block's registry entry on main does not name the drafter's model family. Its 17 December corrective review calls OpenAI Codex GPT-6 \"cross-family from original contributor and same family as corrective maintainer\". This run is Anthropic Claude and is filed as a second reading",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-23",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-eaea42af",
+    "rulesExportSha256": "eb988d28a8a9d442a04e6b2e338ca68848509b6852283b21d49b5d396f5c8d97",
+    "packet": "results/cc-conditional-sentence-conditions-rules.json; ss. 742.3 and 742.31 EN/FR, the s. 2 definitions and ss. 716, 729.1, 732.1, 738, 742, 742.1, 742.2 and 742.4 to 742.7, from the pinned C-46 XML (full XML available); a list of encoded definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. The reader was blind to earlier verification files, the registry, the generator and the mechanical output; it also read SOR/2014-304 in the pinned source and other blocks' published rule records, including the matching s. 732.1 probation rules. Before adjudicating, the run agent had seen the layer, reader and scope lines of the earlier registry entries and one line of the landing pull request saying that the 17 December Google Gemini reading found no material defects, but no earlier verdict or finding on any rule. The operator's project notes, loaded automatically, describe grading habits from other blocks; they say nothing about this block's verdicts.",
+    "mechanicalLayers": {
+      "checker": "Wrote /Volumes/MNCR/lean-canadian-law/repo/CaLaw/Rules/CcConditionalSentenceConditions.lean (22 rules) and /Volumes/MNCR/lean-canadian-law/repo/results/cc-conditional-sentence-conditions-rules.json exit 0",
+      "lean": "lake build CaLaw.Rules.CcConditionalSentenceConditions succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 22 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 155,
+    "contestable": 4,
+    "missing": 15,
+    "wrong": 2
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-742.3-1",
+      "provision": "742.3(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court shall prescribe' / 'Le tribunal assortit' is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court is the subject of the duty in both versions."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "All five paragraphs (a) to (e) are carried correctly, but the statement ends 'Cases turning on that wording are reserved' for advance notice of a change of name or address. Reading A: recording a wording difference is what the project asks for. Reading B: nothing is left open. English says 'notify the court or the supervisor in advance of any change of name or address', and French 'prévenir le tribunal ou l’agent de surveillance de ses changements d’adresse ou de nom' is set against 'les aviser rapidement de ses changements d’emploi ou d’occupation', so the French also separates prior warning from prompt after-the-fact notice. The shared meaning is advance notice, and the statement declares an indeterminacy the texts resolve."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The duty arises on the making of 'a conditional sentence order'; nothing else triggers it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "'within two working days' / 'dans les deux jours ouvrables' is recorded as 2; it is the only number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Both internal carve-outs have an exception edge with verbatim words: 'or such longer period as the court directs' and 'unless written permission to go outside that jurisdiction is obtained from the court or the supervisor'. Targets are subject matter inside the same provision, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'that the offender do all of the following'. The CC-716-COURT and CC-742-SUPERVISOR links are right."
+        }
+      },
+      "patterns": [
+        18,
+        112
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'notify ... in advance of any change of name or address'; FR 'prévenir ... de ses changements d’adresse ou de nom', contrasted with 'aviser rapidement' for employment. Shared meaning: notice before the change of name or address, prompt notice of the change of employment. The rest agrees.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-2-a",
+      "provision": "742.3(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may prescribe' / 'Le tribunal peut assortir' confers a discretionary authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court' / 'Le tribunal' is the actor named in the subsection (2) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the whole paragraph; the prescription exception is attached to drugs only, as in both versions."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau attaches only 'as additional conditions of a conditional sentence order', carried by the single condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'except in accordance with a medical prescription' has its exception edge, aimed at the drug limb only, and is correctly not encoded elsewhere."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'that the offender do one or more of the following'. The CC-742-OPTIONAL-CONDITIONS link is defensible but not used by the enacted words, which say 'as additional conditions of a conditional sentence order'; it is not counted as a defect."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'des drogues — sauf sur ordonnance médicale —, de l’alcool ou d’autres substances intoxicantes' confirms that the prescription exception reaches drugs only.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-2-a.1",
+      "provision": "742.3(2)(a.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may prescribe' / 'Le tribunal peut assortir' confers a discretionary authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court' / 'Le tribunal' is the actor named in the subsection (2) chapeau."
+        },
+        "statement": {
+          "verdict": "missing",
+          "reason": "Two operative qualifiers are not carried. (1) The text requires 'a sample of a bodily substance prescribed by regulation' (FR 'une substance corporelle désignée par règlement'); the statement says only 'a prescribed bodily-substance sample', right after 'The court may prescribe', so it can be read as a substance the court prescribes. CC-742.3-2-a.2 keeps the words. (2) The suspected breach must be of 'a condition of the order that requires them to abstain' (FR 'une condition de l’ordonnance'); the statement says 'an abstention condition', which would take in one from another order, such as a probation order. The demand-makers, place, time, day and the reasonable-grounds-to-suspect standard are right."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The field holds only the making of the order. Reading A: the demand and the grounds are terms of the condition imposed, not prerequisites of the court's power, as the statement says, so they stay out. Reading B: 'if that person has reasonable grounds to suspect that the offender has breached a condition of the order' is a condition the provision attaches and belongs in the structured field; the sibling CC-742.3-2-a.2 does list its parallel clause 'if a condition of the order requires the offender to abstain'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The paragraph contains no subject-to, exception, deeming or notwithstanding words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'reasonable grounds to suspect that the offender has breached a condition of the order'. CC-716-COURT, CC-2-PO, CC-2-PERSON and CC-742-SUPERVISOR are right. The CC-742-OPTIONAL-CONDITIONS link is defensible but not used by the enacted words, which say 'as additional conditions of a conditional sentence order'; it is not counted as a defect."
+        }
+      },
+      "patterns": [
+        18,
+        35,
+        42
+      ],
+      "bilingualPass": "agree: 'l’agent ou la personne désignée, si celui-ci a des motifs raisonnables de soupçonner' matches the English person making the demand and the suspicion standard.",
+      "gapCalls": [
+        {
+          "what": "The prescribed bodily substances (breath, urine, blood, hair, saliva)",
+          "where": "Samples of Bodily Substances Regulations, SOR/2014-304, s. 11",
+          "limits": "statement: what may be demanded cannot be decided from the Code alone"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The probation twin, s. 732.1(3)(c.1), uses 'reasonable grounds to believe'; this paragraph uses the lower 'suspect' standard, and the record keeps it."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-2-a.2",
+      "provision": "742.3(2)(a.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may prescribe' / 'Le tribunal peut assortir' confers a discretionary authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court' / 'Le tribunal' is the actor named in the subsection (2) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries purpose, substance prescribed by regulation, regular intervals, supervisor, Form 51, service and the abstention-condition clause."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The order and 'if a condition of the order requires the offender to abstain' are both listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The only figure is a form number (Form 51), not an amount; the intervals are set in subsection (5)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The paragraph contains no subject-to, exception, deeming or notwithstanding words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'a notice in Form 51 served on the offender'. CC-716-COURT and CC-742-SUPERVISOR are right. The CC-742-OPTIONAL-CONDITIONS link is defensible but not used by the enacted words, which say 'as additional conditions of a conditional sentence order'; it is not counted as a defect."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'à intervalles réguliers précisés, par l’agent de surveillance, dans un avis rédigé selon la formule 51 qui est signifié au délinquant' matches the English.",
+      "gapCalls": [
+        {
+          "what": "The prescribed bodily substances (breath, urine, blood, hair, saliva)",
+          "where": "Samples of Bodily Substances Regulations, SOR/2014-304, s. 11",
+          "limits": "statement: what may be demanded cannot be decided from the Code alone"
+        },
+        {
+          "what": "Content of Form 51",
+          "where": "Criminal Code, Part XXVIII, Form 51",
+          "limits": "statement: form of the notice"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-2-a.3",
+      "provision": "742.3(2)(a.3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may prescribe' / 'Le tribunal peut assortir' confers a discretionary authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court' / 'Le tribunal' is the actor named in the subsection (2) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs and the closing exception are carried, and the English/French conflict over who sets the conditions ('that the justice considers necessary' / 'que le tribunal estime nécessaires') is recorded in the statement rather than silently settled."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau attaches only 'as additional conditions of a conditional sentence order', carried by the single condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'except in accordance with any specified conditions that the justice considers necessary' has its exception edge covering both the communication and the place limbs, as 'si ce n’est en conformité avec les conditions' does; the note flags the wording conflict."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'that the offender do one or more of the following'. The English text also uses 'that the justice considers necessary', and CC-2-JUSTICE is encoded in the same block; that second link is arguable because the French says 'tribunal'. CC-716-COURT, CC-2-VICTIM and CC-2-PERSON are right. The CC-742-OPTIONAL-CONDITIONS link is defensible but not used by the enacted words, which say 'as additional conditions of a conditional sentence order'; it is not counted as a defect."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-escalate: EN 'any specified conditions that the justice considers necessary' against FR 'les conditions qui y sont prévues et que le tribunal estime nécessaires'. A smaller difference: EN 'other person identified in the order', FR 'toute personne — victime, témoin ou autre — nommée dans l’ordonnance'; the shared meaning is that every protected person, victims and witnesses included, must be designated in the order.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Who decides that the excepting conditions are necessary: a justice (section 2) or the sentencing court (section 716)?",
+          "readingA": "The court. FR 'que le tribunal estime nécessaires'; the chapeau gives the power to 'The court'; the probation twin, s. 732.1(3)(a.1), says in English 'except in accordance with any specified conditions that the court considers necessary'.",
+          "readingB": "A justice as defined in section 2 (a justice of the peace or provincial court judge). EN 'that the justice considers necessary'.",
+          "turnsOn": "Whether conditions set by a superior court judge who made the order satisfy the English words, and whether a justice other than the sentencing court could set them."
+        }
+      ],
+      "guidanceNotes": [
+        "Whether a person who is described but not named in the order is covered may differ between 'identified' and 'nommée'; the record follows the English and does not mention this."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-2-b",
+      "provision": "742.3(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may prescribe' / 'Le tribunal peut assortir' confers a discretionary authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court' / 'Le tribunal' is the actor named in the subsection (2) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries owning, possessing and carrying a weapon."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau attaches only 'as additional conditions of a conditional sentence order', carried by the single condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The paragraph contains no subject-to, exception, deeming or notwithstanding words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'that the offender do one or more of the following'. The paragraph also says 'abstain from owning, possessing or carrying a weapon' (FR 'propriétaire, possesseur ou porteur d’une arme'), and section 4(3), which fixes for the whole Act when a person has anything in possession, is encoded as CC-4-3 (cc-foundations-general) but not linked. CC-716-COURT and CC-2-WPN are right. The CC-742-OPTIONAL-CONDITIONS link is defensible but not used by the enacted words, which say 'as additional conditions of a conditional sentence order'; it is not counted as a defect."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'd’être propriétaire, possesseur ou porteur d’une arme' matches the three English verbs.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-2-c",
+      "provision": "742.3(2)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may prescribe' / 'Le tribunal peut assortir' confers a discretionary authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court' / 'Le tribunal' is the actor named in the subsection (2) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the English words, quotes the conjunctive French accurately and says the point is not settled, which is the treatment the bilingual patterns ask for."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau attaches only 'as additional conditions of a conditional sentence order', carried by the single condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The paragraph contains no subject-to, exception, deeming or notwithstanding words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'that the offender do one or more of the following'. No encoded record defines 'dependants'. The CC-742-OPTIONAL-CONDITIONS link is defensible but not used by the enacted words, which say 'as additional conditions of a conditional sentence order'; it is not counted as a defect."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-escalate: EN 'provide for the support or care of dependants'; FR 'de prendre soin des personnes à sa charge et de subvenir à leurs besoins' joins the two with 'et'.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the condition call for support or care, or for both?",
+          "readingA": "Either is enough: EN 'provide for the support or care of dependants'.",
+          "readingB": "Both are required: FR 'de prendre soin des personnes à sa charge et de subvenir à leurs besoins', the narrower version and so arguably the shared meaning.",
+          "turnsOn": "Whether an offender who pays support but gives no care, or the reverse, has breached the condition (section 742.6)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-2-d",
+      "provision": "742.3(2)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may prescribe' / 'Le tribunal peut assortir' confers a discretionary authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court' / 'Le tribunal' is the actor named in the subsection (2) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both ceilings: 'up to 240 hours' and 'a period not exceeding eighteen months'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau attaches only 'as additional conditions of a conditional sentence order', carried by the single condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "240 hours and 18 months are both recorded and named as maximums; the text has no other number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The paragraph contains no subject-to, exception, deeming or notwithstanding words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'that the offender do one or more of the following'. The CC-742-OPTIONAL-CONDITIONS link is defensible but not used by the enacted words, which say 'as additional conditions of a conditional sentence order'; it is not counted as a defect."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'au plus deux cent quarante heures de service communautaire au cours d’une période maximale de dix-huit mois' states the same two ceilings.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-2-e",
+      "provision": "742.3(2)(e)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may prescribe' / 'Le tribunal peut assortir' confers a discretionary authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court' / 'Le tribunal' is the actor named in the subsection (2) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries 'attend a treatment program approved by the province'; it rightly adds no consent requirement, unlike s. 732.1(3)(g)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The order and provincial approval ('approved by the province') are both listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The paragraph contains no subject-to, exception, deeming or notwithstanding words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'that the offender do one or more of the following'. The CC-742-OPTIONAL-CONDITIONS link is defensible but not used by the enacted words, which say 'as additional conditions of a conditional sentence order'; it is not counted as a defect."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'de suivre un programme de traitement approuvé par la province' has the same content.",
+      "gapCalls": [
+        {
+          "what": "Which programs are approved",
+          "where": "provincial approvals",
+          "limits": "conditions: the approval condition"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-2-f",
+      "provision": "742.3(2)(f)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The court may prescribe' / 'Le tribunal peut assortir' confers a discretionary authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'The court' / 'Le tribunal' is the actor named in the subsection (2) chapeau."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries reasonableness, the court's view of desirability, the regulation limit and both purposes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The order and the desirability test with its two purposes are listed; the regulation limit is on the edge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'subject to any regulations made under subsection 738(2)' has its subjectTo edge; the target lies outside the block, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'for securing the good conduct of the offender'. The CC-742-OPTIONAL-CONDITIONS link is defensible but not used by the enacted words, which say 'as additional conditions of a conditional sentence order'; it is not counted as a defect."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'sous réserve des règlements d’application du paragraphe 738(2), pour assurer la bonne conduite du délinquant et l’empêcher de commettre de nouveau' joins the two purposes with 'et', as the English 'and' does.",
+      "gapCalls": [
+        {
+          "what": "Any provincial regulation barring terms that enforce a restitution order",
+          "where": "regulations under s. 738(2), by province",
+          "limits": "overrides: extent of the limit"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-3",
+      "provision": "742.3(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall' / 'fait remettre', 'explique', 'veille', 'prend' are mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'A court that makes an order under this section' is the actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All four paragraphs are carried, including the victim's copy 'on request' and the references to sections 742.4 and 742.6."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'A court that makes an order under this section' is the only shared trigger; 'on request' belongs to the victim limb and is kept in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; subsection (4), not this one, states the effect of non-compliance."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'explain the substance of subsection (1) and sections 742.4 and 742.6 to the offender'. The court, victim, change and optional-conditions links are right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'take reasonable measures to ensure that the offender understands'; FR 'prend les mesures voulues pour s’assurer qu’il comprend'. Shared meaning: the measures called for in the circumstances. The statement follows the English and does not mention the difference. The rest agrees.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "'reasonable measures' against 'mesures voulues' could be recorded in the statement; under subsection (4) nothing about the order's validity turns on it."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-4",
+      "provision": "742.3(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'does not affect the validity of the order' preserves a status that a breach of subsection (3) could otherwise put in question: saving."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The failure addressed is the court's, since subsection (3) binds only the court; naming the court is acceptable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Restates the subsection; the description of the subsection (3) duties is accurate."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'a failure to comply with subsection (3)' is the one trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge has the right kind and verbatim words but a subject-matter target, with targetEncoded false. Reading A: the project's convention for a saving is to name the thing preserved, here 'the validity of the order'. Reading B: 'a failure to comply with subsection (3)' names a provision encoded in this block (CC-742.3-3), so an edge to 742.3(3) with targetEncoded true is needed to connect the clarification to the duty it clarifies."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The subsection uses no encoded defined term."
+        }
+      },
+      "patterns": [
+        19
+      ],
+      "bilingualPass": "agree: 'la non-observation du paragraphe (3) ne porte pas atteinte à la validité de l’ordonnance'.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-5",
+      "provision": "742.3(5)",
+      "fields": {
+        "kind": {
+          "verdict": "wrong",
+          "reason": "Two kinds of norm for two actors are folded into one duty. 'The notice referred to in paragraph (2)(a.2) must specify the places and times' is a duty about the notice, on the supervisor. 'The first sample may not be taken earlier than 24 hours after the offender is served with the notice' (FR 'ne peut être prélevé moins de vingt-quatre heures') is a prohibition on the person taking the sample. The probation twin, s. 732.1(7), is encoded as three rules, with the 24-hour sentence as a prohibition."
+        },
+        "actor": {
+          "verdict": "wrong",
+          "reason": "Adjudicated from ok. Two bearers of separate norms are merged as 'the supervisor and any person taking samples under paragraph 742.3(6)(a)'. \"The notice referred to in paragraph (2)(a.2) must specify the places and times\" binds the supervisor who issues the notice; \"The first sample may not be taken earlier than 24 hours after the offender is served with the notice\" (FR \"Le premier échantillon ne peut être prélevé moins de vingt-quatre heures après la signification de l’avis\") binds whoever takes the sample. Same defect as its kind (pattern 43), and graded as this judge graded merged actors in other blocks."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Places, times and days, the 24-hour minimum and the interval of at least seven days are all carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Ties the rule to paragraph (2)(a.2) sampling and runs the 24 hours from service, as in 'after the offender is served with the notice'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "24 hours and seven days are recorded, both named as minimums."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the subsection adds content to the paragraph (2)(a.2) notice."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'on which the offender must provide samples of a bodily substance'. CC-742-SUPERVISOR is reached through paragraph (2)(a.2). The CC-2-PERSON link is surplus on the text, which does not use 'person'; only the encoded actor does."
+        }
+      },
+      "patterns": [
+        18,
+        20,
+        43,
+        93
+      ],
+      "bilingualPass": "agree: 'moins de vingt-quatre heures après la signification de l’avis' and 'intervalles réguliers d’au moins sept jours' state the same limits.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-6",
+      "provision": "742.3(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall' / 'désigne', 'précise' are mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both offices named in the chapeau are recorded."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Paragraphs (a) to (h) were checked one by one: takers, places, manner of taking, analysis, storage with handling and destruction, protection and destruction of records, sample destroyers, record destroyers. All are present with the right verb (designate or specify)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries 'For the purposes of paragraphs (2)(a.1) and (a.2)' and 'with respect to the province or territory'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'subject to the regulations' has its subjectTo edge; the target is regulations made under subsection (10), not subsection (10) itself, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and person are the encoded terms used; no offender appears in the text."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: the eight paragraphs match, and 'désigne' / 'précise' in the present indicative is the French form of 'shall'.",
+      "gapCalls": [
+        {
+          "what": "Regulatory limits on these designations (prior written notice to the Attorney General of Canada; who may take blood; breath and blood equipment)",
+          "where": "SOR/2014-304, ss. 10 and 12 to 14",
+          "limits": "overrides: what 'subject to the regulations' now requires"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Section 2 defines Attorney General by reference to proceedings, while this subsection speaks of 'the Attorney General of a province or the minister of justice of a territory'. The link is accepted for the office and its lawful deputy; the section 2 rule giving the territories to the Attorney General of Canada is displaced by the words about the territorial minister."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-7",
+      "provision": "742.3(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may ... designate' / 'peut désigner' is discretionary: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both offices named in the subsection are recorded."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the purpose, the regulation limit, the territorial scope and the object of the designation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries 'For the purpose of paragraph (2)(a.1)' and 'with respect to the province or territory'."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'subject to the regulations' has its subjectTo edge, correctly marked as outside the block."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and person are the encoded terms used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'peut désigner les personnes ou les catégories de personnes qui peuvent faire la demande d’échantillons' has the same content.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Section 2 defines Attorney General by reference to proceedings, while this subsection speaks of 'the Attorney General of a province or the minister of justice of a territory'. The link is accepted for the office and its lawful deputy; the section 2 rule giving the territories to the Attorney General of Canada is displaced by the words about the territorial minister."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-8",
+      "provision": "742.3(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may not be taken, analyzed, stored, handled or destroyed' / 'ne peuvent être prélevés' is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive and names nobody, so 'any person' is a fair actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs are carried with their own verbs: five for samples, two for records."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Identifies the samples and records and states the trigger in the right direction: the act is outside the designations and specifications."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The exception edge is present with verbatim words. Reading A: what the exception cuts back is this subsection's own prohibition, so a subject-matter target marked not encoded is right. Reading B: 'except in accordance with the designations and specifications made under subsection (6)' names a provision encoded in this block (CC-742.3-6), so the target should be 742.3(6) with targetEncoded true, as the probation twin s. 732.1(10) does with 732.1(8)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The subsection uses no encoded defined term."
+        }
+      },
+      "patterns": [
+        19
+      ],
+      "bilingualPass": "agree: the French uses two sentences ('De même, les documents ...') for the same two limbs and the same limit.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-9",
+      "provision": "742.3(9)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'shall cause ... to be destroyed' / 'fait détruire' is mandatory: duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both offices and 'a person authorized by the Attorney General or minister' are recorded."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the duty, the regulatory period and the evidence exception. The added sentence on section 15 of SOR/2014-304 was checked in the pinned regulation: destruction 'within one year after the day on which the sample is provided', and section 9 limits that Part to paragraph 742.3(2)(a.1) or (a.2) samples. It is clearly attributed to the regulation."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Sample provided under an order, and the evidence exception in the negative: both match."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection itself states no number; the one-year period in the statement belongs to the regulation and is properly not recorded as an amount of this provision."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'unless the samples are reasonably expected to be used as evidence in proceedings under section 742.6' has its exception edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and person are the encoded terms used; the text does not mention the offender."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'sauf s’il est raisonnable de s’attendre à ce qu’ils soient utilisés en preuve' is the same exception.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "Section 2 defines Attorney General by reference to proceedings, while this subsection speaks of 'the Attorney General of a province or the minister of justice of a territory'. The link is accepted for the office and its lawful deputy; the section 2 rule giving the territories to the Attorney General of Canada is displaced by the words about the territorial minister."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.3-10",
+      "provision": "742.3(10)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may make regulations' / 'peut, par règlement' confers authority: power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Governor in Council is named in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Paragraphs (a) to (d) are all carried with their cross-references to (2)(a.1), (2)(a.2), (6), (7) and (9)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The power is unconditional, so an empty list is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in the subsection."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: EN 'subsections (6) and (7)' and FR 'aux paragraphes (6) ou (7)' both reach either set of designations.",
+      "gapCalls": [
+        {
+          "what": "The regulations made under this power",
+          "where": "SOR/2014-304, Part 2 (ss. 9 to 15)",
+          "limits": "statement: names the power only, not its exercise"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.31-1",
+      "provision": "742.31(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'No person shall use' / 'Il est interdit d’utiliser' is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'No person' makes any person the addressee."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the prohibition and the compliance-checking exception in full."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Substance provided under an order, and use for another purpose: both match, and the direction is right."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'except for the purpose of determining whether an offender is complying with a condition of the order' has its exception edge, aimed at this subsection's own prohibition; no other provision is named."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'determining whether an offender is complying with a condition of the order'. CC-2-PERSON is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: 'si ce n’est pour vérifier le respect d’une condition de l’ordonnance intimant au délinquant de s’abstenir' is the same exception.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.31-2",
+      "provision": "742.31(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'no person shall use, disclose or allow the disclosure' is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'no person' makes any person the addressee."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the three forbidden acts and the subject-to clause."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Limits the rule to results of analysis of a substance provided under an order; the exceptions sit on the edge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Subject to subsection (3)' has its subjectTo edge to 742.31(3), which is encoded in this block (CC-742.31-3), so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person is the only encoded defined term used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'd’utiliser ou de communiquer ou laisser communiquer les résultats' lists the same three acts.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.31-3",
+      "provision": "742.31(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may be disclosed' / 'peuvent être communiqués' permits what subsection (2) forbids: permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; naming the person who uses or discloses the results is a fair actor."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the three routes and keeps anonymity attached to the statistical or research route only."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The three routes are written as alternatives inside one condition, so the conjunctive list still works."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Three exception edges to 742.31(2), one per route, with verbatim words; that provision is encoded in this block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision regulates 'the offender' (FR 'délinquant'), a section 2 defined term encoded as CC-2-OFFENDER (cc-jury-prior-convictions-jurisdiction), and that link is absent. Basis: 'may be disclosed to the offender to whom they relate'. The list is empty."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: EN 'if the results are made anonymous, for statistical or other research purposes'; FR 's’ils sont dépersonnalisés, aux fins de recherche ou d’établissement de statistiques'. Shared meaning: results stripped of identity, used for research or statistics.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "'made anonymous' may be stricter than 'dépersonnalisés' for coded data that can be re-identified; the record keeps the English words."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-742.31-4",
+      "provision": "742.31(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'is guilty of an offence punishable on summary conviction' is penal liability: penalty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable, not the sentencing court, is named: 'Every person who contravenes subsection (1) or (2)'."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Restates the subsection exactly."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Contravention of subsection (1) or (2), as an alternative."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no fine or term."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; formula is null, as it should be."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words; the reference to subsections (1) and (2) is a trigger, not an override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person is the only encoded defined term used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: 'Quiconque contrevient aux paragraphes (1) ou (2)' is the same class and the same procedure.",
+      "gapCalls": [
+        {
+          "what": "The maximum punishment on summary conviction",
+          "where": "Criminal Code, s. 787",
+          "limits": "amounts: the measure of the penalty is not in this provision"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
