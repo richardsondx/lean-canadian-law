@@ -48,12 +48,12 @@ Properties proved here:
      `fac` (`conventionExcl_ge_facility`), and monotone in both arguments
      (`conventionExcl_monotone_facility`, `conventionExcl_monotone_food`).
 7. **Authorized foreign bank branch subtractions (`ETA-167.11-3A`, `ETA-167.11-5`):**
-   - Non-negative when minuend `≥` subtrahend (`afbIppUseDrop_nonneg_of_ge`,
-     `afbNetTaxDeduct_nonneg_of_ge`), monotone in minuend and antitone in
-     subtrahend (`afbIppUseDrop_monotone_supplier`, `afbIppUseDrop_antitone_recipient`).
-   - Explicit bare-subtraction scope witness (`afbNetTaxDeduct_bare_sub_negative_witness`):
-     s. 167.11(5) writes `A - B` without an `"amount, if any"` floor, so a per-supply
-     term takes a negative value if `itc + otherNetTaxDeductions + otherRecoveries > taxPaid`.
+   - Unconditionally non-negative under ETA s. 125 (`afbIppUseDrop_nonneg`,
+     `afbNetTaxDeduct_nonneg`), monotone in minuend (`afbIppUseDrop_monotone_supplier`,
+     `afbNetTaxDeduct_monotone_taxPaid`), and antitone in subtrahend
+     (`afbIppUseDrop_antitone_recipient`).
+   - Floored witness (`afbNetTaxDeduct_floored_witness`): s. 125 deems negative
+     results of Part IX formulas without `"positive or negative"` to be nil.
 -/
 
 namespace CaLaw.Rules.EtaChargingPlaceOfSupplyProperties
@@ -391,47 +391,48 @@ theorem conventionExcl_monotone_food {fac food1 food2 : Amount} (h : ale food1 f
 /-! ## 7. Authorized foreign bank branch subtractions (`ETA-167.11-3A`, `ETA-167.11-5`) -/
 
 private theorem afbIppUseDrop_unfold (s r : Amount) :
-    afbIppUseDrop s r = amountSub s r := rfl
+    afbIppUseDrop s r = amountExcess s r := rfl
 
 private theorem afbNetTaxDeduct_unfold (t itc od orec : Amount) :
-    afbNetTaxDeduct t itc od orec = amountSub t (amountAdd (amountAdd itc od) orec) := rfl
+    afbNetTaxDeduct t itc od orec = amountExcess t (amountAdd (amountAdd itc od) orec) := rfl
 
-/-- `s. 167.11(3)(a)(vi)` IPP commercial-use drop `A - B` is non-negative when `B ≤ A`. -/
-theorem afbIppUseDrop_nonneg_of_ge {s r : Amount} (h : ale r s) :
+/-- `s. 167.11(3)(a)(vi)` IPP commercial-use drop is floored at nil under ETA s. 125. -/
+theorem afbIppUseDrop_nonneg (s r : Amount) :
     ale (Amount.ofInt 0) (afbIppUseDrop s r) := by
   rw [afbIppUseDrop_unfold]
-  exact sub_nonneg_of_ge h
+  exact excess_nonneg
 
 /-- `s. 167.11(3)(a)(vi)` IPP commercial-use drop is monotone in supplier percentage `A`. -/
-theorem afbIppUseDrop_monotone_supplier {s1 s2 r : Amount} (h : ale s1 s2) :
+theorem afbIppUseDrop_monotone_supplier {s1 s2 r : Amount}
+    (hs2 : Pos s2) (hr : Pos r) (h : ale s1 s2) :
     ale (afbIppUseDrop s1 r) (afbIppUseDrop s2 r) := by
   rw [afbIppUseDrop_unfold, afbIppUseDrop_unfold]
-  exact sub_mono_left h
+  exact excess_mono_left hs2 hr h
 
 /-- `s. 167.11(3)(a)(vi)` IPP commercial-use drop is antitone in recipient percentage `B`. -/
-theorem afbIppUseDrop_antitone_recipient {s r1 r2 : Amount} (h : ale r1 r2) :
+theorem afbIppUseDrop_antitone_recipient {s r1 r2 : Amount}
+    (hs : Pos s) (hr1 : Pos r1) (h : ale r1 r2) :
     ale (afbIppUseDrop s r2) (afbIppUseDrop s r1) := by
   rw [afbIppUseDrop_unfold, afbIppUseDrop_unfold]
-  exact sub_anti_right h
+  exact excess_anti_right hs hr1 h
 
-/-- `s. 167.11(5)` per-supply net-tax deduction `A - (B1 + B2 + B3)` is non-negative
-    whenever total offsets `(itc + otherDed) + otherRec ≤ taxPaid`. -/
-theorem afbNetTaxDeduct_nonneg_of_ge {t itc od orec : Amount}
-    (h : ale (amountAdd (amountAdd itc od) orec) t) :
+/-- `s. 167.11(5)` per-supply net-tax deduction is floored at nil under ETA s. 125. -/
+theorem afbNetTaxDeduct_nonneg (t itc od orec : Amount) :
     ale (Amount.ofInt 0) (afbNetTaxDeduct t itc od orec) := by
   rw [afbNetTaxDeduct_unfold]
-  exact sub_nonneg_of_ge h
+  exact excess_nonneg
 
 /-- `s. 167.11(5)` per-supply net-tax deduction is monotone in `taxPaid`. -/
-theorem afbNetTaxDeduct_monotone_taxPaid {t1 t2 itc od orec : Amount} (h : ale t1 t2) :
+theorem afbNetTaxDeduct_monotone_taxPaid {t1 t2 itc od orec : Amount}
+    (ht2 : Pos t2) (hitc : Pos itc) (hod : Pos od) (horec : Pos orec) (h : ale t1 t2) :
     ale (afbNetTaxDeduct t1 itc od orec) (afbNetTaxDeduct t2 itc od orec) := by
   rw [afbNetTaxDeduct_unfold, afbNetTaxDeduct_unfold]
-  exact sub_mono_left h
+  exact excess_mono_left ht2 (pos_add (pos_add hitc hod) horec) h
 
-/-- Scope witness: `s. 167.11(5)` writes bare `A - B` without an `"amount, if any"`
-    floor, so a per-supply term is negative if total offsets exceed `taxPaid`. -/
-theorem afbNetTaxDeduct_bare_sub_negative_witness :
-    amountLe (afbNetTaxDeduct (d 100) (d 120) (d 80) (d 50)) (d (-1)) = true := by
+/-- Witness of ETA s. 125 nil floor on `s. 167.11(5)`: when `itc + otherNetTaxDeductions +
+    otherRecoveries > taxPaid`, the per-supply term evaluates to `0` (`nil`). -/
+theorem afbNetTaxDeduct_floored_witness :
+    amountEq (afbNetTaxDeduct (d 100) (d 120) (d 80) (d 50)) (d 0) = true := by
   decide
 
 end CaLaw.Rules.EtaChargingPlaceOfSupplyProperties

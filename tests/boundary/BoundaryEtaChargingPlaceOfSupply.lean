@@ -40,7 +40,7 @@ theorem boundary_ETA_167_11_3A_1 : amountEq (evalExpr [("pctSupplier", ⟨100000
 
 -- ETA-167.11-5 (167.11(5)): 2 cases
 theorem boundary_ETA_167_11_5_0 : amountEq (evalExpr [("taxPaid", ⟨0, 1⟩), ("itcEntitled", ⟨0, 1⟩), ("otherNetTaxDeductions", ⟨0, 1⟩), ("otherRecoveries", ⟨0, 1⟩)] (rule_ETA_167_11_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
-theorem boundary_ETA_167_11_5_1 : amountEq (evalExpr [("taxPaid", ⟨100000, 1⟩), ("itcEntitled", ⟨100000, 1⟩), ("otherNetTaxDeductions", ⟨100000, 1⟩), ("otherRecoveries", ⟨100000, 1⟩)] (rule_ETA_167_11_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨-200000, 1⟩ = true := by decide
+theorem boundary_ETA_167_11_5_1 : amountEq (evalExpr [("taxPaid", ⟨100000, 1⟩), ("itcEntitled", ⟨100000, 1⟩), ("otherNetTaxDeductions", ⟨100000, 1⟩), ("otherRecoveries", ⟨100000, 1⟩)] (rule_ETA_167_11_5.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
 
 -- ETA-167.2-1 (167.2(1)): 2 cases
 theorem boundary_ETA_167_2_1_0 : amountEq (evalExpr [("facilityAndOtherConsideration", ⟨0, 1⟩), ("foodConsideration", ⟨0, 1⟩)] (rule_ETA_167_2_1.formula.getD (Expr.lit ⟨0, 1⟩))) ⟨0, 1⟩ = true := by decide
