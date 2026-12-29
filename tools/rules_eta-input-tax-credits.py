@@ -941,8 +941,9 @@ DATA = [
         "ITC-169-4", "169(4)", "169", "prohibition", "registrant",
         "A registrant may not claim an input tax credit for a reporting period unless, before filing the return in which the credit is claimed, (a) the registrant has obtained sufficient evidence in such form containing such information (including prescribed information) as will enable the ITC amount to be determined, and (b) where the credit is for a supply in respect of which the registrant is required to self-assess/report tax payable in a Part IX return, the registrant has so reported the tax.",
         conditions=[
-            "(a) obtained sufficient evidence containing required and prescribed information before filing the return",
-            "(b) if required to report tax payable on the supply in a Part IX return (e.g., s. 228(4) real property), has so reported the tax",
+            "claim barred unless, before filing the return in which the credit is claimed, BOTH prerequisites hold (bar triggers if either fails):",
+            "(a) registrant has NOT obtained sufficient evidence in such form containing such information (including prescribed information) as will enable the ITC amount to be determined, OR",
+            "(b) where the credit is for property or a service supplied in circumstances requiring the registrant to report tax payable in a return filed with the Minister under Part IX (e.g., s. 228(4) real property), registrant has NOT so reported the tax in a return filed under Part IX",
         ],
         overrides=[
             edge("exception", "169(1)", "A registrant may not claim an input tax credit for a reporting period unless", "Documentary and self-assessment reporting bar on claiming s. 169(1) ITCs."),
@@ -1018,8 +1019,9 @@ DATA = [
         "ITC-170-2", "170(2)", "170", "prohibition", "registrant",
         "In determining a registrant's input tax credit, no amount may be included for tax payable on property or a service acquired, imported, or brought into a participating province except to the extent that (a) consumption or use of property or services of such quality, nature, or cost is reasonable in the circumstances having regard to the registrant's commercial activities, and (b) the amount is calculated on consideration or a value of the property that is reasonable in the circumstances.",
         conditions=[
-            "(a) consumption or use of property or services of such quality, nature, or cost is reasonable given the registrant's commercial activities",
-            "(b) calculated on reasonable consideration or reasonable property value",
+            "amount excluded except to the extent that BOTH reasonableness tests hold (barring any excess/disqualified portion to the extent either fails):",
+            "(a) consumption or use of property or services of such quality, nature, or cost is NOT reasonable in the circumstances having regard to the nature of the registrant's commercial activities, OR",
+            "(b) the amount is NOT calculated on consideration for the property or service, or on a value of the property, that is reasonable in the circumstances",
         ],
         overrides=[
             edge("exception", "169(1)", "In determining an input tax credit of a registrant, no amount shall be included in respect of the tax payable by the registrant", "General reasonableness ceiling on all ITCs."),
