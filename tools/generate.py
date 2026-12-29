@@ -22,8 +22,10 @@ The XML is NOT vendored into this repo; see REPRODUCE.md.
 Semantics mirror CaLaw/Basic.lean exactly:
   internalFaults: internal refs whose target label is not a section label
                   of the same instrument (flat label list, document order).
-  externalFaults: external refs whose `link` chapter is not in the same
-                  language's federal chapter index (missing link = "").
+  externalFaults: external refs whose `link` does not resolve to a chapter
+                  in the same-language federal index (missing link = "").
+                  Regulation source filename keys resolve to the regulation's
+                  indexed chapter, alongside chapter-label spellings.
   defRefFaults:   DefinitionRefs whose term is not defined in the same
                   instrument.
 Duplicate designations and EN/FR divergences are executable checks only
@@ -1123,6 +1125,15 @@ def emit(cache, outdir, only=None):
             al = chapter_alias(canon(c))
             if al:
                 chpos_l.setdefault(al, pos)
+        for rec in groups[f"{lang}-regs"]:
+            chapter_pos = chpos_l.get(canon(rec["chapter"]))
+            if chapter_pos is not None:
+                source_key = os.path.splitext(rec["file"])[0]
+                canonical_source_key = canon(source_key)
+                chpos_l.setdefault(canonical_source_key, chapter_pos)
+                source_alias = chapter_alias(canonical_source_key)
+                if source_alias:
+                    chpos_l.setdefault(source_alias, chapter_pos)
         bycanon = {}
         for r in recs_l:
             bycanon.setdefault(canon(r["chapter"]), r["chapter"])
@@ -1166,6 +1177,15 @@ def emit(cache, outdir, only=None):
                 al = chapter_alias(canon(c))
                 if al:
                     chpos.setdefault(al, pos)
+            for rec in groups[f"{lang}-regs"]:
+                chapter_pos = chpos.get(canon(rec["chapter"]))
+                if chapter_pos is not None:
+                    source_key = os.path.splitext(rec["file"])[0]
+                    canonical_source_key = canon(source_key)
+                    chpos.setdefault(canonical_source_key, chapter_pos)
+                    source_alias = chapter_alias(canonical_source_key)
+                    if source_alias:
+                        chpos.setdefault(source_alias, chapter_pos)
             for rec in shard:
                 if only and rec["chapter"] != only:
                     continue
