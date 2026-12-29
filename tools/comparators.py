@@ -389,7 +389,8 @@ def _fr_definition_element(scope, rule):
     return None
 
 
-def packet_element_fr(section_el, parent, rule):
+def packet_element_fr(section_el, parent, rule, en_term=None,
+                      allow_quote_fallback=True):
     """French packet selection: directed navigation by provision
     path (with <Definition> isolation via <DefinedTermEn> when
     kind == 'definition' in a definitions subsection). Falls back
@@ -404,9 +405,17 @@ def packet_element_fr(section_el, parent, rule):
             sub = acc.find_labelled(section_el, path[0])
             if sub is not None:
                 scope = sub
-        defn = _fr_definition_element(scope, rule)
-        if defn is not None:
-            return defn
+        if en_term is not None:
+            target = acc.norm(en_term)
+            for candidate in scope.iter("Definition"):
+                terms = candidate.findall(".//DefinedTermEn")
+                if any(acc.norm(term.text) == target for term in terms):
+                    return candidate
+            return scope
+        if allow_quote_fallback:
+            defn = _fr_definition_element(scope, rule)
+            if defn is not None:
+                return defn
     if not path:
         return section_el
     cur = section_el
@@ -461,7 +470,7 @@ def general_floor_sections(sections, parent, wanted, lang):
 
 # ---------------------------------------------------------------- main
 
-def run(rules, xml_path, lang):
+def run(rules, xml_path, lang, en_terms=None):
     if lang == "en":
         patterns, render, floor_re = EN_PATTERNS, en_amount, EN_FLOOR
         signed_re, alg_re = EN_SIGNED, EN_FORMULA
@@ -482,8 +491,27 @@ def run(rules, xml_path, lang):
     for r in rules:
         if lang == "en":
             el = acc.packet_element(sections[r["section"]], parent, r)
+            if en_terms is not None and el is not None and el.tag == "Definition":
+                term = el.find(".//DefinedTermEn")
+                if term is not None:
+                    en_terms[r["id"]] = acc.elem_text(term)
         else:
-            el = packet_element_fr(sections[r["section"]], parent, r)
+            if en_terms is not None and r["id"] not in en_terms:
+                el = sections[r["section"]]
+                provision = r.get("provision") or ""
+                section = r.get("section") or ""
+                rest = provision[len(section):] if provision.startswith(section) else ""
+                for comp in re.findall(r"\(([\w.]+)\)", rest):
+                    nxt = acc.find_labelled(el, comp)
+                    if nxt is None:
+                        el = sections[r["section"]]
+                        break
+                    el = nxt
+            else:
+                el = packet_element_fr(
+                    sections[r["section"]], parent, r,
+                    en_term=(en_terms.get(r["id"]) if en_terms is not None else None),
+                    allow_quote_fallback=(en_terms is None))
         packets[r["id"]] = el
         texts[r["id"]] = acc.elem_text(el) if el is not None else None
 
@@ -599,11 +627,14 @@ def main():
     rules = data["rules"] if isinstance(data, dict) else data
 
     all_flags = []
-    langs = [("en", args.xml_en)]
+    en_terms = {}
+    en_flags, err = run(rules, args.xml_en, "en", en_terms=en_terms)
+    if err:
+        print(err, file=sys.stderr)
+        return 2
+    all_flags.extend(en_flags)
     if args.xml_fr:
-        langs.append(("fr", args.xml_fr))
-    for lang, path in langs:
-        flags, err = run(rules, path, lang)
+        flags, err = run(rules, args.xml_fr, "fr", en_terms=en_terms)
         if err:
             print(err, file=sys.stderr)
             return 2
