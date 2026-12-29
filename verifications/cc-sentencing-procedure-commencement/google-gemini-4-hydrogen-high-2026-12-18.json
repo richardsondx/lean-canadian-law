@@ -1,0 +1,1802 @@
+{
+ "run": {
+  "role": "cross-family judge (Layer 4)",
+  "modelFamily": "Google Gemini",
+  "model": "google/gemini-4-hydrogen-high (runner) + google/gemini-pro (isolated advisor second reading)",
+  "date": "2026-12-18",
+  "block": "cc-sentencing-procedure-commencement",
+  "statementHash": "stmt-a1308510",
+  "drafterFamily": "OpenAI Codex (GPT-6 family), as recorded in docs/rules-blocks.json on main (verifications[0].who)",
+  "sameFamilyAsDrafter": false,
+  "sourceVersion": "Criminal Code (C-46), Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; eng/acts/C-46.xml (sha256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and fra/lois/C-46.xml (sha256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679), lims:pit-date 2026-07-18, lims:lastAmendedDate 2026-07-18, lims:current-date 2026-07-21",
+  "applicableInterval": "[2026-07-18, open at pinned consolidation 2026-07-18 / current-to 2026-07-21), subject to 2009, c. 29, s. 5 (ss. 719(3)-(3.4) apply only to persons charged after coming into force) and 2026, c. 19, s. 111(1)-(2) (ongoing matters on July 18, 2026 for ss. 59, 64, 65)",
+  "scope": "All 30 rules (240 rule-fields: kind, actor, statement, conditions, amounts, formula, overrides, defLinks) in results/cc-sentencing-procedure-commencement-rules.json across Criminal Code Part XXIII ss. 716, 718.4, and 719-721, judged field-by-field against official EN and FR XML packets with an isolated advisor second reading."
+ },
+ "mechanicalLayers": {
+  "goldenCommittedOnly": "PASSED (GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above))",
+  "countsCheck": "PASSED (COUNTS CHECK PASSED: counts.json agrees with every recountable CSV)",
+  "blockChecker": "PASSED (C-46 cc-sentencing-procedure-commencement: 30 rules {'applicationGate': 1, 'definition': 9, 'duty': 13, 'power': 3, 'prohibition': 2, 'saving': 2}; 13 edges (6 resolved, 7 marked unencoded); 27 definition links; 41 prose conditions; 6 combinations; 3 worked caps; all quote, override-words and section checks pass)",
+  "leanChecks": "PASSED (lake env lean exited 0 on SentencingProcedureCommencement.lean, SentencingProcedureCommencementProperties.lean, SentencingProcedureCommencementMeaning.lean, and tests/boundary/BoundarySentencingProcedureCommencement.lean; 0 sorry, 0 native_decide in CaLaw/)",
+  "comparators": "PASSED (comparator accounting: 2 formula rules, 0 unaccounted items, EN and FR)",
+  "boundarySuite": "PASSED (tests/boundary/BoundarySentencingProcedureCommencement.lean: 4 theorems over CC-719-3B and CC-719-3.1 pass; boundary-discrimination.json records 0 comparator mutation candidates in the two rate-only expressions)",
+  "accounting": "1 documented false positive on EN XML (CC-716-MANDAT [quote/T0] quote not found in the official XML; French-only definition validated directly against fra/lois/C-46.xml) and 3 documented English-quote flags on FR XML (CC-716-ACCUSED, CC-716-COURT, CC-716-FINE); 0 genuine unaccounted items (no accounting-vars file exists for this block)."
+ },
+ "totals": {
+  "rulesJudged": 30,
+  "rulesTotal": 30,
+  "fieldsJudged": 240,
+  "ok": 230,
+  "wrong": 3,
+  "missing": 1,
+  "contestable": 6,
+  "nonOkTotal": 10,
+  "byField": {
+   "kind": {
+    "ok": 30
+   },
+   "actor": {
+    "ok": 28,
+    "contestable": 2
+   },
+   "statement": {
+    "ok": 30
+   },
+   "conditions": {
+    "ok": 25,
+    "wrong": 2,
+    "missing": 1,
+    "contestable": 2
+   },
+   "amounts": {
+    "ok": 30
+   },
+   "formula": {
+    "ok": 30
+   },
+   "overrides": {
+    "ok": 29,
+    "contestable": 1
+   },
+   "defLinks": {
+    "ok": 28,
+    "wrong": 1,
+    "contestable": 1
+   }
+  }
+ },
+ "escalations": [
+  {
+   "rule": "CC-718.4-2",
+   "question": "Should applicationGate CC-718.4-2 (s. 718.4(2)) name 'the Act' or 'the sentencing court' as its actor?",
+   "readingA": "Textual bearer 'the Act', because EN 'Subsection (1) does not apply with respect to an offence for which the minimum punishment is imprisonment for life.' and FR 'Le paragraphe (1) ne s’applique pas à l’infraction comportant comme peine minimale l’emprisonnement à perpétuité.' name no court actor.",
+   "readingB": "Functional applier 'the sentencing court', because s. 718.4(2) gates s. 718.4(1), whose actor is 'a court'.",
+   "whatTurnsOnIt": "Determines whether applicationGate rules without a named court actor in the subsection take 'the Act' (and no CC-716-COURT link) or inherit the gated rule's actor."
+  },
+  {
+   "rule": "CC-718.4-3",
+   "question": "Should saving rule CC-718.4-3 (s. 718.4(3)) name 'the Act' or 'the sentencing court' as its actor?",
+   "readingA": "Textual bearer 'the Act' (matching CC-719-3.4), because EN 'For greater certainty, subsection (1) does not affect the operation of section 320.23.' and FR 'Il est entendu que le paragraphe (1) ne porte pas atteinte à l’application de l’article 320.23.' name no court actor.",
+   "readingB": "Functional applier 'the sentencing court', because both s. 718.4(1) and s. 320.23 govern court sentencing powers.",
+   "whatTurnsOnIt": "Uniformity of actor assignment across saving rules in the slice (CC-718.4-3 vs CC-719-3.4)."
+  },
+  {
+   "rule": "CC-719-1",
+   "question": "Should CC-719-1's override edge for 'except where a relevant enactment otherwise provides' be typed as 'exception' or 'subjectTo'?",
+   "readingA": "Edge kind 'exception' per docs/rule-shape.md's lexical cue ('except...') matching the quoted phrase 'except where a relevant enactment otherwise provides'.",
+   "readingB": "Edge kind 'subjectTo' per Error Pattern 75, because s. 719(1) yields to a relevant enactment that provides otherwise (matching the rule's own statement 'subject to a relevant enactment').",
+   "whatTurnsOnIt": "Override graph priority direction between the default commencement rule in s. 719(1) and specialized commencement provisions."
+  },
+  {
+   "rule": "CC-719-3.3",
+   "question": "Does FR s. 719(3.3) ('sur le mandat de dépôt') properly link CC-716-MANDAT, and does s. 719(3.3) carry an implicit sentencing/committal-warrant precondition?",
+   "readingA": "Remove CC-716-MANDAT as surplus (Pattern 19) because s. 716 defines 'mandat d’incarcération' ('Est assimilé au mandat d’incarcération le mandat de dépôt.'), not 'mandat de dépôt'; and populate conditions with the presupposed term of imprisonment / warrant of committal.",
+   "readingB": "Retain CC-716-MANDAT as contextual linkage between EN 'warrant of committal' and FR 'mandat de dépôt', and keep conditions empty because s. 719(3.3) has no express 'if'/'where' clause.",
+   "whatTurnsOnIt": "Accuracy of definition-closure links and structured conditions for recording custody credit on warrants of committal."
+  },
+  {
+   "rule": "CC-721-4",
+   "question": "Under R. v. Daoust, how should s. 721(4)'s bilingual divergence ('subject to any contrary regulation' vs 'Sous réserve des règlements') and 'argument' vs 'entendu' be encoded in conditions?",
+   "readingA": "Encode the English threshold ('No contrary regulation under subsection 721(2) prevents inclusion.') on the theory that both versions give regulations priority where they conflict with court-ordered inclusions.",
+   "readingB": "Record both official texts explicitly in conditions[1] ('subject to subsection 721(2) regulations (EN: contrary regulation; FR: generally subject to regulations)') and note EN 'hearing argument' vs FR 'après avoir entendu' in conditions[0].",
+   "whatTurnsOnIt": "Whether non-prohibitory form/content regulations under s. 721(2) also constrain court-ordered matters under s. 721(4)."
+  }
+ ],
+ "notChecked": [
+  "case law",
+  "guidance divergence",
+  "provisions outside the closure",
+  "versions after the pinned date"
+ ],
+ "earlierNotCheckedCovered": [
+  "French version (full bilingual R. v. Daoust pass completed across all 30 rules against fra/lois/C-46.xml)"
+ ],
+ "perRule": {
+  "CC-716-ACCUSED": {
+   "rule": "CC-716-ACCUSED",
+   "provision": "716",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as definition for EN 'accused includes a defendant' and FR 'Est assimilé à l’accusé le défendeur.'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' per docs/rule-shape.md convention for definition rules."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states Part XXIII scope ('In this Part' / 'à la présente partie') and inclusion of 'a defendant' / 'le défendeur'."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Unconditional statutory definition ('accused includes a defendant'); empty conditions matches text."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amounts, thresholds, or deadlines appear in the definition."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in this definition rule."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or substantive deeming clause; FR 'Est assimilé à l’accusé le défendeur.' is standard bilingual drafting for 'includes'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No encoded definition from this slice is consumed."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-716-COURT": {
+   "rule": "CC-716-COURT",
+   "provision": "716",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as definition for EN 'court means' and FR 'tribunal'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' per docs/rule-shape.md convention for definition rules."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures all four paragraphs (a)-(d) of 'court' / 'tribunal' for Part XXIII and flags the s. 2 definitions outside this slice."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Unconditional Part XXIII definition; empty conditions matches text."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values in the definition."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in this definition."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in the definition."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Referenced s. 2 definitions and Part XXVII s. 785 'summary conviction court' are outside this slice and tracked in gapCalls."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 definitions ('superior court of criminal jurisdiction', 'court of criminal jurisdiction', 'justice', 'provincial court judge') and Part XXVII s. 785 definition of 'summary conviction court'",
+     "whereItLives": "Criminal Code s. 2 and s. 785 (Part XXVII)",
+     "whichRuleFieldsItLimits": [
+      "defLinks",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-716-FINE": {
+   "rule": "CC-716-FINE",
+   "provision": "716",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as definition for EN 'fine includes' and FR 'amende Peine pécuniaire ou autre somme d’argent, à l’exclusion du dédommagement.'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' per docs/rule-shape.md convention for definition rules."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Faithfully states inclusion of pecuniary penalty or other sum of money and exclusion of restitution ('does not include restitution' / 'à l’exclusion du dédommagement') for Part XXIII."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Unconditional Part XXIII definition; empty conditions matches text."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values in the definition."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in this definition."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming clause in the definition."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No encoded definition from this slice is consumed."
+    }
+   },
+   "bilingualPass": "versions agree in core inclusion/exclusion; minor drafting note that EN uses 'includes' while FR omits 'comprend' and states 'Peine pécuniaire ou autre somme d’argent, à l’exclusion du dédommagement.'",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-716-MANDAT": {
+   "rule": "CC-716-MANDAT",
+   "provision": "716",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as definition for FR-only s. 716 definition 'Est assimilé au mandat d’incarcération le mandat de dépôt.'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' per docs/rule-shape.md convention for definition rules."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures FR 'Est assimilé au mandat d’incarcération le mandat de dépôt.' for Part XXIII and explicitly records that only the French text supplies it."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Unconditional French Part XXIII definition; empty conditions matches text."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values in the definition."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in this definition."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "FR 'Est assimilé au ...' is standard federal drafting for an inclusive definition, not a substantive deeming override."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No encoded definition from this slice is consumed."
+    }
+   },
+   "bilingualPass": "versions diverge deliberately: French-only definition ('Est assimilé au mandat d’incarcération le mandat de dépôt. (French version only)') with no English s. 716 entry; shared Part XXIII warrant terminology aligns with EN 'warrant of committal' in ss. 719(3.3) and 719(5).",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-718.4-1": {
+   "rule": "CC-718.4-1",
+   "provision": "718.4(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from EN 'a court shall impose' and FR 'Le tribunal ... inflige'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches EN 'a court' imposing sentence for 'that offender' and FR 'Le tribunal qui détermine la peine'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures the mandatory shorter-term rule, case-law dependency, EN 'specified term' vs FR 'peine minimale d’emprisonnement', subsection (2) life exclusion, and s. 2 offender gap."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both statutory prerequisites: 'an offence that has a minimum punishment of a specified term of imprisonment' and 'if, in the circumstances, the minimum punishment would amount to cruel and unusual punishment for that offender'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric thresholds or dollar amounts appear in s. 718.4(1)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 718.4(1)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (1) contains no override wording; exclusions sit on s. 718.4(2) and s. 718.4(3)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT for 'a court' / 'Le tribunal'; external s. 2 'offender' is named as a gap in statement."
+    }
+   },
+   "bilingualPass": "versions agree in substance; EN uses 'specified term' where FR writes 'peine minimale d’emprisonnement' (recorded in statement) and FR uses 'le contrevenant' for 'that offender'.",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 definition of 'offender', Charter s. 12 cruel-and-unusual punishment jurisprudence, and S.C. 2026, c. 19, ss. 63 and 87 (July 18, 2026 commencement and affirmation of existing minimum punishments)",
+     "whereItLives": "Criminal Code s. 2, case law, and C-46 RelatedProvs (2026, c. 19, s. 87)",
+     "whichRuleFieldsItLimits": [
+      "statement",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-718.4-2": {
+   "rule": "CC-718.4-2",
+   "provision": "718.4(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as applicationGate for EN 'Subsection (1) does not apply with respect to an offence for which the minimum punishment is imprisonment for life.'."
+    },
+    "actor": {
+     "verdict": "contestable",
+     "reason": "Encoded as 'the sentencing court', whereas EN 'Subsection (1) does not apply with respect to an offence for which the minimum punishment is imprisonment for life.' and FR 'Le paragraphe (1) ne s’applique pas à l’infraction comportant comme peine minimale l’emprisonnement à perpétuité.' name no court actor ('the Act' is the textual bearer, though the sentencing court applies s. 718.4(1))."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that subsection (1) does not apply when the offence carries a minimum punishment of imprisonment for life."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Accurately states the life-imprisonment minimum trigger from 'an offence for which the minimum punishment is imprisonment for life'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 718.4(2)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 718.4(2)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries exception edge targeting '718.4(1)' quoting 'Subsection (1) does not apply', matching docs/rule-shape.md applicationGate convention."
+    },
+    "defLinks": {
+     "verdict": "wrong",
+     "reason": "Surplus definition link (Error Pattern 19): carries 'CC-716-COURT', even though neither 'court' nor 'tribunal' appears in EN 'Subsection (1) does not apply with respect to an offence for which the minimum punishment is imprisonment for life.' or FR 'Le paragraphe (1) ne s’applique pas à l’infraction comportant comme peine minimale l’emprisonnement à perpétuité.' (contrast sibling CC-718.4-3, which has defLinks: [])."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "S.C. 2026, c. 19, s. 63 July 18, 2026 commencement provenance",
+     "whereItLives": "Criminal Code s. 718.4(2) HistoricalNote / lims:inforce-start-date",
+     "whichRuleFieldsItLimits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Should applicationGate CC-718.4-2 name 'the Act' or 'the sentencing court' as actor?",
+     "readingA": "Textual bearer 'the Act' because 'Subsection (1) does not apply...' names no court.",
+     "readingB": "Functional applier 'the sentencing court' inherited from gated s. 718.4(1).",
+     "whatTurnsOnIt": "Actor consistency across applicationGate rules."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-718.4-3": {
+   "rule": "CC-718.4-3",
+   "provision": "718.4(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as saving per docs/rule-shape.md because 'subsection (1) does not affect the operation of section 320.23' preserves s. 320.23."
+    },
+    "actor": {
+     "verdict": "contestable",
+     "reason": "Encoded as 'the sentencing court', whereas EN 'For greater certainty, subsection (1) does not affect the operation of section 320.23.' and FR 'Il est entendu que le paragraphe (1) ne porte pas atteinte à l’application de l’article 320.23.' name no court actor ('the Act' is the textual actor, matching CC-719-3.4, and defLinks is already [])."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that s. 718.4(1) leaves s. 320.23 operative, with greater-certainty and external-slice context documented in overrides[0].note."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Unconditional greater-certainty saving provision; empty conditions matches text."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 718.4(3)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 718.4(3)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Follows docs/rule-shape.md's explicit saving convention ('carries an exception edge naming the preserved power as its target' with saving explained in edge note) targeting '320.23'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty defLinks matches text containing no defined slice term."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Criminal Code s. 320.23 (treatment program delay and exception to minimum punishment) and S.C. 2026, c. 19, s. 63 July 18, 2026 commencement",
+     "whereItLives": "Criminal Code s. 320.23 and s. 718.4(3)",
+     "whichRuleFieldsItLimits": [
+      "overrides",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Should saving rule CC-718.4-3 name 'the Act' or 'the sentencing court' as actor?",
+     "readingA": "Textual bearer 'the Act' (matching CC-719-3.4) because 'For greater certainty, subsection (1) does not affect the operation of section 320.23.' names no court.",
+     "readingB": "Functional applier 'the sentencing court' because s. 718.4(1) and s. 320.23 apply to sentencing courts.",
+     "whatTurnsOnIt": "Actor consistency across saving rules."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-718.4-4": {
+   "rule": "CC-718.4-4",
+   "provision": "718.4(4)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from EN 'shall include in the record' and FR 'consigne ses motifs au dossier de l’instance'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches EN 'A court that imposes a shorter term of imprisonment under subsection (1)' and FR 'Le tribunal qui inflige une peine d’emprisonnement inférieure'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures the duty to record reasons and documents the EN 'under subsection (1)' vs FR 'inférieure à la peine minimale d’emprisonnement' contextual alignment."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the trigger of imposing a shorter term under s. 718.4(1) and notes the French phrasing difference."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 718.4(4)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 718.4(4)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming clause in s. 718.4(4)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT for 'A court' / 'Le tribunal'."
+    }
+   },
+   "bilingualPass": "versions agree in context; EN cites 'under subsection (1)' while FR says 'inférieure à la peine minimale d’emprisonnement', both referring to s. 718.4(1) (noted in statement).",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-718.4-5": {
+   "rule": "CC-718.4-5",
+   "provision": "718.4(5)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as definition (classification/deeming rule) for EN 'the shorter term of imprisonment imposed under subsection (1) is a minimum term of imprisonment'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' per docs/rule-shape.md convention for definition/deeming rules."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures Part XXIII scope ('For the purposes of this Part' / 'Pour l’application de la présente partie') and status as a minimum term of imprisonment."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the prerequisite 'imposed under subsection (1)' ('en vertu du paragraphe (1)'), consistent with placing Part XXIII scope in statement like CC-716-*."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 718.4(5)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 718.4(5)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries deeming edge for 'is a minimum term of imprisonment' targeting 'minimum term of imprisonment for Part XXIII'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Empty defLinks matches text containing no defined slice term."
+    }
+   },
+   "bilingualPass": "versions agree (FR 'la peine infligée en vertu du paragraphe (1)' reads with s. 718.4(1) as a term of imprisonment).",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-1": {
+   "rule": "CC-719-1",
+   "provision": "719(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Classified as definition per docs/rule-shape.md for baseline commencement rule 'A sentence commences when it is imposed'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' as the default commencement rule has no duty-bearing actor."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that a sentence starts when imposed, subject to a relevant enactment providing otherwise."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures 'except where a relevant enactment otherwise provides' / 'sauf lorsque le texte législatif applicable y pourvoit de façon différente'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 719(1)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 719(1)."
+    },
+    "overrides": {
+     "verdict": "contestable",
+     "reason": "Encoded with kind 'exception' targeting 'relevant enactment' for 'except where a relevant enactment otherwise provides' / 'sauf lorsque le texte législatif applicable y pourvoit de façon différente'; while docs/rule-shape.md lists \"except...\" as an exception cue, under Error Pattern 75 s. 719(1) yields to the relevant enactment (as statement itself writes 'subject to a relevant enactment'), and the note does not clarify priority direction."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No defined slice term appears in s. 719(1); 'enactment' (I-21 s. 2) is outside this slice."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Interpretation Act (I-21) s. 2 definition of 'enactment', Youth Criminal Justice Act (Y-1.5) s. 74(3), and external statutory exceptions to commencement",
+     "whereItLives": "I-21 s. 2, Y-1.5 s. 74(3), and external enactments",
+     "whichRuleFieldsItLimits": [
+      "overrides",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Should CC-719-1's override edge for 'except where a relevant enactment otherwise provides' use 'exception' or 'subjectTo'?",
+     "readingA": "Use 'exception' per docs/rule-shape.md lexical cue 'except...'.",
+     "readingB": "Use 'subjectTo' per Error Pattern 75 because s. 719(1) yields to the relevant enactment.",
+     "whatTurnsOnIt": "Priority direction in the override graph."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-2": {
+   "rule": "CC-719-2",
+   "provision": "719(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as prohibition from EN 'does not count as part of any term of imprisonment' and FR 'ne sont pas prises en compte'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Accurately names the sentence-calculation authority."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures exclusion of both time unlawfully at large and time lawfully at large on Criminal Code interim release."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures convicted person with term of imprisonment imposed and either unlawful or Code-interim-release at-large period."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 719(2)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 719(2)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in s. 719(2)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No defined slice term appears in s. 719(2)."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 definition of 'person' and external Criminal Code judicial interim release provisions (Part XVI / appeal release)",
+     "whereItLives": "Criminal Code s. 2 and Part XVI / XXI",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-3A": {
+   "rule": "CC-719-3A",
+   "provision": "719(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as power from EN 'a court may take into account' and FR 'le tribunal peut prendre en compte'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches EN 'a court' determining sentence and FR 'le tribunal' fixing sentence."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures discretionary credit for pre-sentence custody resulting from the offence, subject to the statutory ceiling in sibling CC-719-3B."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both sentence-determination for a convicted person and custody spent 'as a result of the offence' / 'par suite de l’infraction'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The 1:1 ceiling ratio is encoded in sibling CC-719-3B."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "The discretionary grant itself has no arithmetic formula; ceiling sits on CC-719-3B."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Section 719(3.1) carries the 'Despite subsection (3)' edge targeting s. 719(3)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT for 'a court' / 'le tribunal'."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Transitional charge-date limit in S.C. 2009, c. 29, s. 5 ('apply only to persons charged after the day on which those subsections come into force') and C-46 s. 2 'person'",
+     "whereItLives": "C-46 RelatedProvs (2009, c. 29, s. 5) and s. 2",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-3B": {
+   "rule": "CC-719-3B",
+   "provision": "719(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from EN 'the court shall limit any credit' and FR 'il doit, le cas échéant, restreindre le temps alloué'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches the court granting custody credit under s. 719(3)."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the 1:1 maximum credit ceiling in days and marks actual award and rounding as outside the expression."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures sentencing of a convicted person and grant of credit for custody resulting from the offence ('le cas échéant')."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty amounts is permitted by docs/rule-shape.md lines 190-191 because the rate literal '1' lives in the typed formula."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Typed formula rate(1, eligibleCustodyDays) matches 'a maximum of one day for each day spent in custody' / 'un maximum d’un jour pour chaque jour passé sous garde' and passes comparators.py and boundary tests."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Override edge ('Despite subsection (3)') properly sits on s. 719(3.1)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT for 'the court' / 'le tribunal'."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Transitional charge-date limit in S.C. 2009, c. 29, s. 5, C-46 s. 2 'day' (06:00-21:00 sense contextually displaced by custody days) and 'person', and non-negativity domain premise (eligibleCustodyDays >= 0)",
+     "whereItLives": "C-46 RelatedProvs (2009, c. 29, s. 5), s. 2, and SentencingProcedureCommencementProperties.lean",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "formula",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-3.1": {
+   "rule": "CC-719-3.1",
+   "provision": "719(3.1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Classified as definition per docs/rule-shape.md because EN 'the maximum is one and one-half days for each day spent in custody' fixes a computed ceiling formula."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' as s. 719(3.1) states the statutory maximum without naming an actor."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states the 1.5:1 ceiling when circumstances justify it and marks actual award, rounding, and justification assessment outside the expression."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures connection to s. 719(3) custody and 'if the circumstances justify it' / 'si les circonstances le justifient'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Empty amounts is permitted by docs/rule-shape.md because the rate literal '3/2' lives in the typed formula."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Typed formula rate(3/2, eligibleCustodyDays) matches 'one and one-half days for each day spent in custody' / 'd’un jour et demi pour chaque jour passé sous garde' and passes comparators.py and boundary tests."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries notwithstanding edge targeting '719(3)' quoting 'Despite subsection (3)', with accurate explanatory note."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No defined slice term appears in s. 719(3.1) text."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Transitional charge-date limit in S.C. 2009, c. 29, s. 5, C-46 s. 2 'day', case-law standard for 'circumstances justify it', and eligibleCustodyDays >= 0 premise",
+     "whereItLives": "C-46 RelatedProvs (2009, c. 29, s. 5), s. 2, and case law",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "formula",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-3.2": {
+   "rule": "CC-719-3.2",
+   "provision": "719(3.2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from EN 'The court shall give reasons ... and shall cause those reasons to be stated' and FR 'Le tribunal motive ... et fait inscrire les motifs'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'The court' / 'Le tribunal' granting custody credit."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures both giving reasons for any credit granted and causing them to be stated in the record."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the trigger 'for any credit granted' / 'toute décision d’allouer du temps'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 719(3.2)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 719(3.2)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override wording appears in s. 719(3.2)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT for 'The court' / 'Le tribunal'."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Transitional charge-date limit in S.C. 2009, c. 29, s. 5",
+     "whereItLives": "C-46 RelatedProvs (2009, c. 29, s. 5)",
+     "whichRuleFieldsItLimits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-3.3": {
+   "rule": "CC-719-3.3",
+   "provision": "719(3.3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from EN 'The court shall cause to be stated' and FR 'Il fait inscrire'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'The court' / 'Il' (referring to the sentencing court from s. 719(3.2))."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately lists all five mandatory entries (offence, time in custody, term before credit, time credited if any, and sentence imposed) in the record and on the warrant of committal."
+    },
+    "conditions": {
+     "verdict": "contestable",
+     "reason": "Encoded as []; although EN 'The court shall cause to be stated in the record and on the warrant of committal the offence, the amount of time spent in custody, the term of imprisonment that would have been imposed before any credit was granted, the amount of time credited, if any, and the sentence imposed.' has no express \"if\"/\"where\" clause (\"if any\" modifies credit), stating 'the term of imprisonment that would have been imposed' and 'on the warrant of committal' presupposes a sentence involving imprisonment / a warrant of committal."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric thresholds appear in s. 719(3.3)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 719(3.3)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming clause in s. 719(3.3)."
+    },
+    "defLinks": {
+     "verdict": "contestable",
+     "reason": "Carries 'CC-716-MANDAT' (Error Pattern 19 sensitivity); FR s. 716 defines 'mandat d’incarcération' ('Est assimilé au mandat d’incarcération le mandat de dépôt.'), whereas FR s. 719(3.3) uses 'sur le mandat de dépôt' (EN 'on the warrant of committal'), not 'mandat d’incarcération' (contrast s. 719(5) FR 'mandat d’incarcération')."
+    }
+   },
+   "bilingualPass": "versions align via s. 716 FR 'mandat d’incarcération' / 'mandat de dépôt' terminology: EN writes 'on the warrant of committal' where FR writes 'sur le mandat de dépôt'.",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Transitional charge-date limit in S.C. 2009, c. 29, s. 5",
+     "whereItLives": "C-46 RelatedProvs (2009, c. 29, s. 5)",
+     "whichRuleFieldsItLimits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Does CC-719-3.3 properly link CC-716-MANDAT and leave conditions empty?",
+     "readingA": "Remove CC-716-MANDAT (s. 716 defines mandat d’incarcération, not mandat de dépôt) and state the presupposed imprisonment/warrant-of-committal scope in conditions.",
+     "readingB": "Retain CC-716-MANDAT as bilingual warrant cross-reference and leave conditions [] since s. 719(3.3) has no explicit 'where'/'if' clause.",
+     "whatTurnsOnIt": "Definition-closure precision and whether non-custodial sentences trigger s. 719(3.3)."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-3.4": {
+   "rule": "CC-719-3.4",
+   "provision": "719(3.4)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as saving per docs/rule-shape.md for preserving sentence validity despite noncompliance with (3.2) or (3.3)."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' as the statute itself preserves sentence validity."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states that noncompliance with s. 719(3.2) or (3.3) does not affect the validity of the sentence."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures the noncompliance trigger 'Failure to comply with subsection (3.2) or (3.3)' / 'L’inobservation des paragraphes (3.2) ou (3.3)'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 719(3.4)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 719(3.4)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Follows docs/rule-shape.md's saving convention with an exception edge targeting 'validity of the sentence' and explanatory note."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT for EN 'imposed by the court' (FR omits 'par le tribunal')."
+    }
+   },
+   "bilingualPass": "versions agree in legal effect; EN explicitly adds 'by the court' ('imposed by the court') where FR says 'de la peine infligée'.",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Transitional charge-date limit in S.C. 2009, c. 29, s. 5",
+     "whereItLives": "C-46 RelatedProvs (2009, c. 29, s. 5)",
+     "whichRuleFieldsItLimits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-4": {
+   "rule": "CC-719-4",
+   "provision": "719(4)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as definition per docs/rule-shape.md for sentence commencement/deemed resumption timing."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' per docs/rule-shape.md convention for statutory timing/deeming rules."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures commencement or deemed resumption on the day of arrest and taking into custody under the sentence, whether imposed at trial or on appeal."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both trial/appeal imprisonment imposition and arrest and taking into custody under the sentence."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 719(4)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 719(4)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries both the notwithstanding edge targeting '719(1)' and the deeming edge for 'shall be deemed to be resumed'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT ('trial court or the court appealed to') and CC-719-6 ('the court appealed to' / 'tribunal saisi d’un appel')."
+    }
+   },
+   "bilingualPass": "versions agree; EN 'on the day on which' aligns with FR 'à la date où' (calendar date rather than s. 2 daytime hours).",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 'person' and 'day' (contextual calendar-day sense)",
+     "whereItLives": "Criminal Code s. 2",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-5": {
+   "rule": "CC-719-5",
+   "provision": "719(5)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as prohibition from EN 'no time ... counts as part of the term' and FR 'aucune période ... ne compte'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Accurately names the authority calculating imprisonment in default of a fine."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately excludes time prior to the day of execution of the warrant of committal and marks intra-day counting on the execution day as unresolved by the text."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both the fine-with-default-imprisonment sentence and time prior to execution day."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 719(5)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 719(5)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries notwithstanding edge targeting '719(1)' quoting 'Notwithstanding subsection (1)'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-FINE ('fine'/'amende') and CC-716-MANDAT ('warrant of committal' / FR 'mandat d’incarcération')."
+    }
+   },
+   "bilingualPass": "versions agree; EN 'day of execution' aligns with FR 'date de l’exécution' and EN 'warrant of committal' corresponds to FR 'mandat d’incarcération'.",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 'day' (contextual calendar-day sense)",
+     "whereItLives": "Criminal Code s. 2",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-719-6": {
+   "rule": "CC-719-6",
+   "provision": "719(6)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as definition for EN 'An application for leave to appeal is an appeal for the purposes of this section.'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Uses 'the Act' per docs/rule-shape.md convention for definition/deeming rules."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately states s. 719 scope and inclusion of applications for leave to appeal as appeals."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Unconditional s. 719 deeming definition; empty conditions matches text."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 719(6)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 719(6)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries deeming edge for 'is an appeal for the purposes of this section'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "No defined slice term appears in s. 719(6)."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-720-1": {
+   "rule": "CC-720-1",
+   "provision": "720(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from EN 'A court shall ... conduct proceedings' and FR 'le tribunal procède'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'A court' / 'le tribunal' determining sentence."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures the duty to conduct sentencing proceedings as soon as practicable after a finding of guilt and flags the s. 2 offender definition gap."
+    },
+    "conditions": {
+     "verdict": "wrong",
+     "reason": "conditions[1] ('Conduct the proceedings as soon as practicable after that finding.') phrases the operative duty itself from EN 'A court shall, as soon as practicable after an offender has been found guilty, conduct proceedings to determine the appropriate sentence to be imposed.' / FR 'Dans les meilleurs délais possibles suivant la déclaration de culpabilité, le tribunal procède à la détermination de la peine à infliger au délinquant.' as an imperative command inside conditions, rather than a statutory trigger, extent limit, or carve-out under docs/rule-shape.md."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 720(1)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 720(1)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words appear in s. 720(1)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT; s. 2 'offender' is flagged in statement as outside this slice."
+    }
+   },
+   "bilingualPass": "versions agree (FR 'déclaration de culpabilité ... au délinquant' matches EN 'after an offender has been found guilty').",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 definition of 'offender'",
+     "whereItLives": "Criminal Code s. 2",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-720-2": {
+   "rule": "CC-720-2",
+   "provision": "720(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as power from EN 'The court may ... delay sentencing' and FR 'Le tribunal peut ... reporter la détermination de la peine'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'The court' / 'Le tribunal'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately covers both (a) provincially approved treatment programs and (b) s. 715.44 restorative justice processes under court supervision, names s. 2 offender and s. 715.44 gaps, and records July 18, 2026 ongoing-matter application under S.C. 2026, c. 19, s. 111(2)."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures Attorney General and offender consent, consideration of interests of justice and of any victim of the offence, and court-supervised participation in an approved treatment program or s. 715.44 restorative justice process."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 720(2)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 720(2)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection 720(2) contains no override wording."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT and dependency-block definitions CC-2-AG and CC-2-VICTIM; s. 2 'offender' and s. 715.44 'restorative justice process' are flagged as outside this slice."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 'offender', s. 715.44 'restorative justice process', and provincial approval frameworks for treatment programs and restorative justice processes",
+     "whereItLives": "Criminal Code s. 2, s. 715.44, and provincial approvals",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-721-1": {
+   "rule": "CC-721-1",
+   "provision": "721(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from EN 'a probation officer shall ... prepare and file' and FR 'l’agent de probation est tenu ... de préparer et de déposer'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'a probation officer' required by the court."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures the duty to prepare and file a written report for sentencing or s. 730 discharge subject to s. 721(2) regulations, while prerequisites sit in conditions."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures accused other than an organization who pleads guilty or is found guilty, court requirement, and subordination to s. 721(2) regulations."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 721(1)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 721(1)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries subjectTo edge targeting '721(2)' quoting 'Subject to regulations made under subsection (2)'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT, CC-716-ACCUSED, and dependency-block CC-2-ORG."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 definition of 'writing', C-46 s. 730 discharge provisions, and provincial regulations under s. 721(2)",
+     "whereItLives": "Criminal Code s. 2, s. 730, and provincial regulations",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-721-2": {
+   "rule": "CC-721-2",
+   "provision": "721(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as power from EN 'may make regulations' and FR 'peut, par règlement, déterminer'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches 'The lieutenant governor in council of a province' / 'Le lieutenant-gouverneur en conseil d’une province'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures provincial regulation-making power over offence types, content, and form of the report."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Unconditional regulation-making grant; empty conditions matches text."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 721(2)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 721(2)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override words appear in s. 721(2)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT for EN 'for which a court may require a report'."
+    }
+   },
+   "bilingualPass": "versions agree in substance; EN specifies 'types of offences for which a court may require a report' while FR uses 'les sortes d’infractions qui peuvent faire l’objet d’un rapport présentenciel'.",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Provincial regulations enacted under s. 721(2)",
+     "whereItLives": "Provincial regulations",
+     "whichRuleFieldsItLimits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-721-3A": {
+   "rule": "CC-721-3A",
+   "provision": "721(3)(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from s. 721(3) chapeau 'the report must, wherever possible, contain information'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches the probation officer preparing the report under s. 721(1)."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures shared personal-background items, records the EN 'attitude' vs FR 'comportement' bilingual difference, and flags the s. 2 offender gap."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both s. 721(3) chapeau qualifiers: 'wherever possible' / 'si possible' and 'Unless otherwise specified by the court' / 'Sauf détermination contraire du tribunal'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 721(3)(a)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 721(3)(a)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Judicial specification carve-out ('Unless otherwise specified by the court') is an internal condition rather than a statutory override edge."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT from the s. 721(3) chapeau 'by the court' / 'du tribunal'."
+    }
+   },
+   "bilingualPass": "versions diverge slightly and shared meaning is recorded: EN lists 'behaviour, attitude' separately while FR lists 'le comportement' without a separate word for 'attitude' (explicitly noted in statement).",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 definition of 'offender'",
+     "whereItLives": "Criminal Code s. 2",
+     "whichRuleFieldsItLimits": [
+      "statement",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-721-3B": {
+   "rule": "CC-721-3B",
+   "provision": "721(3)(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from s. 721(3) chapeau 'the report must ... contain information'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches the probation officer preparing the report under s. 721(1)."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately covers YOA dispositions, YCJA sentences, and federal findings of guilt, subject to YCJA s. 119(2), and flags the s. 2 offender gap."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures chapeau feasibility/court-specification qualifiers and the YCJA s. 119(2) subordination."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 721(3)(b)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 721(3)(b)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries subjectTo edge targeting 'Youth Criminal Justice Act 119(2)' quoting 'subject to subsection 119(2) of the Youth Criminal Justice Act'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT from the s. 721(3) chapeau."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Youth Criminal Justice Act (Y-1.5) s. 119(2) record-access periods, repealed Young Offenders Act (Y-1) dispositions, and C-46 s. 2 'offender'",
+     "whereItLives": "Y-1.5 s. 119(2), Y-1, and Criminal Code s. 2",
+     "whichRuleFieldsItLimits": [
+      "overrides",
+      "conditions"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-721-3C": {
+   "rule": "CC-721-3C",
+   "provision": "721(3)(c)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from s. 721(3) chapeau 'the report must ... contain information'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches the probation officer preparing the report under s. 721(1)."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures history, EN 'response' vs FR 'effects' difference, external s. 2 offender and s. 715.44 definitions, and S.C. 2026, c. 19, s. 111(1)-(2) deeming and ongoing-matter application."
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "conditions[2] ('The measure or process was used to deal with the offender.') omits 'as those terms are defined in section 715.44' / 'au sens de l’article 715.44' from 'the history of any alternative measure or restorative justice process, as those terms are defined in section 715.44, that is used to deal with the offender', dropping the statutory s. 715.44 definitional limits (contrast CC-720-2 conditions[2])."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 721(3)(c)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 721(3)(c)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override wording appears in s. 721(3)(c)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT from the s. 721(3) chapeau; s. 715.44 and s. 2 offender are flagged in statement."
+    }
+   },
+   "bilingualPass": "versions diverge in phrasing and are recorded in statement: EN asks for 'the offender’s response to those measures' while FR asks for 'leurs effets sur lui'.",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 715.44 definitions ('alternative measures', 'restorative justice process'), s. 2 'offender', and former ss. 717-717.4 deemed under 2026, c. 19, s. 111(1)",
+     "whereItLives": "Criminal Code s. 715.44, s. 2, and C-46 RelatedProvs (2026, c. 19, s. 111)",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-721-3D": {
+   "rule": "CC-721-3D",
+   "provision": "721(3)(d)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from s. 721(3) chapeau 'the report must ... contain information'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches the probation officer preparing the report under s. 721(1)."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures duty to include any matter required by s. 721(2) regulations, subject to chapeau qualifiers."
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Captures both the s. 721(2) regulation requirement and the s. 721(3) chapeau qualifiers."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 721(3)(d)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 721(3)(d)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Incorporates regulatory matters without overriding s. 721(2)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT from the s. 721(3) chapeau."
+    }
+   },
+   "bilingualPass": "versions agree",
+   "gapCalls": [
+    {
+     "whatIsMissing": "Provincial regulations made under s. 721(2)",
+     "whereItLives": "Provincial regulations",
+     "whichRuleFieldsItLimits": [
+      "conditions"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-721-4": {
+   "rule": "CC-721-4",
+   "provision": "721(4)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from EN 'The report must also contain information' and FR 'figurent dans le rapport les autres renseignements'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches the probation officer preparing the report."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Captures court-ordered additional matters after hearing argument and explicitly documents the EN 'contrary regulation' vs FR general 'Sous réserve des règlements' difference and external s. 2 gaps."
+    },
+    "conditions": {
+     "verdict": "contestable",
+     "reason": "conditions[1] ('No contrary regulation under subsection 721(2) prevents inclusion.') encodes only EN 'subject to any contrary regulation made under subsection (2)' while omitting broader FR 'Sous réserve des règlements d’application du paragraphe (2)' (Error Patterns 24 and 76), and conditions[0] drops EN 'argument' without noting EN 'after hearing argument from the prosecutor and the offender' vs FR 'après avoir entendu le poursuivant et le délinquant'."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 721(4)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 721(4)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Carries subjectTo edge targeting '721(2)' quoting 'subject to any contrary regulation made under subsection (2)'."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT for 'by the court' / 'par le tribunal'; s. 2 prosecutor and offender are flagged in statement."
+    }
+   },
+   "bilingualPass": "versions diverge in two respects: (1) EN 'subject to any contrary regulation' vs FR 'Sous réserve des règlements d’application du paragraphe (2)' (noted in statement, not conditions[1]); (2) EN 'after hearing argument from the prosecutor and the offender' vs FR 'après avoir entendu le poursuivant et le délinquant' (unnoted).",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 definitions of 'prosecutor' and 'offender', and provincial regulations under s. 721(2)",
+     "whereItLives": "Criminal Code s. 2 and provincial regulations",
+     "whichRuleFieldsItLimits": [
+      "conditions",
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "How should s. 721(4) conditions[1] represent EN 'subject to any contrary regulation' vs FR 'Sous réserve des règlements'?",
+     "readingA": "Follow EN 'contrary regulation' because regulations only displace court-ordered matters where they conflict.",
+     "readingB": "Record both EN ('contrary regulation') and FR ('generally subject to regulations') in conditions[1] per Error Pattern 76.",
+     "whatTurnsOnIt": "Scope of s. 721(2) regulatory constraints on s. 721(4) judicial additions."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  "CC-721-5": {
+   "rule": "CC-721-5",
+   "provision": "721(5)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Correctly classified as duty from EN 'The clerk of the court shall provide' and FR 'le greffier en fait parvenir'."
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "Matches EN 'The clerk of the court' and FR 'le greffier'."
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Accurately captures prompt post-filing delivery to the prosecutor and to the offender or counsel as directed by the court, noting s. 2 prosecutor and offender gaps."
+    },
+    "conditions": {
+     "verdict": "wrong",
+     "reason": "conditions[1] ('Follow the court’s direction as between the offender and their counsel; delivery to the prosecutor does not depend on that direction.') phrases the manner of performing the duty in EN 'shall provide a copy of the report, as soon as practicable after filing, to the offender or counsel for the offender, as directed by the court, and to the prosecutor.' / FR 'sous réserve des instructions du tribunal, au délinquant ou à son avocat' as an imperative command inside conditions, and conditions[0] folds the performance deadline ('both deliveries occur as soon as practicable after filing') into a precondition."
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No numeric values appear in s. 721(5)."
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "No arithmetic computation in s. 721(5)."
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No statutory override clause appears in s. 721(5)."
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Links CC-716-COURT for 'the court' / 'du tribunal'; s. 2 prosecutor, offender, clerk of the court, and counsel are outside this slice."
+    }
+   },
+   "bilingualPass": "versions align in placing the court's direction on delivery to offender/counsel rather than prosecutor, though EN 'as directed by the court' is narrower than FR 'sous réserve des instructions du tribunal' ('subject to the court’s instructions').",
+   "gapCalls": [
+    {
+     "whatIsMissing": "C-46 s. 2 definitions of 'clerk of the court', 'counsel', 'prosecutor', and 'offender'",
+     "whereItLives": "Criminal Code s. 2",
+     "whichRuleFieldsItLimits": [
+      "statement",
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  }
+ }
+}
