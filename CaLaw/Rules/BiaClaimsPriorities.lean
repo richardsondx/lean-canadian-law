@@ -20,7 +20,7 @@ def rule_BIA_102_1 : Rule :=
     sectionLabel := "102",
     kind := .duty,
     actor := "the trustee",
-    statement := "Subject to 102(1.1), the trustee must inquire into the names and addresses of the bankrupt's creditors and, within five days after appointment, send the bankrupt, every known creditor and the Superintendent notice of the bankruptcy and of the first meeting of creditors, to be held within 21 days after the appointment at the office of the official receiver in the bankrupt's locality (or another place the official receiver authorizes). What is prescribed (General Rules) is not encoded.",
+    statement := "Subject to 102(1.1), the trustee must inquire into the names and addresses of the bankrupt's creditors and, within five days after appointment, send in the prescribed manner to the bankrupt, every known creditor and the Superintendent a notice in the prescribed form of the bankruptcy and of the first meeting of creditors, to be held within 21 days after the appointment at the office of the official receiver in the bankrupt's locality (or another place the official receiver authorizes). What is prescribed (General Rules) is not encoded.",
     conditions := ["Within five days after the trustee's appointment", "The first meeting is held within the 21-day period following the appointment"],
     overrides := [
       { kind := .subjectTo, target := "102(1.1)", targetEncoded := true, words := "Subject to subsection (1.1)", note := "The official receiver may extend the 21-day period." },
