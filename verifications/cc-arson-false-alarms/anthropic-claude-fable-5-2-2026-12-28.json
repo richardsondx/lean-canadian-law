@@ -1,0 +1,2016 @@
+{
+ "runHeader": {
+  "block": "cc-arson-false-alarms",
+  "statementHash": "stmt-671411fd (claim issue 1471) and child hash stmt-025a0ec2, both as the block's registry notes record them",
+  "layer": "cross-family-judge",
+  "layerReason": "The block's registry entry on main records the drafter's family in verifications[0].who: 'OpenAI Codex GPT-6 family, same family as drafter'. This run's family is Anthropic Claude. clearsJudgementQueue is set false because the run leaves 11 wrong fields, one contestable field and one escalation.",
+  "agentRole": "independent lawyer agent; blind bilingual reading of every rule, twice, with a consolidating pass",
+  "modelFamily": "Anthropic Claude",
+  "modelVersion": "Claude Fable 5.2 (claude-fable-5-2)",
+  "runner": "Claude Code",
+  "date": "2026-12-28",
+  "sourceVersion": {
+   "instrument": "Criminal Code, R.S.C. 1985, c. C-46",
+   "lawsLoisXmlCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+   "pinFile": "docs/source-commit.txt = 855cdfc65207a6906c414e09a77d7f93267c5356",
+   "en": {
+    "path": "eng/acts/C-46.xml",
+    "sha256GitBlob": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "bytes": 5786771,
+    "rootAttrs": {
+     "lims:pit-date": "2026-07-18",
+     "lims:lastAmendedDate": "2026-07-18",
+     "lims:current-date": "2026-07-21",
+     "lims:inforce-start-date": "2018-12-18",
+     "lims:fid": "114997",
+     "lims:id": "114997",
+     "bill-origin": "commons",
+     "in-force": "yes",
+     "xml:lang": "en"
+    }
+   },
+   "fr": {
+    "path": "fra/lois/C-46.xml",
+    "sha256GitBlob": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "bytes": 5999036,
+    "rootAttrs": {
+     "lims:pit-date": "2026-07-18",
+     "lims:lastAmendedDate": "2026-07-18",
+     "lims:current-date": "2026-07-21",
+     "lims:inforce-start-date": "2018-12-18",
+     "lims:fid": "111931",
+     "lims:id": "111931",
+     "bill-origin": "commons",
+     "in-force": "yes",
+     "xml:lang": "fr"
+    }
+   },
+   "matchesBlockRecord": "Yes. The block's record gives the same laws-lois-xml commit, and the whole-file digests here (SHA-256 of the files as stored in git) equal those the two pending runs report."
+  },
+  "repositoryCommit": "cf2b4ce251fa9190bb8df7034e15755ec8bf11ff",
+  "rulesFile": {
+   "path": "results/cc-arson-false-alarms-rules.json",
+   "sha256LfNormalised": "861b5a337f340526e850cb57580ce19c9bd6820313dcceb981207c41bf42eac7"
+  },
+  "packet": "verifications/cc-arson-false-alarms/anthropic-claude-fable-5-2-2026-12-28-packet.json",
+  "errorPatternLibrary": "docs/error-patterns.md at the repository commit above; all headings, and in full the patterns bearing on the rules.",
+  "designPlan": "Claim issue 1471 opened 2026-12-17, after the Dec 10, 2026 entry, so the v2 rules apply: prose conditions are acceptable and are marked debt.",
+  "scope": "All 21 rules, all eight fields (168 fields), each rule read against the English and the French text; s. 2 and ss. 428, 429 closure, linked definition rules from the four blocks depended on, theorems touching each rule, error-pattern library.",
+  "blindness": {
+   "statement": "Earlier runs' findings and the two pending pull requests were read only after this run's verdict set was written and hashed; nothing was changed afterwards.",
+   "verdictsFrozenAt": "2026-12-28T21:06:29Z",
+   "fileSha256": {
+    "consolidated.json": "a13a09b888c91b3102b3d5b6496097771e84e365b107e9dc127b06fa571c5f85",
+    "verdicts_b1.py": "3945dc2742fb7157476ec33d7ddfcf493810351ad39efbb91e08efc6cf32178d",
+    "verdicts_b2.py": "03ca4751d7cd520f0364c99e80fc1ec7a5e74980f2310570fcd3f452ee871d07"
+   }
+  },
+  "mechanicalPrePass": {
+   "blockChecker": {
+    "label": "Block checker (python tools/rules_cc-arson-false-alarms.py)",
+    "result": "pass, exit 0",
+    "output": [
+     "C-46 cc-arson-false-alarms: 21 rules {'penalty': 11, 'permission': 2, 'prohibition': 8}; 0 edges (0 resolved, 0 marked unencoded); 21 definition links; 34 prose conditions; 0 combinations; 17 golden theorems",
+     "all quote, override-words and section checks pass"
+    ]
+   },
+   "golden": {
+    "label": "Golden check (python tools/check_golden.py --committed-only)",
+    "result": "pass, exit 0",
+    "output": [
+     "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    ]
+   },
+   "counts": {
+    "label": "Counts check (python tools/check_counts.py)",
+    "result": "pass, exit 0",
+    "output": [
+     "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    ]
+   },
+   "accounting": {
+    "label": "Accounting (python tools/accounting.py)",
+    "result": "exit 0",
+    "output": [
+     "accounting: 21 rules, 0 unaccounted items"
+    ]
+   },
+   "leanSlice": {
+    "label": "Kernel check (lake env lean CaLaw/Rules/CcArsonFalseAlarms.lean, Lean 4.23.0)",
+    "result": "exit 0, no output; 0 occurrences of sorry or native_decide"
+   },
+   "lakeBuild": {
+    "label": "Full lake build CaLaw",
+    "result": "not run in this session; it last passed on this machine on 2026-12-26 (414 jobs, with a 64 MB thread stack for an unrelated file)"
+   },
+   "anchorCheck": {
+    "label": "Anchor check on this run's verdicts",
+    "result": "146 anchors, 0 not found in the official English or French text of the packet"
+   }
+  },
+  "applicabilityPreflight": {
+   "method": "Section-level LIMS attributes and historical notes in the pinned English and French files, compared between the languages.",
+   "interval": {
+    "start": "2019-09-19",
+    "startEvidence": "the latest lims:lastAmendedDate on any section in scope (s. 435, s. 436, s. 436.1; S.C. 2019, c. 25)",
+    "end": null,
+    "endEvidence": "open as far as the pinned consolidation shows: lims:pit-date 2026-07-18, lims:current-date 2026-07-21; later versions were not checked"
+   },
+   "note": "2003-01-01 is the start of the LIMS record, not a commencement date.",
+   "sections": [
+    {
+     "section": "433",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2003-01-01",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "R.S., 1985, c. C-46, s. 433; 1990, c. 15, s. 1"
+    },
+    {
+     "section": "434",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2003-01-01",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "R.S., 1985, c. C-46, s. 434; 1990, c. 15, s. 1"
+    },
+    {
+     "section": "434.1",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2003-01-01",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "1990, c. 15, s. 1"
+    },
+    {
+     "section": "435",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2019-09-19",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "R.S., 1985, c. C-46, s. 435; 1990, c. 15, s. 1; 2019, c. 25, s. 163"
+    },
+    {
+     "section": "436",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2019-09-19",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "R.S., 1985, c. C-46, s. 436; 1990, c. 15, s. 1; 2019, c. 25, s. 164"
+    },
+    {
+     "section": "436.1",
+     "inForceStart": "2019-09-19",
+     "lastAmended": "2019-09-19",
+     "enacted": "2019-06-21",
+     "frenchAttributesAgree": true,
+     "historicalNote": "1990, c. 15, s. 1; 2019, c. 25, s. 165"
+    },
+    {
+     "section": "437",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2003-01-01",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "R.S., c. C-34, s. 393; 1972, c. 13, s. 31"
+    }
+   ],
+   "repealPlaceholders": "none among the seven sections in scope; each has operative text in both languages",
+   "transitionalEvidence": "S.C. 2019, c. 25 is not in the pinned source as enacted. Its commencement and transitional provisions could not be read, so no conclusion is offered on offences that straddle 2019-09-19."
+  },
+  "notChecked": [
+   "case law",
+   "guidance divergence",
+   "provisions outside the closure",
+   "versions after the pinned date"
+  ],
+  "notCheckedNote": "The French version was checked for every rule and is therefore not on this list. Sections 428 and 429 and eight s. 2 definitions are outside the block but were in the packet and were read."
+ },
+ "aggregate": {
+  "rulesJudged": 21,
+  "fieldsJudged": 168,
+  "countsByVerdict": {
+   "ok": 156,
+   "wrong": 11,
+   "missing": 0,
+   "contestable": 1
+  },
+  "rulesWithANonOkField": 12,
+  "defectsByFieldAndClass": {
+   "actor": {
+    "wrong": 11
+   },
+   "statement": {
+    "contestable": 1
+   }
+  },
+  "defects": [
+   {
+    "rule": "CC-433",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-434-PENALTY",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-434.1-PENALTY",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-435-1-a",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-435-1-b",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-436-1",
+    "field": "statement",
+    "verdict": "contestable"
+   },
+   {
+    "rule": "CC-436-1-a",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-436-1-b",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-436.1-a",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-436.1-b",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-437-a",
+    "field": "actor",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-437-b",
+    "field": "actor",
+    "verdict": "wrong"
+   }
+  ],
+  "bilingual": {
+   "agree": 17,
+   "divergeSharedMeaning": 3,
+   "divergeEscalate": 1
+  },
+  "gapCalls": 6,
+  "escalations": 1,
+  "guidanceNotes": 0,
+  "calibration": "No seeded defects were declared for this packet."
+ },
+ "sittingDifferences": [
+  {
+   "rule": "CC-434-PENALTY",
+   "field": "amounts",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "ok",
+   "basis": "Sitting b2 marked the empty amounts list missing. docs/rule-shape.md says amounts a prose rule uses still live in conditions or the statement as text, and the statement carries the term with the right value and comparator, so the field is ok. The uneven practice across blocks is recorded as a block note."
+  },
+  {
+   "rule": "CC-434.1-PENALTY",
+   "field": "amounts",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "ok",
+   "basis": "Sitting b2 marked the empty amounts list missing. docs/rule-shape.md says amounts a prose rule uses still live in conditions or the statement as text, and the statement carries the term with the right value and comparator, so the field is ok. The uneven practice across blocks is recorded as a block note."
+  },
+  {
+   "rule": "CC-435-1-a",
+   "field": "amounts",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "ok",
+   "basis": "Sitting b2 marked the empty amounts list missing. docs/rule-shape.md says amounts a prose rule uses still live in conditions or the statement as text, and the statement carries the term with the right value and comparator, so the field is ok. The uneven practice across blocks is recorded as a block note."
+  },
+  {
+   "rule": "CC-436-1",
+   "field": "statement",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "contestable",
+   "basis": "Sitting b1: ok (noted in its bilingual pass only). Sitting b2: missing. Consolidated as contestable so both readings are on the record."
+  },
+  {
+   "rule": "CC-436-1-a",
+   "field": "amounts",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "ok",
+   "basis": "Sitting b2 marked the empty amounts list missing. docs/rule-shape.md says amounts a prose rule uses still live in conditions or the statement as text, and the statement carries the term with the right value and comparator, so the field is ok. The uneven practice across blocks is recorded as a block note."
+  },
+  {
+   "rule": "CC-436.1",
+   "field": "bilingual",
+   "sittingB1": "diverge-escalate",
+   "sittingB2": "diverge-shared-meaning",
+   "consolidated": "diverge-escalate",
+   "basis": "Both sittings found the same difference ('an offence' against 'un acte criminel'). b1 escalated it because whether a hybrid target offence is covered turns on law outside the packet; b2 treated the rule's own reservation as enough. Kept as escalated: a difference that can change the outcome is escalated with both readings."
+  },
+  {
+   "rule": "CC-436.1-a",
+   "field": "amounts",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "ok",
+   "basis": "Sitting b2 marked the empty amounts list missing. docs/rule-shape.md says amounts a prose rule uses still live in conditions or the statement as text, and the statement carries the term with the right value and comparator, so the field is ok. The uneven practice across blocks is recorded as a block note."
+  },
+  {
+   "rule": "CC-437-a",
+   "field": "amounts",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "ok",
+   "basis": "Sitting b2 marked the empty amounts list missing. docs/rule-shape.md says amounts a prose rule uses still live in conditions or the statement as text, and the statement carries the term with the right value and comparator, so the field is ok. The uneven practice across blocks is recorded as a block note."
+  }
+ ],
+ "blockNotes": [
+  {
+   "topic": "How the run was made",
+   "note": "Two sittings, each a fresh context of the same model (Claude Fable 5.2), each judging all 21 rules independently from the sitting brief, docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md and the packet, without opening earlier runs. A consolidating pass by the same model took sitting b1 as the base and ruled on each of the 8 points where sitting b2 differed; every ruling is recorded under sittingDifferences. The consolidating context had read the block's registry record (layer, who, scope) but not its findings, and had not read pull requests 1683 or 2157, before the verdicts were hashed."
+  },
+  {
+   "topic": "Amounts kept in the statement",
+   "note": "All 21 rules have an empty amounts list. The six numeric imprisonment terms (14, 14, 10, 5, 5 and 2 years) are in the statements with the right value and comparator. docs/rule-shape.md permits that for prose rules, so the fields are ok; but the sibling block cc-assaults records such terms in amounts (11 of its 12 penalty rules), so practice across blocks is uneven."
+  },
+  {
+   "topic": "Limits",
+   "note": "Each sitting read the headings of the whole error-pattern library and, in full, the patterns bearing on its rules. The quote field is outside the eight fields and was checked mechanically only. The packet printed two theorems of CC-436-1 under CC-436.1 (the two ids map to the same Lean name pattern); both sittings noticed and neither relied on them."
+  },
+  {
+   "topic": "Statement hash",
+   "note": "The registry notes record stmt-671411fd (from claim issue 1471, the published parent) and a separately computed child hash stmt-025a0ec2."
+  }
+ ],
+ "comparisonWithEarlierRuns": {
+  "comparedAfterFreeze": true,
+  "earlierRuns": [
+   "Registry, 2026-12-17 (OpenAI Codex GPT-6, same family as drafter): 147 of 147 fields pass (seven fields per rule, no amounts or formula column). Files under verifications/cc-arson-false-alarms/ on main.",
+   "Draft pull request 1683 (Google Gemini 4 Hydrogen High, 2026-12-18): not on main; read from the pull request description after the freeze.",
+   "Pull request 2157 (Google Gemini 4 Neon, 2026-12-25): not on main; read from the pull request description after the freeze."
+  ],
+  "agreements": [
+   "Actor wrong on all 11 penalty rules: this run and the Hydrogen run (which cites the same defect under another pattern number).",
+   "CC-436-1 statement contestable on 'prevent' against 'prévoir': this run and the Hydrogen run.",
+   "Gap calls on s. 2 'explosive substance', the general summary conviction penalty and Interpretation Act s. 34(1)(a): this run and the Hydrogen run.",
+   "Bilingual: this run finds four provisions differing (ss. 434.1, 436(1), 436(2), 436.1); the Hydrogen run raises the same four, and the Neon run also counts four without this run having read which."
+  ],
+  "disagreements": [
+   {
+    "rule": "the 11 penalty rules",
+    "field": "actor",
+    "thisRun": "wrong",
+    "earlier": "Codex: pass. Neon: ok.",
+    "note": "The statute places liability on 'Every person' / 'Every one'; the records name the sentencing court (error pattern 48)."
+   },
+   {
+    "rule": "CC-434-PENALTY, CC-434.1-PENALTY, CC-435-1-a, CC-436-1-a, CC-436.1-a, CC-437-a",
+    "field": "amounts",
+    "thisRun": "ok",
+    "earlier": "Neon: missing (6).",
+    "note": "One of this run's two sittings also marked these missing. Ruled ok because docs/rule-shape.md lets a prose rule keep its amounts in the statement; the uneven practice is a block note."
+   },
+   {
+    "rule": "CC-436.1",
+    "field": "defLinks",
+    "thisRun": "ok, with a gap call",
+    "earlier": "Neon: contestable. Hydrogen: contestable (one of 3).",
+    "note": "No rule in the block or its dependencies encodes the s. 2 definition of explosive substance, so there is nothing to link; recorded as a gap call."
+   },
+   {
+    "rule": "six rules",
+    "field": "conditions",
+    "thisRun": "ok",
+    "earlier": "Hydrogen: contestable (6).",
+    "note": "Not raised by either sitting of this run. The Hydrogen raw verdicts were not read field by field."
+   },
+   {
+    "rule": "two further rules",
+    "field": "defLinks",
+    "thisRun": "ok",
+    "earlier": "Hydrogen: contestable.",
+    "note": "Not raised by either sitting of this run."
+   },
+   {
+    "rule": "CC-433-a, CC-434.1-OFFENCE, CC-436-2",
+    "field": "bilingual",
+    "thisRun": "agree or shared meaning",
+    "earlier": "Hydrogen: escalated (5 escalations in all).",
+    "note": "This run escalates s. 436.1 only; it records ss. 434.1 and 436(2) as differing with a shared meaning that the records already note."
+   }
+  ],
+  "earlierNotCheckedItemsCovered": [
+   "None beyond what the earlier runs covered; the Codex run's list is case-specific and this run's is the fixed menu."
+  ]
+ },
+ "verdicts": [
+  {
+   "rule": "CC-433-a",
+   "provision": "433(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The provision makes the described conduct an offence, which the contract carries as a prohibition.",
+     "anchors": [
+      "is guilty of an indictable offence"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The grammatical subject is every person.",
+     "anchors": [
+      "Every person who intentionally or recklessly causes damage by fire or explosion to property"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries the mental element, the means, the object, the ownership-immaterial words and the paragraph (a) branch; the classification and punishment sit in CC-433.",
+     "anchors": [
+      "whether or not that person owns the property",
+      "the person knows that or is reckless with respect to whether the property is inhabited or occupied"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions match the chapeau conduct and paragraph (a); knowledge and recklessness are kept as alternatives and nothing is invented.",
+     "anchors": [
+      "the person knows that or is reckless with respect to whether the property is inhabited or occupied"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Paragraph (a) and the conduct clause state no amount or time period; the life term is carried by CC-433.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The section has no override or deeming words; 'whether or not' is an ownership-immaterial clause carried in the statement, not an edge.",
+     "anchors": [
+      "whether or not that person owns the property"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Person and property are used and linked to CC-2-PERSON and the Part XI meaning in CC-428; bodily harm is not used in this branch and is rightly not linked.",
+     "anchors": [
+      "In this Part, property means real or personal corporeal property."
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French states the same conduct, the same ownership clause and the same knowledge-or-indifference branch.",
+    "anchors": [
+     "elle sait que celui-ci est habité ou occupé, ou ne s’en soucie pas",
+     "que ce bien lui appartienne ou non"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-433-b",
+   "provision": "433(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The provision makes the described conduct an offence; prohibition is the right kind.",
+     "anchors": [
+      "is guilty of an indictable offence"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subject is every person.",
+     "anchors": [
+      "Every person who intentionally or recklessly causes damage by fire or explosion to property"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries the chapeau conduct, the ownership-immaterial words and the paragraph (b) result of bodily harm to another person.",
+     "anchors": [
+      "the fire or explosion causes bodily harm to another person",
+      "whether or not that person owns the property"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The two conditions are the chapeau conduct and the paragraph (b) result; the harm must be to another person, as encoded.",
+     "anchors": [
+      "the fire or explosion causes bodily harm to another person"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "No amount or time period appears in the conduct clause or paragraph (b); the life term is carried by CC-433.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in section 433, so an empty edge list is right.",
+     "anchors": [
+      "whether or not that person owns the property"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Person, property (Part XI sense) and bodily harm are all used and all linked.",
+     "anchors": [
+      "bodily harm means any hurt or injury to a person that interferes with the health or comfort of the person",
+      "In this Part, property means real or personal corporeal property."
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French paragraph b) states the same result, bodily harm to another, caused by the fire or explosion.",
+    "anchors": [
+     "le feu ou l’explosion cause des lésions corporelles à autrui"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-433",
+   "provision": "433",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The closing words fix liability to punishment, which is the penalty kind.",
+     "anchors": [
+      "liable to imprisonment for life"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The statute places the liability on the person who commits the offence, not on a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every person who intentionally or recklessly causes damage by fire or explosion to property",
+      "is guilty of an indictable offence and liable to imprisonment for life"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "States the indictable classification and life imprisonment for either paragraph; 'liable to' is fairly restated as a maximum.",
+     "anchors": [
+      "is guilty of an indictable offence and liable to imprisonment for life"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Conviction of the section 433 offence is the only precondition to the liability.",
+     "anchors": [
+      "is guilty of an indictable offence and liable to imprisonment for life"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Imprisonment for life is not a numeric period; the statement carries it and there is no number to record.",
+     "anchors": [
+      "liable to imprisonment for life"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in section 433.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule itself turns on no defined term beyond those linked on the offence rules.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French gives the same classification and the same life term.",
+    "anchors": [
+     "Est coupable d’un acte criminel et passible de l’emprisonnement à perpétuité"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-434-OFFENCE",
+   "provision": "434",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The section makes the conduct an offence; prohibition is right.",
+     "anchors": [
+      "is guilty of an indictable offence"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subject is every person.",
+     "anchors": [
+      "Every person who intentionally or recklessly causes damage by fire or explosion to property that is not wholly owned by that person"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries the mental element, the means and the not-wholly-owned qualifier; classification and term sit in CC-434-PENALTY.",
+     "anchors": [
+      "property that is not wholly owned by that person"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions are in the text and the ownership polarity is right: the property is not wholly owned by the actor.",
+     "anchors": [
+      "property that is not wholly owned by that person"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The conduct clause has no amount; the fourteen-year term belongs to CC-434-PENALTY.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in section 434.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Person (and owned by that person) and property in the Part XI sense are used and linked; no other encoded defined term is used.",
+     "anchors": [
+      "In this Part, property means real or personal corporeal property."
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French states the same conduct and the same not-wholly-owned qualifier.",
+    "anchors": [
+     "un dommage à un bien qui ne lui appartient pas en entier"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-434-PENALTY",
+   "provision": "434",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The words fix liability to punishment; penalty is right.",
+     "anchors": [
+      "liable to imprisonment for a term not exceeding fourteen years"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person liable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every person who intentionally or recklessly causes damage by fire or explosion to property that is not wholly owned by that person"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Indictable classification and a maximum of fourteen years match the text.",
+     "anchors": [
+      "is guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Conviction of the section 434 offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The fourteen-year maximum is carried in the statement with the right value and comparator, which the contract allows for prose rules; the amounts list itself is empty.",
+     "anchors": [
+      "for a term not exceeding fourteen years"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "A maximum term is a cap, not a computation; a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in section 434.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French gives the same classification and a fourteen-year maximum.",
+    "anchors": [
+     "passible d’un emprisonnement maximal de quatorze ans"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-434.1-OFFENCE",
+   "provision": "434.1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The section makes the conduct an offence; prohibition is right.",
+     "anchors": [
+      "is guilty of an indictable offence"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subject is every person.",
+     "anchors": [
+      "Every person who intentionally or recklessly causes damage by fire or explosion to property that is owned, in whole or in part, by that person"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries the mental element, the own-property qualifier and the serious-threat proviso, and records the French wording difference for property; that record is accurate.",
+     "anchors": [
+      "where the fire or explosion seriously threatens the health, safety or property of another person",
+      "un risque sérieux pour ses biens"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Three conditions match the text: the conduct, ownership in whole or in part, and the serious threat to another person.",
+     "anchors": [
+      "owned, in whole or in part, by that person",
+      "seriously threatens the health, safety or property of another person"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The conduct clause has no amount; the fourteen-year term belongs to CC-434.1-PENALTY.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in section 434.1; the closing 'where' clause is a condition and is encoded as one.",
+     "anchors": [
+      "where the fire or explosion seriously threatens"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Person and property in the Part XI sense are used (the property damaged and the property of another person) and linked; bodily harm is not used.",
+     "anchors": [
+      "In this Part, property means real or personal corporeal property."
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "English uses one verb, seriously threatens, for health, safety and property; French splits it into a grave threat to health or safety and a serious risk to the property of another. The shared meaning is a serious danger to any of the three interests of another person, and the record notes the difference accurately.",
+    "anchors": [
+     "constitue une menace grave envers la santé ou la sécurité d’autrui ou un risque sérieux pour ses biens",
+     "seriously threatens the health, safety or property of another person"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-434.1-PENALTY",
+   "provision": "434.1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The words fix liability to punishment; penalty is right.",
+     "anchors": [
+      "liable to imprisonment for a term not exceeding fourteen years"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person liable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every person who intentionally or recklessly causes damage by fire or explosion to property that is owned, in whole or in part, by that person"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Indictable classification and a maximum of fourteen years match the text.",
+     "anchors": [
+      "is guilty of an indictable offence and liable to imprisonment for a term not exceeding fourteen years"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Conviction of the section 434.1 offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The fourteen-year maximum is carried in the statement with the right value and comparator, which the contract allows for prose rules; the amounts list itself is empty.",
+     "anchors": [
+      "for a term not exceeding fourteen years"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "A maximum term is a cap, not a computation; a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in section 434.1.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French gives the same classification and a fourteen-year maximum.",
+    "anchors": [
+     "Est coupable d’un acte criminel et passible d’un emprisonnement maximal de quatorze ans"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-435-1",
+   "provision": "435(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection makes the conduct an offence; prohibition is right.",
+     "anchors": [
+      "is guilty of"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subject is every person.",
+     "anchors": [
+      "Every person who, with intent to defraud any other person, causes damage by fire or explosion to property"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries the fraudulent intent, the means, the object and the ownership-immaterial words; it rightly adds no intentional-or-reckless element, which this subsection does not state.",
+     "anchors": [
+      "with intent to defraud any other person",
+      "whether or not that person owns, in whole or in part, the property"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The two conditions are the conduct and the intent to defraud another person; none is invented.",
+     "anchors": [
+      "with intent to defraud any other person"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The conduct clause has no amount; the ten-year term belongs to CC-435-1-a.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in subsection 435(1); 'whether or not' is carried in the statement.",
+     "anchors": [
+      "whether or not that person owns, in whole or in part, the property"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Person and property in the Part XI sense are used and linked; no other encoded defined term is used.",
+     "anchors": [
+      "In this Part, property means real or personal corporeal property."
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French states the same conduct, the same ownership clause and the same intent to defraud another person.",
+    "anchors": [
+     "avec l’intention de frauder une autre personne",
+     "que ce bien lui appartienne en tout ou en partie ou non"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-435-1-a",
+   "provision": "435(1)(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (a) fixes liability to punishment on indictment; penalty is right.",
+     "anchors": [
+      "an indictable offence and liable to imprisonment for a term of not more than 10 years"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person liable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every person who, with intent to defraud any other person, causes damage by fire or explosion to property"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "A ten-year maximum on indictment matches paragraph (a).",
+     "anchors": [
+      "liable to imprisonment for a term of not more than 10 years"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Conviction on indictment of the subsection (1) offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The 10-year maximum is carried in the statement with the right value and comparator, which the contract allows for prose rules; the amounts list itself is empty.",
+     "anchors": [
+      "for a term of not more than 10 years"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "A maximum term is a cap, not a computation; a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in paragraph 435(1)(a).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French gives a ten-year maximum on indictment.",
+    "anchors": [
+     "soit d’un acte criminel passible d’un emprisonnement maximal de dix ans"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-435-1-b",
+   "provision": "435(1)(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) fixes the summary-conviction branch of liability; penalty is an acceptable kind.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person made guilty and punishable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every person who, with intent to defraud any other person, causes damage by fire or explosion to property"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The summary-conviction branch is restated correctly; the added sentence about a general summary penalty provision rests on law outside the packet and is recorded as a gap call, not judged.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Summary conviction of the subsection (1) offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) states no amount or period.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in paragraph 435(1)(b).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French states the same summary-conviction alternative.",
+    "anchors": [
+     "soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "The general summary conviction penalty provision the statement refers to (maximum fine and term on summary conviction)",
+     "where": "Another section of the Criminal Code, not printed in the packet",
+     "limits": [
+      "statement",
+      "amounts"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-435-2",
+   "provision": "435(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection lets the court draw an inference ('may be inferred'); permission is right.",
+     "anchors": [
+      "is a fact from which intent to defraud may be inferred by the court"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The court is the one permitted to infer.",
+     "anchors": [
+      "may be inferred by the court"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries the charge under subsection (1), holder or named beneficiary status, the fire insurance policy, its relation to the property in the charge, and the permissive inference.",
+     "anchors": [
+      "the holder of or was named as a beneficiary under a policy of fire insurance relating to the property in respect of which the offence is alleged to have been committed"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions are in the text: the charge under subsection (1) and the policy status relating to the property at issue.",
+     "anchors": [
+      "Where a person is charged with an offence under subsection (1)"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The subsection states no amount or period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The reference to subsection (1) is a scope cross-reference, not an override or deeming; no edge is needed.",
+     "anchors": [
+      "Where a person is charged with an offence under subsection (1)"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Person and property in the Part XI sense are used and linked.",
+     "anchors": [
+      "relating to the property in respect of which the offence is alleged to have been committed"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French states the same permissive inference from holder or designated beneficiary status under a fire insurance policy on the property.",
+    "anchors": [
+     "est un fait dont le tribunal peut conclure à l’intention de frauder",
+     "détentrice ou bénéficiaire désignée d’une police d’assurance-incendie"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-436-1",
+   "provision": "436(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection makes the negligent causing an offence; prohibition is right.",
+     "anchors": [
+      "is guilty of"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subject is a person who owns, in whole or in part, or controls the property; the actor says so.",
+     "anchors": [
+      "Every person who owns, in whole or in part, or controls property"
+     ]
+    },
+    "statement": {
+     "verdict": "contestable",
+     "reason": "The statement records two French differences ('responsable', 'contribue à provoquer') but not a third in the same sentence: English 'prevent or control the spread of fires' against French 'prévoir ou limiter la propagation des incendies'. One reading: 'prévoir' (to foresee or provide for) sets a different standard from 'prevent', so error pattern 65 requires the difference to be recorded, as the other two are. The other: it is a drafting variant with the same standard of care, as subsection (2) speaks of 'la prévention' in both languages, and nothing needs recording.",
+     "anchors": [
+      "prevent or control the spread of fires or to prevent explosions",
+      "pour prévoir ou limiter la propagation des incendies ou prévenir les explosions",
+      "concernant la prévention ou la maîtrise des incendies et des explosions"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Four conditions match the text: status, marked departure from the prudent-person standard, causation as a result of it, and bodily harm to another or damage to property.",
+     "anchors": [
+      "as a result of a marked departure from the standard of care that a reasonably prudent person would use to prevent or control the spread of fires or to prevent explosions"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The conduct clause has no amount; the five-year term belongs to CC-436-1-a.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in subsection 436(1).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Person, property in the Part XI sense and bodily harm are used and linked.",
+     "anchors": [
+      "causes bodily harm to another person or damage to property"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French says 'responsable' for one who controls and 'contribue à provoquer' for is a cause, both noted by the record; it also says 'prévoir' (foresee) where English says prevent the spread of fires, which the record does not note. The shared meaning is an owner or person in charge whose marked departure from prudent fire-safety conduct is a contributing cause.",
+    "anchors": [
+     "Le responsable d’un bien — ou le propriétaire de la totalité ou d’une partie d’un tel bien",
+     "pour prévoir ou limiter la propagation des incendies ou prévenir les explosions",
+     "contribue à provoquer dans ce bien un incendie ou une explosion"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-436-1-a",
+   "provision": "436(1)(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (a) fixes liability to punishment on indictment; penalty is right.",
+     "anchors": [
+      "an indictable offence and liable to imprisonment for a term of not more than five years"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person liable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every person who owns, in whole or in part, or controls property"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "A five-year maximum on indictment matches paragraph (a).",
+     "anchors": [
+      "liable to imprisonment for a term of not more than five years"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Conviction on indictment of the subsection (1) offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The five-year maximum is carried in the statement with the right value and comparator, which the contract allows for prose rules; the amounts list itself is empty.",
+     "anchors": [
+      "for a term of not more than five years"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "A maximum term is a cap, not a computation; a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in paragraph 436(1)(a).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French gives a five-year maximum on indictment.",
+    "anchors": [
+     "soit d’un acte criminel passible d’un emprisonnement maximal de cinq ans"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-436-1-b",
+   "provision": "436(1)(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) fixes the summary-conviction branch of liability; penalty is an acceptable kind.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person made guilty and punishable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every person who owns, in whole or in part, or controls property"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The summary-conviction branch is restated correctly; the added sentence about a general summary penalty provision rests on law outside the packet and is recorded as a gap call, not judged.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Summary conviction of the subsection (1) offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) states no amount or period.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in paragraph 436(1)(b).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French states the same summary-conviction alternative.",
+    "anchors": [
+     "soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "The general summary conviction penalty provision the statement refers to (maximum fine and term on summary conviction)",
+     "where": "Another section of the Criminal Code, not printed in the packet",
+     "limits": [
+      "statement",
+      "amounts"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-436-2",
+   "provision": "436(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection lets the court draw an inference ('may be inferred'); permission is right.",
+     "anchors": [
+      "may be inferred by the court"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The court is the one permitted to infer.",
+     "anchors": [
+      "may be inferred by the court"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries the charge, the failure to comply with a fire or explosion prevention or control law for the property, and the permissive inference of the marked departure; it records the wider French wording accurately.",
+     "anchors": [
+      "has failed to comply with any law respecting the prevention or control of fires or explosions in the property",
+      "ainsi que la limitation des conséquences de ces dernières"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions are in the text: the charge under subsection (1) and the non-compliance with a prevention or control law for the property.",
+     "anchors": [
+      "Where a person is charged with an offence under subsection (1)"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The subsection states no amount or period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The references to subsection (1) are scope cross-references, not override or deeming words; no edge is needed.",
+     "anchors": [
+      "the standard of care referred to in that subsection"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Person and property in the Part XI sense are used and linked; no other encoded defined term is used.",
+     "anchors": [
+      "fires or explosions in the property"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French adds laws on limiting the consequences of explosions, which English does not name; the shared, narrower meaning is a law on the prevention or control of fires or explosions for the property, and the record notes the difference and reserves the mitigation-only case.",
+    "anchors": [
+     "une règle de droit concernant la prévention ou la maîtrise des incendies et des explosions ainsi que la limitation des conséquences de ces dernières à l’égard du bien en question"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-436.1",
+   "provision": "436.1",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The section makes the possession an offence; prohibition is right.",
+     "anchors": [
+      "is guilty of"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subject is every person.",
+     "anchors": [
+      "Every person who possesses any incendiary material, incendiary device or explosive substance"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries the three kinds of thing possessed and the purpose of committing an offence under sections 433 to 436, and records the English offence and French 'acte criminel' difference; the Interpretation Act reference is outside the packet and is a gap call.",
+     "anchors": [
+      "for the purpose of committing an offence under any of sections 433 to 436",
+      "dans l’intention de commettre un acte criminel visé aux articles 433 à 436"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Possession of a listed thing and the purpose of committing a section 433 to 436 offence are the two conditions of the text.",
+     "anchors": [
+      "possesses any incendiary material, incendiary device or explosive substance"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The conduct clause has no amount; the five-year term belongs to CC-436.1-a.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The reference to sections 433 to 436 is a cross-reference to target offences, not an override or deeming; no edge is needed.",
+     "anchors": [
+      "an offence under any of sections 433 to 436"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Person is linked; property is not used here and is rightly not linked; explosive substance is a section 2 term with no encoded definition rule available to link, recorded as a gap call.",
+     "anchors": [
+      "incendiary material, incendiary device or explosive substance"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-escalate",
+    "note": "English reaches the purpose of committing any offence under sections 433 to 436; French reaches only an 'acte criminel' (indictable offence) under those sections. Two of the target sections create offences that may also be prosecuted summarily, so the difference could matter; the record notes it and reserves the case.",
+    "anchors": [
+     "dans l’intention de commettre un acte criminel visé aux articles 433 à 436",
+     "for the purpose of committing an offence under any of sections 433 to 436"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "The official text of the section 2 definition of explosive substance; no encoded definition rule exists in the blocks this block depends on",
+     "where": "Criminal Code s. 2 (the term is in the list of section 2 names but its text is not in the packet)",
+     "limits": [
+      "statement",
+      "conditions",
+      "defLinks"
+     ]
+    },
+    {
+     "missing": "Paragraph 34(1)(a) of the Interpretation Act, which the statement cites for the classification of offences",
+     "where": "Interpretation Act, another Act not printed in the packet",
+     "limits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Does section 436.1 cover possession for the purpose of committing a section 435 or 436 offence, which may be prosecuted either by indictment or on summary conviction?",
+     "readingA": "English: any offence under the named sections is enough, whatever the mode of prosecution: 'for the purpose of committing an offence under any of sections 433 to 436'.",
+     "readingB": "French: only an indictable offence under those sections is a qualifying target: 'dans l’intention de commettre un acte criminel visé aux articles 433 à 436'; whether an offence that may also be 'une infraction punissable sur déclaration de culpabilité par procédure sommaire' counts as an acte criminel before any election is not settled by the packet.",
+     "turnsOn": "Whether a person who possesses incendiary material intending a section 435(1) or 436(1) offence is guilty under section 436.1; the packet does not contain the Interpretation Act rule on offences triable either way."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-436.1-a",
+   "provision": "436.1(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (a) fixes liability to punishment on indictment; penalty is right.",
+     "anchors": [
+      "an indictable offence and liable to imprisonment for a term of not more than five years"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person liable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every person who possesses any incendiary material, incendiary device or explosive substance"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "A five-year maximum on indictment matches paragraph (a).",
+     "anchors": [
+      "liable to imprisonment for a term of not more than five years"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Conviction on indictment of the section 436.1 offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The five-year maximum is carried in the statement with the right value and comparator, which the contract allows for prose rules; the amounts list itself is empty.",
+     "anchors": [
+      "for a term of not more than five years"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "A maximum term is a cap, not a computation; a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in paragraph 436.1(a).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French gives a five-year maximum on indictment.",
+    "anchors": [
+     "soit d’un acte criminel passible d’un emprisonnement maximal de cinq ans"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-436.1-b",
+   "provision": "436.1(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) fixes the summary-conviction branch of liability; penalty is an acceptable kind.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person made guilty and punishable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every person who possesses any incendiary material, incendiary device or explosive substance"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The summary-conviction branch is restated correctly; the added sentence about a general summary penalty provision rests on law outside the packet and is recorded as a gap call, not judged.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Summary conviction of the section 436.1 offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) states no amount or period.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in paragraph 436.1(b).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French states the same summary-conviction alternative.",
+    "anchors": [
+     "soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "The general summary conviction penalty provision the statement refers to (maximum fine and term on summary conviction)",
+     "where": "Another section of the Criminal Code, not printed in the packet",
+     "limits": [
+      "statement",
+      "amounts"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-437",
+   "provision": "437",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The section makes the conduct an offence; prohibition is right.",
+     "anchors": [
+      "is guilty of"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The text says every one, which section 2 treats with person; the actor is right.",
+     "anchors": [
+      "Every one who wilfully, without reasonable cause"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Carries wilfully, without reasonable cause, the four verbs and the catch-all manner; the listed means add nothing beyond 'in any other manner', and the statement rightly does not add a falsity element that only the marginal note suggests.",
+     "anchors": [
+      "by outcry, ringing bells, using a fire alarm, telephone or telegraph, or in any other manner",
+      "makes or circulates or causes to be made or circulated an alarm of fire"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Wilful making or circulating (or causing either) and absence of reasonable cause are the two conditions of the text.",
+     "anchors": [
+      "wilfully, without reasonable cause"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The conduct clause has no amount; the two-year term belongs to CC-437-a.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in section 437; 'without reasonable cause' is a condition and is encoded as one.",
+     "anchors": [
+      "without reasonable cause"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Every one is linked to CC-2-PERSON; wilfully is linked to the Part-wide deeming in CC-429-1, which applies for the purposes of the Part and nothing in section 437 signals another sense.",
+     "anchors": [
+      "shall be deemed, for the purposes of this Part, wilfully to have caused the occurrence of the event",
+      "Every one who wilfully"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French states the same elements; it says sound or spread an alarm where English says make or circulate, with no difference in reach given the catch-all manner.",
+    "anchors": [
+     "sonne ou répand ou fait sonner ou répandre une alarme d’incendie",
+     "volontairement, sans cause raisonnable"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-437-a",
+   "provision": "437(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (a) fixes liability to punishment on indictment; penalty is right.",
+     "anchors": [
+      "an indictable offence and is liable to imprisonment for a term not exceeding two years"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person liable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every one who wilfully, without reasonable cause",
+      "is liable to imprisonment for a term not exceeding two years"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "A two-year maximum on indictment matches paragraph (a).",
+     "anchors": [
+      "is liable to imprisonment for a term not exceeding two years"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Conviction on indictment of the section 437 offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The two-year maximum is carried in the statement with the right value and comparator, which the contract allows for prose rules; the amounts list itself is empty.",
+     "anchors": [
+      "for a term not exceeding two years"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "A maximum term is a cap, not a computation; a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in paragraph 437(a).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French gives a two-year maximum on indictment.",
+    "anchors": [
+     "soit d’un acte criminel et passible d’un emprisonnement maximal de deux ans"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-437-b",
+   "provision": "437(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) fixes the summary-conviction branch of liability; penalty is an acceptable kind.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "actor": {
+     "verdict": "wrong",
+     "reason": "The person made guilty and punishable is the offender, not a sentencing court; error pattern 48.",
+     "anchors": [
+      "Every one who wilfully, without reasonable cause"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The summary-conviction branch is restated correctly; the added sentence about a general summary penalty provision rests on law outside the packet and is recorded as a gap call, not judged.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Summary conviction of the section 437 offence is the only precondition.",
+     "anchors": []
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) states no amount or period.",
+     "anchors": [
+      "an offence punishable on summary conviction"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed by this provision, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "No override or deeming words appear in paragraph 437(b).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The penalty rule turns on no defined term beyond those linked on the offence rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French states the same summary-conviction alternative.",
+    "anchors": [
+     "soit d’une infraction punissable sur déclaration de culpabilité par procédure sommaire"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "The general summary conviction penalty provision the statement refers to (maximum fine and term on summary conviction)",
+     "where": "Another section of the Criminal Code, not printed in the packet",
+     "limits": [
+      "statement",
+      "amounts"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  }
+ ]
+}
