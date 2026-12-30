@@ -1,0 +1,2525 @@
+{
+  "runHeader": {
+    "block": "cc-summary-recognizance-administration",
+    "title": "Recognizance administration",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "second-reading",
+    "sameFamilyAsDrafter": "not recorded: the block's registry entry on main does not name the drafter's model family. The report lift-second-reading.md on main gives the drafting family of the lift as OpenAI GPT-6 Codex. This run is Anthropic Claude and is filed as a second reading",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-29",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-e8ffc574",
+    "rulesExportSha256": "0d66275b9bb6e96e9b2352f60558d501435968b2a8ca19b6e767a0cf4d0f09c2",
+    "packet": "results/cc-summary-recognizance-administration-rules.json; ss. 810.21 to 811.1 EN/FR, the s. 2 definitions and ss. 83.3, 320.11, 515, 732.1, 732.11, 742.3, 742.31, 785, 787, 810, 810.01, 810.011, 810.02, 810.03, 810.1 and 810.2, from the pinned C-46 XML (full XML available); a list of encoded definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. The readers were blind to earlier verification files, the registry, the generator, the mechanical output and each other; both also read SOR/2014-304 in the pinned source, the typed conditions in CaLaw/Rules.lean and parts of the rendered slice. Before adjudicating, the run agent had seen the layer and reader lines of the earlier registry entries, the drafting lines of two reports and the accounting output, but no earlier verdict or finding on any rule. The operator's project notes, loaded automatically, describe grading habits from other blocks; they say nothing about this block's verdicts.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-summary-recognizance-administration: 46 rules {'applicationGate': 9, 'definition': 1, 'duty': 11, 'penalty': 4, 'permission': 3, 'power': 13, 'prohibition': 5}; 11 edges with 3 internal; 60 definition links; 84 prose conditions; 4 combination and 15 Lean golden checks all bilingual designation, commencement, repeal, quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcSummaryRecognizanceAdministration succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-811.1-1 [overrides/T1] trigger 'in the absence of' in the provision text is not covered by any override edge's words: ...s the result of the analysis is admissible in evidence and, in the absence of evidence to the contrary, is proof of the statements contained... accounting: 46 rules, 1 unaccounted items Adjudicated: the T1 item is \"in the absence of evidence to the contrary\" in s. 811.1(1). The exception edge for those words is on CC-811.1-1-PROOF, the rule that states the proof effect; CC-811.1-1 states only admissibility.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 320,
+    "missing": 23,
+    "contestable": 21,
+    "wrong": 4
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-810.21-1",
+      "provision": "810.21(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... order\" / \"peut ... ordonner\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"a provincial court judge\" / \"un juge d’une cour provinciale\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the whole operative act: \"order that the defendant appear by audioconference or videoconference\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "All three triggers are present: the listed origin (\"any of sections 83.3 and 810 to 810.2\"), the requirement to appear, and \"on application of the prosecutor\" / \"à la demande du poursuivant\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Provincial court judge and prosecutor are linked, but the operative words \"appear by audioconference or videoconference\" / \"par audioconférence ou par vidéoconférence\" use two s. 2 defined terms with encoded records. Links to CC-2-AUDIO and CC-2-VIDEO (cc-jury-trial-participation-procedure) are missing."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.21-2",
+      "provision": "810.21(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The text fixes that other provisions \"apply ... to proceedings under this section\" / \"s’appliquent\": an application gate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; a neutral description of whoever conducts the proceeding does not misstate it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Names ss. 714.1 to 714.8, Part XXII.01, the necessary modifications, the proceedings covered and the displacement of s. 769."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The only trigger is a proceeding \"under this section\" / \"relevant du présent article\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The notwithstanding edge to s. 769 is right (words verbatim, target outside the block, targetEncoded false). But this is a gate whose words say \"sections 714.1 to 714.8 and Part XXII.01 apply\" / \"s’appliquent\", and it has no subjectTo edge to those applied provisions (they would be targetEncoded false). They are named only in the statement."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-785-PROCEEDINGS fits \"proceedings under this section\"; no other encoded defined term is used."
+        }
+      },
+      "patterns": [
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "Content of ss. 714.1 to 714.8 and Part XXII.01 as adapted",
+          "where": "Criminal Code, outside this block",
+          "limits": "statement, overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Section 769 concerns judicial interim release after a surety renders a person into custody, as the edge note says. Why subsection (2) is worded \"Despite section 769\" is not apparent from the text; the record rightly reports the words without explaining them."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.22-1",
+      "provision": "810.22(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... transfer the order\" / \"peut ... transférer\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"a provincial court judge\" / \"un juge d’une cour provinciale\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Transfer to a provincial court judge \"in that other territorial division\", on application and subject to subsection (2), is stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Covers the origin sections, \"bound by an order\", residence, charge, conviction, s. 730 discharge, the s. 811 inclusion, the different territorial division and the applicant (\"a peace officer or the Attorney General\"). Alternatives are kept as alternatives inside one condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to subsection (2)\" / \"sous réserve du paragraphe (2)\" is a subjectTo edge to 810.22(2), encoded in the block, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Person, order, Attorney General, peace officer and provincial court judge are all used and linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "\"territorial division\" (s. 2) has no encoded record",
+          "where": "Criminal Code, s. 2",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.22-1-ENFORCE",
+      "provision": "810.22(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may then be dealt with and enforced by\" / \"peut dès lors statuer sur l’ordonnance et l’appliquer\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the provincial court judge to whom it is transferred\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries dealing with, enforcing, \"in all respects\" and the as-if clause."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trigger is the completed transfer (\"may then\"/\"dès lors\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The as-if clause \"as if that provincial court judge had made the order\" / \"comme s’il l’avait rendue\" is a deeming edge with a subject as target; never marked encoded under docs/rule-shape.md."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Order and provincial court judge are the defined terms used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.22-2",
+      "provision": "810.22(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The chapeau sets the prerequisites on which the subsection (1) power operates, which fits applicationGate. It could also be read as a bar (\"ne peut être transférée ... qu’avec\"), but the gate is a fair classification."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge asked to grant the transfer bears the limit."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Points to both consent requirements, ties each to its own trigger, and records the bilingual difference in how the two limbs are joined, as patterns 25 and 65 ask."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The gate concerns a transfer considered under subsection (1); the factual triggers sit in (a) and (b)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "\"The transfer may be granted only with\" / \"L’ordonnance ne peut être transférée : a) qu’avec ... b) qu’avec\" restricts the power in 810.22(1), which is encoded in this block (CC-810.22-1), yet overrides is empty. An edge to 810.22(1) with targetEncoded true is missing. The subjectTo edge on CC-810.22-1 records only the reciprocal words in subsection (1)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge and order (French \"L’ordonnance\") are the terms in play."
+        }
+      },
+      "patterns": [
+        40,
+        124
+      ],
+      "bilingualPass": "diverge-escalate: EN \"may be granted only with (a) the consent ..., if ...; or (b) the consent ..., if ...\" joins the limbs with \"or\"; FR \"ne peut être transférée : a) qu’avec le consentement ..., si ...; b) qu’avec le consentement ..., si ...\" makes each consent a separate necessary condition. The result can differ when both triggers are met.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "If the two divisions are in different provinces and the information was laid with the consent of the Attorney General of Canada, are both consents needed or does one suffice?",
+          "readingA": "One suffices: EN \"only with (a) the consent of the Attorney General of the province ...; or (b) the consent of the Attorney General of Canada\".",
+          "readingB": "Both are needed: FR \"ne peut être transférée : a) qu’avec le consentement du procureur général de la province ...; b) qu’avec le consentement du procureur général du Canada\", each limb with its own \"que\" and its own \"si\". The English \"or\" can be read distributively, each limb governed by its own \"if\", which would be the shared meaning.",
+          "turnsOn": "Validity of a transfer made with only one of the two consents when both triggers are met."
+        }
+      ],
+      "guidanceNotes": [
+        "The record states the wording difference but not which reading governs when both triggers are met."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.22-2-a",
+      "provision": "810.22(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A consent prerequisite to the transfer power; applicationGate as for the chapeau."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge deciding the transfer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "\"the consent of the Attorney General of the province in which the order was made\" is carried in full."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"if the two territorial divisions are not in the same province\" is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The limb itself holds no override words; the restricting words are in the chapeau, recorded on CC-810.22-2, where the missing edge is noted."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and order are used; provincial court judge follows from the actor and subsection (1)."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree on this limb: \"si les deux circonscriptions territoriales ne sont pas situées dans la même province\". The connective between (a) and (b) is escalated on CC-810.22-2.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.22-2-b",
+      "provision": "810.22(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A consent prerequisite to the transfer power; applicationGate as for the chapeau."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge deciding the transfer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "\"the consent of the Attorney General of Canada\" is carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The trigger \"the information that led to the issuance of the order was laid with the consent of the Attorney General of Canada\" is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The limb itself holds no override words; see CC-810.22-2 for the chapeau edge."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General, information and order are used and linked; provincial court judge follows from the actor."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree on this limb: \"la dénonciation à l’origine de l’ordonnance a été déposée avec le consentement de celui-ci\". The connective is escalated on CC-810.22-2.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.22-3",
+      "provision": "810.22(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be exercised by\" / \"peuvent être exercés par\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"any other judge of the same court\" / \"tout autre juge du même tribunal\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Powers of the unavailable issuing or transferee judge \"in relation to the order\" are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both judges covered and \"for any reason unable to act\" / \"pour quelque raison dans l’incapacité d’agir\" are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Order is used. The transferee judge is a provincial court judge under subsection (1), so that link is supported in context."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-1",
+      "provision": "810.3(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The chapeau says the authority \"shall, with respect to the province or territory, (a) designate ...\" (FR present indicative \"désigne\", \"précise\"), and the record’s own quote ends in \"shall\". Reading A: applicationGate, since the chapeau fixes the scope and limits for the eight paragraph duties encoded separately. Reading B: duty, the operative modality; the parallel chapeau in subsection (2) is encoded by its modality, as a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The first sentence points to the mandatory paragraphs under \"shall ... designate ... specify\". The second, \"SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists\", restates nothing in s. 810.3(1). Reading A: a permitted named gap about \"subject to the regulations\". Reading B: reviewer commentary on another instrument inside the operative statement (pattern 95), better kept in the edge note, which already carries the regulatory gap."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The six listed sections and \"with respect to the province or territory\" are carried; the regulations limit is on the edge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to the regulations\" / \"sous réserve des règlements\": subjectTo, external target, targetEncoded false. Right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General is linked; no other encoded defined term is used in the chapeau."
+        }
+      },
+      "patterns": [
+        82,
+        95,
+        111
+      ],
+      "bilingualPass": "agree",
+      "gapCalls": [
+        {
+          "what": "Regulatory coverage of the 810.011 and 810.03 routes",
+          "where": "SOR/2014-304, outside the block",
+          "limits": "statement, overrides"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "CC-2-AG paragraph (b)(i) makes the Attorney General of Canada the Attorney General for the territories, while this text names \"the minister of justice of a territory\" for them; the record follows the text."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-1-a",
+      "provision": "810.3(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau \"shall\" with this paragraph / French present indicative: a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"designate the persons or classes of persons that may take samples\"; every item in the paragraph is kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The six listed sections, the province or territory limit and the regulations limit are inherited from the chapeau."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and \"persons\" are used and linked."
+        }
+      },
+      "patterns": [
+        49,
+        64
+      ],
+      "bilingualPass": "agree: \"désigne les personnes ou les catégories de personnes qui peuvent prélever\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The typed localSampling condition does not test the regulations limit that the prose condition states; subsection (2) paragraphs do test it."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-1-b",
+      "provision": "810.3(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau \"shall\" with this paragraph / French present indicative: a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"designate the places or classes of places at which the samples are to be taken\"; every item in the paragraph is kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The six listed sections, the province or territory limit and the regulations limit are inherited from the chapeau."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General is linked; the paragraph uses no other encoded defined term."
+        }
+      },
+      "patterns": [
+        49,
+        64
+      ],
+      "bilingualPass": "agree: \"désigne les lieux ou les catégories de lieux de prélèvement\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-1-c",
+      "provision": "810.3(1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau \"shall\" with this paragraph / French present indicative: a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"specify the manner in which the samples are to be taken\"; every item in the paragraph is kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The six listed sections, the province or territory limit and the regulations limit are inherited from the chapeau."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General is linked; the paragraph uses no other encoded defined term."
+        }
+      },
+      "patterns": [
+        49,
+        64
+      ],
+      "bilingualPass": "agree: \"précise les modalités de prélèvement\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-1-d",
+      "provision": "810.3(1)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau \"shall\" with this paragraph / French present indicative: a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"specify the manner in which the samples are to be analyzed\"; every item in the paragraph is kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The six listed sections, the province or territory limit and the regulations limit are inherited from the chapeau."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General is linked; the paragraph uses no other encoded defined term."
+        }
+      },
+      "patterns": [
+        49,
+        64
+      ],
+      "bilingualPass": "agree: \"précise les modalités d’analyse\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-1-e",
+      "provision": "810.3(1)(e)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau \"shall\" with this paragraph / French present indicative: a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"specify the manner in which the samples are to be stored, handled and destroyed\"; every item in the paragraph is kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The six listed sections, the province or territory limit and the regulations limit are inherited from the chapeau."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General is linked; the paragraph uses no other encoded defined term."
+        }
+      },
+      "patterns": [
+        49,
+        64
+      ],
+      "bilingualPass": "agree: \"précise les modalités d’entreposage, de manipulation et de destruction\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-1-f",
+      "provision": "810.3(1)(f)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau \"shall\" with this paragraph / French present indicative: a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"specify the manner in which the records of the results of the analysis of the samples are to be protected and destroyed\"; every item in the paragraph is kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The six listed sections, the province or territory limit and the regulations limit are inherited from the chapeau."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General is linked; the paragraph uses no other encoded defined term."
+        }
+      },
+      "patterns": [
+        49,
+        64
+      ],
+      "bilingualPass": "agree: \"précise les modalités de protection et de destruction de tout document faisant état des résultats\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-1-g",
+      "provision": "810.3(1)(g)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau \"shall\" with this paragraph / French present indicative: a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"designate the persons or classes of persons that may destroy the samples\"; every item in the paragraph is kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The six listed sections, the province or territory limit and the regulations limit are inherited from the chapeau."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and \"persons\" are used and linked."
+        }
+      },
+      "patterns": [
+        49,
+        64
+      ],
+      "bilingualPass": "agree: \"désigne les personnes ou les catégories de personnes qui peuvent détruire des échantillons\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-1-h",
+      "provision": "810.3(1)(h)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Chapeau \"shall\" with this paragraph / French present indicative: a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"designate the persons or classes of persons that may destroy the records of the results\"; every item in the paragraph is kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The six listed sections, the province or territory limit and the regulations limit are inherited from the chapeau."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and \"persons\" are used and linked."
+        }
+      },
+      "patterns": [
+        49,
+        64
+      ],
+      "bilingualPass": "agree: \"désigne les personnes ou les catégories de personnes qui peuvent détruire des documents\"",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-2",
+      "provision": "810.3(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... designate\" / \"peut désigner\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Points to the two discretionary designation powers in (a) and (b), which are encoded separately; the designees are named there."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"with respect to the province or territory\" is carried; the regulations limit is on the edge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"Subject to the regulations\" / \"Sous réserve des règlements\": subjectTo, external, targetEncoded false. Right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and \"persons or classes of persons\" are linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-2-a",
+      "provision": "810.3(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... designate the persons\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The operative first sentence matches \"to make a demand for a sample of a bodily substance for the purposes of paragraphs 810(3.02)(b) ... 810.03(7)(g) ... and 810.2(4.1)(f)\", and the note on the printed 810.03(7)(g) is accurate and useful: the sampling condition is at 810.03(6)(g). The closing sentence, \"SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists\", restates nothing in this paragraph. Reading A: a permitted named gap. Reading B: reviewer commentary in the operative statement (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Province or territory, regulations and the listed paragraphs are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"Subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and persons are linked."
+        }
+      },
+      "patterns": [
+        49,
+        64,
+        95
+      ],
+      "bilingualPass": "agree: both versions print \"810.03(7)(g)\" / \"810.03(7)g)\". EN joins the listed paragraphs with \"and\", FR with \"ou\"; same meaning.",
+      "gapCalls": [
+        {
+          "what": "Resolution of the printed reference to 810.03(7)(g)",
+          "where": "Parliament’s text; case law not in the packet",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the designation power reach the s. 810.03 sample-demand condition although the text cites paragraph 810.03(7)(g)?",
+          "readingA": "Yes: \"810.03(7)(g)\" is a numbering slip for 810.03(6)(g); s. 810.3(1) lists s. 810.03, and paragraph 810.03(6)(g) itself refers to a person designated under s. 810.3(2).",
+          "readingB": "No: both languages print 810.03(7)(g); subsection 810.03(7) is about weapons prohibitions and has no such paragraph, so the cross-reference has nothing to attach to.",
+          "turnsOn": "Whether a person can be validly designated under s. 810.3(2) for the s. 810.03 route."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-2-b",
+      "provision": "810.3(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... designate the persons\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Attorney General of a province or the minister of justice of a territory\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The operative first sentence matches \"to specify the regular intervals at which a defendant must provide a sample of a bodily substance for the purposes of paragraphs 810(3.02)(c) ... 810.03(7)(h) ... and 810.2(4.1)(g)\", and the note on the printed 810.03(7)(h) is accurate and useful: the interval condition is at 810.03(6)(h). The closing sentence, \"SOR/2014-304 sections 16 and 18 omit the section 810.011 and 810.03 routes from their express coverage and prescription lists\", restates nothing in this paragraph. Reading A: a permitted named gap. Reading B: reviewer commentary in the operative statement (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Province or territory, regulations and the listed paragraphs are carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The shared chapeau words \"Subject to the regulations\" / \"sous réserve des règlements\" limit this paragraph too, but overrides is empty. Reading A: enough, because the edge sits on the chapeau record and this record repeats the limit as a condition. Reading B: a split branch rule should carry the shared chapeau edge itself (pattern 49), as a subjectTo edge to \"the regulations\", targetEncoded false."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Attorney General and persons are linked."
+        }
+      },
+      "patterns": [
+        49,
+        64,
+        95
+      ],
+      "bilingualPass": "agree: both versions print \"810.03(7)(h)\" / \"810.03(7)h)\". EN joins the listed paragraphs with \"and\", FR with \"ou\"; same meaning.",
+      "gapCalls": [
+        {
+          "what": "Resolution of the printed reference to 810.03(7)(h)",
+          "where": "Parliament’s text; case law not in the packet",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [
+        {
+          "question": "Does the designation power reach the s. 810.03 regular-interval condition although the text cites paragraph 810.03(7)(h)?",
+          "readingA": "Yes: \"810.03(7)(h)\" is a numbering slip for 810.03(6)(h); s. 810.3(1) lists s. 810.03, and paragraph 810.03(6)(h) itself refers to a person designated under s. 810.3(2).",
+          "readingB": "No: both languages print 810.03(7)(h); subsection 810.03(7) is about weapons prohibitions and has no such paragraph, so the cross-reference has nothing to attach to.",
+          "turnsOn": "Whether a person can be validly designated under s. 810.3(2) for the s. 810.03 route."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-3",
+      "provision": "810.3(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may not be taken ... except\" / \"ne peuvent être ... qu’en conformité\": a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; the actor describes whoever does the listed acts."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All five acts on samples and both acts on result records are kept, with compliance with the subsection (1) designations and specifications as the only permitted route."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Adjudicated from ok, to match CC-810.3-4 and CC-810.4-1. Only the source of the sample is recorded. The carve-out in the same sentence, \"except in accordance with the designations and specifications made under subsection (1)\", is not in the conditions; the statement and the edge carry it. On the conditions alone, every taking or handling of a sample is barred."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number, amount or time limit appears in this provision beyond section references; the empty list is right."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; null is right."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "\"except in accordance with the designations and specifications made under subsection (1)\" is quoted verbatim on an exception edge. Reading A: the target, this rule’s own prohibition in words, is a permitted subject-matter target, so targetEncoded false follows. Reading B: an edge should name a provision where one exists; the exception operates on 810.3(3) and depends on 810.3(1), both encoded in this block, so a words-only target leaves the graph disconnected from them."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "The only link is CC-2-PERSON, but the provision does not use the word: \"Samples of bodily substances ... may not be taken, analyzed, stored, handled or destroyed\" / \"ne peuvent être prélevés\". Reading A: harmless, since the actor field says \"a person\". Reading B: surplus, since the term is the drafter’s, not the provision’s (pattern 20)."
+        }
+      },
+      "patterns": [
+        20,
+        33,
+        35
+      ],
+      "bilingualPass": "agree: French splits the rule into two sentences (\"De même, les documents ...\") with the same content.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-4",
+      "provision": "810.3(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall cause ... to be destroyed\" / \"fait détruire\" is mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names all three: the Attorney General of a province, the minister of justice of a territory, or \"a person authorized by the Attorney General or minister\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The first sentence is accurate. The second, \"The regulation's one-year period is checked only within its express scope\", describes what the drafter checked, not a duty or a clear gap; the Code says only \"within the period prescribed by regulation\" / \"dans les délais prévus par règlement\". Reviewer commentary in the operative statement."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the listed recognizance is recorded. The carve-out in the same sentence, \"unless the samples are reasonably expected to be used as evidence in a proceeding for an offence under section 811\" / \"sauf s’il est raisonnable de s’attendre à ce qu’ils soient utilisés en preuve\", is absent; it appears only in the statement and the edge note."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no number; the one-year period is in SOR/2014-304, s. 22, outside the block."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The \"unless\" clause is carried as an exception, verbatim, on the provision that contains it. The target is described in words as the duty itself, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"provided under a recognizance under section 810\" (FR \"fournis en application d’un engagement\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note. CC-2-AG and CC-2-PERSON are right. CC-785-PROCEEDINGS is a doubtful link: the text is \"a proceeding for an offence under section 811\" (FR \"poursuites intentées\", not the defined French term \"procédures\"), and s. 811(a) is indictable while the s. 785 definition covers offences \"punishable on summary conviction\" or orders by a justice."
+        }
+      },
+      "patterns": [
+        18,
+        20,
+        33,
+        35,
+        95
+      ],
+      "bilingualPass": "agree: \"shall cause ... to be destroyed\" = \"fait détruire\"; \"reasonably expected\" = \"raisonnable de s’attendre\".",
+      "gapCalls": [
+        {
+          "what": "Destruction period",
+          "where": "SOR/2014-304, s. 22 (one year); s. 16 does not list ss. 810.011 or 810.03",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The typed condition listedSubstance does not test the evidence exception, so it holds even for samples that may be kept."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-5",
+      "provision": "810.3(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may make regulations\" / \"peut, par règlement\" confers a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"The Governor in Council\" / \"Le gouverneur en conseil\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Chapeau rule; it points to paragraphs (a) to (d), each encoded separately."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau attaches no condition."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used in its defined sense in this text."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"may make regulations\" = \"peut, par règlement\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-5-a",
+      "provision": "810.3(5)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may make regulations\" / \"peut, par règlement\" confers a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"The Governor in Council\" / \"Le gouverneur en conseil\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The first sentence is right (\"prescribing bodily substances for the purposes of sections 810, 810.01, 810.011, 810.03, 810.1 and 810.2\"). The second describes what SOR/2014-304 omits. It is accurate, but reading A: a useful named gap about how far the power has been used; reading B: commentary on another instrument that is no part of the power."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the purpose limit with all six sections."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used in its defined sense in this text."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "agree: \"prescribing\" = \"désigner\"; the six sections match.",
+      "gapCalls": [
+        {
+          "what": "Which substances are prescribed for ss. 810.011 and 810.03",
+          "where": "SOR/2014-304, ss. 16 and 18, which do not list either section",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-5-b",
+      "provision": "810.3(5)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may make regulations\" / \"peut, par règlement\" confers a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"The Governor in Council\" / \"Le gouverneur en conseil\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the subject and records the and/ou difference between the versions, which is where a bilingual difference belongs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is attached."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used in its defined sense in this text."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: \"subsections (1) and (2)\" / \"paragraphes (1) ou (2)\". Both let the regulations cover designations and specifications under either subsection.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-5-c",
+      "provision": "810.3(5)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may make regulations\" / \"peut, par règlement\" confers a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"The Governor in Council\" / \"Le gouverneur en conseil\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"prescribing the periods within which samples ... are to be destroyed under subsection (4)\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is attached."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used in its defined sense in this text."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"periods\" = \"délais\".",
+      "gapCalls": [
+        {
+          "what": "The prescribed period",
+          "where": "SOR/2014-304, s. 22",
+          "limits": "none; the paragraph only confers the power"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-5-d",
+      "provision": "810.3(5)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may make regulations\" / \"peut, par règlement\" confers a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"The Governor in Council\" / \"Le gouverneur en conseil\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"respecting any other matters relating to the samples of bodily substances\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No condition is attached."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used in its defined sense in this text."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: \"any other matters\" / \"toute question\". French omits \"other\"; the residual scope is the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-6",
+      "provision": "810.3(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"must specify\" / French present indicative \"précise\" is mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text makes the notice the subject; ss. 810(3.02)(c) and the parallel paragraphs have a probation officer or designated person specify the intervals in it, so the actor is fair."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Places, times and days are all carried, the six printed paragraphs are listed, and the bad 810.03(7)(h) citation is flagged as unresolved. The flag is wordy but records a real open point."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The trigger is \"The notice referred to in paragraph 810(3.02)(c), 810.01(4.1)(g), 810.011(6)(f), 810.03(7)(h), 810.1(3.02)(i) or 810.2(4.1)(g)\". The condition says \"a condition in the quoted list\", but neither it nor the quote field contains a list. Reading A: it points to the list in the statement, so nothing is lost; reading B: the structured condition does not identify the trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The first sentence, which this rule covers, states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used in its defined sense in this text."
+        }
+      },
+      "patterns": [
+        35
+      ],
+      "bilingualPass": "agree: \"places and times at which and the days on which\" = \"les dates, heures et lieux\"; the same six paragraphs, including the 810.03(7)(h) slip.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 810.3(6) reach the periodic-sampling notice under s. 810.03, given that it cites paragraph 810.03(7)(h), which does not exist?",
+          "readingA": "Yes. The citation is a slip for s. 810.03(6)(h), the only paragraph of s. 810.03 with a Form 51 interval notice; both versions carry the slip (\"810.03(7)(h)\" / \"810.03(7)h)\") and Form 51 repeats it.",
+          "readingB": "No. Subsection 810.03(7) deals with firearms and has no paragraph (h), so read literally the notice contents and the 24-hour and seven-day limits do not attach to s. 810.03 recognizances.",
+          "turnsOn": "Whether a defendant under a s. 810.03 recognizance has the notice contents, the 24-hour minimum and the seven-day minimum interval. English and French are identical, so the bilingual comparison does not settle it. The record flags the point as unresolved."
+        }
+      ],
+      "guidanceNotes": [
+        "The typed condition counts only resolved entries, so it leaves out the s. 810.03 route (reading B in effect)."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-6-FIRST",
+      "provision": "810.3(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may not be taken earlier than\" / \"ne peut être prélevé moins de\" is a prohibition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The passive text implies the person taking the sample."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "\"Only after at least 24 hours have elapsed since the defendant was served\" matches; collection at exactly 24 hours is allowed."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Service of a listed notice and collection fewer than 24 hours after it correctly state when the bar bites."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The number in the text, \"24 hours after the defendant is served\" / \"vingt-quatre heures après la signification\", is not recorded; amounts is empty although this block records the term in CC-811-a."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used in its defined sense in this text."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "agree: \"not ... earlier than 24 hours after\" = \"moins de vingt-quatre heures après\".",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 810.3(6) reach the periodic-sampling notice under s. 810.03, given that it cites paragraph 810.03(7)(h), which does not exist?",
+          "readingA": "Yes. The citation is a slip for s. 810.03(6)(h), the only paragraph of s. 810.03 with a Form 51 interval notice; both versions carry the slip (\"810.03(7)(h)\" / \"810.03(7)h)\") and Form 51 repeats it.",
+          "readingB": "No. Subsection 810.03(7) deals with firearms and has no paragraph (h), so read literally the notice contents and the 24-hour and seven-day limits do not attach to s. 810.03 recognizances.",
+          "turnsOn": "Whether a defendant under a s. 810.03 recognizance has the notice contents, the 24-hour minimum and the seven-day minimum interval. English and French are identical, so the bilingual comparison does not settle it. The record flags the point as unresolved."
+        }
+      ],
+      "guidanceNotes": [
+        "Form 51 asks for a day not earlier than 24 hours after the day of service, which can be later than the Code minimum; the Code text governs."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.3-6-LATER",
+      "provision": "810.3(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"must be taken\" / \"sont prélevés\" is mandatory."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The passive text implies the person taking the samples."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both the regularity and the minimum: \"regular intervals of at least seven days\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Service of a listed notice and a subsequent sample are the right triggers."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The number in the text, \"at least seven days\" / \"d’au moins sept jours\", is not recorded; amounts is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded defined term is used in its defined sense in this text."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "agree: \"regular intervals of at least seven days\" = \"intervalles réguliers d’au moins sept jours\".",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 810.3(6) reach the periodic-sampling notice under s. 810.03, given that it cites paragraph 810.03(7)(h), which does not exist?",
+          "readingA": "Yes. The citation is a slip for s. 810.03(6)(h), the only paragraph of s. 810.03 with a Form 51 interval notice; both versions carry the slip (\"810.03(7)(h)\" / \"810.03(7)h)\") and Form 51 repeats it.",
+          "readingB": "No. Subsection 810.03(7) deals with firearms and has no paragraph (h), so read literally the notice contents and the 24-hour and seven-day limits do not attach to s. 810.03 recognizances.",
+          "turnsOn": "Whether a defendant under a s. 810.03 recognizance has the notice contents, the 24-hour minimum and the seven-day minimum interval. English and French are identical, so the bilingual comparison does not settle it. The record flags the point as unresolved."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.4-1",
+      "provision": "810.4(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"No person shall use\" / \"Il est interdit d’utiliser\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"No person\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The prohibition and its single permitted purpose are both stated."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the source of the substance is recorded. The carve-out in the same sentence, \"except for the purpose of determining whether a defendant is complying with a condition in the recognizance\" / \"si ce n’est pour vérifier le respect d’une condition\", is not in the conditions; it appears only in the statement and the edge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The \"except\" clause is carried as an exception, verbatim, on the provision that contains it; its target is described in words, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"provided under a recognizance under section 810\" (FR \"engagement prévu aux articles 810\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note. CC-2-PERSON is right (\"No person\")."
+        }
+      },
+      "patterns": [
+        18,
+        33,
+        35
+      ],
+      "bilingualPass": "agree: \"except for the purpose of determining\" = \"si ce n’est pour vérifier\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The typed condition listedSubstance does not test the purpose, so it holds even for the permitted compliance use."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.4-2",
+      "provision": "810.4(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"no person shall use, disclose or allow the disclosure\" / \"il est interdit\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"no person\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three acts and the limit by subsection (3) are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the six recognizance sections. The exceptions sit in subsection (3), so they belong there."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "subjectTo 810.4(3), verbatim, on the provision containing the words; the target is encoded in this block."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"provided under a recognizance under section 810\" (FR \"engagement prévu aux articles 810\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note. CC-2-PERSON is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"allow the disclosure\" = \"laisser communiquer\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.4-3",
+      "provision": "810.4(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be disclosed\" / \"peuvent être communiqués\" and \"may also be used or disclosed\" are permissions within the s. 810.4(2) bar."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The passive text implies whoever discloses."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Limited to disclosure, not use, and to the defendant concerned."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limits, the source recognizance and \"to whom they relate\", are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (3) contains no override words; the \"Subject to\" edge correctly sits on subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"provided under a recognizance under section 810\" (FR \"engagement prévu aux articles 810\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note.  CC-2-PERSON is surplus: s. 810.4(3) speaks of \"the defendant\" (\"défendeur en cause\") and never uses \"person\"; only the drafted actor does (pattern 20)."
+        }
+      },
+      "patterns": [
+        18,
+        20
+      ],
+      "bilingualPass": "agree: \"the defendant to whom they relate\" = \"défendeur en cause\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.4-3-BREACH",
+      "provision": "810.4(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be disclosed\" / \"peuvent être communiqués\" and \"may also be used or disclosed\" are permissions within the s. 810.4(2) bar."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Covers both use and disclosure."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"in the course of an investigation of, or in a proceeding for, an offence under section 811\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limits are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (3) contains no override words; the \"Subject to\" edge correctly sits on subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"provided under a recognizance under section 810\" (FR \"engagement prévu aux articles 810\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note.  CC-2-PERSON is surplus: s. 810.4(3) speaks of \"the defendant\" (\"défendeur en cause\") and never uses \"person\"; only the drafted actor does (pattern 20). CC-785-PROCEEDINGS is a doubtful link: the text is \"a proceeding for an offence under section 811\" (FR \"poursuites intentées\", not the defined French term \"procédures\"), and s. 811(a) is indictable while the s. 785 definition covers offences \"punishable on summary conviction\" or orders by a justice."
+        }
+      },
+      "patterns": [
+        18,
+        20
+      ],
+      "bilingualPass": "agree: \"investigation\" = \"enquête\"; \"proceeding for\" = \"poursuites intentées\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.4-3-RESEARCH",
+      "provision": "810.4(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be disclosed\" / \"peuvent être communiqués\" and \"may also be used or disclosed\" are permissions within the s. 810.4(2) bar."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Covers both use and disclosure."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the anonymity requirement and both purposes."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Anonymity and purpose are both recorded, attached only to this branch."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (3) contains no override words; the \"Subject to\" edge correctly sits on subsection (2)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"provided under a recognizance under section 810\" (FR \"engagement prévu aux articles 810\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note.  CC-2-PERSON is surplus: s. 810.4(3) speaks of \"the defendant\" (\"défendeur en cause\") and never uses \"person\"; only the drafted actor does (pattern 20)."
+        }
+      },
+      "patterns": [
+        18,
+        20
+      ],
+      "bilingualPass": "agree: \"statistical or other research purposes\" = \"aux fins de recherche ou d’établissement de statistiques\"; \"made anonymous\" = \"dépersonnalisés\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.4-4",
+      "provision": "810.4(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates liability on summary conviction."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person who contravenes, not the court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both prohibitions and the mode of conviction are stated."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The list is empty although liability depends on a trigger, \"contravenes subsection (1) or (2)\" / \"contrevient aux paragraphes (1) ou (2)\"; the sibling offence rules CC-810.5-2 and CC-811 do record theirs."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The subsection states no number; the general penalty is in s. 787."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-2-PERSON fits \"Every person\" / \"Quiconque\"."
+        }
+      },
+      "patterns": [
+        33,
+        35
+      ],
+      "bilingualPass": "agree: both make either contravention a summary conviction offence.",
+      "gapCalls": [
+        {
+          "what": "Penalty measure",
+          "where": "s. 787(1)",
+          "limits": "amounts; unlike CC-811-b, the statement does not name this gap"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.5-1",
+      "provision": "810.5(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"Sections 486 to 486.5 and 486.7 apply\" fixes when other provisions apply."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no one; whoever conducts the proceeding is a fair reading."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The provisions applied and \"with any necessary modifications\" are carried; the condition identifies the proceedings."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries \"any of sections 83.3 and 810 to 810.2\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "A gate that expressly applies named provisions, \"Sections 486 to 486.5 and 486.7 apply\" / \"Les articles 486 à 486.5 et 486.7 s’appliquent\", has no subjectTo edge to them. They are outside the block, so the edges would be marked targetEncoded false; pattern 113 expects them for external targets too."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-785-PROCEEDINGS fits \"proceedings\" / \"procédures\", through its limb for proceedings where a justice may make an order."
+        }
+      },
+      "patterns": [
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "agree: \"apply, with any necessary modifications\" = \"s’appliquent, avec les adaptations nécessaires\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.5-2",
+      "provision": "810.5(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Creates liability for an offence under s. 486.6."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"Every person who fails to comply\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "The text is a range: \"any of subsections 486.4(1) to (3)\" / \"l’un des paragraphes 486.4(1) à (3)\". The statement turns it into \"subsection 486.4(1), (2) or (3)\", which drops subsections 486.4(2.1) and (2.2), in force within that range (orders for a victim under 18 where the offence is not listed in subsection (1)). Breach of such an order falls outside the rule as written."
+        },
+        "conditions": {
+          "verdict": "wrong",
+          "reason": "The condition requires an order \"under one of the five listed subsections\". The range \"486.4(1) to (3)\" / \"486.4(1) à (3)\" holds five subsections by itself, (1), (2), (2.1), (2.2) and (3); with 486.5(1) and (2) there are seven."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-2-PERSON, CC-785-ORDER and CC-785-PROCEEDINGS all match words used (\"Every person\", \"an order made\", \"proceedings referred to in subsection (1)\")."
+        }
+      },
+      "patterns": [
+        24,
+        53
+      ],
+      "bilingualPass": "agree: both use the range \"486.4(1) to (3)\" / \"486.4(1) à (3)\"; \"fails to comply with\" = \"transgresse\".",
+      "gapCalls": [
+        {
+          "what": "The offence and its limits",
+          "where": "s. 486.6, including the prosecution limit in s. 486.6(1.1)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The typed fact publicationOrderUnderListedSubsection does not name the subsections, so the error is in the prose."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-811",
+      "provision": "811",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The chapeau makes the conduct an offence; the two punishments are separate penalty rules."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"A person bound by a recognizance\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the offence and that (a) and (b) are alternatives."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Origin of the recognizance, being bound by it and the breach are all recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The chapeau states no number; the four-year term is in CC-811-a."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"bound by a recognizance under any of sections 83.3 and 810 to 810.2\" (FR \"l’engagement prévu à l’un des articles 83.3 et 810 à 810.2\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note. CC-2-PERSON is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"commits a breach of the recognizance\" = \"viole l’engagement\"; \"or\" = \"soit ... soit\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-811-a",
+      "provision": "811(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "States the punishment on indictment."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable, not the court."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Matches \"imprisonment for a term of not more than four years\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau elements and the indictable route are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "4 years, as a maximum: \"not more than four years\" / \"maximal de quatre ans\"."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"bound by a recognizance under any of sections 83.3 and 810 to 810.2\" (FR \"l’engagement prévu à l’un des articles 83.3 et 810 à 810.2\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note. CC-2-PERSON is right."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"not more than four years\" = \"emprisonnement maximal de quatre ans\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-811-b",
+      "provision": "811(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "States the summary conviction branch."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person liable, not the court."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated from ok. The rule is right (\"an offence punishable on summary conviction\"), but the last sentence, \"The general summary penalty under section 787 remains external to this slice\", describes the encoding. Reviewer commentary in an operative statement (pattern 95), graded as this judge graded it in other blocks."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The chapeau elements and the summary route are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The paragraph states no number."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"bound by a recognizance under any of sections 83.3 and 810 to 810.2\" (FR \"l’engagement prévu à l’un des articles 83.3 et 810 à 810.2\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note. CC-2-PERSON is right."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"punishable on summary conviction\" = \"punissable sur déclaration de culpabilité par procédure sommaire\".",
+      "gapCalls": [
+        {
+          "what": "Penalty measure",
+          "where": "s. 787(1)",
+          "limits": "amounts"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-811.1-1",
+      "provision": "811.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The text says the certificate \"is admissible in evidence\" / \"est admissible en preuve\". Reading A: a gate, since it fixes when the certificate may come in; reading B: it makes something allowed or fixes legal effect itself and does not say when another rule applies, which is what docs/rule-shape.md reserves applicationGate for."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court rules on admissibility."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States admissibility for the abstinence-breach prosecution and notes the subsection (3) requirement; the details are in the conditions."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The first two conditions match the text. The third imports subsection (3), \"No certificate shall be admitted in evidence unless\", into a rule for subsection (1), which says only \"is admissible in evidence\". Reading A: harmless and complete, since both must hold; reading B: a neighbouring limit belongs on the provision that states it, where CC-811.1-3 already carries it with an edge."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "This limb has no override words; the limit from subsection (3) is an edge on CC-811.1-3."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"a condition in a recognizance under section 810\" (FR \"une condition d’un engagement prévu aux articles 810\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note. CC-811.1-2 is right (analyst)."
+        }
+      },
+      "patterns": [
+        18,
+        66
+      ],
+      "bilingualPass": "agree: \"purporting to be signed by an analyst\" = \"paraissant signé par l’analyste\"; both list the same six sections.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-811.1-1-PROOF",
+      "provision": "811.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "contestable",
+          "reason": "The text says the certificate \"is proof of the statements contained in the certificate\" / \"fait foi de son contenu\". Reading A: a gate on evidentiary effect; reading B: it fixes what the certificate counts for (definition by the project's convention) and gates no other rule."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The court weighs the evidence."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the proof effect, the rebuttal limit and both items that need not be proved."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Prosecution, certificate, admission and absence of contrary evidence are all recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"in the absence of evidence to the contrary\" is carried as an exception, verbatim, with the effect described in words, so targetEncoded false is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The text turns on a defined term, \"a condition in a recognizance under section 810\" (FR \"une condition d’un engagement prévu aux articles 810\"), and s. 2 defines recognizance / engagement for the whole Act; CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is encoded but not linked. That record limits itself in its conditions to ss. 825(a) and 828(3), so its scope would need widening or a note. CC-811.1-2 is right (analyst)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"in the absence of evidence to the contrary\" = \"sauf preuve contraire\"; \"official character\" = \"qualité officielle\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-811.1-2",
+      "provision": "811.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A definition by cross-reference."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Act\" is the convention for definitions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Records the reference to s. 320.11 and the designation it depends on (\"designated by the Attorney General under subparagraph 320.4(b)(ii) or paragraph 320.4(c)\")."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the scope words \"In this section\" / \"Au présent article\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "A definition by cross-reference overrides nothing."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded record exists for the s. 320.11 definition of analyst, and s. 811.1(2) itself uses no other defined term."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"has the same meaning as in\" = \"s’entend au sens de\".",
+      "gapCalls": [
+        {
+          "what": "The s. 320.11 definition of analyst and the designations under s. 320.4",
+          "where": "ss. 320.11 and 320.4; S.C. 2018, c. 21, s. 38 deems earlier analysts designated",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-811.1-3",
+      "provision": "811.1(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"No certificate shall be admitted in evidence unless\" / \"n’est recevable en preuve que si\" fixes when subsection (1) admissibility operates. A prohibition is also arguable from the English alone, but the French reads as a condition of admissibility."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The party who must act; the text names it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries reasonable notice, the copy, the timing before trial and the recipient."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "Only the intention to produce is recorded. The prerequisites that make up the gate, \"before the trial, given reasonable notice and a copy of the certificate to the party against whom it is to be produced\" / \"avant le procès, un préavis raisonnable ... et une copie\", are not in the conditions; the typed condition productionNotice also tests only intention."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Exception to 811.1(1), which is encoded, on the provision containing the words. The quoted words give the release clause; the limiting words \"No certificate shall be admitted in evidence\" would be the clearer anchor."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The deadline is \"before the trial\" / \"avant le procès\", and s. 785 defines trial / procès for Part XXVII to include the hearing of a complaint; CC-785-TRIAL (cc-summary-conviction-commencement) is encoded but not linked."
+        }
+      },
+      "patterns": [
+        18,
+        34
+      ],
+      "bilingualPass": "agree: \"No certificate shall be admitted ... unless\" = \"n’est recevable en preuve que si\"; French states the notice is of the intention to produce, as the English context does.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The text says \"certificate\", not \"analyst\", so the absent CC-811.1-2 link is not counted, though the rule's own words use \"analyst certificate\"."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-811.1-4",
+      "provision": "811.1(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... require the attendance\" / \"peut ... exiger la comparution\" authorizes a party to compel attendance."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"The party against whom a certificate of an analyst is produced\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Leave, attendance and the cross-examination purpose are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both limits are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No number appears in the text this rule covers."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The text states no computation, so no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text covered by this rule contains no override, exception or deeming words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-811.1-2 is right (analyst)."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"with leave of the court\" = \"avec l’autorisation du tribunal\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
