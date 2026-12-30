@@ -1,0 +1,1334 @@
+{
+ "runHeader": {
+  "block": "cc-trial-re-election-consequences",
+  "statementHash": "stmt-4fa0e5e3 (claim issue 1653), as the block's registry notes record it",
+  "layer": "second-reading",
+  "layerReason": "The block's registry entry on main does not record the drafter's model family, so docs/judge-prompt.md step 5 files this run as a second reading. clearsJudgementQueue is set false for the same reason, and because the run leaves two missing fields, four contestable fields and four escalations.",
+  "agentRole": "independent lawyer agent; blind bilingual reading of every rule, twice, with a consolidating pass",
+  "modelFamily": "Anthropic Claude",
+  "modelVersion": "Claude Fable 5.2 (claude-fable-5-2)",
+  "runner": "Claude Code",
+  "date": "2026-12-29",
+  "sourceVersion": {
+   "instrument": "Criminal Code, R.S.C. 1985, c. C-46",
+   "lawsLoisXmlCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+   "pinFile": "docs/source-commit.txt = 855cdfc65207a6906c414e09a77d7f93267c5356",
+   "en": {
+    "path": "eng/acts/C-46.xml",
+    "sha256GitBlob": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "bytes": 5786771,
+    "rootAttrs": {
+     "lims:pit-date": "2026-07-18",
+     "lims:lastAmendedDate": "2026-07-18",
+     "lims:current-date": "2026-07-21",
+     "lims:inforce-start-date": "2018-12-18",
+     "lims:fid": "114997",
+     "lims:id": "114997",
+     "bill-origin": "commons",
+     "in-force": "yes",
+     "xml:lang": "en"
+    }
+   },
+   "fr": {
+    "path": "fra/lois/C-46.xml",
+    "sha256GitBlob": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "bytes": 5999036,
+    "rootAttrs": {
+     "lims:pit-date": "2026-07-18",
+     "lims:lastAmendedDate": "2026-07-18",
+     "lims:current-date": "2026-07-21",
+     "lims:inforce-start-date": "2018-12-18",
+     "lims:fid": "111931",
+     "lims:id": "111931",
+     "bill-origin": "commons",
+     "in-force": "yes",
+     "xml:lang": "fr"
+    }
+   },
+   "matchesBlockRecord": "Yes. The block's record gives the same laws-lois-xml commit, and the whole-file digests here (SHA-256 of the files as stored in git) equal those the 2026-12-21 run records."
+  },
+  "repositoryCommit": "f014b11e9cf3850fd528ea4aa6886d987f35ea57",
+  "rulesFile": {
+   "path": "results/cc-trial-re-election-consequences-rules.json",
+   "sha256LfNormalised": "3c4793ccf21269f0344f4b717bef05033726d1fdd00f4298fe29b6c8dc12645e"
+  },
+  "packet": "verifications/cc-trial-re-election-consequences/anthropic-claude-fable-5-2-2026-12-29-packet.json",
+  "errorPatternLibrary": "docs/error-patterns.md at the repository commit above; all headings, and in full the patterns bearing on the rules.",
+  "designPlan": "Claim issue 1653 opened 2026-12-18, after the Dec 10, 2026 entry, so the v2 rules apply: prose conditions are acceptable and are marked debt.",
+  "scope": "All 12 rules, all eight fields (96 fields), each rule read against the English and the French text; the eleven s. 2 definitions and nine referred-to sections in the packet, linked definition rules from the blocks depended on, theorems touching each rule, error-pattern library.",
+  "blindness": {
+   "statement": "Earlier runs' findings and raw verdicts were read only after this run's verdict set was written and hashed; nothing was changed afterwards.",
+   "verdictsFrozenAt": "2026-12-29T19:18:59Z",
+   "fileSha256": {
+    "consolidated.json": "84c74a8fd638697d11c855633a16bdd04afbbfb6c76f427d1d1ca9e4a8b8630e",
+    "verdicts_b1.py": "610e7e8e7288a4cb648e1f22c0f9b41ecbf46cac4f7cc95d6a1d5d60dfafb58c",
+    "verdicts_b2.py": "15238b94d2167d657aa0b92d1265df0a01ff8b0a67485a3a83334e45ed626abf"
+   }
+  },
+  "mechanicalPrePass": {
+   "blockChecker": {
+    "label": "Block checker (python tools/rules_cc-trial-re-election-consequences.py)",
+    "result": "pass, exit 0, and it regenerates the block's Lean and results files identically. Run with the two source files read as stored in git: this Windows checkout holds them with CRLF line endings, which fails the checker's digest test; with line endings normalised both files match the digests the checker expects.",
+    "output": [
+     "12 rules; 7 override edges; paired source, quote and definition checks pass"
+    ]
+   },
+   "golden": {
+    "label": "Golden check (python tools/check_golden.py --committed-only)",
+    "result": "pass, exit 0",
+    "output": [
+     "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    ]
+   },
+   "counts": {
+    "label": "Counts check (python tools/check_counts.py)",
+    "result": "pass, exit 0",
+    "output": [
+     "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    ]
+   },
+   "accounting": {
+    "label": "Accounting (python tools/accounting.py)",
+    "result": "exit 1: 1 unaccounted item, reported as a finding of the accounting layer and not re-decided. The 2026-12-21 run records it as a known effect of splitting s. 565(2) into three rules.",
+    "output": [
+     "CC-565-2-reelect [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...rovisions of this part relating to election and reelection, deemed to have elected to be tried by a court composed of a judge and jury and n...",
+     "accounting: 12 rules, 1 unaccounted items"
+    ]
+   },
+   "leanSlice": {
+    "label": "Kernel check (lake env lean CaLaw/Rules/CcTrialReElectionConsequences.lean, Lean 4.23.0)",
+    "result": "exit 0, no output; 0 occurrences of sorry or native_decide"
+   },
+   "lakeBuild": {
+    "label": "Full lake build CaLaw",
+    "result": "not run in this session; it last passed on this machine on 2026-12-26 (414 jobs, with a 64 MB thread stack for an unrelated file)"
+   },
+   "anchorCheck": {
+    "label": "Anchor check on this run's verdicts",
+    "result": "86 anchors, 0 not found in the official English or French text of the packet"
+   }
+  },
+  "applicabilityPreflight": {
+   "method": "Section-level LIMS attributes and historical notes in the pinned English and French files, compared between the languages.",
+   "interval": {
+    "start": "2019-12-18",
+    "startEvidence": "the latest lims:lastAmendedDate on any section in scope (s. 565; S.C. 2019, c. 25, s. 260)",
+    "end": null,
+    "endEvidence": "open as far as the pinned consolidation shows: lims:pit-date 2026-07-18, lims:current-date 2026-07-21; later versions were not checked"
+   },
+   "note": "2003-01-01 is the start of the LIMS record, not a commencement date.",
+   "sections": [
+    {
+     "section": "563",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2019-09-19",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "R.S., 1985, c. C-46, s. 563; R.S., 1985, c. 27 (1st Supp.), s. 110; 2019, c. 25, s. 258"
+    },
+    {
+     "section": "563.1",
+     "inForceStart": "2004-06-01",
+     "lastAmended": "2019-09-19",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "1999, c. 3, s. 45; 2002, c. 13, s. 40; 2019, c. 25, s. 259"
+    },
+    {
+     "section": "565",
+     "inForceStart": "2008-05-29",
+     "lastAmended": "2019-12-18",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "R.S., 1985, c. C-46, s. 565; R.S., 1985, c. 27 (1st Supp.), s. 111; 1999, c. 3, s. 46; 2002, c. 13, s. 41; 2008, c. 18, s. 23; 2019, c. 25, s. 260"
+    }
+   ],
+   "repealPlaceholders": "s. 564 and s. 565(1.1) are repealed placeholders in both languages; no rule encodes either",
+   "transitionalEvidence": "S.C. 2019, c. 25 is not in the pinned source as enacted. Its commencement and transitional provisions could not be read, so no conclusion is offered on proceedings that straddle its commencement dates (2019-09-19 and 2019-12-18)."
+  },
+  "notChecked": [
+   "case law",
+   "guidance divergence",
+   "provisions outside the closure",
+   "versions after the pinned date"
+  ],
+  "notCheckedNote": "The French version was checked for every rule and is therefore not on this list. Sections 552, 536, 536.1, 561, 561.1, 564, 567, 567.1 and 577 and eleven s. 2 definitions are outside the block but were in the packet and were read."
+ },
+ "aggregate": {
+  "rulesJudged": 12,
+  "fieldsJudged": 96,
+  "countsByVerdict": {
+   "ok": 90,
+   "wrong": 0,
+   "missing": 2,
+   "contestable": 4
+  },
+  "rulesWithANonOkField": 5,
+  "defectsByFieldAndClass": {
+   "conditions": {
+    "contestable": 2
+   },
+   "overrides": {
+    "missing": 2
+   },
+   "defLinks": {
+    "contestable": 2
+   }
+  },
+  "defects": [
+   {
+    "rule": "CC-563-a",
+    "field": "conditions",
+    "verdict": "contestable"
+   },
+   {
+    "rule": "CC-563.1-1-a",
+    "field": "conditions",
+    "verdict": "contestable"
+   },
+   {
+    "rule": "CC-563.1-1-a",
+    "field": "defLinks",
+    "verdict": "contestable"
+   },
+   {
+    "rule": "CC-563.1-2",
+    "field": "overrides",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-565-1",
+    "field": "defLinks",
+    "verdict": "contestable"
+   },
+   {
+    "rule": "CC-565-4",
+    "field": "overrides",
+    "verdict": "missing"
+   }
+  ],
+  "bilingual": {
+   "agree": 5,
+   "divergeSharedMeaning": 7,
+   "divergeEscalate": 0
+  },
+  "gapCalls": 12,
+  "escalations": 4,
+  "guidanceNotes": 0,
+  "calibration": "No seeded defects were declared for this packet."
+ },
+ "sittingDifferences": [
+  {
+   "rule": "CC-563.1-1-a",
+   "field": "defLinks",
+   "sittingB1": "contestable",
+   "sittingB2": "ok",
+   "consolidated": "contestable",
+   "basis": "Sitting b1 judged the link to CC-2-JUSTICE contestable and escalated it; sitting b2 accepted it but flagged it for a second look. Both saw the same question, so the b1 verdict and escalation stand."
+  },
+  {
+   "rule": "CC-565-1",
+   "field": "defLinks",
+   "sittingB1": "contestable",
+   "sittingB2": "ok",
+   "consolidated": "contestable",
+   "basis": "Sitting b1 judged the link to CC-2-JUSTICE contestable and escalated it; sitting b2 accepted it but flagged it for a second look. Both saw the same question, so the b1 verdict and escalation stand."
+  },
+  {
+   "rule": "CC-565-1",
+   "field": "bilingual",
+   "sittingB1": "diverge-shared-meaning",
+   "sittingB2": "agree",
+   "consolidated": "diverge-shared-meaning",
+   "basis": "Sitting b1 found a wording difference with a shared meaning that sitting b2 did not record. The b1 entry, with its anchors, stands."
+  },
+  {
+   "rule": "CC-565-2-deem",
+   "field": "bilingual",
+   "sittingB1": "agree",
+   "sittingB2": "diverge-shared-meaning",
+   "consolidated": "diverge-shared-meaning",
+   "basis": "Sitting b2 found a wording difference with a shared meaning that sitting b1 did not record. The b2 entry, with its anchors, is adopted: a difference one reader can quote is recorded."
+  },
+  {
+   "rule": "CC-565-2-deem-inquiry",
+   "field": "bilingual",
+   "sittingB1": "agree",
+   "sittingB2": "diverge-shared-meaning",
+   "consolidated": "diverge-shared-meaning",
+   "basis": "Sitting b2 found a wording difference with a shared meaning that sitting b1 did not record. The b2 entry, with its anchors, is adopted: a difference one reader can quote is recorded."
+  }
+ ],
+ "blockNotes": [
+  {
+   "topic": "How the run was made",
+   "note": "Two sittings, each a fresh context of the same model (Claude Fable 5.2), each judging all 12 rules independently from the sitting brief, docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md and the packet, without opening earlier runs. A consolidating pass by the same model took sitting b1 as the base and ruled on each of the 5 points where sitting b2 differed; every ruling is recorded under sittingDifferences. The consolidating context had read the block's registry records (layer, who, scope, not-checked) but not their findings before the verdicts were hashed."
+  },
+  {
+   "topic": "Agreement between the sittings",
+   "note": "Both sittings independently returned the same four findings: conditions contestable on CC-563-a and CC-563.1-1-a, overrides missing on CC-563.1-2 and CC-565-4. They differed only on whether the 'justice' link is contestable or acceptable, and on which wording differences to record in the bilingual pass."
+  },
+  {
+   "topic": "Drafter's family",
+   "note": "A file on main, verifications/cc-trial-re-election-consequences/google-gemini-4-neon-2026-12-18.md, names the drafting model as google/gemini-4-neon. The block's registry entry does not record a drafter family, and docs/judge-prompt.md makes the registry entry the test, so this run is a second reading. If the maintainer treats that file as the record, the run is cross-family."
+  },
+  {
+   "topic": "Limits",
+   "note": "Each sitting read the headings of the whole error-pattern library and, in full, the patterns bearing on its rules. The quote field is outside the eight fields and was checked mechanically only. The packet does not print the Part heading, so 'Part XIX' in three records could not be confirmed from it. English s. 565(4) refers to a re-election 'made under subsection (3)' although the re-election is under subsection (2); the record follows the enacted words."
+  },
+  {
+   "topic": "Statement hash",
+   "note": "The registry notes record stmt-4fa0e5e3, claim issue 1653."
+  }
+ ],
+ "comparisonWithEarlierRuns": {
+  "comparedAfterFreeze": true,
+  "earlierRuns": [
+   "Registry, 2026-12-18 (OpenAI Codex GPT-6 Steward reader): clear after corrections; no field table compared.",
+   "Registry, 2026-12-21 (OpenAI Codex GPT-6 independent lawyer agent): 96 fields, 95 ok, 1 missing (CC-565-3-transmit defLinks), 0 escalations, 5 gap calls. Raw verdicts on main.",
+   "verifications/cc-trial-re-election-consequences/google-gemini-4-neon-2026-12-18.md on main (not in the registry array): a same-family reading of an earlier 11-rule version; pass."
+  ],
+  "agreements": [
+   "The 2026-12-21 run and this run both find the s. 2 terms appearance notice, undertaking, release order and summons unlinked on CC-565-3-transmit; it files a missing defLinks field, this run a gap call because no definition rule for them exists in the block or the blocks it depends on.",
+   "Both report the one accounting item on CC-565-2-reelect and do not re-decide it."
+  ],
+  "disagreements": [
+   {
+    "rule": "CC-563-a, CC-563.1-1-a",
+    "field": "conditions",
+    "thisRun": "contestable",
+    "earlier": "2026-12-21: ok",
+    "note": "'if applicable' / 's’il y a lieu': whether the words gate the duty or only describe the information, and whether 'was held' narrows the text. Both sittings of this run raised it."
+   },
+   {
+    "rule": "CC-563.1-2, CC-565-4",
+    "field": "overrides",
+    "thisRun": "missing",
+    "earlier": "2026-12-21: ok",
+    "note": "Application gates with no subjectTo edge to the provisions they apply (error patterns 101 and 113). Both sittings of this run raised it."
+   },
+   {
+    "rule": "CC-563.1-1-a, CC-565-1",
+    "field": "defLinks",
+    "thisRun": "contestable",
+    "earlier": "2026-12-21: ok",
+    "note": "Link to the s. 2 definition of 'justice' where the English says 'justice of the peace'."
+   },
+   {
+    "rule": "CC-565-3-transmit",
+    "field": "defLinks",
+    "thisRun": "ok, with a gap call",
+    "earlier": "2026-12-21: missing",
+    "note": "See agreements. The earlier run also names CC-2-RELEASE-ORDER, encoded in a block this one does not depend on; that rule was not in this run's packet."
+   },
+   {
+    "rule": "block",
+    "field": "escalations",
+    "thisRun": "4",
+    "earlier": "2026-12-21: 0",
+    "note": "Two on 'if applicable', two on the 'justice' link."
+   }
+  ],
+  "earlierNotCheckedItemsCovered": [
+   "The 2026-12-18 run lists 'independent cross-family credit' as not checked. This run cannot supply it: the registry entry does not record the drafter's family, so it is filed as a second reading."
+  ]
+ },
+ "verdicts": [
+  {
+   "rule": "CC-563-a",
+   "provision": "563(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph commands how the trial proceeds with the word shall, so duty fits.",
+     "anchors": [
+      "the accused shall be tried on the information"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The grammatical subject is the accused in a passive clause; the person who carries out the trial is the provincial court judge named in the paragraph, so the actor is acceptable.",
+     "anchors": [
+      "the provincial court judge by whom the accused is tried"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement repeats the chapeau and paragraph (a) in full, including if applicable and the subject-to clause.",
+     "anchors": [
+      "Where an accused re-elects under section 561 to be tried by a provincial court judge,"
+     ]
+    },
+    "conditions": {
+     "verdict": "contestable",
+     "reason": "Condition 1 turns the words if applicable into a requirement that a preliminary inquiry was held. One reading supports this (the French opens the paragraph with the qualifier); the other is that it narrows the text, because s. 561 allows this re-election before the inquiry is completed, so an inquiry need not have been held to its end (error pattern 24).",
+     "anchors": [
+      "at the preliminary inquiry, if applicable",
+      "s’il y a lieu, le prévenu est jugé sur la dénonciation",
+      "at any time before or after the completion of the preliminary inquiry, with the written consent of the prosecutor, to be tried by a provincial court judge"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The paragraph states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this paragraph.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subject-to edge sits on the paragraph that holds the words, points to the amendments, which are a subject matter outside the slice, and is rightly not marked encoded. The Nunavut displacement is carried by the incoming edge from s. 563.1(2), where its words are.",
+     "anchors": [
+      "subject to any amendments to the information that may be allowed by the provincial court judge by whom the accused is tried"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses provincial court judge and justice, both defined in s. 2 and both linked; information is not itself a defined term.",
+     "anchors": [
+      "the information that was before the justice at the preliminary inquiry"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "English puts if applicable after the description of the information; French puts the qualifier at the head of the paragraph and says choisit where English says re-elects. Shared meaning: on a re-election under s. 561 to a provincial court judge, the trial is on the preliminary inquiry information where there is one. The record notes no divergence.",
+    "anchors": [
+     "s’il y a lieu, le prévenu est jugé sur la dénonciation qui était devant le juge de paix lors de l’enquête préliminaire",
+     "Si un prévenu choisit, selon les dispositions de l’article 561"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "What does the phrase if applicable in s. 563(a) require: a preliminary inquiry that was held, or only that an information was before a justice at a preliminary inquiry, whether or not the inquiry was completed?",
+     "readingA": "A held inquiry is required, as the record says; basis: 'the information that was before the justice at the preliminary inquiry, if applicable' read with the French opening words 's’il y a lieu, le prévenu est jugé sur la dénonciation'.",
+     "readingB": "No completed inquiry is required, because s. 561(1)(a)(i) lets the accused re-elect 'at any time before or after the completion of the preliminary inquiry', so an information can have been before the justice at an inquiry that was requested or begun and never finished.",
+     "turnsOn": "Whether the rule binds the trial to that information when the accused re-elects before the preliminary inquiry is completed."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-563-b",
+   "provision": "563(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph commands an endorsement with the word shall, so duty fits.",
+     "anchors": [
+      "shall endorse on the information a record of the re-election"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The actor is the subject of the paragraph, word for word.",
+     "anchors": [
+      "the provincial court judge before whom the re-election is made"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement joins the chapeau and paragraph (b) with nothing left out.",
+     "anchors": [
+      "the provincial court judge before whom the re-election is made shall endorse on the information a record of the re-election."
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The only condition is the chapeau, and it is carried.",
+     "anchors": [
+      "Where an accused re-elects under section 561 to be tried by a provincial court judge,"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The paragraph states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this paragraph.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) has no override or deeming words of its own; the Nunavut displacement is the incoming edge from s. 563.1(2).",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Provincial court judge is the only defined term with an encoded definition that the paragraph uses, and it is linked.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the judge before whom the choice is made writes a mention of the choice on the information; the meaning is the same.",
+    "anchors": [
+     "le juge de la cour provinciale devant qui le choix est fait inscrit sur la dénonciation la mention du choix."
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-563.1-1-a",
+   "provision": "563.1(1)(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph commands how the trial proceeds with the word shall, so duty fits.",
+     "anchors": [
+      "the accused shall be tried on the information that was before the justice of the peace or judge"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subject is the accused in a passive clause; the judge who tries the accused is the person who carries the command out, so the actor is acceptable.",
+     "anchors": [
+      "the judge by whom the accused is tried"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement repeats the chapeau and paragraph (a) in full and adds the Nunavut limit from subsection (2).",
+     "anchors": [
+      "and does not request a preliminary inquiry under subsection 536.1(3) or is not entitled to make such a request under that subsection,"
+     ]
+    },
+    "conditions": {
+     "verdict": "contestable",
+     "reason": "Conditions 0 to 2 match subsection (2) and the chapeau. Condition 3 turns the words if applicable into a requirement that a preliminary inquiry was held; that is one reading, but s. 561.1 provides for a re-election before the inquiry is completed, so the other reading is that the condition narrows the text (error pattern 24).",
+     "anchors": [
+      "at the preliminary inquiry, if applicable",
+      "s’il y a lieu, le prévenu est jugé sur la dénonciation qui était devant le juge de paix ou le juge",
+      "before the completion of the preliminary inquiry"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The paragraph states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this paragraph.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subject-to edge sits on the paragraph that holds the words and points to the amendments, a subject matter outside the slice, rightly not marked encoded. The words of subsection (2) carry their edges on the subsection (2) rule.",
+     "anchors": [
+      "subject to any amendments that may be allowed by the judge by whom the accused is tried"
+     ]
+    },
+    "defLinks": {
+     "verdict": "contestable",
+     "reason": "The record links the s. 2 term justice. The English paragraph does not use that term; it says justice of the peace, which is narrower than the defined term, so the link looks surplus (error pattern 20). The French paragraph uses juge de paix, which is the French defined term, so the link is defensible on the French text.",
+     "anchors": [
+      "the justice of the peace or judge at the preliminary inquiry",
+      "devant le juge de paix ou le juge lors de l’enquête préliminaire",
+      "justice means a justice of the peace or a provincial court judge"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "English says justice of the peace, an undefined phrase; French says juge de paix, the French defined term that also covers a provincial court judge. The narrower shared meaning is a justice of the peace. French also places the if-applicable qualifier at the head of the paragraph. The record notes neither point.",
+    "anchors": [
+     "s’il y a lieu, le prévenu est jugé sur la dénonciation qui était devant le juge de paix ou le juge lors de l’enquête préliminaire",
+     "the justice of the peace or judge at the preliminary inquiry, if applicable"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "An encoded definition rule for the Part definition of judge (s. 552); the official text is in the packet but no definition rule for it is in the list of available definition rules.",
+     "where": "Criminal Code s. 552, definition of judge",
+     "limits": [
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "What does the phrase if applicable in s. 563.1(1)(a) require: a preliminary inquiry that was held, or only that an information was before a justice of the peace or judge at a preliminary inquiry, completed or not?",
+     "readingA": "A held inquiry is required, as the record says; basis: 'the information that was before the justice of the peace or judge at the preliminary inquiry, if applicable' and the French 's’il y a lieu, le prévenu est jugé sur la dénonciation'.",
+     "readingB": "No completed inquiry is required, because s. 561.1(4) provides for a re-election 'before the completion of the preliminary inquiry', so the information can have been before the justice of the peace or judge at an unfinished inquiry.",
+     "turnsOn": "Whether the rule binds the trial to that information when the re-election comes before the preliminary inquiry is completed."
+    },
+    {
+     "question": "Does the s. 2 definition of justice apply to the words justice of the peace in s. 563.1(1)(a)?",
+     "readingA": "No: the English text uses the narrower, undefined phrase 'the justice of the peace or judge at the preliminary inquiry', and the s. 2 term 'justice means a justice of the peace or a provincial court judge' is wider, so the link is surplus.",
+     "readingB": "Yes: the French text uses the defined French term, 'devant le juge de paix ou le juge lors de l’enquête préliminaire', and juge de paix is the French defined term for justice.",
+     "turnsOn": "Whether the rule should link CC-2-JUSTICE; the linked definition would bring in a provincial court judge, which the English words do not name."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-563.1-1-b",
+   "provision": "563.1(1)(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph commands an endorsement with the word shall, so duty fits.",
+     "anchors": [
+      "the judge before whom the re-election is made shall endorse on the information a record of the re-election."
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The actor is the subject of the paragraph, word for word.",
+     "anchors": [
+      "the judge before whom the re-election is made"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement joins the chapeau and paragraph (b) and adds the Nunavut limit from subsection (2); nothing is left out.",
+     "anchors": [
+      "If an accused re-elects under section 561.1 to be tried by a judge without a jury"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The Nunavut limit of subsection (2) and both limbs of the chapeau are carried, with the or between not requesting and not being entitled kept.",
+     "anchors": [
+      "does not request a preliminary inquiry under subsection 536.1(3) or is not entitled to make such a request under that subsection",
+      "This section, and not section 563, applies in respect of criminal proceedings in Nunavut."
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The paragraph states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this paragraph.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Paragraph (b) and the chapeau hold no override or deeming words; the words of subsection (2) carry their edges on the subsection (2) rule.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses no s. 2 term that has an encoded definition. Judge is defined in s. 552, which has no encoded definition rule; that is recorded as a gap call.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the judge before whom the choice is made writes it on the information; the meaning is the same as endorsing a record of the re-election.",
+    "anchors": [
+     "le juge devant qui le choix est fait inscrit celui-ci sur la dénonciation."
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "An encoded definition rule for the Part definition of judge (s. 552); the official text is in the packet but no definition rule for it is in the list of available definition rules.",
+     "where": "Criminal Code s. 552, definition of judge",
+     "limits": [
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-563.1-2",
+   "provision": "563.1(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection fixes where s. 563.1 applies and where s. 563 does not, which is an application gate (error pattern 14 checked).",
+     "anchors": [
+      "This section, and not section 563, applies in respect of criminal proceedings in Nunavut."
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "An application rule with no person as subject; the Act is the right actor.",
+     "anchors": []
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement gives both halves of the subsection: s. 563.1 applies and s. 563 does not, for criminal proceedings in Nunavut.",
+     "anchors": [
+      "This section, and not section 563, applies in respect of criminal proceedings in Nunavut."
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The single condition, criminal proceedings in Nunavut, is carried.",
+     "anchors": [
+      "in respect of criminal proceedings in Nunavut"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The subsection states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this subsection.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "missing",
+     "reason": "The two exception edges to s. 563(a) and s. 563(b) are on the right provision, point the right way and are rightly marked encoded. But the subsection also says that this section applies, and the gate carries no subjectTo edge to the encoded rules of s. 563.1(1)(a) and (1)(b) that it applies (error patterns 101 and 113).",
+     "anchors": [
+      "This section, and not section 563, applies in respect of criminal proceedings in Nunavut."
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subsection uses no defined term.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the section applies, contrary to s. 563, to criminal proceedings in Nunavut; same meaning.",
+    "anchors": [
+     "Le présent article s’applique, contrairement à l’article 563, aux procédures criminelles au Nunavut."
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-565-1",
+   "provision": "565(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection deems an election; deeming rules are carried as kind definition under the contract.",
+     "anchors": [
+      "be deemed to have elected to be tried by a court composed of a judge and jury"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "A deeming rule carries the Act as actor under the contract.",
+     "anchors": []
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the opening condition, the purpose limit, the deeming and both paragraphs with their or. It writes Part XIX where the text says this Part; the packet does not give the Part number, recorded as a gap call.",
+     "anchors": [
+      "for the purposes of the provisions of this Part relating to election and re-election",
+      "declined to record the election or re-election of the accused under section 567 or subsection 567.1(1); or"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions are present: the order to stand trial for an offence triable by a judge without a jury, and either paragraph (a) or paragraph (b), with the disjunction kept.",
+     "anchors": [
+      "If an accused is ordered to stand trial for an offence that, under this Part, may be tried by a judge without a jury",
+      "the accused does not elect when put to an election under section 536 or 536.1."
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The subsection states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this subsection.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subsection deems once, and the one deeming edge quotes those words, names a subject matter as target and is rightly not marked encoded. The words for the purposes of are carried in the statement.",
+     "anchors": [
+      "be deemed to have elected to be tried by a court composed of a judge and jury"
+     ]
+    },
+    "defLinks": {
+     "verdict": "contestable",
+     "reason": "The link to provincial court judge is right. The link to the s. 2 term justice is open to two readings: the English paragraph says justice of the peace and names the provincial court judge separately, which points to the narrow sense and a surplus link (error pattern 20); but the paragraph covers refusals under s. 567, where the person refusing is a justice in the defined sense.",
+     "anchors": [
+      "the justice of the peace, provincial court judge or judge, as the case may be",
+      "the justice, provincial court judge or judge may decline to record any election"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French paragraph b) says the accused made no election under ss. 536 or 536.1 and leaves out the English words when put to an election; French paragraph a) leaves out of the accused. Shared meaning: no election made at the election stage of those sections. The record notes no divergence; none changes the outcome.",
+    "anchors": [
+     "le prévenu n’a pas fait de choix en vertu des articles 536 ou 536.1.",
+     "le juge de paix, le juge de la cour provinciale ou le juge, selon le cas, a, conformément à l’article 567 ou au paragraphe 567.1(1), refusé d’enregistrer le choix ou le nouveau choix;"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "An encoded definition rule for the Part definition of judge (s. 552); the official text is in the packet but no definition rule for it is in the list of available definition rules.",
+     "where": "Criminal Code s. 552, definition of judge",
+     "limits": [
+      "defLinks"
+     ]
+    },
+    {
+     "missing": "The number of the Part that holds s. 565; the text says only this Part and the record says Part XIX, which the packet does not state for this section.",
+     "where": "Criminal Code Part heading above s. 552",
+     "limits": [
+      "statement",
+      "conditions"
+     ]
+    }
+   ],
+   "escalations": [
+    {
+     "question": "Does the s. 2 definition of justice apply to the words justice of the peace in s. 565(1)(a)?",
+     "readingA": "No: the English text lists 'the justice of the peace, provincial court judge or judge, as the case may be', naming the provincial court judge separately, so justice of the peace is used in its narrow, undefined sense and the link to the wider term is surplus.",
+     "readingB": "Yes: the paragraph covers refusals under s. 567, where the person who may refuse is 'the justice, provincial court judge or judge', so the defined term justice is the one meant for that limb, and the French uses the defined term 'le juge de paix, le juge de la cour provinciale ou le juge'.",
+     "turnsOn": "Whether the rule should link CC-2-JUSTICE."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-565-2-deem",
+   "provision": "565(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "This limb deems an election; deeming rules are carried as kind definition under the contract.",
+     "anchors": [
+      "deemed to have elected to be tried by a court composed of a judge and jury"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "A deeming rule carries the Act as actor under the contract.",
+     "anchors": []
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the trigger, the purpose limit and the first deeming; the second deeming and the permission are carried by the two sibling rules, so nothing in the subsection is dropped.",
+     "anchors": [
+      "for the purposes of the provisions of this Part relating to election and re-election, deemed to have elected to be tried by a court composed of a judge and jury"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The one condition is the trigger of the subsection. The entitlement words attach only to the second deeming, which the French word order confirms (error pattern 112 checked), so leaving them out here is right.",
+     "anchors": [
+      "If an accused is to be tried after an indictment has been preferred against the accused on the basis of a consent or order given under section 577",
+      "et, s’il avait droit de faire une telle demande, ne pas avoir demandé la tenue d’une enquête préliminaire"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The subsection states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this subsection.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The deeming edge quotes the first deeming, names a subject matter as target and is not marked encoded; the second deeming has its own edge on the sibling rule (error pattern 16 checked).",
+     "anchors": [
+      "deemed to have elected to be tried by a court composed of a judge and jury"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Indictment is a s. 2 term the subsection uses and it is linked; nothing in the subsection signals a different sense. Judge in s. 552 has no encoded rule, recorded as a gap call.",
+     "anchors": [
+      "an indictment has been preferred against the accused"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "The English proviso 'if they were entitled to make such a request' follows both deemings between commas; the French puts it inside the second limb only. Shared meaning: the judge-and-jury election is deemed without regard to entitlement, as the record has it.",
+    "anchors": [
+     "réputé avoir choisi d’être jugé par un tribunal composé d’un juge et d’un jury et, s’il avait droit de faire une telle demande, ne pas avoir demandé"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "An encoded definition rule for the Part definition of judge (s. 552); the official text is in the packet but no definition rule for it is in the list of available definition rules.",
+     "where": "Criminal Code s. 552, definition of judge",
+     "limits": [
+      "defLinks"
+     ]
+    },
+    {
+     "missing": "The number of the Part that holds s. 565; the text says only this Part and the record says Part XIX, which the packet does not state for this section.",
+     "where": "Criminal Code Part heading above s. 552",
+     "limits": [
+      "statement",
+      "conditions"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-565-2-deem-inquiry",
+   "provision": "565(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "This limb deems that no preliminary inquiry was requested; deeming rules are carried as kind definition.",
+     "anchors": [
+      "not to have requested a preliminary inquiry under subsection 536(4) or 536.1(3), if they were entitled to make such a request"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "A deeming rule carries the Act as actor under the contract.",
+     "anchors": []
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the trigger, the purpose limit, the deemed non-request under both subsections and the entitlement proviso.",
+     "anchors": [
+      "not to have requested a preliminary inquiry under subsection 536(4) or 536.1(3), if they were entitled to make such a request"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The trigger and the entitlement condition are both present with the right polarity.",
+     "anchors": [
+      "if they were entitled to make such a request",
+      "s’il avait droit de faire une telle demande"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The subsection states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this subsection.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The deeming edge quotes the second deeming in place, names a subject matter as target and is not marked encoded.",
+     "anchors": [
+      "not to have requested a preliminary inquiry under subsection 536(4) or 536.1(3), if they were entitled to make such a request"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Indictment is the only s. 2 term with an encoded definition used in the part of the text this rule carries, and it is linked.",
+     "anchors": [
+      "an indictment has been preferred against the accused"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "The English proviso sits between commas after both deemings; the French puts it inside the non-request limb. Shared meaning: entitlement gates only the deemed non-request, which is how the record encodes it.",
+    "anchors": [
+     "s’il avait droit de faire une telle demande, ne pas avoir demandé la tenue d’une enquête préliminaire"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "The number of the Part that holds s. 565; the text says only this Part and the record says Part XIX, which the packet does not state for this section.",
+     "where": "Criminal Code Part heading above s. 552",
+     "limits": [
+      "statement",
+      "conditions"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-565-2-reelect",
+   "provision": "565(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The closing words let the accused re-elect with the word may, so permission fits.",
+     "anchors": [
+      "and may re-elect to be tried by a judge without a jury without a preliminary inquiry."
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The accused is the person given the permission.",
+     "anchors": []
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the trigger and the permission, including both without-phrases.",
+     "anchors": [
+      "and may re-elect to be tried by a judge without a jury without a preliminary inquiry."
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The one condition is the trigger of the subsection; the entitlement words belong to the second deeming, not to this permission.",
+     "anchors": [
+      "If an accused is to be tried after an indictment has been preferred against the accused on the basis of a consent or order given under section 577"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The subsection states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this subsection.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The permission clause holds no override or deeming words; the two deemings of the subsection carry their edges on the sibling rules.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Indictment is used and linked. Judge in s. 552 has no encoded rule, recorded as a gap call.",
+     "anchors": [
+      "an indictment has been preferred against the accused"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French gives the same permission in a separate sentence.",
+    "anchors": [
+     "Il peut choisir de nouveau d’être jugé par un juge sans jury et sans enquête préliminaire."
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "An encoded definition rule for the Part definition of judge (s. 552); the official text is in the packet but no definition rule for it is in the list of available definition rules.",
+     "where": "Criminal Code s. 552, definition of judge",
+     "limits": [
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-565-3-notice",
+   "provision": "565(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The first sentence commands the accused to give notice with the word shall, so duty fits.",
+     "anchors": [
+      "the accused shall give notice in writing"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The accused is the subject of the first sentence.",
+     "anchors": []
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement repeats the first sentence in full: the intention, the writing requirement and the recipient.",
+     "anchors": [
+      "to a judge or clerk of the court where the indictment has been filed or preferred"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The one condition, the intention to re-elect under subsection (2), is carried.",
+     "anchors": [
+      "If an accused intends to re-elect under subsection (2)"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The sentence states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this sentence.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The sentence holds no override or deeming words.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Clerk of the court and indictment are used and linked. Judge in s. 552 has no encoded rule, recorded as a gap call.",
+     "anchors": [
+      "a judge or clerk of the court where the indictment has been filed or preferred"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "French says the accused who wishes to re-elect must give written notice of the intention to the same recipients; same meaning.",
+    "anchors": [
+     "doit donner un avis écrit de son intention de faire un nouveau choix à un juge ou à un greffier du tribunal où l’acte d’accusation a été déposé ou présenté"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "An encoded definition rule for the Part definition of judge (s. 552); the official text is in the packet but no definition rule for it is in the list of available definition rules.",
+     "where": "Criminal Code s. 552, definition of judge",
+     "limits": [
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-565-3-transmit",
+   "provision": "565(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The second sentence commands the judge or clerk to notify and to send with the word shall, so duty fits (error pattern 111 checked).",
+     "anchors": [
+      "The judge or clerk shall, on receipt of the notice, notify"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The actor is the judge or clerk who received the notice, the subject of the second sentence.",
+     "anchors": [
+      "The judge or clerk shall, on receipt of the notice"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries both acts, the recipient and every listed item with the possession limit. The two acts share one actor and one modality, so one rule is acceptable. The French note in brackets records a real wording difference.",
+     "anchors": [
+      "any summons or warrant issued under section 578 and any evidence taken before a coroner that is in the possession of the first-mentioned judge or clerk",
+      "visant le prévenu"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The one condition is receipt of the notice, and it is carried.",
+     "anchors": [
+      "on receipt of the notice"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The sentence states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this sentence.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The sentence holds no override or deeming words.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Clerk of the court and indictment are used and linked. Appearance notice, undertaking, release order and summons are s. 2 terms the sentence uses, but none has an encoded definition rule in the list, so they are a gap call, not a missing link.",
+     "anchors": [
+      "any indictment, appearance notice, undertaking or release order given by or issued to the accused"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "English says the documents given by or issued to the accused; French says the documents concerning the accused, and joins the two English sentences into one. Shared meaning: the listed documents in the accused's case that the first judge or clerk holds. The record notes the difference in its statement.",
+    "anchors": [
+     "toute citation à comparaître, promesse ou ordonnance de mise en liberté visant le prévenu",
+     "given by or issued to the accused"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "An encoded definition rule for the Part definition of judge (s. 552); the official text is in the packet but no definition rule for it is in the list of available definition rules.",
+     "where": "Criminal Code s. 552, definition of judge",
+     "limits": [
+      "defLinks"
+     ]
+    },
+    {
+     "missing": "Encoded definition rules for appearance notice, undertaking, release order and summons; the s. 2 text is in the packet but no definition rule for them is in the list of available definition rules.",
+     "where": "Criminal Code s. 2",
+     "limits": [
+      "defLinks"
+     ]
+    },
+    {
+     "missing": "The text of s. 578, which fixes what a summons or warrant issued under it is.",
+     "where": "Criminal Code s. 578",
+     "limits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-565-4",
+   "provision": "565(4)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection makes other provisions apply to this re-election, which is an application gate.",
+     "anchors": [
+      "apply to a re-election made under subsection (3)"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "An application rule with no person as subject; the Act is the right actor.",
+     "anchors": []
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement repeats the subsection, keeps the words as the case may be and the reference to subsection (3) as enacted, and records that the French leaves that reference out.",
+     "anchors": [
+      "Subsections 561(6) and (7), or subsections 561.1(8) and (9), as the case may be, apply to a re-election made under subsection (3).",
+      "s’appliquent au nouveau choix"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The one condition, a re-election made under subsection (3), follows the English words.",
+     "anchors": [
+      "a re-election made under subsection (3)"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The subsection states no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed in this subsection.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "missing",
+     "reason": "The gate says four named subsections apply to the re-election but carries no edge at all. A gate needs a subjectTo edge to each provision it applies, here ss. 561(6), 561(7), 561.1(8) and 561.1(9), all outside the slice and so not marked encoded (error patterns 101 and 113).",
+     "anchors": [
+      "Subsections 561(6) and (7), or subsections 561.1(8) and (9), as the case may be, apply to a re-election made under subsection (3)."
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subsection uses no defined term.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "English limits the gate to a re-election made under subsection (3); French says only the re-election, with no subsection named. Shared meaning: the re-election that subsections (2) and (3) deal with. The record notes the difference in its statement.",
+    "anchors": [
+     "Les paragraphes 561(6) et (7) ou 561.1(8) et (9), selon le cas, s’appliquent au nouveau choix."
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  }
+ ]
+}

@@ -5921,6 +5921,22 @@
           ],
           "statementHash": "stmt-4fa0e5e3",
           "clearsJudgementQueue": false
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent; Anthropic Claude, Claude Fable 5.2 (claude-fable-5-2)",
+          "date": "2026-12-29",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; LIMS pit-date 2026-07-18, current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "12 rules; all eight fields per rule (96 fields); every rule read against the English and French text, in two independent blind sittings and a consolidating pass; compared with earlier runs only after the verdicts were hashed; filed as second-reading because docs/rules-blocks.json on main does not record the drafter's model family.",
+          "found": "96 fields: 90 ok, 0 wrong, 2 missing (overrides on CC-563.1-2 and CC-565-4: application gates with no subjectTo edge to the provisions they apply, error patterns 101 and 113), 4 contestable (conditions on CC-563-a and CC-563.1-1-a: 'if applicable' recorded as a held preliminary inquiry; defLinks on CC-563.1-1-a and CC-565-1: CC-2-JUSTICE where the English says 'justice of the peace'). Bilingual: 5 agree, 7 differ with a shared meaning, 0 escalated. 4 escalations and 12 gap calls. accounting.py: 1 unaccounted item (CC-565-2-reelect), reported and not re-decided. Two independent sittings agreed on the four main findings; the 5 points where they differed are ruled on in the artifact. No rule changes.",
+          "artifact": "verifications/cc-trial-re-election-consequences/anthropic-claude-fable-5-2-2026-12-29.json",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "notes": "12 rules across Part XIX ss. 563, 563.1 and 565, seven override edges, 13 definition-link uses to four landed provider IDs, three Lean combination theorems, and 20 prose conditions. Repeals at s. 564 and s. 565(1.1) are scoped source metadata. Paired Justice Canada XML verification, two discrete s. 565(2) deeming effects with conditional nonrequest and independent re-election permission, and the scoped 2019 commencement and savings are recorded. The original Gemini receipt remains historical. Rule export SHA-256 3c4793ccf21269f0344f4b717bef05033726d1fdd00f4298fe29b6c8dc12645e. Retained #1342 and #975. Statement hash stmt-4fa0e5e3, claim #1653."
