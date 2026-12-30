@@ -310,3 +310,43 @@ class SaskatchewanOwnerRound(unittest.TestCase):
         self.assertFalse(allowed(block="sk-other"))
         self.assertFalse(allowed(changed=True))
         self.assertFalse(allowed(reviews=[dict(state="CHANGES_REQUESTED")]))
+
+class ProvincialLayerOwnerRound(unittest.TestCase):
+    def test_only_pinned_exact_owner_attested_layers(self):
+        self.assertEqual({(repo, key, layer) for repo, key, layer
+                          in m.PROVINCIAL_LAYER_OWNER_HEADS
+                          if repo == "lean-alberta-law"}, {
+            ("lean-alberta-law", "ab-building-nbc-2023", "rules"),
+            ("lean-alberta-law", "ab-building-nbc-2023", "logic"),
+            ("lean-alberta-law", "ab-building-nbc-2023", "meaning"),
+        })
+        for (repo, key, layer), head in m.PROVINCIAL_LAYER_OWNER_HEADS.items():
+            full = "richardsondx/" + repo
+            path = f"contributions/{key}/{layer}.md"
+            merge = "b" * 40
+            pr = dict(number=77, user=dict(id=812376), merged_by=dict(id=812376),
+                      head=dict(sha=head), merge_commit_sha=merge,
+                      merged_at="2026-12-30T04:00:00Z")
+            files = [dict(filename=path, status="added")]
+            marker = f"Provincial owner approval: {layer} {head}"
+            comments = [dict(user=dict(id=812376), body=marker,
+                             created_at="2026-12-30T03:00:00Z",
+                             updated_at="2026-12-30T03:00:00Z")]
+            def get(url, many=False):
+                if url.endswith("/issues/77/comments?per_page=100"):
+                    return comments
+                return {"sha": "c" * 40}
+            self.assertTrue(m.provincial_layer_owner_round(
+                get, full, pr, key, layer, files, []))
+            self.assertFalse(m.provincial_layer_owner_round(
+                get, full, pr, key, layer, files * 2, []))
+            self.assertFalse(m.provincial_layer_owner_round(
+                get, full, pr, key, layer, files,
+                [dict(state="CHANGES_REQUESTED")]))
+            pr["head"]["sha"] = "0" * 40
+            self.assertFalse(m.provincial_layer_owner_round(
+                get, full, pr, key, layer, files, []))
+            pr["head"]["sha"] = head
+            pr["merged_by"]["id"] = 1
+            self.assertFalse(m.provincial_layer_owner_round(
+                get, full, pr, key, layer, files, []))
