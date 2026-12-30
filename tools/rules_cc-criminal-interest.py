@@ -10,7 +10,7 @@ receipts. Section 613 supplies the Code meanings for both transition rules.
 Criminal Interest Rate Regulations, SOR/2024-114, ss. 1–3, supply
 external exemptions and the cost limit. Bank Act s. 2, Interest Act s. 2,
 Tax Rebate Discounting Act and provincial laws remain external dependencies.
-Prose conditions and rate calculations are marked debt under Design Plan v2.
+Conditional rule premises are lifted. Rate calculations remain external.
 The two-year-less-a-day maximum stays in prose because of mixed units.
 Run python3 tools/rules_cc-criminal-interest.py to render and check.
 """
@@ -28,6 +28,28 @@ XML_DIR = os.path.join(ROOT, "src-data", "laws-lois-xml", "eng", "acts")
 CHAPTER = "C-46"
 SLICE = os.path.join(ROOT, "CaLaw", "Rules", "CcCriminalInterest.lean")
 JSON_OUT = os.path.join(ROOT, "results", "cc-criminal-interest-rules.json")
+
+
+LIFTED = {
+    'CC-347-1': 'offenceRoute',
+    'CC-347-1-A': 'offenceRoute',
+    'CC-347-1-B': 'offenceRoute',
+    'CC-347-3': 'presumedReceiptKnowledge',
+    'CC-347-4': 'actuarialCertificate',
+    'CC-347-5': 'noticeFailure',
+    'CC-347-6': 'crossExamination',
+    'CC-347-8': 'taxRebateDiscount',
+    'CC-347.01-1': 'regulationScope',
+    'CC-347.01-2': 'hypotheticalRegulationScope',
+    'CC-347.01-3': 'regulationRecommendation',
+    'CC-347.1-2': 'paydayExclusion',
+    'CC-347.1-2-A': 'paydayAmountAndTerm',
+    'CC-347.1-2-A1': 'paydayCostParagraph',
+    'CC-347.1-2.1': 'regulationRecommendation',
+    'CC-347.1-2.2': 'continuedPaydayExclusion',
+    'CC-347.1-3': 'provinceDesignation',
+    'CC-347.1-4': 'provinceRevocation',
+}
 
 
 def E(kind, target, words, note=""):
@@ -348,7 +370,12 @@ def render(rules, labels, definition_ids, path):
         )
         lines.append(f"    amounts := [{amts}],")
         links = ", ".join(lean_str(x) for x in r["defLinks"])
-        lines.append(f"    defLinks := [{links}] }}")
+        condition = r.get("criminalInterestCond")
+        if condition is None:
+            lines.append(f"    defLinks := [{links}] }}")
+        else:
+            lines.append(f"    defLinks := [{links}],")
+            lines.append(f"    criminalInterestCond := some .{condition} }}")
         lines.append("")
     lines.append(f"def rules : List Rule := [{', '.join(names)}]")
     lines.append("")
@@ -380,6 +407,122 @@ def render(rules, labels, definition_ids, path):
     lines.append("")
     for name, stmt in GOLDEN:
         lines.append(f"theorem {name} : {stmt} := by decide")
+    lines.append("")
+    lines.extend("""private def earlierReceipt : CriminalInterestCase :=
+  {
+    route := some .receipt
+    eventDay := some 20250101
+    agreementDay := some 20241231
+    newRateCriminal := true
+    formerRateCriminal := some false
+  }
+
+example : CriminalInterestCond.eval earlierReceipt .offenceRoute = false := by decide
+example : CriminalInterestCond.eval { earlierReceipt with formerRateCriminal := some true }
+    .offenceRoute = true := by decide
+example : CriminalInterestCond.eval { earlierReceipt with agreementDay := some 20250101 }
+    .offenceRoute = true := by decide
+example : CriminalInterestCond.eval { earlierReceipt with route := some .offer }
+    .offenceRoute = true := by decide
+example : CriminalInterestCond.eval { earlierReceipt with eventDay := some 20241231 }
+    .offenceRoute = false := by decide
+example : CriminalInterestCond.eval { earlierReceipt with agreementDay := none }
+    .offenceRoute = false := by decide
+
+example : CriminalInterestCond.eval
+    { earlierReceipt with
+      route := some .advertisement
+      eventDay := some 20241231
+      formerRateCriminal := some true
+    } .offenceRoute = false := by decide
+example : CriminalInterestCond.eval { earlierReceipt with contraryEvidenceAbsent := true }
+    .presumedReceiptKnowledge = true := by decide
+example : CriminalInterestCond.eval { route := some .receipt, hypotheticalProvidedForByRegulation := true }
+    .hypotheticalRegulationScope = false := by decide
+example : CriminalInterestCond.eval { route := some .offer, hypotheticalProvidedForByRegulation := true }
+    .hypotheticalRegulationScope = true := by decide
+
+private def paydayAtLimits : CriminalInterestCase :=
+  {
+    paydayInterestRoute := true
+    advancedCents := some 150000
+    termDays := some 62
+    borrowingCostWithinLimit := true
+    provinciallyAuthorized := true
+    provinceDesignated := true
+    outsideBankActClasses := true
+  }
+
+example : CriminalInterestCond.eval paydayAtLimits .paydayExclusion = true := by decide
+example : CriminalInterestCond.eval { paydayAtLimits with advancedCents := some 150001 }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { paydayAtLimits with termDays := some 63 }
+    .paydayExclusion = false := by decide
+
+private def savedPaydayReceipt : CriminalInterestCase :=
+  { paydayAtLimits with
+    eventDay := some 20250101
+    agreementDay := some 20241231
+    receivedInterestUnderPaydayAgreement := true
+    borrowingCostWithinLimit := false
+  }
+
+example : CriminalInterestCond.eval savedPaydayReceipt .paydayExclusion = true := by decide
+example : CriminalInterestCond.eval { savedPaydayReceipt with provinceDesignated := false }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { savedPaydayReceipt with eventDay := some 20241231 }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { savedPaydayReceipt with agreementDay := some 20250101 }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval
+    {
+      exemptImmediatelyBeforeLimitRegulation := true
+      costWithinLimitImmediatelyBeforeRegulation := true
+    } .continuedPaydayExclusion = true := by decide
+private def earlierPaydayAgreement : CriminalInterestCase :=
+  { paydayAtLimits with
+    agreementDay := some 20241231
+    enteredPaydayAgreementToReceiveInterest := true
+    borrowingCostWithinLimit := false }
+
+example : CriminalInterestCond.eval earlierPaydayAgreement .paydayExclusion = true := by decide
+example : CriminalInterestCond.eval { earlierPaydayAgreement with agreementDay := some 20250101 }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { earlierPaydayAgreement with provinciallyAuthorized := false }
+    .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval { earlierPaydayAgreement with outsideBankActClasses := false }
+    .paydayExclusion = false := by decide
+
+private def continued347Only : CriminalInterestCase :=
+  { paydayAtLimits with
+    borrowingCostWithinLimit := false
+    exemptImmediatelyBeforeLimitRegulation := true
+    costWithinLimitImmediatelyBeforeRegulation := true
+  }
+
+example : CriminalInterestCond.eval continued347Only .continuedPaydayExclusion = true := by decide
+example : CriminalInterestCond.eval continued347Only .paydayExclusion = false := by decide
+example : CriminalInterestCond.eval continued347Only .paydayCostParagraph = false := by decide
+example : CriminalInterestCond.eval { exemptImmediatelyBeforeLimitRegulation := true }
+    .continuedPaydayExclusion = false := by decide
+example : CriminalInterestCond.eval
+    {
+      proceedingUnder347 := true
+      fellowCertificate := true
+      supportingCalculationsSupplied := true
+      contraryEvidenceAbsent := true
+    }
+    .actuarialCertificate = true := by decide
+example : CriminalInterestCond.eval
+    {
+      proceedingUnder347 := true
+      fellowCertificate := true
+      supportingCalculationsSupplied := true
+    } .actuarialCertificate = false := by decide
+example : CriminalInterestCond.eval { provinceRequestsRevocation := true }
+    .provinceRevocation = true := by decide
+example : CriminalInterestCond.eval {} .provinceRevocation = false := by decide
+""".splitlines())
     lines.append("")
     lines.append("end CaLaw.Rules.CcCriminalInterest")
     lines.append("")
@@ -487,6 +630,12 @@ def main():
                     f"printed in the quote as {printed!r}"
                 )
     os.makedirs(os.path.dirname(SLICE), exist_ok=True)
+    conditional_ids = {rule["id"] for rule in rules if rule["conditions"]}
+    if LIFTED.keys() != conditional_ids:
+        raise ValueError(f"Unexpected conditional IDs: {LIFTED.keys() ^ conditional_ids}")
+    for rule in rules:
+        if rule["id"] in LIFTED:
+            rule["criminalInterestCond"] = LIFTED[rule["id"]]
     render(rules, labels, definition_ids, SLICE)
     with open(JSON_OUT, "w", encoding="utf-8") as f:
         json.dump(rules, f, indent=1, ensure_ascii=False)
