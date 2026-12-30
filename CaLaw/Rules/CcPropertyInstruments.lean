@@ -25,7 +25,8 @@ def rule_CC_351_1 : Rule :=
     quote := "Every person who, without lawful excuse, has in their possession any instrument suitable for the purpose of breaking into any place, motor vehicle, vault or safe knowing that the instrument has been used or is intended to be used for that purpose,",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-4-3", "CC-321-BREAK", "CC-348-3"] }
+    defLinks := ["CC-2-PERSON", "CC-4-3", "CC-321-BREAK", "CC-348-3"],
+    propertyInstrumentCond := some (.entryInstrument) }
 
 def rule_CC_351_1_a : Rule :=
   { id := "CC-351-1-a",
@@ -39,7 +40,8 @@ def rule_CC_351_1_a : Rule :=
     quote := "is guilty of an indictable offence and liable to imprisonment for a term not exceeding ten years; or",
     formula := none,
     amounts := [("maximum imprisonment, years", ⟨10, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    propertyInstrumentCond := some (.penalty .entryInstrument .indictment) }
 
 def rule_CC_351_1_b : Rule :=
   { id := "CC-351-1-b",
@@ -53,7 +55,8 @@ def rule_CC_351_1_b : Rule :=
     quote := "is guilty of an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    propertyInstrumentCond := some (.penalty .entryInstrument .summaryConviction) }
 
 def rule_CC_351_2 : Rule :=
   { id := "CC-351-2",
@@ -67,7 +70,8 @@ def rule_CC_351_2 : Rule :=
     quote := "Every person who, with intent to commit an indictable offence, has their face masked or coloured or is otherwise disguised is guilty of",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    propertyInstrumentCond := some (.disguise) }
 
 def rule_CC_351_2_a : Rule :=
   { id := "CC-351-2-a",
@@ -81,7 +85,8 @@ def rule_CC_351_2_a : Rule :=
     quote := "an indictable offence and liable to imprisonment for a term of not more than 10 years; or",
     formula := none,
     amounts := [("maximum imprisonment, years", ⟨10, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    propertyInstrumentCond := some (.penalty .disguise .indictment) }
 
 def rule_CC_351_2_b : Rule :=
   { id := "CC-351-2-b",
@@ -95,7 +100,8 @@ def rule_CC_351_2_b : Rule :=
     quote := "an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    propertyInstrumentCond := some (.penalty .disguise .summaryConviction) }
 
 def rule_CC_352 : Rule :=
   { id := "CC-352",
@@ -109,7 +115,8 @@ def rule_CC_352 : Rule :=
     quote := "Every person who, without lawful excuse, has in their possession any instrument suitable for the purpose of breaking into a coin-operated device or a currency exchange device, knowing that the instrument has been used or is or was intended to be used for that purpose, is guilty of",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-4-3", "CC-321-BREAK"] }
+    defLinks := ["CC-2-PERSON", "CC-4-3", "CC-321-BREAK"],
+    propertyInstrumentCond := some (.deviceInstrument) }
 
 def rule_CC_352_a : Rule :=
   { id := "CC-352-a",
@@ -123,7 +130,8 @@ def rule_CC_352_a : Rule :=
     quote := "an indictable offence and liable to imprisonment for a term of not more than two years; or",
     formula := none,
     amounts := [("maximum imprisonment, years", ⟨2, 1⟩)],
-    defLinks := [] }
+    defLinks := [],
+    propertyInstrumentCond := some (.penalty .deviceInstrument .indictment) }
 
 def rule_CC_352_b : Rule :=
   { id := "CC-352-b",
@@ -137,7 +145,8 @@ def rule_CC_352_b : Rule :=
     quote := "an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    propertyInstrumentCond := some (.penalty .deviceInstrument .summaryConviction) }
 
 def rule_CC_353_1_a : Rule :=
   { id := "CC-353-1-a",
@@ -151,7 +160,8 @@ def rule_CC_353_1_a : Rule :=
     quote := "sells, offers for sale or advertises in a province an automobile master key otherwise than under the authority of a licence issued by the Attorney General of that province, or",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-2-AG", "CC-353-5-KEY", "CC-353-5-LICENCE"] }
+    defLinks := ["CC-2-PERSON", "CC-2-AG", "CC-353-5-KEY", "CC-353-5-LICENCE"],
+    propertyInstrumentCond := some (.unlicensedMasterKeySale) }
 
 def rule_CC_353_1_b : Rule :=
   { id := "CC-353-1-b",
@@ -165,7 +175,8 @@ def rule_CC_353_1_b : Rule :=
     quote := "purchases or has in his possession in a province an automobile master key otherwise than under the authority of a licence issued by the Attorney General of that province.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-2-AG", "CC-4-3", "CC-353-5-KEY", "CC-353-5-LICENCE"] }
+    defLinks := ["CC-2-PERSON", "CC-2-AG", "CC-4-3", "CC-353-5-KEY", "CC-353-5-LICENCE"],
+    propertyInstrumentCond := some (.unlicensedMasterKeyAcquisition) }
 
 def rule_CC_353_1_IND : Rule :=
   { id := "CC-353-1-IND",
@@ -179,7 +190,8 @@ def rule_CC_353_1_IND : Rule :=
     quote := "Every person is guilty of an indictable offence and liable to imprisonment for a term of not more than two years",
     formula := none,
     amounts := [("maximum imprisonment, years", ⟨2, 1⟩)],
-    defLinks := ["CC-2-PERSON", "CC-353-5-KEY", "CC-353-5-LICENCE"] }
+    defLinks := ["CC-2-PERSON", "CC-353-5-KEY", "CC-353-5-LICENCE"],
+    propertyInstrumentCond := some (.penalty .masterKey .indictment) }
 
 def rule_CC_353_1_SUM : Rule :=
   { id := "CC-353-1-SUM",
@@ -193,7 +205,8 @@ def rule_CC_353_1_SUM : Rule :=
     quote := "or is guilty of an offence punishable on summary conviction who",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-353-5-KEY", "CC-353-5-LICENCE"] }
+    defLinks := ["CC-2-PERSON", "CC-353-5-KEY", "CC-353-5-LICENCE"],
+    propertyInstrumentCond := some (.penalty .masterKey .summaryConviction) }
 
 def rule_CC_353_1p1 : Rule :=
   { id := "CC-353-1.1",
@@ -209,7 +222,8 @@ def rule_CC_353_1p1 : Rule :=
     quote := "A police officer specially authorized by the chief of the police force to possess an automobile master key is not guilty of an offence under subsection (1) by reason only that the police officer possesses an automobile master key for the purposes of the execution of the police officer’s duties.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-4-3", "CC-353-5-KEY"] }
+    defLinks := ["CC-4-3", "CC-353-5-KEY"],
+    propertyInstrumentCond := some (.policeMasterKeyPossession) }
 
 def rule_CC_353_2 : Rule :=
   { id := "CC-353-2",
@@ -223,7 +237,8 @@ def rule_CC_353_2 : Rule :=
     quote := "A licence issued by the Attorney General of a province as described in paragraph (1)(a) or (b) may contain such terms and conditions relating to the sale, offering for sale, advertising, purchasing, having in possession or use of an automobile master key as the Attorney General of that province may prescribe.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-AG", "CC-4-3", "CC-353-5-KEY", "CC-353-5-LICENCE"] }
+    defLinks := ["CC-2-AG", "CC-4-3", "CC-353-5-KEY", "CC-353-5-LICENCE"],
+    propertyInstrumentCond := some (.licenceIssue) }
 
 def rule_CC_353_2p1 : Rule :=
   { id := "CC-353-2.1",
@@ -237,7 +252,8 @@ def rule_CC_353_2p1 : Rule :=
     quote := "The Attorney General of a province may prescribe fees for the issue or renewal of licences as described in paragraph (1)(a) or (b).",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-AG", "CC-353-5-LICENCE"] }
+    defLinks := ["CC-2-AG", "CC-353-5-LICENCE"],
+    propertyInstrumentCond := some (.prescribedLicenceFee) }
 
 def rule_CC_353_3_a : Rule :=
   { id := "CC-353-3-a",
@@ -251,7 +267,8 @@ def rule_CC_353_3_a : Rule :=
     quote := "shall keep a record of the transaction showing the name and address of the purchaser and particulars of the licence issued to the purchaser as described in paragraph (1)(b); and",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-353-5-KEY", "CC-353-5-LICENCE"] }
+    defLinks := ["CC-2-PERSON", "CC-353-5-KEY", "CC-353-5-LICENCE"],
+    propertyInstrumentCond := some (.transactionRecord) }
 
 def rule_CC_353_3_b : Rule :=
   { id := "CC-353-3-b",
@@ -265,7 +282,8 @@ def rule_CC_353_3_b : Rule :=
     quote := "shall produce the record for inspection at the request of a peace officer.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-2-PO", "CC-353-5-KEY"] }
+    defLinks := ["CC-2-PERSON", "CC-2-PO", "CC-353-5-KEY"],
+    propertyInstrumentCond := some (.inspection) }
 
 def rule_CC_353_4 : Rule :=
   { id := "CC-353-4",
@@ -279,7 +297,8 @@ def rule_CC_353_4 : Rule :=
     quote := "Every one who fails to comply with subsection (3) is guilty of an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    propertyInstrumentCond := some (.sellerDutyFailure) }
 
 def rule_CC_353_5_KEY : Rule :=
   { id := "CC-353-5-KEY",
@@ -293,7 +312,8 @@ def rule_CC_353_5_KEY : Rule :=
     quote := "automobile master key includes a key, pick, rocker key or other instrument designed or adapted to operate the ignition or other switches or locks of a series of motor vehicles.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    propertyInstrumentCond := some (.section353Definition) }
 
 def rule_CC_353_5_LICENCE : Rule :=
   { id := "CC-353-5-LICENCE",
@@ -307,7 +327,8 @@ def rule_CC_353_5_LICENCE : Rule :=
     quote := "licence includes any authorization.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    propertyInstrumentCond := some (.section353Definition) }
 
 def rule_CC_353p1_1 : Rule :=
   { id := "CC-353.1-1",
@@ -321,7 +342,8 @@ def rule_CC_353p1_1 : Rule :=
     quote := "Every person commits an offence who, without lawful excuse, wholly or partially alters, removes or obliterates a vehicle identification number on a motor vehicle.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON", "CC-353.1-2"] }
+    defLinks := ["CC-2-PERSON", "CC-353.1-2"],
+    propertyInstrumentCond := some (.vehicleIdentifierOffence) }
 
 def rule_CC_353p1_2 : Rule :=
   { id := "CC-353.1-2",
@@ -335,7 +357,8 @@ def rule_CC_353p1_2 : Rule :=
     quote := "For the purpose of this section, vehicle identification number means any number or other mark placed on a motor vehicle for the purpose of distinguishing it from other similar motor vehicles.",
     formula := none,
     amounts := [],
-    defLinks := [] }
+    defLinks := [],
+    propertyInstrumentCond := some (.vehicleIdentifierDefinition) }
 
 def rule_CC_353p1_3 : Rule :=
   { id := "CC-353.1-3",
@@ -351,7 +374,8 @@ def rule_CC_353p1_3 : Rule :=
     quote := "Despite subsection (1), it is not an offence to wholly or partially alter, remove or obliterate a vehicle identification number on a motor vehicle during regular maintenance or any repair or other work done on the vehicle for a legitimate purpose, including a modification of the vehicle.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-353.1-2"] }
+    defLinks := ["CC-353.1-2"],
+    propertyInstrumentCond := some (.legitimateVehicleWork) }
 
 def rule_CC_353p1_4_a : Rule :=
   { id := "CC-353.1-4-a",
@@ -365,7 +389,8 @@ def rule_CC_353p1_4_a : Rule :=
     quote := "is guilty of an indictable offence and liable to imprisonment for a term of not more than five years; or",
     formula := none,
     amounts := [("maximum imprisonment, years", ⟨5, 1⟩)],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    propertyInstrumentCond := some (.penalty .vehicleIdentifier .indictment) }
 
 def rule_CC_353p1_4_b : Rule :=
   { id := "CC-353.1-4-b",
@@ -379,7 +404,8 @@ def rule_CC_353p1_4_b : Rule :=
     quote := "is guilty of an offence punishable on summary conviction.",
     formula := none,
     amounts := [],
-    defLinks := ["CC-2-PERSON"] }
+    defLinks := ["CC-2-PERSON"],
+    propertyInstrumentCond := some (.penalty .vehicleIdentifier .summaryConviction) }
 
 def rules : List Rule := [rule_CC_351_1, rule_CC_351_1_a, rule_CC_351_1_b, rule_CC_351_2, rule_CC_351_2_a, rule_CC_351_2_b, rule_CC_352, rule_CC_352_a, rule_CC_352_b, rule_CC_353_1_a, rule_CC_353_1_b, rule_CC_353_1_IND, rule_CC_353_1_SUM, rule_CC_353_1p1, rule_CC_353_2, rule_CC_353_2p1, rule_CC_353_3_a, rule_CC_353_3_b, rule_CC_353_4, rule_CC_353_5_KEY, rule_CC_353_5_LICENCE, rule_CC_353p1_1, rule_CC_353p1_2, rule_CC_353p1_3, rule_CC_353p1_4_a, rule_CC_353p1_4_b]
 
@@ -400,5 +426,118 @@ theorem automobile_master_key_police_exemption : rule_CC_353_1p1.kind = .exempti
 theorem automobile_master_key_seller_record_duty : rule_CC_353_3_a.kind = .duty := by decide
 theorem vin_tampering_maintenance_exemption : rule_CC_353p1_3.kind = .exemption := by decide
 theorem vin_tampering_indictable_cap : rule_CC_353p1_4_a.amounts = [("maximum imprisonment, years", ⟨5, 1⟩)] := by decide
+
+private def pastDeviceIntention : PropertyInstrumentCase :=
+  { possessesSuitableDeviceInstrument := true
+    withoutLawfulExcuse := true
+    knowsDeviceUseWasIntended := true }
+
+example : PropertyInstrumentCond.eval pastDeviceIntention .english .deviceInstrument = true := by decide
+example : PropertyInstrumentCond.eval pastDeviceIntention .french .deviceInstrument = false := by decide
+example : PropertyInstrumentCond.eval
+    { pastDeviceIntention with knowsDeviceUseOccurred := true } .french .deviceInstrument = true := by decide
+
+private def policeKey : PropertyInstrumentCase :=
+  { policeOfficer := true
+    chiefSpeciallyAuthorizedMasterKeyPossession := true
+    possessesMasterKeyForPoliceDuties := true
+    possessesMasterKey := true }
+
+example : PropertyInstrumentCond.eval policeKey .english .policeMasterKeyPossession = true := by decide
+example : PropertyInstrumentCond.eval policeKey .french .policeMasterKeyPossession = false := by decide
+example : PropertyInstrumentCond.eval
+    { policeKey with chiefAuthorizationForPoliceDuties := true }
+    .french .policeMasterKeyPossession = true := by decide
+
+private def purposeLimitedAuthorization : PropertyInstrumentCase :=
+  { policeKey with
+    chiefAuthorizationForPoliceDuties := true
+    possessesMasterKeyForPoliceDuties := false }
+
+example : PropertyInstrumentCond.eval purposeLimitedAuthorization .french .policeMasterKeyPossession = true := by decide
+example : PropertyInstrumentCond.eval purposeLimitedAuthorization .english .policeMasterKeyPossession = false := by decide
+example : PropertyInstrumentCond.eval
+    { possessesSuitableEntryInstrument := true
+      knowsEntryUseOrIntendedUse := true
+      withoutLawfulExcuse := true }
+    .english .entryInstrument = true := by decide
+example : PropertyInstrumentCond.eval
+    { possessesSuitableEntryInstrument := true, withoutLawfulExcuse := true }
+    .english .entryInstrument = false := by decide
+example : PropertyInstrumentCond.eval
+    { faceMaskedOrColouredOrOtherwiseDisguised := true, intendsIndictableOffence := true }
+    .english .disguise = true := by decide
+example : PropertyInstrumentCond.eval
+    { faceMaskedOrColouredOrOtherwiseDisguised := true }
+    .english .disguise = false := by decide
+
+private def unlicensedSale : PropertyInstrumentCase :=
+  { sellsOffersOrAdvertisesMasterKeyInProvince := true
+    authorizedByLicenceOfThatProvince := some false }
+
+example : PropertyInstrumentCond.eval unlicensedSale .english .unlicensedMasterKeySale = true := by decide
+example : PropertyInstrumentCond.eval
+    { unlicensedSale with authorizedByLicenceOfThatProvince := none }
+    .english .unlicensedMasterKeySale = false := by decide
+example : PropertyInstrumentCond.eval
+    { unlicensedSale with authorizedByLicenceOfThatProvince := some true }
+    .english .unlicensedMasterKeySale = false := by decide
+example : PropertyInstrumentCond.eval unlicensedSale .english .unlicensedMasterKeyAcquisition = false := by decide
+example : PropertyInstrumentCond.eval
+    { purchasesOrPossessesMasterKeyInProvince := true
+      authorizedByLicenceOfThatProvince := some false }
+    .english .unlicensedMasterKeyAcquisition = true := by decide
+
+example : PropertyInstrumentCond.eval
+    { sellsMasterKey := true } .english .transactionRecord = true := by decide
+example : PropertyInstrumentCond.eval
+    { sellsMasterKey := true } .english .inspection = false := by decide
+example : PropertyInstrumentCond.eval
+    { sellsMasterKey := true, peaceOfficerRequestsTransactionRecord := true }
+    .english .inspection = true := by decide
+example : PropertyInstrumentCond.eval
+    { failedInspectionDuty := true } .english .sellerDutyFailure = true := by decide
+example : PropertyInstrumentCond.eval {} .english .sellerDutyFailure = false := by decide
+
+example : PropertyInstrumentCond.eval
+    { provincialAttorneyGeneralIssuesSection353Licence := true }
+    .english .licenceIssue = true := by decide
+example : PropertyInstrumentCond.eval {} .english .licenceIssue = false := by decide
+example : PropertyInstrumentCond.eval
+    { prescribedFeeForSection353LicenceIssueOrRenewal := true }
+    .english .prescribedLicenceFee = true := by decide
+example : PropertyInstrumentCond.eval {} .english .prescribedLicenceFee = false := by decide
+example : PropertyInstrumentCond.eval { withinSection353 := true }
+    .english .section353Definition = true := by decide
+example : PropertyInstrumentCond.eval { withinSection353_1 := true }
+    .english .section353Definition = false := by decide
+example : PropertyInstrumentCond.eval { withinSection353_1 := true }
+    .english .vehicleIdentifierDefinition = true := by decide
+example : PropertyInstrumentCond.eval { withinSection353 := true }
+    .english .vehicleIdentifierDefinition = false := by decide
+example : PropertyInstrumentCond.eval
+    { vehicleIdentifierAlteredRemovedOrObliterated := true, withoutLawfulExcuse := true }
+    .english .vehicleIdentifierOffence = true := by decide
+example : PropertyInstrumentCond.eval
+    { vehicleIdentifierAlteredRemovedOrObliterated := true }
+    .english .vehicleIdentifierOffence = false := by decide
+
+private def vehicleMaintenance : PropertyInstrumentCase :=
+  { vehicleIdentifierAlteredRemovedOrObliterated := true
+    regularVehicleMaintenance := true }
+
+example : PropertyInstrumentCond.eval vehicleMaintenance .english .legitimateVehicleWork = true := by decide
+example : PropertyInstrumentCond.eval
+    { vehicleMaintenance with regularVehicleMaintenance := false }
+    .english .legitimateVehicleWork = false := by decide
+example : PropertyInstrumentCond.eval
+    { offenceEstablished := some .masterKey, prosecution := some .summaryConviction }
+    .english (.penalty .masterKey .summaryConviction) = true := by decide
+example : PropertyInstrumentCond.eval
+    { offenceEstablished := some .masterKey, prosecution := some .summaryConviction }
+    .english (.penalty .masterKey .indictment) = false := by decide
+example : PropertyInstrumentCond.eval
+    { offenceEstablished := some .deviceInstrument, prosecution := some .summaryConviction }
+    .english (.penalty .masterKey .summaryConviction) = false := by decide
 
 end CaLaw.Rules.CcPropertyInstruments
