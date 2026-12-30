@@ -1,0 +1,2345 @@
+{
+  "runHeader": {
+    "block": "cc-trial-jurisdiction",
+    "title": "Trial jurisdiction",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "second-reading",
+    "sameFamilyAsDrafter": "not recorded: the block's registry entry on main does not name the drafter's model family. The report steward-corrective-reread.md on main says the drafting and reading contexts were both OpenAI Codex GPT-6. This run is Anthropic Claude and is filed as a second reading",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-29",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-33d7ea53",
+    "rulesExportSha256": "c677f223c93c12e632f3fb86d8a810413cf75fa59031bd73cac8c4aac3314260",
+    "packet": "results/cc-trial-jurisdiction-rules.json; ss. 552 to 559 EN/FR, the s. 2 definitions and ss. 145, 201, 206, 209, 334, 355, 362, 380, 393, 430, 445, 462.37, 467.1, 468, 469, 471, 473, 490.031, 490.0311, 536 to 536.3, 540, 541, 551, 561, 565, 567, 569, 606, 733.1, 785, 810 and 811, from the pinned C-46 XML (full XML available); a list of encoded definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. The readers were blind to earlier verification files, the registry, the generator, the mechanical output and each other. Before adjudicating, the run agent had seen the layer and reader lines of the earlier registry entries, one drafting line of a report and the accounting output, but no earlier verdict or finding on any rule. The operator's project notes, loaded automatically, describe grading habits from other blocks; they say nothing about this block's verdicts.",
+    "mechanicalLayers": {
+      "checker": "cc-trial-jurisdiction: 44 rules; 6 edges (1 resolved, 5 marked unencoded); 64 definition links; 63 prose conditions all quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcTrialJurisdiction succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "CC-554-1 [defLinks/D1] defined term 'judge' is used in the provision text but its definition (CC-552-JUDGE) is not linked CC-555-1-DECLINE [defLinks/D1] defined term 'judge' is used in the provision text but its definition (CC-552-JUDGE) is not linked CC-555-1-NOTIFY [defLinks/D1] defined term 'judge' is used in the provision text but its definition (CC-552-JUDGE) is not linked CC-555-1.1 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...a jury or by a court composed of a judge and jury or if you are deemed to have elected to be tried by a court composed of a judge and jury, ... CC-555-1.2 [defLinks/D1] defined term 'judge' is used in the provision text but its definition (CC-552-JUDGE) is not linked CC-555-2 [defLinks/D1] defined term 'judge' is used in the provision text but its definition (CC-552-JUDGE) is not linked CC-555.1-1.1 [overrides/T1] trigger 'deemed' in the provision text is not covered by any override edge's words: ...a jury or by a court composed of a judge and jury or if you are deemed to have elected to be tried by a court composed of a judge and jury, ... CC-555-3-b [defLinks/D1] defined term 'judge' is used in the provision text but its definition (CC-552-JUDGE) is not linked CC-556-2-a [overrides/T1] trigger 'in the absence of' in the provision text is not covered by any override edge's words: ...absolute jurisdiction, proceed with the trial of the charge in the absence of the accused organization; and... CC-556-3 [defLinks/D1] defined term 'judge' is used in the provision text but its definition (CC-552-JUDGE) is not linked accounting: 44 rules, 10 unaccounted items Adjudicated: seven D1 items (CC-554-1, CC-555-1-DECLINE, CC-555-1-NOTIFY, CC-555-1.2, CC-555-2, CC-555-3-b, CC-556-3) match the word judge inside \"provincial court judge\", which is linked as CC-2-PROVINCIAL-COURT-JUDGE, so no CC-552-JUDGE link is owed; two T1 items (CC-555-1.1, CC-555.1-1.1) are the second mention, inside the prescribed words, of the deemed election the edge already records; one T1 item (CC-556-2-a) is \"in the absence of the accused organization\", which is not an override.",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 328,
+    "wrong": 1,
+    "missing": 12,
+    "contestable": 11
+  },
+  "blockNotes": [],
+  "verdicts": [
+    {
+      "rule": "CC-552-JUDGE",
+      "provision": "552",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'judge means' fixes the meaning of a term for the Part."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rules carry 'the Act'."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated from ok. The list of judges is right for every province and territory, including \"in the Province of Newfoundland and Labrador, a judge of the Supreme Court\". But the last sentence, \"Court titles follow the pinned statutory text; current institutional nomenclature remains outside this definition record\", describes the encoding, and \"That wording applies from July 15, 2026\" is amendment history. Reviewer commentary in an operative statement (pattern 95), graded as this judge graded it in other blocks."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'In this Part' is a scope limit carried in the statement; the definition attaches no other trigger. No transitional clause in the amending text on the pinned page limits s. 32 of 2026, c. 11."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Paragraphs (a), (c) and (h) use 'superior court of criminal jurisdiction' (« cour supérieure de juridiction criminelle »), a section 2 term. Link CC-2-SUPERIOR-CRIMINAL-COURT."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: the same courts are listed in both languages. Paragraph (c) says « un juge d’une cour supérieure » where English says 'a judge of the superior court', with no change in result.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The closing sentence on current court nomenclature is a scope note, not law (compare pattern 95); read here as a marked gap."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-a-i",
+      "provision": "553(a)(i)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'theft, other than theft of cattle' / « un vol, autre qu’un vol de bétail » is carried in full, with 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries 'charged in an information', the exclusion of a testamentary instrument and the ceiling 'does not exceed five thousand dollars', and records the French wording."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The closing words of paragraph (a) set a limit of 'five thousand dollars' (« cinq mille dollars »), but amounts is empty. The figure appears only in the condition text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is linked. Cattle and testamentary instrument are section 2 terms with no encoded record, so they are gaps."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "diverge-shared-meaning: English 'the alleged value' and 'testamentary instrument', French « sa valeur » and « titre testamentaire ». Section 555(2) (« acte testamentaire », and an election once the evidence establishes a higher value) supports one shared test, the value alleged at the outset. The record notes the difference.",
+      "gapCalls": [
+        {
+          "what": "No encoded record of the section 2 definition of testamentary instrument (« acte testamentaire »).",
+          "where": "Criminal Code s. 2",
+          "limits": "conditions, defLinks"
+        },
+        {
+          "what": "No encoded record of the section 2 definition of cattle (« bétail »), which includes horses, mules, asses, pigs, sheep and goats.",
+          "where": "Criminal Code s. 2",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Conditions: the reservation over « titre testamentaire » and « sa valeur » reads as caution, not error. Subsection 555(2) in French uses « acte testamentaire » for the same subject matter, and ss. 555(2) and 555.1(2) send the accused to an election only once the evidence shows the value exceeds $5,000, which supports the alleged value as the starting test in both languages."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-a-ii",
+      "provision": "553(a)(ii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'obtaining money or property by false pretences' / « obtenu de l’argent ou des biens par de faux-semblants » is carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries 'charged in an information', the exclusion of a testamentary instrument and the ceiling 'does not exceed five thousand dollars', and records the French wording."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The closing words of paragraph (a) set a limit of 'five thousand dollars' (« cinq mille dollars »), but amounts is empty. The figure appears only in the condition text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge, property and false pretence (s. 361(1)) are each used in their defined sense and linked."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "diverge-shared-meaning: English 'the alleged value' and 'testamentary instrument', French « sa valeur » and « titre testamentaire ». Section 555(2) (« acte testamentaire », and an election once the evidence establishes a higher value) supports one shared test, the value alleged at the outset. The record notes the difference.",
+      "gapCalls": [
+        {
+          "what": "No encoded record of the section 2 definition of testamentary instrument (« acte testamentaire »).",
+          "where": "Criminal Code s. 2",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Conditions: the reservation over « titre testamentaire » and « sa valeur » reads as caution, not error. Subsection 555(2) in French uses « acte testamentaire » for the same subject matter, and ss. 555(2) and 555.1(2) send the accused to an election only once the evidence shows the value exceeds $5,000, which supports the alleged value as the starting test in both languages."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-a-iii",
+      "provision": "553(a)(iii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries property, thing or proceeds, knowledge, all or part, direct or indirect origin, and both limbs: an indictable offence in Canada, or an act or omission anywhere that would have been one in Canada."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries 'charged in an information', the exclusion of a testamentary instrument and the ceiling 'does not exceed five thousand dollars', and records the French wording."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The closing words of paragraph (a) set a limit of 'five thousand dollars' (« cinq mille dollars »), but amounts is empty. The figure appears only in the condition text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'unlawfully having in his possession' (« illégalement en sa possession ») uses possession, which s. 4(3) defines 'For the purposes of this Act'. Link CC-4-3."
+        }
+      },
+      "patterns": [
+        18,
+        38
+      ],
+      "bilingualPass": "diverge-shared-meaning: English 'the alleged value' and 'testamentary instrument', French « sa valeur » and « titre testamentaire ». Section 555(2) (« acte testamentaire », and an election once the evidence establishes a higher value) supports one shared test, the value alleged at the outset. The record notes the difference.",
+      "gapCalls": [
+        {
+          "what": "No encoded record of the section 2 definition of testamentary instrument (« acte testamentaire »).",
+          "where": "Criminal Code s. 2",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Conditions: the reservation over « titre testamentaire » and « sa valeur » reads as caution, not error. Subsection 555(2) in French uses « acte testamentaire » for the same subject matter, and ss. 555(2) and 555.1(2) send the accused to an election only once the evidence shows the value exceeds $5,000, which supports the alleged value as the starting test in both languages."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-a-iv",
+      "provision": "553(a)(iv)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Reading A: 'deceit, falsehood or other fraudulent means' against « supercherie, mensonge et autre moyen dolosif » justifies reserving the connector. Reading B: the means are alternatives in both languages, since the offence in s. 380(1) reads « supercherie, mensonge ou autre moyen dolosif », so the reservation asserts a doubt that context settles."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries 'charged in an information', the exclusion of a testamentary instrument and the ceiling 'does not exceed five thousand dollars', and records the French wording."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The closing words of paragraph (a) set a limit of 'five thousand dollars' (« cinq mille dollars »), but amounts is empty. The figure appears only in the condition text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Property, valuable security and person are linked. Reading A: that is enough. Reading B: 'valuable security' together with 'the alleged value of the subject-matter' engages s. 4(2), which fixes the value of a valuable security where value is material, so CC-4-2 should be linked."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        112
+      ],
+      "bilingualPass": "diverge-shared-meaning: English 'deceit, falsehood or other fraudulent means', French « supercherie, mensonge et autre moyen dolosif ». Section 380(1) has 'or' and « ou », so the shared meaning is alternative means. Value and instrument wording: see s. 555(2), which supports the alleged value as the starting test.",
+      "gapCalls": [
+        {
+          "what": "No encoded record of the section 2 definition of testamentary instrument (« acte testamentaire »).",
+          "where": "Criminal Code s. 2",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Conditions: the reservation over « titre testamentaire » and « sa valeur » reads as caution, not error. Subsection 555(2) in French uses « acte testamentaire » for the same subject matter, and ss. 555(2) and 555.1(2) send the accused to an election only once the evidence shows the value exceeds $5,000, which supports the alleged value as the starting test in both languages."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-a-v",
+      "provision": "553(a)(v)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'mischief under subsection 430(4)' / « un méfait au sens du paragraphe 430(4) » is carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries 'charged in an information', the exclusion of a testamentary instrument and the ceiling 'does not exceed five thousand dollars', and records the French wording."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The closing words of paragraph (a) set a limit of 'five thousand dollars' (« cinq mille dollars »), but amounts is empty. The figure appears only in the condition text."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "diverge-shared-meaning: English 'the alleged value' and 'testamentary instrument', French « sa valeur » and « titre testamentaire ». Section 555(2) (« acte testamentaire », and an election once the evidence establishes a higher value) supports one shared test, the value alleged at the outset. The record notes the difference.",
+      "gapCalls": [
+        {
+          "what": "No encoded record of the section 2 definition of testamentary instrument (« acte testamentaire »).",
+          "where": "Criminal Code s. 2",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Conditions: the reservation over « titre testamentaire » and « sa valeur » reads as caution, not error. Subsection 555(2) in French uses « acte testamentaire » for the same subject matter, and ss. 555(2) and 555.1(2) send the accused to an election only once the evidence shows the value exceeds $5,000, which supports the alleged value as the starting test in both languages."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-b-i",
+      "provision": "553(b)(i)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Counselling, conspiracy, attempt and accessory after the fact are all carried, tied to an offence in paragraph 553(a)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'in respect of the subject-matter and value thereof referred to in that paragraph' brings in the paragraph (a) limits, and the condition carries both."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "Subparagraph (b)(i) states no figure of its own; it refers to the 'value thereof referred to in that paragraph', so the $5,000 belongs to the paragraph (a) rules (pattern 108)."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The French « sous réserve des limites » matches the English 'in respect of the subject-matter and value'. It limits the offence covered and is carried as a condition, not an override of another rule."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'counselling', 'attempt to commit' and 'accessory after the fact to the commission of' (« conseillé », « tenté de commettre », « complice après le fait ») are terms the Code defines in ss. 22(3), 24(1) and 23(1). Link CC-22-3 (pilot, results/f6-rules.json), CC-24-1 and CC-23-1 (cc-parties-defences)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: English 'the alleged value' and 'testamentary instrument', French « sa valeur » and « titre testamentaire ». Section 555(2) (« acte testamentaire », and an election once the evidence establishes a higher value) supports one shared test, the value alleged at the outset. The record notes the difference. French « sous réserve des limites quant à la nature et à la valeur » matches 'in respect of the subject-matter and value thereof'.",
+      "gapCalls": [
+        {
+          "what": "No encoded record of the section 2 definition of testamentary instrument (« acte testamentaire »).",
+          "where": "Criminal Code s. 2",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "CC-22-3 and CC-23-1 are not in the packet's definition list but exist as definition records in results/f6-rules.json and results/cc-parties-defences-rules.json.",
+        "Conditions: the reservation over « titre testamentaire » and « sa valeur » reads as caution, not error. Subsection 555(2) in French uses « acte testamentaire » for the same subject matter, and ss. 555(2) and 555.1(2) send the accused to an election only once the evidence shows the value exceeds $5,000, which supports the alleged value as the starting test in both languages."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-b-ii",
+      "provision": "553(b)(ii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Counselling, conspiracy, attempt and accessory after the fact are all carried, tied to an offence in paragraph 553(c)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "'counselling', 'attempt to commit' and 'accessory after the fact to the commission of' (« conseillé », « tenté de commettre », « complice après le fait ») are terms the Code defines in ss. 22(3), 24(1) and 23(1). Link CC-22-3 (pilot, results/f6-rules.json), CC-24-1 and CC-23-1 (cc-parties-defences)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: both versions list the same four modes and the same underlying offences.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "CC-22-3 and CC-23-1 are not in the packet's definition list but exist as definition records in results/f6-rules.json and results/cc-parties-defences-rules.json."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-i",
+      "provision": "553(c)(i)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'section 201 (keeping gaming or betting house)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-ii",
+      "provision": "553(c)(ii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'section 202 (betting, pool-selling, book-making, etc.)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-iii",
+      "provision": "553(c)(iii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'section 203 (placing bets)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-iv",
+      "provision": "553(c)(iv)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'section 206 (lotteries and games of chance)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-v",
+      "provision": "553(c)(v)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'section 209 (cheating at play)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-viii",
+      "provision": "553(c)(viii)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'section 393 (fraud in relation to fares)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-viii.01",
+      "provision": "553(c)(viii.01)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'section 490.031 (failure to comply with order or obligation)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-viii.02",
+      "provision": "553(c)(viii.02)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'section 490.0311 (providing false or misleading information)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-viii.1",
+      "provision": "553(c)(viii.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'section 811 (breach of recognizance)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-ix",
+      "provision": "553(c)(ix)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'subsection 733.1(1) (failure to comply with probation order)' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-553-c-x",
+      "provision": "553(c)(x)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'The jurisdiction ... to try an accused is absolute' / « La compétence ... pour juger un prévenu est absolue » authorizes the judge to try the accused, so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Text: 'a provincial court judge, or in Nunavut, of a judge of the Nunavut Court of Justice'; French « d’un juge de la cour provinciale et, au Nunavut, de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "'paragraph 4(4)(a) of the Controlled Drugs and Substances Act' is the listed provision; the statement cites it correctly and keeps 'absolute' and independence from consent."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "'where the accused is charged in an information' (« inculpé, dans une dénonciation ») is carried; the offence charged is carried in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words directed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is a section 2 term used here and is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same jurisdiction, same charge in an information, same listed offence.",
+      "gapCalls": [
+        {
+          "what": "The Controlled Drugs and Substances Act offence is cited, not encoded.",
+          "where": "Controlled Drugs and Substances Act, s. 4(4)(a)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-554-1",
+      "provision": "554(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may try the accused' / « peut juger le prévenu » is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a provincial court judge' / « un juge de la cour provinciale »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the power, the election and the limit 'Subject to subsection (2)'."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the information, the indictable offence outside s. 469, the exclusion of s. 553 absolute jurisdiction and the election."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "'Subject to subsection (2)' / « Sous réserve du paragraphe (2) » gives a subjectTo edge to 554(2), which CC-554-2 encodes, so targetEncoded true is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Provincial court judge is linked; no other encoded definition is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: same exclusions, same election, same power.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-554-2",
+      "provision": "554(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "'may try the accused' / « peut juger le prévenu » is a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "'a judge of the Nunavut Court of Justice' / « un juge de la Cour de justice »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries Nunavut proceedings, the power and the election for trial by a judge without a jury."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "'With respect to criminal proceedings in Nunavut' / « S’agissant de procédures criminelles au Nunavut » is in the statement but not in conditions. Reading A: a limit the provision attaches belongs in conditions. Reading B: the statement and the Nunavut actor already carry it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no amount; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "Subsection (2) has no override words of its own; the 'Subject to' edge sits on 554(1), whose text contains it."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "'judge' is defined for the Part by s. 552, paragraph (j) for Nunavut, and is linked."
+        }
+      },
+      "patterns": [
+        35
+      ],
+      "bilingualPass": "agree: same proceedings, exclusions, election and power.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555-1-DECLINE",
+      "provision": "555(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... decide not to adjudicate\" (\"peut ... décider de ne pas juger\") authorizes the judge; power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"a provincial court judge\" bears the power in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the discretionary decision; the triggers are in conditions and the \"shall then inform\" limb has its own rule."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries proceedings under this Part, the judge's view that the charge should be prosecuted by indictment, and the time limit \"before the accused has entered a defence\". \"for any reason\" adds no restriction."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" is the s. 2 term and is linked; nothing else in the provision has an encoded definition used in its defined sense."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"before the accused has entered a defence\", French \"avant que le prévenu ait commencé sa défense\". The shared point is the opening of the defence, and the record's \"has not entered a defence\" can carry it.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555-1-NOTIFY",
+      "provision": "555(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall then inform the accused\" (\"doit, dès lors, informer\"); duty, properly split from the power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge must inform."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "\"must then inform the accused of the decision\" tracks both versions, including the timing word \"then\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger is a decision not to adjudicate under this subsection, which brings in the chapeau."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" is the s. 2 term and is linked; nothing else in the provision has an encoded definition used in its defined sense."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"shall then inform the accused of the decision\" and \"doit, dès lors, informer le prévenu de sa décision\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555-1.1",
+      "provision": "555(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall put the accused to an election\" (\"l’appelle à faire son choix\"); duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers the two modes, the deemed jury election on silence, and the preliminary-inquiry warning with its entitlement and request limits. The French prerequisite is recorded in the statement."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "French adds \"après que la dénonciation a été lue au prévenu\"; English has only \"If the provincial court judge has decided not to adjudicate\". Reading A: the prerequisite, or at least the divergence, belongs in conditions as well. Reading B: recording it in the statement is enough because only French has it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The one operative deeming, \"you are deemed to have elected to be tried by a court composed of a judge and jury\", has its edge; the target is a subject, so not marked encoded. The later \"if you are deemed\" only refers back."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Uses \"provincial court judge\", \"prosecutor\" and \"judge without a jury\" (Part XIX judge); all three are linked."
+        }
+      },
+      "patterns": [
+        74
+      ],
+      "bilingualPass": "diverge-escalate: French requires the election \"après que la dénonciation a été lue au prévenu\"; English s. 555(1.1) has no such words.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Must the information be read to the accused before the s. 555(1.1) election?",
+          "readingA": "No: English \"the judge shall put the accused to an election in the following words\" sets no such step.",
+          "readingB": "Yes: French \"après que la dénonciation a été lue au prévenu\"; ss. 536(2) and 536.1(2) require it in both versions.",
+          "whatTurnsOnIt": "Whether an election taken without reading the information complied with the subsection."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555-1.2",
+      "provision": "555(1.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall continue the proceedings as a preliminary inquiry\"; duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "English names the provincial court judge; the French passive \"les procédures sont continuées\" is consistent."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the single duty."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both conjuncts are present: entitlement, and a request by the accused or the prosecutor."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links provincial court judge and prosecutor, both used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"is entitled to a preliminary inquiry and they or the prosecutor requests one\" and \"est en droit de demander une enquête préliminaire et lui ou le poursuivant en fait la demande\"; French only omits the actor.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555-2",
+      "provision": "555(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall put the accused to their election\" (\"appelle le prévenu à faire son choix\"); duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the duty and the s. 536(2.1) form of election."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Charge class, prosecution by indictment, the time limit \"before the provincial court judge makes an adjudication\", and the testamentary-instrument or value alternatives are all there, with the comparator \"exceeds\" kept."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text sets a numeric threshold, \"its value exceeds $5,000\" (\"sa valeur dépasse cinq mille dollars\"), but amounts is empty. The number appears only in the prose condition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"in accordance with subsection 536(2.1)\" borrows a procedure and overrides nothing."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" is the s. 2 term and is linked; nothing else in the provision has an encoded definition used in its defined sense. \"testamentary instrument\" has no encoded record (gap call)."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "agree: same charges, same timing and same threshold (\"dépasse cinq mille dollars\").",
+      "gapCalls": [
+        {
+          "what": "testamentary instrument",
+          "where": "Criminal Code s. 2 (EN \"testamentary instrument\", FR \"acte testamentaire\"); no encoded record is listed",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555.1-1-DECLINE",
+      "provision": "555.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... decide not to adjudicate\" (\"peut ... décider de ne pas juger\"); power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A judge of the Nunavut Court of Justice in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the discretionary decision."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the Part XIX proceeding, the judge's view of the charge and the time limit. Dropping \"criminal\" before \"proceedings under this Part\" does not widen it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Nunavut judge is the Part XIX \"judge\" of s. 552(j); linked. No other encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"before the accused has entered a defence\", French \"avant l’ouverture de la défense du prévenu\". The shared point is the opening of the defence, and the record's \"has not entered a defence\" can carry it.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555.1-1-NOTIFY",
+      "provision": "555.1(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall then inform the accused\" (\"il l’informe alors\"); duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Nunavut Court of Justice judge."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Tracks the text, including \"then\" / \"alors\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The decision not to adjudicate is the only trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Nunavut judge is the Part XIX \"judge\" of s. 552(j); linked. No other encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"shall then inform the accused of the decision\" and \"il l’informe alors de sa décision\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555.1-1.1",
+      "provision": "555.1(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall put the accused to an election\" (\"l’appelle à faire son choix\"); duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "English: \"the judge shall put the accused to an election\". French: \"le juge de paix, après que la dénonciation a été lue au prévenu, l’appelle à faire son choix\". Reading A: the judge who decided, as encoded. Reading B: the justice of the peace. The actor field follows English alone, though the statement discloses the difference."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Covers both modes, the deemed election and the preliminary-inquiry warning, and records both French differences."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "French adds the prerequisite \"après que la dénonciation a été lue au prévenu\"; English has only \"If the judge has decided not to adjudicate\". Reading A: it belongs in conditions too. Reading B: the statement note is enough."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The deeming \"you are deemed to have elected to be tried by a court composed of a judge and jury\" has its edge; its target is a subject, so not encoded."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the Part XIX judge and prosecutor, both used."
+        }
+      },
+      "patterns": [
+        25,
+        74
+      ],
+      "bilingualPass": "diverge-escalate: French names \"le juge de paix\" as the one who puts the election and requires a prior reading of the information; English names \"the judge\" and has no reading step.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Who puts the accused to the s. 555.1(1.1) election?",
+          "readingA": "The Nunavut judge: \"the judge shall put the accused to an election\"; French subsections (1.2), (2) and (3) also speak of \"le juge\".",
+          "readingB": "A justice of the peace: French \"le juge de paix ... l’appelle à faire son choix\".",
+          "whatTurnsOnIt": "Which officer may validly put the election."
+        },
+        {
+          "question": "Must the information first be read to the accused?",
+          "readingA": "No: English is silent.",
+          "readingB": "Yes: \"après que la dénonciation a été lue au prévenu\".",
+          "whatTurnsOnIt": "Whether an election taken without the reading complied with the subsection."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555.1-1.2",
+      "provision": "555.1(1.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall endorse ... and continue\"; duty. Both acts share one actor, trigger and modality."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The judge in both versions (\"le juge inscrit\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both the endorsement of the election or deemed election and the continuation as a preliminary inquiry are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Entitlement and a request by the accused or the prosecutor are both present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"deemed election\" refers to the deeming in subsection (1.1) and does not deem again; no edge needed."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the Part XIX judge and prosecutor, both used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: French says \"lui ou le procureur le demande\" where English says \"the prosecutor\"; the French form of words in (1.1) says \"le poursuivant\", so the prosecutor is the shared meaning.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555.1-2",
+      "provision": "555.1(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall put the accused to their election\"; duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Nunavut Court of Justice judge in both versions."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the duty and the s. 536.1(2.1) form of election."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Charge class, prosecution by indictment, time limit and the two alternatives are all there."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text sets a numeric threshold, \"its value exceeds $5,000\" (\"sa valeur dépasse 5 000 $\"), but amounts is empty. The number appears only in the prose condition."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"in accordance with subsection 536.1(2.1)\" borrows a procedure and overrides nothing."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Nunavut judge is the Part XIX \"judge\" of s. 552(j); linked. No other encoded defined term is used. \"testamentary instrument\" has no encoded record (gap call)."
+        }
+      },
+      "patterns": [
+        38
+      ],
+      "bilingualPass": "agree: \"Sur preuve, avant le prononcé de sa décision, que l’objet de l’infraction est un acte testamentaire ou que sa valeur dépasse 5 000 $\" matches English.",
+      "gapCalls": [
+        {
+          "what": "testamentary instrument",
+          "where": "Criminal Code s. 2 (EN \"testamentary instrument\", FR \"acte testamentaire\"); no encoded record is listed",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555-3-a",
+      "provision": "555(3)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall endorse on the information\"; duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the shared endorsement duty and records that French also directs committal (\"renvoie le prévenu pour subir son procès\")."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Carries the chapeau (put to election under (1.1) or (2)) and the three alternatives in (a)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"deemed election\" refers back to the election wording; no new deeming or override."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links provincial court judge and the Part XIX judge (\"tried by a judge without a jury\"); both used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-escalate: French adds \"renvoie le prévenu pour subir son procès et\" before the endorsement; English has the endorsement only.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 555(3)(a) itself require the judge to send the accused for trial?",
+          "readingA": "No: English says only \"shall endorse on the information a record of the nature of the election or deemed election\".",
+          "readingB": "Yes: French \"renvoie le prévenu pour subir son procès et inscrit sur la dénonciation\".",
+          "whatTurnsOnIt": "Whether a committal step is needed under this paragraph, and how it fits with a preliminary inquiry under subsection (1.2)."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555-3-b",
+      "provision": "555(3)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall endorse ... and continue with the trial\"; duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both acts, endorsement and continuing the trial, are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Chapeau and the election for trial by a provincial court judge are both present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" is the s. 2 term and is linked; nothing else in the provision has an encoded definition used in its defined sense."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"inscrit sur la dénonciation une mention du choix et continue le procès\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555.1-3",
+      "provision": "555.1(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall endorse ... and continue with the trial\"; duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The Nunavut judge (\"le juge\")."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both acts are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Keeps the two routes apart, ties \"no preliminary inquiry is requested\" to the (1.1) route only, and lists the three election outcomes. The French reference to s. 536.1(3) is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"deemed election\" refers back; no override words."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The Nunavut judge is the Part XIX \"judge\" of s. 552(j); linked. No other encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: French adds \"au titre du paragraphe 536.1(3)\" to the no-request limb; both require that no preliminary inquiry was requested, and the record notes the addition.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-555.1-4",
+      "provision": "555.1(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"This section, and not section 555, applies\" fixes when other rules apply; applicationGate."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor (\"This section ... applies\"); the court applying the Part is a fair plain-words bearer for a gate."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States both halves: s. 555.1 applies and s. 555 does not."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one condition, criminal proceedings in Nunavut, is present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The exception edge to \"555\" is correct, and false is right because no rule has provision \"555\" itself. But \"This section ... applies in respect of criminal proceedings in Nunavut\" also gates the encoded rules of s. 555.1(1) to (3), and no subjectTo edge reaches any of them. The encoded subsections of s. 555 are not reached either, so the gate connects to no rule in the block."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No defined term with an encoded record is used."
+        }
+      },
+      "patterns": [
+        40,
+        80,
+        101,
+        113
+      ],
+      "bilingualPass": "agree: \"Le présent article s’applique, contrairement à l’article 555, aux procédures criminelles au Nunavut\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-556-1",
+      "provision": "556(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall appear\" (\"comparaît\"); duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"An accused organization\" bears it."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "\"by counsel or agent\" is kept."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "No trigger beyond being an accused organization, which the actor carries."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links organization and counsel, both s. 2 terms in use. \"agent\" is not a defined term in English."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"counsel or agent\", French \"avocat ou représentant\"; both allow a lawyer or another person acting for the organization. \"représentant\" is not the French defined term for \"representative\" (that is \"agent\").",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-556-2-a",
+      "provision": "556(2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... proceed with the trial\" (\"peut procéder\"); power, properly split from (b)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both judges named in the chapeau are carried, with the Nunavut limit."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Trial in the organization's absence is stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Non-appearance pursuant to a summons, proof of service and absolute jurisdiction are all present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links provincial court judge, organization and the Part XIX judge for Nunavut; all used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"s’il a compétence absolue sur l’inculpation, peut procéder à l’instruction de celle-ci en l’absence de l’organisation inculpée\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-556-2-b",
+      "provision": "556(2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall ... fix the date\" (\"doit fixer\"); duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both judges named in the chapeau are carried."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the alternatives: trial date, or date to appear in the trial court to have it fixed."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Non-appearance, proof of service and lack of absolute jurisdiction are all present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links provincial court judge, organization and the Part XIX judge for Nunavut; all used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"to have that date fixed\", French \"pour connaître cette date\" (and no mention of the trial court); both mean an appearance at which the trial date is settled.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-556-3",
+      "provision": "556(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall fix the date\"; duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The provincial court judge."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both alternatives are stated and the French difference about who did not request the inquiry is recorded."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "English: \"a preliminary inquiry is not requested under subsection 536(4)\" (by anyone). French: the organization \"ne demande pas la tenue d’une enquête préliminaire\". Reading A: the condition is right in the English and wider form. Reading B: since the difference is in the trigger itself, the condition should carry it too, not only the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links provincial court judge and organization, both used."
+        }
+      },
+      "patterns": [
+        25,
+        74
+      ],
+      "bilingualPass": "diverge-escalate: English passive \"is not requested\" covers a request by the prosecutor; French \"Lorsqu’une organisation inculpée comparaît et ne demande pas\" looks only to the organization.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does the duty to fix a date arise where the organization did not request a preliminary inquiry but the prosecutor did?",
+          "readingA": "No: English \"a preliminary inquiry is not requested under subsection 536(4)\", and s. 536(4) and the French of s. 556(4) (\"n’est pas demandée\") look to any requester.",
+          "readingB": "Yes: French \"ne demande pas la tenue d’une enquête préliminaire\" has the organization as its subject.",
+          "whatTurnsOnIt": "Whether the judge fixes a trial date or a preliminary inquiry goes ahead on the prosecutor's request."
+        }
+      ],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-556-4",
+      "provision": "556(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall fix the date\"; duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Names both the justice of the peace and the Nunavut Court of Justice judge."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both alternatives are stated."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Appearance and no request under s. 536.1(3) are both present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "contestable",
+          "reason": "Links CC-2-JUSTICE. Reading A: surplus, because English uses \"the justice of the peace\", not the defined \"justice\", which \"means a justice of the peace or a provincial court judge\". Reading B: proper, because French \"le juge de paix\" is the defined French term. The organization and s. 552 judge links are right."
+        }
+      },
+      "patterns": [
+        20
+      ],
+      "bilingualPass": "diverge-shared-meaning: French \"pour connaître cette date\" against \"to have that date fixed\"; here both versions use the passive for the request (\"n’est pas demandée\").",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-557",
+      "provision": "557",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"must be taken\" (\"sont recueillies\"); duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; the judge trying the accused, as named in the opening clause, is the fair bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps Part XVIII, the preliminary-inquiry limit, both sides' witnesses and the exclusion of ss. 540(7) to (9)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Trial by that judge under Part XIX is the only trigger."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"other than subsections 540(7) to (9)\" is an exception; the range is outside this block, so false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links provincial court judge, prosecutor and the Part XIX judge for Nunavut; all used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"selon les dispositions de la partie XVIII relatives aux enquêtes préliminaires, à l’exception des paragraphes 540(7) à (9)\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-558",
+      "provision": "558",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall ... be tried by a judge without a jury\" (\"doit ... l’être\"); duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text is passive; the court that must try the accused that way is a fair bearer."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States the mode of trial and keeps \"subject to this Part\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Indictable offence, the s. 469 carve-out, and election (536, 536.1) or re-election (561, 561.1) are all present."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"subject to this Part\" has a subjectTo edge; a whole Part is not a rule here, so false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links the Part XIX judge. No other encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"sous réserve des autres dispositions de la présente partie\" matches \"subject to this Part\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-559-1",
+      "provision": "559(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Gives the judge the status of \"a court of record\"; a status or scope provision falls under definition by the project convention."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Act\" is the convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Keeps the status and its reach: the trial and proceedings \"connected therewith or relating thereto\"."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions is empty although the text limits the rule to \"A judge who holds a trial under this Part\" (\"Un juge qui tient un procès en vertu de la présente partie\"). Reading A: holding a Part XIX trial is a prerequisite that belongs in conditions, as the actor \"the Act\" does not carry it. Reading B: the relative clause only identifies the subject, and the statement carries it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"judge\" is the s. 552 term; linked."
+        }
+      },
+      "patterns": [
+        36
+      ],
+      "bilingualPass": "agree: \"aux fins de ce procès et pour les procédures s’y rattachant ou s’y rapportant, une cour d’archives\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-559-2",
+      "provision": "559(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall be kept\" (\"est gardé\"); duty."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "\"Part XIX record custody\" is a subject, not someone who bears the norm. The text is passive: \"shall be kept in the court over which the judge presides\" (\"est gardé au tribunal présidé par le juge\"). Reading A: the court where the record must be kept should be named. Reading B: no custodian is named, so a neutral label with the statement's disclosure is acceptable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "States where the record must be kept and says that no custodian is named."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "conditions is empty although the duty covers only \"The record of a trial that a judge holds under this Part\" (\"Le dossier d’un procès qu’un juge tient en vertu de la présente partie\"). Reading A: the Part XIX trial is a scope condition to be recorded. Reading B: it only describes the record, and the statement carries it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, count, term or percentage in the provision; the list is rightly empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision computes nothing; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision states no override, exception, deeming or subject-to words; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"judge\" is the s. 552 term; linked."
+        }
+      },
+      "patterns": [
+        33
+      ],
+      "bilingualPass": "agree: \"est gardé au tribunal présidé par le juge\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
