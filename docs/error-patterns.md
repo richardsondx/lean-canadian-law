@@ -2434,3 +2434,17 @@ subsection 33(1), but neither field preserved those exclusions. Check:
 no complete mechanical form; for every counterfactual calculation,
 compare its full baseline and every named statutory exclusion in both
 official language texts with the rule's `statement` and `conditions`.
+
+### 126. A statutory defence bar encoded as a definition
+
+A provision that says a person has no defence based on a stated
+justification was encoded as `definition` with actor `the Act`, although
+it regulates what the person may invoke and defines no term or amount.
+Instance: Excise Tax Act s. 285.01(6) (`ETA-285.01-6` in
+`eta-admin-penalty-special-regimes`, Finding #1920, Fix PR #1921), which
+bars a due-diligence defence to a penalty assessed under s. 285.01, except
+as subsection (7) provides. Check: no complete mechanical form; for each
+`definition` rule whose operative text states that a person has no defence
+or may not invoke a defence, verify against both official language texts
+that the provision defines a term or amount; otherwise encode its
+norm-bearer and prohibition.
