@@ -12432,6 +12432,22 @@
           "scope": "All 205 rules (1,640 fields) of eta-input-tax-credits across both English and French E-15.xml (3 blind audit sittings on v1 + 3 post-fix re-judgment sittings on v2 + targeted confirmation on v3)",
           "sourceVersion": "Excise Tax Act (E-15) as consolidated 2026-10-29 (lims:pit-date 2026-10-29, current-date 2026-10-29) in src-data/laws-lois-xml/{eng/acts,fra/lois}/E-15.xml",
           "who": "independent cross-family blind second reader (pre-PR): Anthropic Claude Fable 5.2 (claude-fable-5-2) via Claude Code CLI judging a Google Gemini (Antigravity) encoding"
+        },
+        {
+          "layer": "cross-family-judge",
+          "who": "independent lawyer agent; Anthropic Claude, Claude Fable 5.2 (claude-fable-5-2), judging a Google Gemini (Antigravity) encoding",
+          "date": "2026-12-28",
+          "sourceVersion": "Justice Canada Excise Tax Act (E-15), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; LIMS pit-date 2026-10-29, current-date 2026-10-29; EN SHA-256 a7177f17c66f30b37dc47c9bc38f672540840dd3fb86714b90cecaf49c9fbbac; FR SHA-256 442c23e426c2eba8989870e11078136c0960f623043de1c950cb065cbe192c61",
+          "scope": "205 rules; all eight fields per rule (1,640 fields); every rule read against the English and French text, in nine blind sittings and a consolidating pass; compared with earlier runs only after the verdicts were hashed.",
+          "found": "1,640 fields: 1508 ok, 11 wrong, 112 missing, 9 contestable, in 88 of 205 rules. By field: kind 1 wrong, 2 contestable; actor 2 wrong, 3 missing; statement 1 wrong, 33 missing; conditions 1 wrong, 26 missing; amounts 1 missing; formula 4 contestable; overrides 5 wrong, 7 missing, 1 contestable; defLinks 1 wrong, 42 missing, 2 contestable. No amount or typed formula found wrong. Bilingual: 150 agree, 48 differ with a shared meaning, 4 escalated (ss. 169(4), 171(5), 180(c), 199(4)), 3 English-only definitions. 7 escalations and 138 gap calls. accounting.py (no vars file) reports 484 unaccounted items and comparators.py 10; both reported and not re-decided. No rule changes.",
+          "artifact": "verifications/eta-input-tax-credits/anthropic-claude-fable-5-2-2026-12-28.json",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "dependsOn": [
