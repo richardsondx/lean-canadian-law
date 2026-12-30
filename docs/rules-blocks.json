@@ -6049,6 +6049,22 @@
             "versions after the pinned date"
           ],
           "statementHash": "stmt-2549595d"
+        },
+        {
+          "layer": "second-reading",
+          "who": "independent lawyer agent; Anthropic Claude, Claude Fable 5.2 (claude-fable-5-2)",
+          "date": "2026-12-29",
+          "sourceVersion": "Justice Canada Criminal Code (C-46), laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356; LIMS pit-date 2026-07-18, current-date 2026-07-21; EN SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518; FR SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+          "scope": "37 rules; all eight fields per rule (296 fields); every rule read against the English and French text, in two independent blind sittings and a consolidating pass; compared with earlier runs only after the verdicts were hashed; filed as second-reading because docs/rules-blocks.json on main does not record the drafter's model family.",
+          "found": "296 fields: 277 ok, 1 wrong (overrides on CC-573.2-1: the 'except where' edge targets the excepting paragraphs), 14 missing (conditions on 11 ground-of-review gates under s. 573.1(3), where the ground is in the statement only, error pattern 34; overrides on CC-573.1-3, CC-573.1-7 and CC-573.2-3, no edge to the provisions gated or applied, error patterns 40, 101, 113), 4 contestable (defLinks on CC-573.1-1, CC-573.2-1 and CC-573.2-2: CC-2-COURT-OF-APPEAL where the text names a judge of the Court of Appeal of Nunavut; actor on CC-573.1-2). Bilingual: 20 agree, 14 differ with a shared meaning, 3 escalated (s. 573.1(3)(b)(ii), (3)(f)(ii) and (4)(f), each already reserved by the rule). 3 escalations and 9 gap calls. accounting.py: 4 unaccounted items, reported and not re-decided. Two independent sittings; the 23 points where they differed are ruled on in the artifact, and the 11 conditions findings come from one sitting only. No rule changes.",
+          "artifact": "verifications/cc-nunavut-court-of-justice/anthropic-claude-fable-5-2-2026-12-29.json",
+          "clearsJudgementQueue": false,
+          "notChecked": [
+            "case law",
+            "guidance divergence",
+            "provisions outside the closure",
+            "versions after the pinned date"
+          ]
         }
       ],
       "notes": "37 rules cover Part XIX.1 ss. 573, 573.1 and 573.2: 20 application gates, 10 powers, three permissions, one prohibition, one definition, one duty and one saving. Five override edges, three resolved inside the block. Fourteen definition links reuse seven definitions. The 75 prose conditions remain Design Plan v2 debt. Five original and eight corrective golden cases, six corrective Lean assertions, and five edge combinations. No formulas. English accounting raises four mechanical flags for the two absence-of-evidence passages, each encountered at the parent and its specific subparagraph. The author response records each adjudication. The original #1651 contribution by chorlacher landed through #1661. Correction #1668 addresses both recorded Steward reviews. The bilingual corrective source record and scope of the textual reservations are in verifications/cc-nunavut-court-of-justice/corrective-source.md. The 1999 commencement and the 2003 XML baseline are recorded separately. Statement hash: stmt-2549595d.",

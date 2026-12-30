@@ -1,0 +1,3323 @@
+{
+ "runHeader": {
+  "block": "cc-nunavut-court-of-justice",
+  "statementHash": "stmt-2549595d (claim issue 1651), as the block's registry notes record it",
+  "layer": "second-reading",
+  "layerReason": "The block's registry entry on main does not record the drafter's model family, so docs/judge-prompt.md step 5 files this run as a second reading. clearsJudgementQueue is set false for the same reason, and because the run leaves one wrong field, 14 missing fields, four contestable fields and three escalations.",
+  "agentRole": "independent lawyer agent; blind bilingual reading of every rule, twice, with a consolidating pass",
+  "modelFamily": "Anthropic Claude",
+  "modelVersion": "Claude Fable 5.2 (claude-fable-5-2)",
+  "runner": "Claude Code",
+  "date": "2026-12-29",
+  "sourceVersion": {
+   "instrument": "Criminal Code, R.S.C. 1985, c. C-46",
+   "lawsLoisXmlCommit": "855cdfc65207a6906c414e09a77d7f93267c5356",
+   "pinFile": "docs/source-commit.txt = 855cdfc65207a6906c414e09a77d7f93267c5356",
+   "en": {
+    "path": "eng/acts/C-46.xml",
+    "sha256GitBlob": "acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518",
+    "bytes": 5786771,
+    "rootAttrs": {
+     "lims:pit-date": "2026-07-18",
+     "lims:lastAmendedDate": "2026-07-18",
+     "lims:current-date": "2026-07-21",
+     "lims:inforce-start-date": "2018-12-18",
+     "lims:fid": "114997",
+     "lims:id": "114997",
+     "bill-origin": "commons",
+     "in-force": "yes",
+     "xml:lang": "en"
+    }
+   },
+   "fr": {
+    "path": "fra/lois/C-46.xml",
+    "sha256GitBlob": "b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679",
+    "bytes": 5999036,
+    "rootAttrs": {
+     "lims:pit-date": "2026-07-18",
+     "lims:lastAmendedDate": "2026-07-18",
+     "lims:current-date": "2026-07-21",
+     "lims:inforce-start-date": "2018-12-18",
+     "lims:fid": "111931",
+     "lims:id": "111931",
+     "bill-origin": "commons",
+     "in-force": "yes",
+     "xml:lang": "fr"
+    }
+   },
+   "matchesBlockRecord": "Yes. The block's record gives the same laws-lois-xml commit, and the whole-file digests here (SHA-256 of the files as stored in git) equal those the 2026-12-21 run records."
+  },
+  "repositoryCommit": "f014b11e9cf3850fd528ea4aa6886d987f35ea57",
+  "rulesFile": {
+   "path": "results/cc-nunavut-court-of-justice-rules.json",
+   "sha256LfNormalised": "4d8135030d90dc05c391ef548dc0947605bacac30f9d44e6d978ff40b04725ca"
+  },
+  "packet": "verifications/cc-nunavut-court-of-justice/anthropic-claude-fable-5-2-2026-12-29-packet.json",
+  "errorPatternLibrary": "docs/error-patterns.md at the repository commit above; all headings, and in full the patterns bearing on the rules.",
+  "designPlan": "Claim issue 1651 opened 2026-12-18, after the Dec 10, 2026 entry, so the v2 rules apply: prose conditions are acceptable and are marked debt.",
+  "scope": "All 37 rules, all eight fields (296 fields), each rule read against the English and the French text; the ten s. 2 definitions and four referred-to sections in the packet, linked definition rules from the blocks depended on, theorems touching each rule, error-pattern library.",
+  "blindness": {
+   "statement": "Earlier runs' findings and raw verdicts were read only after this run's verdict set was written and hashed; nothing was changed afterwards.",
+   "verdictsFrozenAt": "2026-12-29T20:05:58Z",
+   "fileSha256": {
+    "consolidated.json": "bab6d553092bb723d5a4ecdc4cae32719115866df8a0e9cd61e96ed076cfb913",
+    "verdicts_b1.py": "fc501183f344b84e0a791b54871e340dbfaf9d95ae0bddbb6304d35f26132615",
+    "verdicts_b2.py": "bd6fb2261b587f97bb5c8201d672294b1c144961f0da9039f79fdddf126278c5"
+   }
+  },
+  "mechanicalPrePass": {
+   "blockChecker": {
+    "label": "Block checker (python tools/rules_cc-nunavut-court-of-justice.py)",
+    "result": "pass, exit 0, and it regenerates the block's Lean and results files identically. Run with the two source files read as stored in git: this Windows checkout holds them with CRLF line endings, which fails the checker's digest test; with line endings normalised both files match the digests the checker expects.",
+    "output": [
+     "cc-nunavut-court-of-justice: 37 rules ({'applicationGate': 20, 'definition': 1, 'duty': 1, 'permission': 3, 'power': 10, 'prohibition': 1, 'saving': 1}); 5 override edges (3 resolved inside the block, 2 marked unencoded); 14 definition links; 0 formulas; 5 combinations; 13 golden cases; 75 prose conditions",
+     "all quote, override-words and section checks pass"
+    ]
+   },
+   "golden": {
+    "label": "Golden check (python tools/check_golden.py --committed-only)",
+    "result": "pass, exit 0",
+    "output": [
+     "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)"
+    ]
+   },
+   "counts": {
+    "label": "Counts check (python tools/check_counts.py)",
+    "result": "pass, exit 0",
+    "output": [
+     "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)"
+    ]
+   },
+   "accounting": {
+    "label": "Accounting (python tools/accounting.py)",
+    "result": "exit 1: 4 unaccounted items, all the phrase 'in the absence of' in s. 573.1(3)(b)(ii) and (f)(ii); reported as findings of the accounting layer and not re-decided. The registry notes and the 2026-12-21 run record them as known.",
+    "output": [
+     "accounting: 37 rules, 4 unaccounted items"
+    ]
+   },
+   "leanSlice": {
+    "label": "Kernel check (lake env lean CaLaw/Rules/CcNunavutCourtOfJustice.lean, Lean 4.23.0)",
+    "result": "exit 0, no output; 0 occurrences of sorry or native_decide"
+   },
+   "lakeBuild": {
+    "label": "Full lake build CaLaw",
+    "result": "not run in this session; it last passed on this machine on 2026-12-26 (414 jobs, with a 64 MB thread stack for an unrelated file)"
+   },
+   "anchorCheck": {
+    "label": "Anchor check on this run's verdicts",
+    "result": "234 anchors, 0 not found in the official English or French text of the packet"
+   }
+  },
+  "applicabilityPreflight": {
+   "method": "Section-level LIMS attributes and historical notes in the pinned English and French files, compared between the languages.",
+   "interval": {
+    "start": "2003-01-01",
+    "startEvidence": "every section in scope carries lims:inforce-start-date and lims:lastAmendedDate 2003-01-01, the start of the LIMS record; the file shows no later amendment to ss. 573, 573.1 or 573.2. The historical notes give 1999, c. 3, s. 50 as the latest provision amending or enacting each section.",
+    "end": null,
+    "endEvidence": "open as far as the pinned consolidation shows: lims:pit-date 2026-07-18, lims:current-date 2026-07-21; later versions were not checked"
+   },
+   "note": "2003-01-01 is the start of the LIMS record, not a commencement date.",
+   "sections": [
+    {
+     "section": "573",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2003-01-01",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "R.S., 1985, c. C-46, s. 573; R.S., 1985, c. 27 (1st Supp.), s. 113; 1999, c. 3, s. 50"
+    },
+    {
+     "section": "573.1",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2003-01-01",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "1999, c. 3, s. 50"
+    },
+    {
+     "section": "573.2",
+     "inForceStart": "2003-01-01",
+     "lastAmended": "2003-01-01",
+     "enacted": null,
+     "frenchAttributesAgree": true,
+     "historicalNote": "1999, c. 3, s. 50"
+    }
+   ],
+   "repealPlaceholders": "none among the three sections in scope; each has operative text in both languages",
+   "transitionalEvidence": "The amending Acts are not in the pinned source as enacted. Their commencement and transitional provisions could not be read, so no conclusion is offered on proceedings that straddle an amendment date."
+  },
+  "notChecked": [
+   "case law",
+   "guidance divergence",
+   "provisions outside the closure",
+   "versions after the pinned date"
+  ],
+  "notCheckedNote": "The French version was checked for every rule and is therefore not on this list. Sections 552, 548, 784 and 785 and ten s. 2 definitions are outside the block but were in the packet and were read."
+ },
+ "aggregate": {
+  "rulesJudged": 37,
+  "fieldsJudged": 296,
+  "countsByVerdict": {
+   "ok": 277,
+   "wrong": 1,
+   "missing": 14,
+   "contestable": 4
+  },
+  "rulesWithANonOkField": 18,
+  "defectsByFieldAndClass": {
+   "actor": {
+    "contestable": 1
+   },
+   "conditions": {
+    "missing": 11
+   },
+   "overrides": {
+    "wrong": 1,
+    "missing": 3
+   },
+   "defLinks": {
+    "contestable": 3
+   }
+  },
+  "defects": [
+   {
+    "rule": "CC-573.1-1",
+    "field": "defLinks",
+    "verdict": "contestable"
+   },
+   {
+    "rule": "CC-573.1-2",
+    "field": "actor",
+    "verdict": "contestable"
+   },
+   {
+    "rule": "CC-573.1-3",
+    "field": "overrides",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-A-I",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-A-II",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-B-III",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-C-I",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-C-II",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-C-III",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-D",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-E-I",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-E-II",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-E-III",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-3-F-III",
+    "field": "conditions",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.1-7",
+    "field": "overrides",
+    "verdict": "missing"
+   },
+   {
+    "rule": "CC-573.2-1",
+    "field": "overrides",
+    "verdict": "wrong"
+   },
+   {
+    "rule": "CC-573.2-1",
+    "field": "defLinks",
+    "verdict": "contestable"
+   },
+   {
+    "rule": "CC-573.2-2",
+    "field": "defLinks",
+    "verdict": "contestable"
+   },
+   {
+    "rule": "CC-573.2-3",
+    "field": "overrides",
+    "verdict": "missing"
+   }
+  ],
+  "bilingual": {
+   "agree": 20,
+   "divergeSharedMeaning": 14,
+   "divergeEscalate": 3
+  },
+  "gapCalls": 9,
+  "escalations": 3,
+  "guidanceNotes": 0,
+  "calibration": "No seeded defects were declared for this packet."
+ },
+ "sittingDifferences": [
+  {
+   "rule": "CC-573-1",
+   "field": "bilingual",
+   "sittingB1": "diverge-shared-meaning",
+   "sittingB2": "agree",
+   "consolidated": "diverge-shared-meaning",
+   "basis": "Sitting b1 found a wording difference with a shared meaning that sitting b2 did not record. The b1 entry, with its anchors, stands."
+  },
+  {
+   "rule": "CC-573.1-2",
+   "field": "actor",
+   "sittingB1": "wrong",
+   "sittingB2": "ok",
+   "consolidated": "contestable",
+   "basis": "Sitting b1: wrong. Sitting b2: ok. The text names no actor, so the field cannot be called wrong against the text; recorded as contestable with both readings."
+  },
+  {
+   "rule": "CC-573.1-3",
+   "field": "bilingual",
+   "sittingB1": "diverge-shared-meaning",
+   "sittingB2": "agree",
+   "consolidated": "diverge-shared-meaning",
+   "basis": "Sitting b1 found a wording difference with a shared meaning that sitting b2 did not record. The b1 entry, with its anchors, stands."
+  },
+  {
+   "rule": "CC-573.1-3-A-I",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-A-II",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-B-II",
+   "field": "conditions",
+   "sittingB1": "contestable",
+   "sittingB2": "ok",
+   "consolidated": "ok",
+   "basis": "Sitting b1 marked the condition contestable because it states no test; sitting b2 passed it because the record itself says which point it leaves unresolved. Ruled ok: docs/rule-shape.md lets a rule name what it does not settle, and the open question is carried once, as the escalation in the bilingual pass, not twice."
+  },
+  {
+   "rule": "CC-573.1-3-B-II",
+   "field": "bilingual",
+   "sittingB1": "diverge-escalate",
+   "sittingB2": "diverge-shared-meaning",
+   "consolidated": "diverge-escalate",
+   "basis": "Both sittings found the same difference. b1 escalated it; b2 took the English as the plain common meaning. Kept as escalated: the rule itself leaves open which test governs, and a difference that can change the outcome goes to adjudication with both readings."
+  },
+  {
+   "rule": "CC-573.1-3-B-III",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-B-IV",
+   "field": "bilingual",
+   "sittingB1": "diverge-shared-meaning",
+   "sittingB2": "agree",
+   "consolidated": "diverge-shared-meaning",
+   "basis": "Sitting b1 found a wording difference with a shared meaning that sitting b2 did not record. The b1 entry, with its anchors, stands."
+  },
+  {
+   "rule": "CC-573.1-3-B-V",
+   "field": "bilingual",
+   "sittingB1": "diverge-shared-meaning",
+   "sittingB2": "agree",
+   "consolidated": "diverge-shared-meaning",
+   "basis": "Sitting b1 found a wording difference with a shared meaning that sitting b2 did not record. The b1 entry, with its anchors, stands."
+  },
+  {
+   "rule": "CC-573.1-3-C-I",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-C-II",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-C-III",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-D",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-E-I",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-E-II",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-E-III",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-3-F-II",
+   "field": "conditions",
+   "sittingB1": "contestable",
+   "sittingB2": "ok",
+   "consolidated": "ok",
+   "basis": "Sitting b1 marked the condition contestable because it states no test; sitting b2 passed it because the record itself says which point it leaves unresolved. Ruled ok: docs/rule-shape.md lets a rule name what it does not settle, and the open question is carried once, as the escalation in the bilingual pass, not twice."
+  },
+  {
+   "rule": "CC-573.1-3-F-II",
+   "field": "bilingual",
+   "sittingB1": "diverge-escalate",
+   "sittingB2": "diverge-shared-meaning",
+   "consolidated": "diverge-escalate",
+   "basis": "Both sittings found the same difference. b1 escalated it; b2 took the English as the plain common meaning. Kept as escalated: the rule itself leaves open which test governs, and a difference that can change the outcome goes to adjudication with both readings."
+  },
+  {
+   "rule": "CC-573.1-3-F-III",
+   "field": "conditions",
+   "sittingB1": "ok",
+   "sittingB2": "missing",
+   "consolidated": "missing",
+   "basis": "Sitting b1 passed the conditions because they carry the class of decision; sitting b2 marked them missing because the ground the judge must be satisfied of is only in the statement. Ruled missing: the rule is an application gate, error pattern 34 says prose in the statement does not supply a gate's structured prerequisites, and six sibling ground rules of this block (B-I, B-II, B-IV, B-V, F-I, F-II) do carry their ground as a condition. The b2 verdict is adopted."
+  },
+  {
+   "rule": "CC-573.1-5",
+   "field": "bilingual",
+   "sittingB1": "diverge-shared-meaning",
+   "sittingB2": "agree",
+   "consolidated": "diverge-shared-meaning",
+   "basis": "Sitting b1 found a wording difference with a shared meaning that sitting b2 did not record. The b1 entry, with its anchors, stands."
+  },
+  {
+   "rule": "CC-573.1-6",
+   "field": "bilingual",
+   "sittingB1": "diverge-shared-meaning",
+   "sittingB2": "agree",
+   "consolidated": "diverge-shared-meaning",
+   "basis": "Sitting b1 found a wording difference with a shared meaning that sitting b2 did not record. The b1 entry, with its anchors, stands."
+  },
+  {
+   "rule": "CC-573.1-7",
+   "field": "defLinks",
+   "sittingB1": "contestable",
+   "sittingB2": "ok",
+   "consolidated": "ok",
+   "basis": "Sitting b1: contestable. Sitting b2: ok. Ruled ok: in s. 573.1(7) the appeal lies to the Court of Appeal of Nunavut itself, not to a single judge of it, so the defined term is used; b1's own reason concedes the point. The like link stays contestable on the three rules that name 'a judge of' that court."
+  }
+ ],
+ "blockNotes": [
+  {
+   "topic": "How the run was made",
+   "note": "Two sittings, each a fresh context of the same model (Claude Fable 5.2), each judging all 37 rules independently from the sitting brief, docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md and the packet, without opening earlier runs. A consolidating pass by the same model took sitting b1 as the base and ruled on each of the 23 points where sitting b2 differed; every ruling is recorded under sittingDifferences. The consolidating context had read the block's registry records (layer, who, scope, not-checked) but not their findings before the verdicts were hashed."
+  },
+  {
+   "topic": "Agreement between the sittings",
+   "note": "Both sittings independently returned five findings: overrides missing on CC-573.1-3, CC-573.1-7 and CC-573.2-3, overrides wrong on CC-573.2-1, and the contestable court of appeal link. The 11 conditions findings come from one sitting; the other passed them, and the ruling that adopts them rests on error pattern 34 and on the block's own practice in six sibling rules. They are the least settled findings of this run."
+  },
+  {
+   "topic": "French-only words in a record",
+   "note": "CC-573.2-1 and CC-573.2-2 speak of detention or confinement 'resulting from that order or warrant'. Those words correspond to the French 'qui en résulte' and have no English counterpart in s. 573.2. Both sittings noticed; the fields were left ok and the point is recorded in the bilingual pass."
+  },
+  {
+   "topic": "Quote with a straight apostrophe",
+   "note": "The quote of CC-573.1-3-A-I has a straight apostrophe where the statute has a typographic one. The block checker accepts it. The quote is outside the eight fields and was checked mechanically only."
+  },
+  {
+   "topic": "Limits",
+   "note": "Each sitting read the headings of the whole error-pattern library and, in full, the patterns bearing on its rules. Whether 'provinces' in the s. 2 definition of court of appeal reaches Nunavut is in the Interpretation Act, outside the packet. The packet's list of dependency definitions shows CC-2-AG and CC-2-PERSON under two blocks each."
+  },
+  {
+   "topic": "Statement hash",
+   "note": "The registry notes record stmt-2549595d, claim issue 1651."
+  }
+ ],
+ "comparisonWithEarlierRuns": {
+  "comparedAfterFreeze": true,
+  "earlierRuns": [
+   "Registry, 2026-12-18 (OpenAI Codex GPT-6 Steward reader): clear after corrections; no field table compared.",
+   "Registry, 2026-12-21 (Google Gemini, Gemini Helium Medium): 296 fields, 290 ok, 6 contestable (statement 1, defLinks 5), 0 wrong, 0 missing. Raw verdicts on main; its summary was read, its raw verdicts were not read field by field."
+  ],
+  "agreements": [
+   "The link to the s. 2 term 'court of appeal' is contestable on CC-573.1-1, CC-573.2-1 and CC-573.2-2 in both the 2026-12-21 run and this run.",
+   "Both report the four accounting items and do not re-decide them.",
+   "Both find the French of s. 573.1(1)(d) ('communication de renseignements') and (f) (no word for 'seized') differing from the English without a note in the record."
+  ],
+  "disagreements": [
+   {
+    "rule": "CC-573.1-3-A-I, A-II, B-III, C-I, C-II, C-III, D, E-I, E-II, E-III, F-III",
+    "field": "conditions",
+    "thisRun": "missing",
+    "earlier": "2026-12-21: ok",
+    "note": "The ground of review is in the statement only, while six sibling gates carry theirs as a condition (error pattern 34). One of this run's two sittings also passed these."
+   },
+   {
+    "rule": "CC-573.1-3, CC-573.1-7, CC-573.2-3",
+    "field": "overrides",
+    "thisRun": "missing",
+    "earlier": "2026-12-21: ok",
+    "note": "Gates and an application clause with no edge to the provisions they apply (error patterns 40, 101, 113). Both sittings of this run raised all three."
+   },
+   {
+    "rule": "CC-573.2-1",
+    "field": "overrides",
+    "thisRun": "wrong",
+    "earlier": "2026-12-21: ok",
+    "note": "The 'except where' edge targets the excepting paragraphs themselves. Both sittings of this run raised it."
+   },
+   {
+    "rule": "CC-573.1-2",
+    "field": "actor",
+    "thisRun": "contestable",
+    "earlier": "2026-12-21: ok",
+    "note": "'the Act' as actor of a prohibition."
+   },
+   {
+    "rule": "CC-573.1-7",
+    "field": "defLinks",
+    "thisRun": "ok",
+    "earlier": "2026-12-21: contestable",
+    "note": "In s. 573.1(7) the appeal lies to the court itself, so this run takes the defined term as used."
+   },
+   {
+    "rule": "CC-573.1-1",
+    "field": "statement",
+    "thisRun": "ok",
+    "earlier": "2026-12-21: contestable",
+    "note": "The unnoted French difference in paragraph (d). This run records it in the bilingual pass as a difference with a shared meaning and did not raise a field defect."
+   },
+   {
+    "rule": "CC-573-1",
+    "field": "defLinks",
+    "thisRun": "ok, noted",
+    "earlier": "2026-12-21: contestable",
+    "note": "'court of criminal jurisdiction' has no encoded definition rule to link; this run notes it without a field defect."
+   }
+  ],
+  "earlierNotCheckedItemsCovered": [
+   "The 2026-12-18 run lists 'independent cross-family credit' as not checked. This run cannot supply it: the registry entry does not record the drafter's family, so it is filed as a second reading."
+  ]
+ },
+ "verdicts": [
+  {
+   "rule": "CC-573-1",
+   "provision": "573(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The provision authorises a judge to exercise powers and perform duties; 'may be exercised or performed' is a power.",
+     "anchors": [
+      "may be exercised or performed by a judge of the Nunavut Court of Justice"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The judge of the Nunavut Court of Justice is the person empowered.",
+     "anchors": [
+      "by a judge of the Nunavut Court of Justice"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "All six listed bodies, the three objects (powers, duties, functions) and 'under this Act' are carried.",
+     "anchors": [
+      "a court of criminal jurisdiction, a summary conviction court, a judge, a provincial court judge, a justice or a justice of the peace"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The single condition restates the class of powers, duties and functions the text covers; nothing is invented.",
+     "anchors": [
+      "The powers to be exercised and the duties and functions to be performed under this Act"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subsection has no override or deeming words, and no edge is recorded.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The links to provincial court judge and justice match defined terms used; the French confirms 'justice' is the s. 2 term. The summary conviction court link is to a definition scoped 'In this Part', but the provision speaks of powers that court holds 'under this Act', so the same sense is meant. 'court of criminal jurisdiction' is defined in s. 2 but has no encoded rule to link.",
+     "anchors": [
+      "juges de paix au sens de l'article 2 et juges de paix",
+      "a summary conviction court"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French says 'pouvoirs et fonctions' where English lists powers, duties and functions, and names 'juges de paix au sens de l'article 2' for 'justice'; the shared meaning is the English list, and the record follows it.",
+    "anchors": [
+     "Les juges de la Cour de justice du Nunavut peuvent exercer les pouvoirs et fonctions conférés par la présente loi",
+     "juges de paix au sens de l'article 2 et juges de paix"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573-2",
+   "provision": "573(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection fixes the capacity in which the subsection (1) powers are exercised; a status provision sits in kind definition under the contract.",
+     "anchors": [
+      "is exercised or performed by that judge as a judge of a superior court"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "A definition-kind rule carries 'the Act' by the contract.",
+     "anchors": []
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement restates the subsection whole, including the tie to subsection (1).",
+     "anchors": [
+      "under subsection (1) is exercised or performed by that judge as a judge of a superior court"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The one condition is the text's own limit to powers exercised under subsection (1).",
+     "anchors": [
+      "under subsection (1)"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subsection has no override or deeming words; the limit in subsection (3) is carried as an edge on that rule, where the words sit.",
+     "anchors": [
+      "Subsection (2) does not authorize"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subsection says 'a superior court', which is not the s. 2 term 'superior court of criminal jurisdiction'; no encoded definition is used.",
+     "anchors": [
+      "as a judge of a superior court"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the same: the powers and functions are exercised by the judges in their capacity as superior court judges.",
+    "anchors": [
+     "en leur qualité de juges de juridiction supérieure"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573-3",
+   "provision": "573(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection fixes how far subsection (2) reaches, so it gates the application of another rule.",
+     "anchors": [
+      "Subsection (2) does not authorize"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The limit falls on the judge presiding at a preliminary inquiry.",
+     "anchors": [
+      "a judge of the Nunavut Court of Justice who is presiding at a preliminary inquiry"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the subsection whole: the source limited, the presiding judge, and the section 24 Charter remedy.",
+     "anchors": [
+      "to grant a remedy under section 24 of the Canadian Charter of Rights and Freedoms"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions come from the text: presiding at a preliminary inquiry, and subsection (2) as the claimed source of authority.",
+     "anchors": [
+      "who is presiding at a preliminary inquiry"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The exception edge sits on the provision holding the words, points at subsection (2), which is encoded as CC-573-2, and disapplies it, so exception is the right edge kind.",
+     "anchors": [
+      "Subsection (2) does not authorize"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subsection uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the same, with the judges presiding at the preliminary inquiry and the section 24 Charter remedy.",
+    "anchors": [
+     "dans le cadre de l'enquête préliminaire qu'ils président",
+     "accorder une réparation au titre de l'article 24 de la Charte canadienne des droits et libertés"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "Section 24 of the Canadian Charter of Rights and Freedoms, which fixes what the excluded remedy is",
+     "where": "Canadian Charter of Rights and Freedoms, s. 24 (not in the packet)",
+     "limits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-1",
+   "provision": "573.1(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection lets named persons apply for review; 'may be made' is a permission.",
+     "anchors": [
+      "An application for review may be made by the Attorney General or the accused"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The three classes of applicant are carried as the text lists them.",
+     "anchors": [
+      "or by any person directly affected by the decision or order"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the applicants, the reviewing judge, the deciding judge and all six paragraphs, including the subsection 548(1) inclusion in (b).",
+     "anchors": [
+      "relating to the conduct of a preliminary inquiry, including an order under subsection 548(1)",
+      "to refuse to quash an information or indictment"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The three conditions are the text's own: whose decision, which paragraph, and who applies.",
+     "anchors": [
+      "in respect of a decision or order of a judge of the Nunavut Court of Justice"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (1) has no override words of its own; the subsection (2) bar is carried as an edge on that rule.",
+     "anchors": [
+      "A decision or order may not be reviewed under this section if"
+     ]
+    },
+    "defLinks": {
+     "verdict": "contestable",
+     "reason": "The Attorney General, person and indictment links match defined terms used. The court of appeal link is open: the provision names the institution and a single judge of it, so on one reading the defined term 'court of appeal' is not used and the link is surplus (error pattern 20); on the other reading the named court is exactly what the definition yields for Nunavut, so the link is apt. Whether 'provinces' reaches Nunavut is not in the packet.",
+     "anchors": [
+      "to a judge of the Court of Appeal of Nunavut",
+      "court of appeal means, in all provinces, the Court of Appeal"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French (d) says 'communication de renseignements' where English says publication or broadcasting, and French (f) does not say 'seized'; the shared meaning is the narrower English, which the record follows without noting the difference.",
+    "anchors": [
+     "concernant la communication de renseignements ou l'accès à la salle du tribunal pour tout ou partie des audiences",
+     "concernant la détention, l'aliénation ou la confiscation de biens au titre d'un mandat ou d'une ordonnance"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "The s. 2 definition of 'summons' (the term is listed as defined, but its text is not printed and no rule encodes it)",
+     "where": "Criminal Code s. 2",
+     "limits": [
+      "defLinks"
+     ]
+    },
+    {
+     "missing": "Whether 'province' in the s. 2 definition of court of appeal includes Nunavut",
+     "where": "Interpretation Act (not in the packet)",
+     "limits": [
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-2",
+   "provision": "573.1(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection bars review in two cases; 'may not be reviewed' is a prohibition, and error pattern 124 treats this shape as a prohibition with an exception edge.",
+     "anchors": [
+      "A decision or order may not be reviewed under this section if"
+     ]
+    },
+    "actor": {
+     "verdict": "contestable",
+     "reason": "The record gives 'the Act' as actor of a prohibition. One reading: docs/rule-shape.md keeps 'the Act' for definition rules, and a prohibition needs the person the bar falls on, here the judge of the Court of Appeal who may not review. The other: the provision is passive and names no person, so no subject is dropped and the convention used for the block's application gates is carried over.",
+     "anchors": [
+      "A decision or order may not be reviewed under this section if"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Both paragraphs are carried in full, including 'could only be made' and the reference to section 552.",
+     "anchors": [
+      "could only be made in a province or a territory other than Nunavut by a superior court of criminal jurisdiction or a judge as defined in section 552"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The condition carries both alternatives with the right polarity; 'elsewhere than Nunavut' restates 'a province or a territory other than Nunavut'.",
+     "anchors": [
+      "another statutory right of review is available"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The exception edge sits on the provision with the words and points at the subsection (1) permission, encoded as CC-573.1-1.",
+     "anchors": [
+      "may not be reviewed under this section"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The provision uses 'superior court of criminal jurisdiction' and 'judge as defined in section 552', but neither has an encoded definition rule in the dependency lists, so there is nothing to link.",
+     "anchors": [
+      "a superior court of criminal jurisdiction or a judge as defined in section 552"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French runs the two cases into one sentence with the same content.",
+    "anchors": [
+     "elle est de celles qui ne peuvent être prises que par une cour supérieure de juridiction criminelle ou par un juge au sens de l'article 552 ou si la loi prévoit un autre recours en révision"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3",
+   "provision": "573.1(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The chapeau fixes when the subsection (4) relief power may be used, so it is an application gate.",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The limit falls on the reviewing judge.",
+     "anchors": [
+      "The judge of the Court of Appeal of Nunavut may grant relief under subsection (4) only if"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries 'only if', the satisfaction standard and that the paragraphs are alternatives, which the closing 'or' supports.",
+     "anchors": [
+      "the provision creating the offence alleged to have been committed by the accused is unconstitutional; or"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions are in the text: a decision mentioned in subsection (1), and the judge's satisfaction on a ground.",
+     "anchors": [
+      "in the case of any decision or order mentioned in subsection (1)"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "missing",
+     "reason": "The gate names subsection (4) as the provision it restricts, and the relief paragraphs of subsection (4) are encoded in this block, but the rule carries no edge to them (error patterns 40 and 101).",
+     "anchors": [
+      "may grant relief under subsection (4) only if"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The chapeau uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French says the review may be granted only if the judge 'estime' the ground exists, where English says relief under subsection (4) and 'is satisfied'; the shared meaning is one threshold for granting relief.",
+    "anchors": [
+     "La révision ne peut être accordée que si le juge de la Cour d'appel estime que"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-A-I",
+   "provision": "573.1(3)(a)(i)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground in the text's words and its reach to any decision under subsection (1).",
+     "anchors": [
+      "failed to observe a principle of natural justice or failed or refused to exercise the judge's jurisdiction"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "failed to observe a principle of natural justice or failed or refused to exercise the judge’s jurisdiction"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French puts both (a) grounds in one paragraph with 'soit ... soit'; this limb says the same as English (i).",
+    "anchors": [
+     "soit le juge de la Cour de justice a manqué à un principe de justice naturelle ou a omis ou refusé d'exercer sa compétence"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-A-II",
+   "provision": "573.1(3)(a)(ii)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground in the text's words and its reach to any decision under subsection (1).",
+     "anchors": [
+      "the decision or order was made as a result of an irrelevant consideration or for an improper purpose"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "the decision or order was made as a result of an irrelevant consideration or for an improper purpose"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French limb says the measure was taken for irrelevant considerations or improper ends, plural where English is singular, with the same meaning.",
+    "anchors": [
+     "soit elle a été prise pour des considérations non pertinentes ou à des fins irrégulières"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-B-I",
+   "provision": "573.1(3)(b)(i)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement reads the bare 'the judge' as the judge who made the decision, which the sense requires and the French paragraph (a) wording supports.",
+     "anchors": [
+      "the judge failed to comply with a statutory requirement for the making of the decision or order",
+      "le juge de la Cour de justice a manqué à un principe de justice naturelle"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The conditions carry the paragraph (1)(a) class and the ground itself, both from the text.",
+     "anchors": [
+      "in the case of a decision or order mentioned in paragraph (1)(a), that"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the judge breached a statutory requirement as to the taking of the measure.",
+    "anchors": [
+     "le juge a enfreint une exigence législative quant à sa prise"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-B-II",
+   "provision": "573.1(3)(b)(ii)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement reports both official texts accurately and marks the difference instead of picking one.",
+     "anchors": [
+      "the decision or order was made in the absence of any evidence that a statutory requirement for the making of the decision or order was met",
+      "elle a été prise en l'absence de preuve quant à l'existence d'une exigence législative la justifiant"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The class condition is right, and the third condition ties the ground to the absence of evidence and marks the language question; it leans on the statement for the content of the test, which is loose but not a dropped condition.",
+     "anchors": [
+      "in the absence of any evidence that a statutory requirement"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-escalate",
+    "note": "English asks for evidence that a statutory requirement was met; French asks for evidence as to the existence of a statutory requirement justifying the measure. The record notes the divergence, which exists.",
+    "anchors": [
+     "elle a été prise en l'absence de preuve quant à l'existence d'une exigence législative la justifiant"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "Does the ground in 573.1(3)(b)(ii) turn on evidence that a statutory requirement was met, or on evidence that a justifying requirement exists?",
+     "readingA": "The English test governs as the shared meaning: 'in the absence of any evidence that a statutory requirement for the making of the decision or order was met'; the French 'la justifiant' supposes a requirement that is satisfied.",
+     "readingB": "The texts differ and neither contains the other: the French says 'en l'absence de preuve quant à l'existence d'une exigence législative la justifiant', which looks to whether a requirement exists, so the point stays reserved as the record has it.",
+     "turnsOn": "A case where a statutory requirement plainly exists but no evidence showed it was met: the ground is made out on the English, and arguably not on a literal French reading."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-B-III",
+   "provision": "573.1(3)(b)(iii)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries all four limbs of the ground in the English words.",
+     "anchors": [
+      "reckless disregard for the truth, fraud, intentional misrepresentation of material facts or intentional omission to state material facts"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "the decision or order was made as a result of reckless disregard for the truth, fraud, intentional misrepresentation of material facts or intentional omission to state material facts"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French says 'sans souci de la vérité' with no word for reckless, and ties 'faits essentiels' only to the omission limb; the shared meaning is the narrower English, which the record follows without noting the difference.",
+    "anchors": [
+     "elle a été prise sans souci de la vérité, par la fraude ou au moyen de fausses déclarations intentionnelles ou l'omission intentionnelle de déclarer des faits essentiels"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-B-IV",
+   "provision": "573.1(3)(b)(iv)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground in the text's words.",
+     "anchors": [
+      "the warrant is so vague or lacking in particularity that it authorizes an unreasonable search"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The conditions carry the paragraph (1)(a) class and the ground; the warrant condition follows from 'the warrant', since paragraph (1)(a) also covers a summons.",
+     "anchors": [
+      "the warrant is so vague or lacking in particularity",
+      "relating to a warrant or summons"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French says the warrant 'présente tant de lacunes' and permits a 'fouille ou perquisition abusive' where English says lacking in particularity and an unreasonable search; the shared meaning is the English one.",
+    "anchors": [
+     "le mandat est tellement vague ou présente tant de lacunes qu'il permet une fouille ou perquisition abusive"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-B-V",
+   "provision": "573.1(3)(b)(v)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground in the text's words.",
+     "anchors": [
+      "the warrant lacks a material term or condition that is required by law"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The conditions carry the paragraph (1)(a) class and the ground; the warrant condition follows from 'the warrant'.",
+     "anchors": [
+      "the warrant lacks a material term or condition",
+      "relating to a warrant or summons"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French says a 'condition pertinente' is missing where English says a material term or condition; the shared meaning is a required term or condition that matters.",
+    "anchors": [
+     "il manque une condition pertinente requise en droit pour le mandat"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-C-I",
+   "provision": "573.1(3)(c)(i)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground and the paragraph (c) chapeau naming the judge of the Nunavut Court of Justice.",
+     "anchors": [
+      "failed to follow a mandatory provision of this Act relating to the conduct of a preliminary inquiry"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "failed to follow a mandatory provision of this Act relating to the conduct of a preliminary inquiry"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the judge did not respect a mandatory provision of the Act on preliminary inquiries.",
+    "anchors": [
+     "n'a pas respecté une disposition obligatoire de la présente loi en matière d'enquête préliminaire"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-C-II",
+   "provision": "573.1(3)(c)(ii)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground in the text's words, including 'no evidence adduced' and the reasonable-jury test.",
+     "anchors": [
+      "ordered the accused to stand trial when there was no evidence adduced on which a properly instructed jury acting reasonably could convict"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "ordered the accused to stand trial when there was no evidence adduced on which a properly instructed jury acting reasonably could convict"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French has no words for 'adduced' or 'acting reasonably'; the shared meaning is the fuller English test, which the record follows.",
+    "anchors": [
+     "a renvoyé l'accusé à son procès sans preuve qui permette à un jury ayant reçu des instructions valables d'en arriver à un verdict de culpabilité"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-C-III",
+   "provision": "573.1(3)(c)(iii)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground in the text's words, including 'some evidence adduced'.",
+     "anchors": [
+      "discharged the accused when there was some evidence adduced on which a properly instructed jury acting reasonably could convict"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "discharged the accused when there was some evidence adduced on which a properly instructed jury acting reasonably could convict"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French has no words for 'adduced' or 'acting reasonably'; the shared meaning is the fuller English test, which the record follows.",
+    "anchors": [
+     "a libéré l'accusé alors qu'il y avait des éléments de preuve pour permettre à un jury ayant reçu des instructions valables d'en arriver à un verdict de culpabilité"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-D",
+   "provision": "573.1(3)(d)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground and both classes it applies to.",
+     "anchors": [
+      "in the case of a decision or order mentioned in paragraph (1)(c) or (d), that the judge of the Nunavut Court of Justice erred in law"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "that the judge of the Nunavut Court of Justice erred in law"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The paragraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the judge made an error of law, for a measure under paragraph (1)(c) or (d).",
+    "anchors": [
+     "s'agissant d'une mesure visée aux alinéas (1)c) ou d), le juge a commis une erreur de droit"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-E-I",
+   "provision": "573.1(3)(e)(i)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground in the text's words.",
+     "anchors": [
+      "the information or indictment failed to give the accused notice of the charge"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "the information or indictment failed to give the accused notice of the charge"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses 'indictment', and the link to the s. 2 definition is right.",
+     "anchors": [
+      "the information or indictment failed to give the accused notice of the charge"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the information or indictment does not let the accused learn of the charge.",
+    "anchors": [
+     "la dénonciation ou l'acte d'accusation ne permet pas à l'accusé de prendre connaissance de l'accusation"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-E-II",
+   "provision": "573.1(3)(e)(ii)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground in the English words, including 'to try the offence'.",
+     "anchors": [
+      "the judge of the Nunavut Court of Justice did not have jurisdiction to try the offence"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "the judge of the Nunavut Court of Justice did not have jurisdiction to try the offence"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph does not itself say 'indictment', but its reach is set by paragraph (1)(e), which does, so the term's defined sense governs the rule and the link is used.",
+     "anchors": [
+      "to refuse to quash an information or indictment"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French says only that the judge lacked jurisdiction, without 'to try the offence'; the shared meaning is the narrower English, which the record follows without noting the difference.",
+    "anchors": [
+     "le juge n'avait pas compétence"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-E-III",
+   "provision": "573.1(3)(e)(iii)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the ground in the text's words.",
+     "anchors": [
+      "the provision creating the offence alleged to have been committed by the accused is unconstitutional"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "the provision creating the offence alleged to have been committed by the accused is unconstitutional"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph does not itself say 'indictment', but its reach is set by paragraph (1)(e), which does, so the term's defined sense governs the rule and the link is used.",
+     "anchors": [
+      "to refuse to quash an information or indictment"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the text creating the offence charged against the accused is unconstitutional.",
+    "anchors": [
+     "le texte créant l'infraction reprochée à l'accusé est inconstitutionnel"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-F-I",
+   "provision": "573.1(3)(f)(i)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement reads the bare 'the judge' as the judge who made the decision, which the sense requires and the French paragraph (a) wording supports.",
+     "anchors": [
+      "the judge failed to comply with a statutory requirement for the making of the decision or order",
+      "le juge de la Cour de justice a manqué à un principe de justice naturelle"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The conditions carry the paragraph (1)(f) class and the ground itself, both from the text.",
+     "anchors": [
+      "in the case of a decision or order mentioned in paragraph (1)(f), that"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the judge breached a statutory requirement as to the taking of the measure.",
+    "anchors": [
+     "le juge a enfreint une exigence législative quant à sa prise"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-F-II",
+   "provision": "573.1(3)(f)(ii)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement reports both official texts accurately and marks the difference instead of picking one.",
+     "anchors": [
+      "the decision or order was made in the absence of any evidence that a statutory requirement for the making of the decision or order was met, or",
+      "elle a été prise en l'absence de preuve quant à l'existence d'une exigence législative la justifiant"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The class condition is right, and the third condition ties the ground to the absence of evidence and marks the language question; it leans on the statement for the content of the test, which is loose but not a dropped condition.",
+     "anchors": [
+      "in the absence of any evidence that a statutory requirement"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-escalate",
+    "note": "English asks for evidence that a statutory requirement was met; French asks for evidence as to the existence of a statutory requirement justifying the measure. The record notes the divergence, which exists.",
+    "anchors": [
+     "elle a été prise en l'absence de preuve quant à l'existence d'une exigence législative la justifiant"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "Does the ground in 573.1(3)(f)(ii) turn on evidence that a statutory requirement was met, or on evidence that a justifying requirement exists? (Same question as 573.1(3)(b)(ii).)",
+     "readingA": "The English test governs as the shared meaning: 'in the absence of any evidence that a statutory requirement for the making of the decision or order was met'; the French 'la justifiant' supposes a requirement that is satisfied.",
+     "readingB": "The texts differ and neither contains the other: the French says 'en l'absence de preuve quant à l'existence d'une exigence législative la justifiant', which looks to whether a requirement exists, so the point stays reserved as the record has it.",
+     "turnsOn": "A detention, disposal or forfeiture order where a statutory requirement plainly exists but no evidence showed it was met."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-3-F-III",
+   "provision": "573.1(3)(f)(iii)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subparagraph is one of the grounds that gate relief under subsection (4).",
+     "anchors": [
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The ground is one the reviewing judge must be satisfied of.",
+     "anchors": [
+      "only if the judge is satisfied that"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries all four limbs of the ground in the English words.",
+     "anchors": [
+      "reckless disregard for the truth, fraud, intentional misrepresentation of material facts or intentional omission to state material facts"
+     ]
+    },
+    "conditions": {
+     "verdict": "missing",
+     "reason": "The conditions carry only the class of decision; the ground itself, which is the prerequisite the judge must be satisfied of, is left to the statement, while sibling rules (CC-573.1-3-B-I, B-IV, F-I) carry their ground as a condition. Error patterns 34 and 35.",
+     "anchors": [
+      "the decision or order was made as a result of reckless disregard for the truth, fraud, intentional misrepresentation of material facts or intentional omission to state material facts"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subparagraph has no override words; the 'only if' words sit in the chapeau, judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subparagraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French says 'sans souci de la vérité' with no word for reckless, and ties 'faits essentiels' only to the omission limb; the shared meaning is the narrower English, which the record follows without noting the difference.",
+    "anchors": [
+     "elle a été prise sans souci de la vérité, par la fraude ou au moyen de fausses déclarations intentionnelles ou l'omission intentionnelle de déclarer des faits essentiels"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-4-A",
+   "provision": "573.1(4)(a)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph authorises the reviewing judge to make an order; 'may do' is a power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The reviewing judge holds the power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the hearing words, 'one or more' and the paragraph in full.",
+     "anchors": [
+      "order a judge of the Nunavut Court of Justice to do any act or thing that the judge or any other judge of that court failed or refused to do or has delayed in doing"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The hearing condition is the chapeau's; the ground condition carries the subsection (3) limit on granting relief, which applies to this paragraph.",
+     "anchors": [
+      "On the hearing of the application for review",
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (4) has no override words; the limiting words sit in subsection (3), judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the same: order a judge of the Court of Justice to do an act that he or another judge omitted, refused or delayed.",
+    "anchors": [
+     "ordonner à un juge de la Cour de justice d'accomplir tout acte que celui-ci ou un autre juge a omis ou refusé d'accomplir ou dont il a retardé l'exécution"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-4-B",
+   "provision": "573.1(4)(b)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph authorises the reviewing judge to prohibit or restrain; 'may do' is a power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The reviewing judge holds the power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the hearing words, 'one or more' and the paragraph in full.",
+     "anchors": [
+      "prohibit or restrain a decision, order or proceeding of a judge of the Nunavut Court of Justice"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The hearing condition is the chapeau's; the ground condition carries the subsection (3) limit on granting relief, which applies to this paragraph.",
+     "anchors": [
+      "On the hearing of the application for review",
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (4) has no override words; the limiting words sit in subsection (3), judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says prohibit or restrain any measure or proceeding of a judge of the Court of Justice; 'mesure' is the French for decision or order throughout.",
+    "anchors": [
+     "prohiber ou encore restreindre toute mesure ou procédure d'un juge de la Cour de justice"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-4-C",
+   "provision": "573.1(4)(c)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph authorises the reviewing judge to declare invalid, quash or set aside; 'may do' is a power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The reviewing judge holds the power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the hearing words, 'one or more' and the paragraph in full, including 'in whole or in part'.",
+     "anchors": [
+      "declare invalid or unlawful, quash or set aside, in whole or in part, a decision, order or proceeding of a judge of the Nunavut Court of Justice"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The hearing condition is the chapeau's; the ground condition carries the subsection (3) limit on granting relief, which applies to this paragraph.",
+     "anchors": [
+      "On the hearing of the application for review",
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (4) has no override words; the limiting words sit in subsection (3), judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French uses one verb, 'infirmer', for quash or set aside and refers back to the measure or proceeding of paragraph (b); the meaning is the same.",
+    "anchors": [
+     "la déclarer nulle ou illégale, ou l'infirmer en tout ou en partie"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-4-D",
+   "provision": "573.1(4)(d)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph authorises the reviewing judge to refer a matter back; 'may do' is a power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The reviewing judge holds the power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the hearing words, 'one or more' and the paragraph in full, including the directions the judge considers appropriate.",
+     "anchors": [
+      "refer back for determination in accordance with any directions that the judge considers to be appropriate"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The hearing condition is the chapeau's; the ground condition carries the subsection (3) limit on granting relief, which applies to this paragraph.",
+     "anchors": [
+      "On the hearing of the application for review",
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (4) has no override words; the limiting words sit in subsection (3), judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says refer it back for decision in accordance with the instructions the judge considers appropriate.",
+    "anchors": [
+     "la renvoyer pour décision, conformément aux instructions qu'il estime appropriées"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-4-E",
+   "provision": "573.1(4)(e)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph authorises the reviewing judge to grant a Charter remedy; 'may do' is a power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The reviewing judge holds the power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the hearing words, 'one or more' and the paragraph in full.",
+     "anchors": [
+      "grant any remedy under subsection 24(1) of the Canadian Charter of Rights and Freedoms"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The hearing condition is the chapeau's; a Charter remedy is relief, so the subsection (3) ground condition applies to this paragraph.",
+     "anchors": [
+      "On the hearing of the application for review",
+      "may grant relief under subsection (4) only if the judge is satisfied that"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "Subsection (4) has no override words; the limiting words sit in subsection (3), judged on CC-573.1-3.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says grant any remedy under subsection 24(1) of the Charter.",
+    "anchors": [
+     "accorder toute réparation au titre du paragraphe 24(1) de la Charte canadienne des droits et libertés"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "Subsection 24(1) of the Canadian Charter of Rights and Freedoms, which fixes what remedy may be granted",
+     "where": "Canadian Charter of Rights and Freedoms, s. 24(1) (not in the packet)",
+     "limits": [
+      "statement"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-4-F",
+   "provision": "573.1(4)(f)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph authorises the reviewing judge to refuse relief on stated opinions; 'may do' is a power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The reviewing judge holds the power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement gives the English grounds and the French grounds accurately and marks the difference instead of picking one.",
+     "anchors": [
+      "refuse to grant any relief if the judge is of the opinion that no substantial wrong or miscarriage of justice has occurred or that the subject-matter of the application should be determined at trial or on appeal",
+      "s'il estime qu'aucun tort n'a été causé, qu'il n'y a pas eu d'erreur judiciaire ou que l'objet de la demande devrait être examiné lors du procès ou de l'appel"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The conditions carry the hearing, the judge's opinion and the two alternatives; the reserve on the wrong or miscarriage limb is proper because the two texts do differ there. No relief ground is required, since subsection (3) limits only the grant of relief.",
+     "anchors": [
+      "if the judge is of the opinion that",
+      "may grant relief under subsection (4) only if"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The paragraph has no override or deeming words.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-escalate",
+    "note": "English needs no 'substantial' wrong or miscarriage of justice, read together; French lists no wrong caused and no miscarriage of justice as separate alternatives joined by 'ou', with no word for substantial. Neither text contains the other. The record notes the divergence, which exists.",
+    "anchors": [
+     "refuser d'accorder un recours s'il estime qu'aucun tort n'a été causé, qu'il n'y a pas eu d'erreur judiciaire ou que l'objet de la demande devrait être examiné lors du procès ou de l'appel"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [
+    {
+     "question": "What must the judge be of the opinion of to refuse relief under 573.1(4)(f) on the wrong or miscarriage limb?",
+     "readingA": "English: that neither a substantial wrong nor a miscarriage of justice occurred, on 'no substantial wrong or miscarriage of justice has occurred'; a wrong that is not substantial does not block refusal, but any miscarriage does.",
+     "readingB": "French: that no wrong at all was caused, or alternatively that there was no miscarriage of justice, on 'aucun tort n'a été causé, qu'il n'y a pas eu d'erreur judiciaire ou que'; either opinion alone supports refusal.",
+     "turnsOn": "A review where a minor wrong occurred without a miscarriage of justice, or where a wrong occurred that the judge would not call a miscarriage: the two texts give the refusal power different reach."
+    }
+   ],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-4-G",
+   "provision": "573.1(4)(g)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The paragraph authorises the reviewing judge to dismiss the application; 'may do' is a power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The reviewing judge holds the power.",
+     "anchors": [
+      "the judge of the Court of Appeal of Nunavut may do one or more of the following"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the dismissal power; the added words on no ground being established are an inference, but a sound one, since subsection (3) limits only the grant of relief.",
+     "anchors": [
+      "dismiss the application",
+      "may grant relief under subsection (4) only if"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Only the hearing condition applies; the text attaches no other condition to dismissal.",
+     "anchors": [
+      "On the hearing of the application for review"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The paragraph has no override or deeming words.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The paragraph uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says dismiss the application.",
+    "anchors": [
+     "rejeter la demande"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-5",
+   "provision": "573.1(5)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection authorises interim orders; 'may make' is a power.",
+     "anchors": [
+      "may make any interim order that the judge considers appropriate"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "A judge of the Court of Appeal of Nunavut holds the power.",
+     "anchors": [
+      "a judge of the Court of Appeal of Nunavut may make any interim order"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement restates the subsection whole, including the trigger and the 'pending' time words.",
+     "anchors": [
+      "pending the final disposition of the application for review"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions are in the text: an application made, and the order running until final disposition.",
+     "anchors": [
+      "If an application for review is made"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The time words set no fixed period, so an empty amounts list is right.",
+     "anchors": [
+      "pending the final disposition of the application for review"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The subsection has no override or deeming words.",
+     "anchors": []
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subsection names the court itself and no link is recorded; no other encoded term is used.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French does not repeat the trigger 'If an application for review is made'; it is implied by 'avant la prise de la décision définitive', and the shared meaning is the English.",
+    "anchors": [
+     "Un juge de la Cour d'appel peut prendre les mesures provisoires qu'il estime indiquées avant la prise de la décision définitive"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-6",
+   "provision": "573.1(6)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection tells an applicant how and when to apply; 'shall do so' is a duty.",
+     "anchors": [
+      "shall do so in the manner and within the period that may be directed by rules of court"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The duty falls on the person who proposes to apply.",
+     "anchors": [
+      "A person who proposes to make an application for review"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the manner, the period, the rules of court and the extension carve-out with 'at any time'.",
+     "anchors": [
+      "except that a judge of the Court of Appeal of Nunavut may at any time extend any period specified in the rules"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The one condition is the text's: a person proposing to apply for review.",
+     "anchors": [
+      "A person who proposes to make an application for review"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The period is whatever the rules of court direct; the provision itself states no figure.",
+     "anchors": [
+      "within the period that may be directed by rules of court"
+     ]
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The exception edge sits on the provision with the words and aims at the period in the rules of court, which lies outside the block, so targetEncoded false is right.",
+     "anchors": [
+      "except that a judge of the Court of Appeal of Nunavut may at any time extend any period specified in the rules"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subsection uses no term with an encoded definition; 'person' is used, but only as the bare subject, and no link is needed to carry the rule.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French is passive (the application must be brought) and says 'sous réserve de prorogation' without 'at any time'; the shared meaning is a duty to follow the rules, open to extension by a judge.",
+    "anchors": [
+     "La demande de révision doit être introduite de la manière et dans les délais, sous réserve de prorogation par un juge de la Cour d'appel, que les règles de cour peuvent prévoir"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "The manner and the period for applying for review",
+     "where": "Rules of court of the Court of Appeal of Nunavut (not in the packet)",
+     "limits": [
+      "statement",
+      "amounts"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-6-EXT",
+   "provision": "573.1(6)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The closing words authorise a judge to extend a period; 'may ... extend' is a power.",
+     "anchors": [
+      "may at any time extend any period specified in the rules"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "A judge of the Court of Appeal of Nunavut holds the power.",
+     "anchors": [
+      "a judge of the Court of Appeal of Nunavut may at any time extend"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries 'at any time' and 'any period specified in the rules'; tying the period to an application for review follows from the sentence it closes.",
+     "anchors": [
+      "within the period that may be directed by rules of court"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The condition limits the power to periods specified in the rules, as the text does.",
+     "anchors": [
+      "any period specified in the rules"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision states no figure for the period or the extension.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The 'except that' words are carried as an edge on the duty rule of the same provision, which they qualify; this rule is the power those words create.",
+     "anchors": [
+      "except that a judge of the Court of Appeal of Nunavut may at any time extend"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The clause uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French says only 'sous réserve de prorogation' and has no words for 'at any time'; the French does not limit when the extension may be given, so the shared meaning is the English.",
+    "anchors": [
+     "sous réserve de prorogation par un juge de la Cour d'appel"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.1-7",
+   "provision": "573.1(7)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection gives a right of appeal; 'An appeal lies' is a permission for the person appealing.",
+     "anchors": [
+      "An appeal lies to the Court of Appeal of Nunavut against a decision or order made under subsection (4)"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The text names no appellant, and 'a person appealing' a subsection (4) decision is a fair plain-words subject.",
+     "anchors": [
+      "An appeal lies to the Court of Appeal of Nunavut"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "Both sentences are carried, including 'with any modifications that the circumstances require'.",
+     "anchors": [
+      "The provisions of Part XXI apply, with any modifications that the circumstances require, to the appeal"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The one condition is the text's: a decision or order made under subsection (4).",
+     "anchors": [
+      "against a decision or order made under subsection (4)"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "missing",
+     "reason": "The second sentence applies Part XXI, with modifications, to the appeal, but the rule carries no edge naming Part XXI as the provisions applied (error pattern 113, which counts targets outside the block).",
+     "anchors": [
+      "The provisions of Part XXI apply, with any modifications that the circumstances require, to the appeal"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "Here the appeal lies to the court itself, sitting as the court of appeal for the territory, so the link to the section 2 term is used in its defined sense.",
+     "anchors": [
+      "An appeal lies to the Court of Appeal of Nunavut",
+      "court of appeal means, in all provinces, the Court of Appeal"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the same in one sentence: an appeal lies to the Court of Appeal of Nunavut and Part XXI applies with the necessary adaptations.",
+    "anchors": [
+     "la partie XXI s'appliquant, avec les adaptations nécessaires, à un tel appel"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "The provisions of Part XXI that apply to the appeal, and what modifications the circumstances require",
+     "where": "Criminal Code Part XXI (not in the packet)",
+     "limits": [
+      "statement",
+      "overrides"
+     ]
+    },
+    {
+     "missing": "Whether 'province' in the s. 2 definition of court of appeal includes Nunavut",
+     "where": "Interpretation Act (not in the packet)",
+     "limits": [
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.2-1",
+   "provision": "573.2(1)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection lets habeas corpus proceedings be brought; 'may be brought' is a permission.",
+     "anchors": [
+      "Habeas corpus proceedings may be brought before a judge of the Court of Appeal of Nunavut"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The text names no applicant, and 'a person bringing habeas corpus proceedings' is a fair plain-words subject.",
+     "anchors": [
+      "Habeas corpus proceedings may be brought"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries the permission, both exclusions in full and the subsection (2) preservation; 'resulting from that order or warrant' rests on the French of subsection (2).",
+     "anchors": [
+      "another statutory right of review or appeal is available",
+      "qui en résulte"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The conditions carry the order or warrant of a judge of the Nunavut Court of Justice and the two exclusions with the right polarity.",
+     "anchors": [
+      "except where"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "wrong",
+     "reason": "The edge names paragraphs (1)(a) and (b) as its target, but those paragraphs are the exclusions themselves; the words 'except where' cut down the subsection (1) permission, so the paragraphs are not what is overridden and the edge points the wrong way. The carve-out is already in the conditions, where the contract puts in-text carve-outs.",
+     "anchors": [
+      "in respect of an order made or warrant issued by a judge of the Nunavut Court of Justice, except where"
+     ]
+    },
+    "defLinks": {
+     "verdict": "contestable",
+     "reason": "The only link is to the s. 2 term 'court of appeal'. The provision names the institution and a single judge of it, so on one reading the defined term is not used and the link is surplus (error pattern 20); on the other reading the named court is exactly what the definition yields for Nunavut, so the link is apt. 'superior court of criminal jurisdiction' and the section 552 'judge' have no encoded rule to link.",
+     "anchors": [
+      "before a judge of the Court of Appeal of Nunavut",
+      "court of appeal means, in all provinces, the Court of Appeal"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the same, with 'mesure' standing for order or warrant and the same two exclusions.",
+    "anchors": [
+     "sauf si, selon le cas",
+     "la loi prévoit un autre recours en révision ou un appel"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "Whether 'province' in the s. 2 definition of court of appeal includes Nunavut",
+     "where": "Interpretation Act (not in the packet)",
+     "limits": [
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.2-2",
+   "provision": "573.2(2)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection keeps habeas corpus open for constitutional challenges where subsection (1) would shut it, which is a saving.",
+     "anchors": [
+      "Despite subsection (1), habeas corpus proceedings may be brought"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The text names no applicant, and 'a person bringing habeas corpus proceedings' is a fair plain-words subject.",
+     "anchors": [
+      "habeas corpus proceedings may be brought"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement carries 'Despite subsection (1)' and the constitutional challenge. The words 'resulting from that order or warrant' are not in the English but are in the French, and the English already ties the proceedings to the order or warrant, so the narrower shared meaning supports them.",
+     "anchors": [
+      "if the proceedings are brought to challenge the constitutionality of a person's detention or confinement",
+      "si elle vise à contester la constitutionnalité de la détention ou de l'incarcération qui en résulte"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "Both conditions are in the text, read in both languages: an order or warrant of a judge of the Nunavut Court of Justice, and a constitutional challenge to the resulting detention.",
+     "anchors": [
+      "with respect to an order or warrant of a judge of the Nunavut Court of Justice",
+      "qui en résulte"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "ok",
+     "reason": "The notwithstanding edge sits on the provision with the words and points at subsection (1), encoded as CC-573.2-1.",
+     "anchors": [
+      "Despite subsection (1)"
+     ]
+    },
+    "defLinks": {
+     "verdict": "contestable",
+     "reason": "The person link matches a term the English uses. The court of appeal link is open: the provision names the institution and a single judge of it, so on one reading the defined term is not used and the link is surplus (error pattern 20); on the other reading the named court is exactly what the definition yields for Nunavut, so the link is apt.",
+     "anchors": [
+      "before a judge of the Court of Appeal of Nunavut",
+      "court of appeal means, in all provinces, the Court of Appeal"
+     ]
+    }
+   },
+   "bilingual": {
+    "result": "diverge-shared-meaning",
+    "note": "French adds 'qui en résulte' (the detention resulting from the measure) and drops 'a person's'; English has no causal words. The shared meaning is the narrower French, which the record encodes without noting that the English lacks the words.",
+    "anchors": [
+     "si elle vise à contester la constitutionnalité de la détention ou de l'incarcération qui en résulte"
+    ]
+   },
+   "gapCalls": [
+    {
+     "missing": "Whether 'province' in the s. 2 definition of court of appeal includes Nunavut",
+     "where": "Interpretation Act (not in the packet)",
+     "limits": [
+      "defLinks"
+     ]
+    }
+   ],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  },
+  {
+   "rule": "CC-573.2-3",
+   "provision": "573.2(3)",
+   "fields": {
+    "kind": {
+     "verdict": "ok",
+     "reason": "The subsection makes other provisions apply to these proceedings, so it is an application gate.",
+     "anchors": [
+      "Subsections 784(2) to (6) apply in respect of any proceedings brought under subsection (1) or (2)"
+     ]
+    },
+    "actor": {
+     "verdict": "ok",
+     "reason": "The subsection acts on provisions, not on a person, and a gate of this sort carries 'the Act'.",
+     "anchors": [
+      "Subsections 784(2) to (6) apply"
+     ]
+    },
+    "statement": {
+     "verdict": "ok",
+     "reason": "The statement restates the subsection whole.",
+     "anchors": [
+      "Subsections 784(2) to (6) apply in respect of any proceedings brought under subsection (1) or (2)"
+     ]
+    },
+    "conditions": {
+     "verdict": "ok",
+     "reason": "The one condition is the text's: proceedings brought under subsection (1) or (2).",
+     "anchors": [
+      "any proceedings brought under subsection (1) or (2)"
+     ]
+    },
+    "amounts": {
+     "verdict": "ok",
+     "reason": "The provision carries no amount, percentage or time period.",
+     "anchors": []
+    },
+    "formula": {
+     "verdict": "ok",
+     "reason": "Nothing is computed, so a null formula is right.",
+     "anchors": []
+    },
+    "overrides": {
+     "verdict": "missing",
+     "reason": "The gate applies subsections 784(2) to (6) to these proceedings but carries no edge to any of them; an application gate needs an edge to each provision it applies, with targetEncoded false where the target is outside the block (error patterns 101 and 113).",
+     "anchors": [
+      "Subsections 784(2) to (6) apply in respect of any proceedings"
+     ]
+    },
+    "defLinks": {
+     "verdict": "ok",
+     "reason": "The subsection itself uses no term with an encoded definition.",
+     "anchors": []
+    }
+   },
+   "bilingual": {
+    "result": "agree",
+    "note": "The French says the same; 'et' for 'or' between the two subsections makes no difference.",
+    "anchors": [
+     "Les paragraphes 784(2) à (6) s'appliquent aux procédures visées aux paragraphes (1) et (2)"
+    ]
+   },
+   "gapCalls": [],
+   "escalations": [],
+   "guidanceNotes": [],
+   "notChecked": [
+    "case law",
+    "guidance divergence",
+    "provisions outside the closure",
+    "versions after the pinned date"
+   ]
+  }
+ ]
+}
