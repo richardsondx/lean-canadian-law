@@ -319,6 +319,9 @@ PROVINCIAL_TEXT_OWNER_BLOCKS = {
 # Exact owner-authorized BC Building Code layer revisions. Each artifact must
 # carry a matching, timestamped owner attestation and preserve normal sequencing.
 PROVINCIAL_LAYER_OWNER_HEADS = {
+    ("lean-alberta-law", "ab-building-nbc-2023", "rules"): "e283bd34a4bc475c8d122516250462344d84df2c",
+    ("lean-alberta-law", "ab-building-nbc-2023", "logic"): "0a7af70553038366a28170e10beaabde9bffd8fd",
+    ("lean-alberta-law", "ab-building-nbc-2023", "meaning"): "80579c29b2f9b585831e31cd74c6db5bfda8114e",
     ("lean-british-columbia-law", "bc-building-code-2024", "rules"): "a353a110d83ddafc30f4ea9fc0132248c4e39c28",
     ("lean-british-columbia-law", "bc-building-code-2024", "logic"): "5bb274b1574a9748122a2b068e0979de5f0bd750",
     ("lean-british-columbia-law", "bc-building-code-2024", "meaning"): "c404198e17dd1196992406e0129929ee74a0364f",
