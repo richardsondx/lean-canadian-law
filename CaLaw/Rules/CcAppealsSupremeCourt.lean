@@ -308,6 +308,76 @@ def rule_CC_694 : Rule :=
     amounts := [],
     defLinks := [] }
 
+def rule_CC_694_1_1 : Rule :=
+  { id := "CC-694.1-1",
+    provision := "694.1(1)",
+    sectionLabel := "694.1",
+    kind := .power,
+    actor := "the Supreme Court of Canada or a judge of that Court",
+    statement := "The Supreme Court of Canada or a judge of that Court may, at any time, assign counsel to act on behalf of an accused who is a party to an appeal to the Court or to proceedings preliminary or incidental to an appeal to the Court, where, in the opinion of the Court or judge, it appears desirable in the interests of justice that the accused should have legal assistance and where it appears that the accused has not sufficient means to obtain that assistance.",
+    conditions := ["The accused is a party to an appeal to the Supreme Court of Canada or to proceedings preliminary or incidental to an appeal to the Court.", "In the opinion of the Court or judge, it appears desirable in the interests of justice that the accused should have legal assistance.", "It appears that the accused has not sufficient means to obtain that assistance."],
+    overrides := [],
+    quote := "The Supreme Court of Canada or a judge thereof may, at any time, assign counsel to act on behalf of an accused who is a party to an appeal to the Court or to proceedings preliminary or incidental to an appeal to the Court where, in the opinion of the Court or judge, it appears desirable in the interests of justice that the accused should have legal assistance and where it appears that the accused has not sufficient means to obtain that assistance.",
+    formula := none,
+    amounts := [],
+    defLinks := ["CC-2-PERSON"] }
+
+def rule_CC_694_1_2 : Rule :=
+  { id := "CC-694.1-2",
+    provision := "694.1(2)",
+    sectionLabel := "694.1",
+    kind := .duty,
+    actor := "the Attorney General who is the appellant or respondent, as the case may be, in the appeal",
+    statement := "Where counsel is assigned under subsection 694.1(1) and legal aid is not granted to the accused under a provincial legal aid program, the fees and disbursements of counsel shall be paid by the Attorney General who is the appellant or respondent, as the case may be, in the appeal.",
+    conditions := ["Counsel is assigned pursuant to subsection 694.1(1).", "Legal aid is not granted to the accused pursuant to a provincial legal aid program."],
+    overrides := [],
+    quote := "Where counsel is assigned pursuant to subsection (1) and legal aid is not granted to the accused pursuant to a provincial legal aid program, the fees and disbursements of counsel shall be paid by the Attorney General who is the appellant or respondent, as the case may be, in the appeal.",
+    formula := none,
+    amounts := [],
+    defLinks := ["CC-2-AG", "CC-2-PERSON"] }
+
+def rule_CC_694_1_3 : Rule :=
+  { id := "CC-694.1-3",
+    provision := "694.1(3)",
+    sectionLabel := "694.1",
+    kind := .power,
+    actor := "the Registrar of the Supreme Court of Canada",
+    statement := "Where subsection 694.1(2) applies and counsel and the Attorney General cannot agree on the fees or disbursements of counsel, the Attorney General or the counsel may apply to the Registrar of the Supreme Court of Canada, and the Registrar may tax the disputed fees and disbursements.",
+    conditions := ["Subsection 694.1(2) applies.", "Counsel and the Attorney General cannot agree on the fees or disbursements of counsel.", "The Attorney General or the counsel applies to the Registrar of the Supreme Court of Canada."],
+    overrides := [],
+    quote := "Where subsection (2) applies and counsel and the Attorney General cannot agree on fees or disbursements of counsel, the Attorney General or the counsel may apply to the Registrar of the Supreme Court of Canada, and the Registrar may tax the disputed fees and disbursements.",
+    formula := none,
+    amounts := [],
+    defLinks := ["CC-2-AG"] }
+
+def rule_CC_694_2_1 : Rule :=
+  { id := "CC-694.2-1",
+    provision := "694.2(1)",
+    sectionLabel := "694.2",
+    kind := .permission,
+    actor := "an appellant who is in custody",
+    statement := "Subject to subsection 694.2(2), an appellant who is in custody and who desires to be present at the hearing of the appeal before the Supreme Court of Canada is entitled to be present at it.",
+    conditions := ["The appellant is in custody.", "The appellant desires to be present at the hearing of the appeal before the Supreme Court of Canada."],
+    overrides := [{ kind := .subjectTo, target := "694.2(2)", targetEncoded := true, words := "Subject to subsection (2)", note := "Subsection 694.2(1) expressly yields to the limits in subsection 694.2(2) on an in-custody appellant who is represented by counsel." }],
+    quote := "Subject to subsection (2), an appellant who is in custody and who desires to be present at the hearing of the appeal before the Supreme Court of Canada is entitled to be present at it.",
+    formula := none,
+    amounts := [],
+    defLinks := ["CC-2-PERSON"] }
+
+def rule_CC_694_2_2 : Rule :=
+  { id := "CC-694.2-2",
+    provision := "694.2(2)",
+    sectionLabel := "694.2",
+    kind := .exemption,
+    actor := "an appellant who is in custody and who is represented by counsel",
+    statement := "An appellant who is in custody and who is represented by counsel is not entitled to be present before the Supreme Court of Canada on an application for leave to appeal, on any proceedings that are preliminary or incidental to an appeal, or at the hearing of the appeal, unless rules of court provide that entitlement or the Supreme Court of Canada or a judge of that Court gives the appellant leave to be present.",
+    conditions := ["The appellant is in custody and is represented by counsel.", "The proceeding is an application for leave to appeal, proceedings preliminary or incidental to an appeal, or the hearing of the appeal.", "Rules of court do not provide that entitlement.", "The Supreme Court of Canada or a judge of that Court has not given the appellant leave to be present."],
+    overrides := [{ kind := .exception, target := "694.2(1)", targetEncoded := true, words := "is not entitled to be present", note := "Cuts back the subsection 694.2(1) entitlement for an in-custody appellant who is represented by counsel, unless rules of court provide that entitlement or the Court or a judge gives leave to be present." }],
+    quote := "An appellant who is in custody and who is represented by counsel is not entitled to be present before the Supreme Court of Canada (a) on an application for leave to appeal, (b) on any proceedings that are preliminary or incidental to an appeal, or (c) at the hearing of the appeal, unless rules of court provide that entitlement or the Supreme Court of Canada or a judge thereof gives the appellant leave to be present.",
+    formula := none,
+    amounts := [],
+    defLinks := ["CC-2-PERSON"] }
+
 def rule_CC_695_1 : Rule :=
   { id := "CC-695-1",
     provision := "695(1)",
@@ -364,7 +434,7 @@ def rule_CC_696 : Rule :=
     amounts := [],
     defLinks := ["CC-2-AG", "CC-673-1-A"] }
 
-def rules : List Rule := [rule_CC_2_COURT_OF_APPEAL, rule_CC_2_PERSON, rule_CC_2_ORGANIZATION, rule_CC_2_PROSECUTOR, rule_CC_2_PROVINCIAL_COURT_JUDGE, rule_CC_2_MENTAL_DISORDER, rule_CC_2_UNFIT_TO_STAND_TRIAL, rule_CC_673_1_A, rule_CC_691_1_A, rule_CC_691_1_B, rule_CC_691_2_A, rule_CC_691_2_B, rule_CC_691_2_C, rule_CC_692_1, rule_CC_692_2, rule_CC_692_3_A, rule_CC_692_3_B, rule_CC_693_1_A, rule_CC_693_1_B, rule_CC_693_2, rule_CC_694, rule_CC_695_1, rule_CC_695_2, rule_CC_695_3, rule_CC_696]
+def rules : List Rule := [rule_CC_2_COURT_OF_APPEAL, rule_CC_2_PERSON, rule_CC_2_ORGANIZATION, rule_CC_2_PROSECUTOR, rule_CC_2_PROVINCIAL_COURT_JUDGE, rule_CC_2_MENTAL_DISORDER, rule_CC_2_UNFIT_TO_STAND_TRIAL, rule_CC_673_1_A, rule_CC_691_1_A, rule_CC_691_1_B, rule_CC_691_2_A, rule_CC_691_2_B, rule_CC_691_2_C, rule_CC_692_1, rule_CC_692_2, rule_CC_692_3_A, rule_CC_692_3_B, rule_CC_693_1_A, rule_CC_693_1_B, rule_CC_693_2, rule_CC_694, rule_CC_694_1_1, rule_CC_694_1_2, rule_CC_694_1_3, rule_CC_694_2_1, rule_CC_694_2_2, rule_CC_695_1, rule_CC_695_2, rule_CC_695_3, rule_CC_696]
 
 theorem ids_unique : idsUnique rules = true := by decide
 theorem sections_exist : sectionsExist sectionLabels rules = true := by decide
