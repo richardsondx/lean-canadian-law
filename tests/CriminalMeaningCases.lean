@@ -1190,6 +1190,26 @@ import CaLaw.Semantics.Adapters
 #guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694.evaluate { p1 := true } == true
 #guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694.evaluate { p1 := false } == false
 
+-- calaw-cc-694.1-1-gate
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_1.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_1.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-694.1-2-gate
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_2.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_2.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-694.1-3-gate
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_3.evaluate { p1 := true, p2 := true, p3 := true } == true
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_3.evaluate { p1 := false, p2 := false, p3 := false } == false
+
+-- calaw-cc-694.2-1-gate
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_1.evaluate { p1 := true, p2 := true } == true
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_1.evaluate { p1 := false, p2 := false } == false
+
+-- calaw-cc-694.2-2-gate
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_2.evaluate { p1 := true, p2 := true, p3 := true, p4 := true } == true
+#guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_2.evaluate { p1 := false, p2 := false, p3 := false, p4 := false } == false
+
 -- calaw-cc-695-1-gate
 #guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_695_1.evaluate { hasPartXXIAppeal := true, hasOrderAvailableBelow := true } == true
 #guard CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_695_1.evaluate { hasPartXXIAppeal := false, hasOrderAvailableBelow := false } == false

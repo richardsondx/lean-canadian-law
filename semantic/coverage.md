@@ -1,6 +1,6 @@
 # Federal semantic coverage
 
-**10,529 of 10,595 encoded rules** have a proof at the stated scope across 10586 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
+**10,534 of 10,600 encoded rules** have a proof at the stated scope across 10591 verified bindings. Each block and rule ID counts once. Shared definitions in different modules count separately. Findings alone add no rule.
 
 Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Each instrument counts once across languages. Presence does not imply complete encoding. PCMLTFR blocks appear under the parent Act and include SOR/2002-184.
 
@@ -14,7 +14,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | Canada Labour Code (L-2) | 4 | 4 |
 | Canada Pension Plan (C-8) | 582 | 582 |
 | Canada Student Financial Assistance Act (S-22.7) | 161 | 161 |
-| Criminal Code (C-46) | 4222 | 4288 |
+| Criminal Code (C-46) | 4227 | 4293 |
 | Employment Insurance Act (E-5.6) | 693 | 693 |
 | Excise Tax Act (E-15) | 1599 | 1599 |
 | Income Tax Act (I-3.3) | 1966 | 1966 |
@@ -39,7 +39,7 @@ Some rules are encoded in **10 of 973 Acts** and **1 of 4,901 regulations**. Eac
 | cc-appeals-indictable-procedure | 52 | 52 |
 | cc-appeals-indictable-rights | 32 | 32 |
 | cc-appeals-miscarriages | 17 | 17 |
-| cc-appeals-supreme-court | 25 | 25 |
+| cc-appeals-supreme-court | 30 | 30 |
 | cc-arson-false-alarms | 21 | 21 |
 | cc-assaults | 40 | 40 |
 | cc-attendance-evidence-a | 11 | 11 |

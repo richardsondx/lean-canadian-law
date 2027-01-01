@@ -635,4 +635,152 @@ theorem correct (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_696.Finding
 
 end CC_696
 
+namespace CC_694_1_1
+
+structure Findings where
+  p1 : Bool -- The accused is a party to an appeal to the Supreme Court of Canada or to proceedings preliminary or incidental to an appeal to the Court.
+  p2 : Bool -- In the opinion of the Court or judge, it appears desirable in the interests of justice that the accused should have legal assistance.
+  p3 : Bool -- It appears that the accused has not sufficient means to obtain that assistance.
+
+def lookup (x : Findings) (label : String) : Bool :=
+  if label = "The accused is a party to an appeal to the Supreme Court of Canada or to proceedings preliminary or incidental to an appeal to the Court." then x.p1 else
+  if label = "In the opinion of the Court or judge, it appears desirable in the interests of justice that the accused should have legal assistance." then x.p2 else
+  if label = "It appears that the accused has not sufficient means to obtain that assistance." then x.p3 else
+  false
+
+def evaluate (x : Findings) : Bool :=
+  if CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_1.statement =
+      "The Supreme Court of Canada or a judge of that Court may, at any time, assign counsel to act on behalf of an accused who is a party to an appeal to the Court or to proceedings preliminary or incidental to an appeal to the Court, where, in the opinion of the Court or judge, it appears desirable in the interests of justice that the accused should have legal assistance and where it appears that the accused has not sufficient means to obtain that assistance." then
+    match CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_1.kind with
+    | .power => CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_1.conditions.all (lookup x)
+    | _ => false
+  else false
+
+def reference (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_1.Findings) : Prop :=
+  (x.p1 = true) ∧ (x.p2 = true) ∧ (x.p3 = true)
+
+theorem correct (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_1.Findings) :
+    reference x ↔ CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_1.evaluate x = true := by
+  simp [reference, evaluate, CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_1, lookup] <;> grind
+
+end CC_694_1_1
+
+namespace CC_694_1_2
+
+structure Findings where
+  p1 : Bool -- Counsel is assigned pursuant to subsection 694.1(1).
+  p2 : Bool -- Legal aid is not granted to the accused pursuant to a provincial legal aid program.
+
+def lookup (x : Findings) (label : String) : Bool :=
+  if label = "Counsel is assigned pursuant to subsection 694.1(1)." then x.p1 else
+  if label = "Legal aid is not granted to the accused pursuant to a provincial legal aid program." then x.p2 else
+  false
+
+def evaluate (x : Findings) : Bool :=
+  if CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_2.statement =
+      "Where counsel is assigned under subsection 694.1(1) and legal aid is not granted to the accused under a provincial legal aid program, the fees and disbursements of counsel shall be paid by the Attorney General who is the appellant or respondent, as the case may be, in the appeal." then
+    match CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_2.kind with
+    | .duty => CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_2.conditions.all (lookup x)
+    | _ => false
+  else false
+
+def reference (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_2.Findings) : Prop :=
+  (x.p1 = true) ∧ (x.p2 = true)
+
+theorem correct (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_2.Findings) :
+    reference x ↔ CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_2.evaluate x = true := by
+  simp [reference, evaluate, CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_2, lookup] <;> grind
+
+end CC_694_1_2
+
+namespace CC_694_1_3
+
+structure Findings where
+  p1 : Bool -- Subsection 694.1(2) applies.
+  p2 : Bool -- Counsel and the Attorney General cannot agree on the fees or disbursements of counsel.
+  p3 : Bool -- The Attorney General or the counsel applies to the Registrar of the Supreme Court of Canada.
+
+def lookup (x : Findings) (label : String) : Bool :=
+  if label = "Subsection 694.1(2) applies." then x.p1 else
+  if label = "Counsel and the Attorney General cannot agree on the fees or disbursements of counsel." then x.p2 else
+  if label = "The Attorney General or the counsel applies to the Registrar of the Supreme Court of Canada." then x.p3 else
+  false
+
+def evaluate (x : Findings) : Bool :=
+  if CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_3.statement =
+      "Where subsection 694.1(2) applies and counsel and the Attorney General cannot agree on the fees or disbursements of counsel, the Attorney General or the counsel may apply to the Registrar of the Supreme Court of Canada, and the Registrar may tax the disputed fees and disbursements." then
+    match CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_3.kind with
+    | .power => CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_3.conditions.all (lookup x)
+    | _ => false
+  else false
+
+def reference (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_3.Findings) : Prop :=
+  (x.p1 = true) ∧ (x.p2 = true) ∧ (x.p3 = true)
+
+theorem correct (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_3.Findings) :
+    reference x ↔ CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_1_3.evaluate x = true := by
+  simp [reference, evaluate, CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_1_3, lookup] <;> grind
+
+end CC_694_1_3
+
+namespace CC_694_2_1
+
+structure Findings where
+  p1 : Bool -- The appellant is in custody.
+  p2 : Bool -- The appellant desires to be present at the hearing of the appeal before the Supreme Court of Canada.
+
+def lookup (x : Findings) (label : String) : Bool :=
+  if label = "The appellant is in custody." then x.p1 else
+  if label = "The appellant desires to be present at the hearing of the appeal before the Supreme Court of Canada." then x.p2 else
+  false
+
+def evaluate (x : Findings) : Bool :=
+  if CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_2_1.statement =
+      "Subject to subsection 694.2(2), an appellant who is in custody and who desires to be present at the hearing of the appeal before the Supreme Court of Canada is entitled to be present at it." then
+    match CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_2_1.kind with
+    | .permission => CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_2_1.conditions.all (lookup x)
+    | _ => false
+  else false
+
+def reference (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_1.Findings) : Prop :=
+  (x.p1 = true) ∧ (x.p2 = true)
+
+theorem correct (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_1.Findings) :
+    reference x ↔ CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_1.evaluate x = true := by
+  simp [reference, evaluate, CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_2_1, lookup] <;> grind
+
+end CC_694_2_1
+
+namespace CC_694_2_2
+
+structure Findings where
+  p1 : Bool -- The appellant is in custody and is represented by counsel.
+  p2 : Bool -- The proceeding is an application for leave to appeal, proceedings preliminary or incidental to an appeal, or the hearing of the appeal.
+  p3 : Bool -- Rules of court do not provide that entitlement.
+  p4 : Bool -- The Supreme Court of Canada or a judge of that Court has not given the appellant leave to be present.
+
+def lookup (x : Findings) (label : String) : Bool :=
+  if label = "The appellant is in custody and is represented by counsel." then x.p1 else
+  if label = "The proceeding is an application for leave to appeal, proceedings preliminary or incidental to an appeal, or the hearing of the appeal." then x.p2 else
+  if label = "Rules of court do not provide that entitlement." then x.p3 else
+  if label = "The Supreme Court of Canada or a judge of that Court has not given the appellant leave to be present." then x.p4 else
+  false
+
+def evaluate (x : Findings) : Bool :=
+  if CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_2_2.statement =
+      "An appellant who is in custody and who is represented by counsel is not entitled to be present before the Supreme Court of Canada on an application for leave to appeal, on any proceedings that are preliminary or incidental to an appeal, or at the hearing of the appeal, unless rules of court provide that entitlement or the Supreme Court of Canada or a judge of that Court gives the appellant leave to be present." then
+    match CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_2_2.kind with
+    | .exemption => CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_2_2.conditions.all (lookup x)
+    | _ => false
+  else false
+
+def reference (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_2.Findings) : Prop :=
+  (x.p1 = true) ∧ (x.p2 = true) ∧ (x.p3 = true) ∧ (x.p4 = true)
+
+theorem correct (x : CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_2.Findings) :
+    reference x ↔ CaLaw.Semantics.CcAppealsSupremeCourtMeaning.CC_694_2_2.evaluate x = true := by
+  simp [reference, evaluate, CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_694_2_2, lookup] <;> grind
+
+end CC_694_2_2
+
 end CaLaw.Semantics.CcAppealsSupremeCourtMeaning
