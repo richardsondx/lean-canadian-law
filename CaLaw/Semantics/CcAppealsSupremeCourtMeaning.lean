@@ -441,7 +441,7 @@ def lookup (x : Findings) (label : String) : Bool :=
 
 def evaluate (x : Findings) : Bool :=
   if CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_693_1_A.statement =
-      "The Attorney General may appeal to the Supreme Court of Canada on a question of law on which a court of appeal judge dissents, where the court of appeal sets aside a conviction on a qualifying appeal or dismisses a qualifying appeal by the accused." then
+      "The Attorney General may appeal to the Supreme Court of Canada on a question of law on which a court of appeal judge dissents, where the court of appeal sets aside a conviction on an appeal under section 675 or dismisses an appeal by the Attorney General under paragraph 676(1)(a), (b) or (c) or subsection 676(3)." then
     match CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_693_1_A.kind with
     | .permission => CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_693_1_A.conditions.all (lookup x)
     | _ => false
@@ -467,7 +467,7 @@ def lookup (x : Findings) (label : String) : Bool :=
 
 def evaluate (x : Findings) : Bool :=
   if CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_693_1_B.statement =
-      "The Attorney General may appeal to the Supreme Court of Canada on a question of law if that Court grants leave, where the court of appeal sets aside a conviction on a qualifying appeal or dismisses a qualifying appeal by the accused." then
+      "The Attorney General may appeal to the Supreme Court of Canada on a question of law if that Court grants leave, where the court of appeal sets aside a conviction on an appeal under section 675 or dismisses an appeal by the Attorney General under paragraph 676(1)(a), (b) or (c) or subsection 676(3)." then
     match CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_693_1_B.kind with
     | .permission => CaLaw.Rules.CcAppealsSupremeCourt.rule_CC_693_1_B.conditions.all (lookup x)
     | _ => false
