@@ -1,0 +1,862 @@
+{
+  "runHeader": {
+    "block": "cc-preliminary-inquiry-conclusion",
+    "title": "Preliminary inquiry: conclusion",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (one blind reader, adjudicated by the run agent)",
+    "layer": "second-reading",
+    "sameFamilyAsDrafter": "not recorded: the block's registry entry on main does not name the drafter's model family. The report google-gemini-4-neon-2026-12-18.md on main and claim #1646 give the drafting model as google/gemini-4-neon. This run is Anthropic Claude and is filed as a second reading",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-29",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-678232d9",
+    "rulesExportSha256": "a9583b48fdbc4973051c432379101ede7ba617d05c279fcd527a17cc80c2b289",
+    "packet": "results/cc-preliminary-inquiry-conclusion-rules.json; ss. 548 to 551 EN/FR, the s. 2 definitions and ss. 493, 535 to 537, 540, 541, 544, 547, 547.1, 574, 577, 601, 706 and 707 as far as in force, from the pinned C-46 XML (full XML available); a list of encoded definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. The reader was blind to earlier verification files, the registry, the generator and the mechanical output. Before adjudicating, the run agent had seen the layer, reader and scope lines of the earlier registry entries, the drafting-model lines of one report and of claim #1646, but no earlier verdict or finding on any rule. The operator's project notes, loaded automatically, describe grading habits from other blocks; they say nothing about this block's verdicts.",
+    "mechanicalLayers": {
+      "checker": "Wrote /Volumes/MNCR/lean-canadian-law/repo/CaLaw/Rules/CcPreliminaryInquiryConclusion.lean (15 rules) and /Volumes/MNCR/lean-canadian-law/repo/results/cc-preliminary-inquiry-conclusion-rules.json (top-level array of 15 rules) exit 0",
+      "lean": "lake build CaLaw.Rules.CcPreliminaryInquiryConclusion succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 15 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 109,
+    "missing": 7,
+    "contestable": 4
+  },
+  "blockNotes": [
+    "Changed after comparison with prior runs: the run agent had first moved CC-549-2-deem overrides from ok to contestable, because the edge's free-text target mentions section 548, which is encoded here. The 21 December Google Gemini report pointed to docs/rule-shape.md, which says the target of a deeming edge is a subject and is never marked encoded. The reader's original verdict (ok) is restored. No other verdict changed after the comparison."
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-548-1-a",
+      "provision": "548(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"he shall ... order the accused to stand trial\" / \"il doit : a) renvoyer l’accusé\": a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice who has taken the evidence bears the duty."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the timing, the opinion test, both offence limbs (\"the offence charged or any other indictable offence in respect of the same transaction\") and the order."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites are recorded: all the evidence taken, and the opinion that the evidence is sufficient."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE for \"justice\" / \"juge de paix\". No other encoded defined term is used in its defined sense."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"sufficient evidence to put the accused on trial\" and \"la preuve ... est suffisante\" set the same test in the chapeau context.",
+      "gapCalls": [
+        {
+          "what": "The content of the sufficiency test",
+          "where": "case law",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-548-1-b",
+      "provision": "548(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"he shall ... discharge the accused\" / \"il doit : ... b) libérer l’accusé\": a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the timing, \"on the whole of the evidence\", the insufficiency opinion, both offence limbs and the discharge."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both prerequisites are recorded, including \"on the whole of the evidence\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE for \"justice\" / \"juge de paix\". No other encoded defined term is used."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English says \"on the whole of the evidence no sufficient case is made out\"; French says \"la preuve ... n’est pas suffisante pour qu’il subisse un procès\". The chapeau (\"tous les témoignages\") supplies the whole-evidence sense, so the result is the same.",
+      "gapCalls": [
+        {
+          "what": "The content of the sufficiency test",
+          "where": "case law",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-548-2",
+      "provision": "548(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the justice shall endorse\" / \"il doit mentionner\": a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice who makes the order."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the trigger (\"other than or in addition to\"), the document (the information) and what is endorsed (the charges on which the accused is ordered to stand trial)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger is recorded with both alternatives."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE for \"justice\" / \"juge de paix\". \"Information\" has no general s. 2 definition; the s. 785 record is limited to Part XXVII."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"other than or in addition to\" / \"différent ou en sus de\"; \"endorse on the information\" / \"mentionner sur la dénonciation\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-548-2.1",
+      "provision": "548(2.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"has the power to fix\" / \"peut fixer\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A justice who orders the accused to stand trial."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both alternatives and records that the French does not name the trial court (\"pour connaître celle de son procès\")."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, that the justice orders the accused to stand trial, is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE for \"justice\" / \"juge de paix\". \"Trial court\" is defined only for Part XXI (CC-673-1E), so no link is due."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"the date on which the accused must appear in the trial court to have that date fixed\"; French \"la date à laquelle l’accusé devra comparaître pour connaître celle de son procès\". The English is the more specific and fits within the French; the record sets out the difference.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-548-3",
+      "provision": "548(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The provision preserves the validity of an order that a facial defect would otherwise affect (\"is not affected by\" / \"n’est pas atteinte par\"); saving fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no person who bears the norm; the court hearing the objection is the one that applies the saving and decides the exception, so naming it is acceptable."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the saving, both objects (the information and any charge), the misled-or-prejudiced exception and causation, and records the English \"any defect\" / French \"vice de forme\" difference."
+        },
+        "conditions": {
+          "verdict": "missing",
+          "reason": "The conditions leave out the carve-out inside the provision's own text: \"unless, in the opinion of the court before which an objection to the information or charge is taken, the accused has been misled or prejudiced in his defence by reason of that defect\" / \"sauf si ... l’accusé a été induit en erreur ou a subi un préjudice dans sa défense\". docs/rule-shape.md puts such carve-outs in conditions. It appears only in the statement and the edge, so on the conditions alone the order stands even where the accused was prejudiced."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "contestable",
+          "reason": "The edge words \"unless, in the opinion of the court ... the accused has been misled or prejudiced in his defence by reason of that defect\" are verbatim and sit on the right provision. Reading A: the descriptive target \"548(3) validity-saving rule for orders to stand trial\" is acceptable for an exception internal to the subsection. Reading B: the target is this rule's own provision, so it should be the designation 548(3), which is encoded in the slice, not a label marked not encoded; and a saving should name what it preserves, the validity of the order to stand trial."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "No encoded definition is used in its defined sense (\"information\", \"charge\", \"preliminary inquiry\" and \"court\" have no general record), so the empty list is right."
+        }
+      },
+      "patterns": [
+        33,
+        35
+      ],
+      "bilingualPass": "diverge-escalate: English \"any defect apparent on the face of the information\"; French \"un vice de forme apparent à la face même de la dénonciation\". A facial defect of substance is covered by the English words but not clearly by the French. The record notes this and reserves the point.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Does s. 548(3) protect an order to stand trial against a facial defect of substance, or only a defect of form?",
+          "readingA": "Any facial defect: \"any defect apparent on the face of the information\".",
+          "readingB": "Only a defect of form: \"un vice de forme apparent à la face même de la dénonciation\", repeated in \"à cause de ce vice de forme\".",
+          "turnsOn": "Whether an order based on an information with a substantive facial defect stands when the accused was neither misled nor prejudiced."
+        }
+      ],
+      "guidanceNotes": [
+        "The sentence \"Application to a defect beyond that shared scope is reserved\" is a reading note, not law. It records a real bilingual difference, so it was not marked as a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-549-1",
+      "provision": "549(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the justice may ... order\" / \"le juge de paix peut ... astreindre\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the notwithstanding clause, any stage, both consents, the court, and \"without taking or recording any evidence or further evidence\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The preliminary inquiry (at any stage) and both consents are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The notwithstanding edge quotes the text exactly. The target is the general \"any other provision of this Act\", which names no single encoded provision, so not encoded is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE for \"justice\" / \"juge de paix\". Links CC-2-PROSECUTOR for \"prosecutor\" / \"poursuivant\"."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"with the consent of the accused and the prosecutor\" / \"avec le consentement du prévenu et du poursuivant\"; \"any evidence or further evidence\" / \"aucune preuve ou preuve supplémentaire\".",
+      "gapCalls": [
+        {
+          "what": "\"court having criminal jurisdiction\" / \"tribunal ayant juridiction criminelle\"; the related s. 2 definition of court of criminal jurisdiction has no encoded record in the packet",
+          "where": "Criminal Code s. 2",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-549-1.1",
+      "provision": "549(1.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may order\" / \"peut astreindre\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the s. 536.5 agreement, the other-issues limit, the order and the court, and records the French \"aucune preuve supplémentaire\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, agreement under s. 536.5 to limit the inquiry to specific issues, is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE for \"justice\" / \"juge de paix\". Links CC-2-PROSECUTOR for \"prosecutor\" / \"poursuivant\"."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "diverge-shared-meaning: English \"without taking or recording evidence on any other issues\"; French \"sans recueillir ni enregistrer aucune preuve supplémentaire relativement à toute question non visée par l’accord\". Both free the justice from taking evidence on issues outside the agreement; the record notes the extra French word.",
+      "gapCalls": [
+        {
+          "what": "\"court having criminal jurisdiction\" / \"tribunal ayant juridiction criminelle\"; the related s. 2 definition of court of criminal jurisdiction has no encoded record in the packet",
+          "where": "Criminal Code s. 2",
+          "limits": "statement, defLinks"
+        },
+        {
+          "what": "Section 536.5 (agreement and its filing or recording) is outside the block",
+          "where": "Criminal Code s. 536.5",
+          "limits": "conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-549-2-endorse",
+      "provision": "549(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the justice shall endorse\" / \"le juge de paix inscrit\": a duty (French present indicative)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the trigger, the document and what is endorsed (a statement of the consent of the accused and the prosecutor)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, an order under s. 549, is recorded and covers both subsections (1) and (1.1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Links CC-2-JUSTICE for \"justice\" / \"juge de paix\". Links CC-2-PROSECUTOR for \"prosecutor\" / \"poursuivant\"."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"a statement of the consent\" / \"une mention du consentement\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-549-2-deem",
+      "provision": "549(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "A provision directing that one thing be treated as another is a definition rule under docs/rule-shape.md."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the Act\" is the convention for definition rules."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the trigger, \"after that\", \"in all respects\" and the s. 548 comparison."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, an order under s. 549, is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "One deeming edge with verbatim words. Deeming edges are never marked encoded, so false is right."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "The clause uses no encoded defined term, so the empty list is right."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"dealt with in all respects as if\" / \"traité à tous égards comme s’il\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-1",
+      "provision": "550(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may require\" / \"peut exiger\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice who held the preliminary inquiry, as the text says."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the trigger, the opinion test, the undertaking to give evidence, and the reasonable conditions with their purpose (\"for securing the attendance of the witness\"). It records \"material\" / \"essentielle\"."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The order to stand trial and the opinion on the evidence are recorded, with the English and French thresholds."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule turns on a \"recognizance\" / \"engagement\", defined in s. 2 as \"a recognizance in Form 32 entered into before a judge or justice\", and Form 32 itself lists s. 550. CC-2-RECOGNIZANCE is encoded (cc-summary-appeal-procedure) but not linked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-escalate: English \"any witness whose evidence is, in his opinion, material\"; French \"tout témoin dont la déposition est, d’après lui, essentielle\". Evidence can be material without being essential. The record notes this and reserves the point.",
+      "gapCalls": [],
+      "escalations": [
+        {
+          "question": "Must the witness's evidence be essential, or is it enough that it is material?",
+          "readingA": "Material is enough: \"whose evidence is, in his opinion, material\".",
+          "readingB": "It must be essential: \"dont la déposition est, d’après lui, essentielle\".",
+          "turnsOn": "Whether a justice may bind, and under s. 550(4) commit, a witness whose evidence is relevant but not essential."
+        }
+      ],
+      "guidanceNotes": [
+        "The reservation sentence is a reading note tied to a real bilingual difference; it was not marked as a defect."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-2",
+      "provision": "550(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be set out\" / \"peut être énoncé\": a permission as to form."
+        },
+        "actor": {
+          "verdict": "contestable",
+          "reason": "The text is passive and names nobody: \"A recognizance entered into under this section may be set out at the end of a deposition or be separate from it\" / \"L’engagement peut être énoncé à la fin d’une déposition ou en être séparé\". Reading A: the justice, before whom the recognizance is entered into. Reading B: no actor is stated and the rule only fixes the permitted form of the document, so an actor should not be supplied as if the text gave one."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries both permitted forms and the s. 550 scope."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one condition, a recognizance entered into under s. 550, is recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule turns on a \"recognizance\" / \"engagement\", defined in s. 2 as \"a recognizance in Form 32 entered into before a judge or justice\", and Form 32 itself lists s. 550. CC-2-RECOGNIZANCE is encoded (cc-summary-appeal-procedure) but not linked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: the French omits \"entered into under this section\", but the reference to s. 550 is plain from context.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-3",
+      "provision": "550(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... require\" / \"peut exiger\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "A justice; the text does not limit this to the one who held the inquiry."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the satisfactory-reason test, the class of witness, and both alternatives with their measures."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The witness entering into a s. 550 recognizance and the satisfactory reason are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No fixed amount is stated: \"such amount as he may direct\" and \"a sum of money sufficient in his opinion\" are left to the justice."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The rule turns on a \"recognizance\" / \"engagement\", defined in s. 2 as \"a recognizance in Form 32 entered into before a judge or justice\", and Form 32 itself lists s. 550. CC-2-RECOGNIZANCE is encoded (cc-summary-appeal-procedure) but not linked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"one or more sureties in such amount as he may direct\" / \"une ou plusieurs cautions au montant qu’il détermine\"; the \"or\" matches \"ou bien ... ou bien\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-4",
+      "provision": "550(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be committed by the justice\" / \"celui-ci peut ... l’envoyer à une prison\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the non-compliance trigger, the warrant in Form 24, the place of the prison, and both end points of the detention."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The first condition says a justice \"has lawfully required\" compliance; the text says only \"when required to do so by a justice\" / \"quand il en est requis par un juge de paix\". Reading A: \"lawfully\" only spells out that the requirement must be one subsection (1) or (3) authorizes. Reading B: it adds a separate test that neither version states and the rule's own statement does not contain."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"prison\" (\"to a prison in the territorial division\" / \"à une prison de la circonscription territoriale\"), defined in s. 2. CC-2-PRISON is encoded (cc-dangerous-offenders) but not linked."
+        }
+      },
+      "patterns": [
+        18,
+        24
+      ],
+      "bilingualPass": "agree: same trigger, warrant, place and end points (\"until he does what is required of him or until the trial is concluded\" / \"jusqu’à ce qu’il accomplisse ce qui est exigé de lui ou jusqu’à ce que le procès soit terminé\"). The s. 550(1) threshold question carries over.",
+      "gapCalls": [
+        {
+          "what": "Definition of territorial division (circonscription territoriale); no encoded record in the packet",
+          "where": "Criminal Code s. 2",
+          "limits": "statement, defLinks"
+        },
+        {
+          "what": "The content of Form 24 is not encoded",
+          "where": "Criminal Code Form 24",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-550-5",
+      "provision": "550(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... discharge\" / \"peut ... le libérer\": a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Both alternatives are recorded: the court before which the witness appears, or a justice with jurisdiction where the prison is."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the committal under subsection (4), both decision-makers, the order in Form 39 and the timing."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The committal under subsection (4) and the end of the trial are recorded."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"prison\" twice (\"committed to prison\", \"where the prison is situated\" / \"envoyé en prison\", \"où la prison est située\"), defined in s. 2. CC-2-PRISON is encoded (cc-dangerous-offenders) but not linked."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"when the trial is concluded\" / \"lorsque le procès est terminé\"; same two decision-makers.",
+      "gapCalls": [
+        {
+          "what": "Definition of territorial division (circonscription territoriale); no encoded record in the packet",
+          "where": "Criminal Code s. 2",
+          "limits": "statement, defLinks"
+        },
+        {
+          "what": "The content of Form 39 is not encoded",
+          "where": "Criminal Code Form 39",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-551",
+      "provision": "551",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the justice shall immediately send\" / \"expédie immédiatement\": a duty (French present indicative)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The justice who orders the accused to stand trial."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The statement follows the English, where \"that is in the possession of the justice\" comes right after \"any evidence taken before a coroner\". In French \"en sa possession\" closes the whole list after a comma (\"... et preuve recueillie devant un coroner, en sa possession\"). Reading A: possession limits only the coroner evidence, as the statement has it. Reading B: possession limits every item sent. The statement records the smaller \"visant le prévenu\" difference but not this one."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The one trigger, that the justice orders the accused to stand trial, is recorded; the possession limit is in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "No dollar amount, percentage, term or count is stated in the provision, in English or French."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "The provision states no computation; formula is null."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The provision contains no override, exception or deeming words, so the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "Justice and clerk are linked, but the text also uses \"release order\" / \"ordonnance de mise en liberté\", defined in s. 2 as an order in Form 11. CC-2-RELEASE-ORDER is encoded (cc-summary-appeal-procedure) but not linked."
+        }
+      },
+      "patterns": [
+        18,
+        65
+      ],
+      "bilingualPass": "diverge-shared-meaning: English attaches \"that is in the possession of the justice\" to the coroner evidence; French \"en sa possession\" can govern the whole list. A justice can only send what the justice holds, so the practical result is the same. \"given by or issued to the accused\" / \"visant le prévenu\" is recorded.",
+      "gapCalls": [
+        {
+          "what": "Definitions of appearance notice (Form 9) and undertaking (Form 10); no encoded records in the packet",
+          "where": "Criminal Code s. 2",
+          "limits": "defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
