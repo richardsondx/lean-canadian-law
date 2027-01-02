@@ -1,0 +1,2336 @@
+{
+  "runHeader": {
+    "block": "cc-summary-peace-bond-general",
+    "title": "Peace bonds: general",
+    "act": "Criminal Code (C-46)",
+    "role": "independent lawyer agent (two blind readers, adjudicated by the run agent)",
+    "layer": "second-reading",
+    "sameFamilyAsDrafter": "not recorded: the block's registry entry on main does not name the drafter's model family. The report steward-run.md on main and claim #1591 say the drafting ran in OpenAI Codex GPT-6. This run is Anthropic Claude and is filed as a second reading",
+    "modelFamilyAndVersion": "Anthropic Claude Opus 5.6 (claude-opus-5-6), Claude Code, local, for FileBay",
+    "date": "2026-12-29",
+    "sourceVersion": "Justice Canada laws-lois-xml commit 855cdfc65207a6906c414e09a77d7f93267c5356 (docs/source-commit.txt); Criminal Code (C-46) English (SHA-256 acfbc183b0281f0e2817193a002a4a1893bb15abf8ebef5e761d3657b794e518) and French (SHA-256 b55a7f16c667b5fbe3c6ba37d79570391e8e50f2bdde1f5c5dcf66c91831a679)",
+    "statementHash": "stmt-1c42026e",
+    "rulesExportSha256": "11559ad8f75a0c0dc429313dbd7b7a88d0bfb2a312390fa6f89303c8d41abfa0",
+    "packet": "results/cc-summary-peace-bond-general-rules.json; ss. 810 and 810.01 EN/FR, the s. 2 definitions and ss. 84, 109, 110, 161, 162.1, 264, 423.1, 467.1 to 467.13, 515, 732.1, 785, 810.011, 810.02, 810.1, 810.2, 811 and 811.1, from the pinned C-46 XML (full XML available); a list of encoded definition records; docs/lawyer-agent.md, docs/rule-shape.md, docs/error-patterns.md, docs/design-plan.md. The readers were blind to earlier verification files, the registry, the generator, the mechanical output and each other; they also read the typed conditions in CaLaw/Rules.lean and other blocks' published rule records. Before adjudicating, the run agent had seen the layer, reader and scope lines of the earlier registry entries, the lines of steward-run.md on who drafted and that an addendum corrected the s. 810 youth jurisdiction, and the drafting-model line of claim #1591, but no earlier verdict or finding on any rule. The operator's project notes, loaded automatically, describe grading habits from other blocks; they say nothing about this block's verdicts.",
+    "mechanicalLayers": {
+      "checker": "C-46 cc-summary-peace-bond-general: 42 rules {'applicationGate': 4, 'definition': 1, 'duty': 12, 'permission': 3, 'power': 22}; 1 edges with 1 internal; 70 definition links; 55 prose conditions; 1 combination and 11 Lean golden checks all bilingual designation, commencement, repeal, quote, override-words and section checks pass exit 0",
+      "lean": "lake build CaLaw.Rules.CcSummaryPeaceBondGeneral succeeded; lake env lean on the slice exited 0",
+      "sorryNativeDecide": "0 matches for sorry or native_decide in the slice",
+      "golden": "GOLDEN CHECK PASSED (committed-only): every committed-file golden expectation reproduced (0 fault(s) moved to the table class, listed above)",
+      "counts": "COUNTS CHECK PASSED: counts.json agrees with every recountable CSV (sections, subdivisions and tombstones exist only in counts.json and are unchecked here)",
+      "accounting": "accounting: 42 rules, 0 unaccounted items",
+      "comparators": "comparator accounting: 0 formula rules, 0 unaccounted items"
+    }
+  },
+  "tally": {
+    "ok": 265,
+    "contestable": 23,
+    "missing": 43,
+    "wrong": 5
+  },
+  "blockNotes": [
+    "Like cases across ss. 810 and 810.01, which two readers judged separately, were graded alike in adjudication."
+  ],
+  "verdicts": [
+    {
+      "rule": "CC-810-1",
+      "provision": "810(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"An information may be laid\" / \"Peut déposer une dénonciation\": a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"by or on behalf of any person who fears\" / \"ou la faire déposer par une autre personne\". \"Harm\" is loose for paragraph (b), but the statement covers both fears."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Carries the reasonable-grounds fear, the justice, and laying personally or through another. The second sentence gives the s. 2 meaning of \"justice\" correctly."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from ok. The text is \"any person who fears on reasonable grounds\"; the condition is \"There are reasonable grounds for at least one fear specified\". Reading A: naming the fear assumes that the person holds it. Reading B: actual fear and reasonable grounds are two requirements, and only the second is listed. CC-810.01-1 keeps both (\"reasonably fears\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"laid before a justice\" / \"devant un juge de paix\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2)."
+        }
+      },
+      "patterns": [
+        18,
+        35
+      ],
+      "bilingualPass": "agree: \"by or on behalf of any person\" matches \"déposer ... ou la faire déposer par une autre personne\".",
+      "gapCalls": [
+        {
+          "what": "Transitional deeming for informations laid under s. 810(1) before 2024, c. 22 came into force, about injury to the other person's own intimate partner or child: deemed laid under s. 810.03(1)",
+          "where": "S.C. 2024, c. 22, s. 8 (printed at the end of C-46.xml)",
+          "limits": "temporal scope only; it does not change the current text of s. 810(1)"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The second sentence of the statement never names the term it defines (\"justice\"); a drafting point, not marked as a defect.",
+        "CC-2-PERSON is supported by \"any person\"."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-1-a",
+      "provision": "810(1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes one of the two alternative fears on which subsection (1) operates; applicationGate is a fair fit."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person who fears: \"fears on reasonable grounds that another person ...\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from ok. The operative content is right (\"to them or to their intimate partner or child\"). The last sentence is \"The intimate-partner definition is external under section 2\". Reading A: a pointer to where the term is defined. Reading B: \"external\" describes the encoding, so it is commentary (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"on reasonable grounds\" / \"pour des motifs raisonnables\", and \"at least one of those outcomes\" keeps \"or\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "A gate with no edge, but paragraph (a) does not expressly apply another provision (\"will cause personal injury to them ...\"), so patterns 40 and 101 do not reach it."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"their intimate partner or child or will damage their property\" / \"son partenaire intime ... sa propriété\" in the defined sense, but the encoded record is not linked: CC-2-INTIMATE-PARTNER (\"intimate partner\"); CC-2-PROP (\"property\")."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"personal injury\" / \"lésions personnelles\"; \"damage their property\" / \"n'endommage sa propriété\".",
+      "gapCalls": [
+        {
+          "what": "Meaning of \"child\" in s. 810(1)(a)",
+          "where": "no s. 2 definition; case law",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "CC-785-INFORMATION and CC-2-PERSON are used in the chapeau, not in paragraph (a); not treated as surplus."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-1-b",
+      "provision": "810(1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Fixes the second alternative fear on which subsection (1) operates; applicationGate is a fair fit."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The person who fears the offence."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The operative content is right (\"will commit an offence under section 162.1\" / \"une infraction prévue à l'article 162.1\"). The last sentence, on the French wording being replaced on July 18, 2026, is amendment history. Reading A: a useful version note (the pinned French XML dates the paragraph 2026-07-18). Reading B: commentary that states no part of the rule and belongs outside the statement (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"fears on reasonable grounds\" applied to that offence."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No other provision is expressly applied; s. 162.1 is only the reference offence."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Chapeau terms \"information\" and \"person\" are linked; paragraph (b) adds no defined term with an encoded record."
+        }
+      },
+      "patterns": [
+        95
+      ],
+      "bilingualPass": "agree: \"will commit an offence under section 162.1\" / \"ne commette une infraction prévue à l'article 162.1\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-2",
+      "provision": "810(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory wording: \"shall cause the parties to appear\" / \"fait comparaître les parties\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"A justice who receives an information\" / \"Un juge de paix qui reçoit une dénonciation\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both forums and the territorial limit are kept. The note on territorial division matches s. 2 (\"... or place to which the context applies\")."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"receives an information under subsection (1)\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"A justice who receives an information\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"in the same territorial division\" / \"dans la même circonscription territoriale\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "No encoded record for \"territorial division\" was found, so no link is demanded."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3",
+      "provision": "810(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary wording: \"may order that the defendant enter into a recognizance\" / \"peut ... ordonner\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court before which the parties appear\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated from contestable. The rule itself is right, but the last sentence, \"This slice records those provisions as dependencies\", describes the encoding and is not part of what s. 810(3) enacts: \"may order that the defendant enter into a recognizance\". Reviewer commentary in an operative statement (pattern 95), graded as this judge graded it in other blocks."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"satisfied by the evidence adduced that the person on whose behalf the information was laid has reasonable grounds for the fear\": evidence, person and standard are all kept."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text sets a maximum, \"for a period of not more than 12 months\" / \"pour une période maximale de douze mois\", but amounts is empty. The statement does carry the 12-month limit in words, so no meaning is lost; docs/rule-shape.md also lets a prose rule keep the number there."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\" and \"enter into a recognizance\" / \"contracte l'engagement\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18,
+        95,
+        123
+      ],
+      "bilingualPass": "agree: \"with or without sureties\" / \"avec ou sans caution\"; \"not more than 12 months\" / \"période maximale de douze mois\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The statement says the court \"may order a recognizance\" without naming the defendant as the person who enters it; the meaning is clear."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.01",
+      "provision": "810(3.01)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary wording: \"may commit the defendant to prison\" / \"peut infliger au défendeur\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Committal for up to 12 months is right, and the prison and YCJA notes match s. 2 and YCJA ss. 14(2) and 20(2)."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The first condition is right (\"if the defendant fails or refuses to enter into the recognizance\"). The second (the route \"applies subject to YCJA sections 14(2) and 20(2)\") is not in s. 810(3.01). Reading A: a true external limit for young persons. Reading B: an exception found in another Act, imported into this provision's conditions and phrased as commentary instead of a testable fact (pattern 66); it belongs in the statement, where it already appears."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "The text sets a maximum, \"for a term of not more than 12 months\" / \"une peine de prison maximale de douze mois\", but amounts is empty. The statement does carry the 12-month limit in words, so no meaning is lost; docs/rule-shape.md also lets a prose rule keep the number there."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\", \"commit the defendant to prison\" and \"enter into the recognizance\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-PRISON (\"prison\"); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18,
+        66,
+        123
+      ],
+      "bilingualPass": "agree: \"fails or refuses\" / \"omet ou refuse\"; \"commit ... to prison for a term of not more than 12 months\" / \"une peine de prison maximale de douze mois\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "generalPeaceBondCond \"committal\" also requires codeCommittalRouteApplies, the same external limit."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.02",
+      "provision": "810(3.02)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary wording: \"may add any reasonable conditions\" / \"peut assortir l'engagement des conditions raisonnables\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Reasonableness, desirability and the good-conduct purpose are all carried, and \"including\" keeps the list open (\"notamment\")."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text sets two limits: \"any reasonable conditions\" and those \"that the justice or court considers desirable to secure the good conduct of the defendant\". Only the second is in conditions. Reading A: \"reasonable\" describes the object of the power and the statement carries it. Reading B: it is a legal limit on the power and belongs in conditions (pattern 35)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\" and \"conditions to the recognizance\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18,
+        35
+      ],
+      "bilingualPass": "agree: \"to secure the good conduct of the defendant\" / \"pour garantir la bonne conduite du défendeur\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The typed gate optionalCondition does test reasonableness, so it is fuller than the prose conditions."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.02-a",
+      "provision": "810(3.02)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An instance of the subsection (3.02) power to add conditions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from ok, to match CC-810.01-4.1-e to -g. The chapeau is discretionary: \"The justice or summary conviction court may add any reasonable conditions\" (FR \"peut\"). The statement opens with a bare \"Require\", the form the block uses for duties, as in \"Specify how\" in CC-810-3.11-a. Reading A: it reads as mandatory. Reading B: the kind is power and the first condition points to subsection 810(3.02), so the discretion is recorded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The cross-reference to subsection 810(3.02) brings in the chapeau limits."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"except in accordance with a medical prescription\" is an internal carve-out, not an override of another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\" and \"recognizance\" in the chapeau in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"des drogues — sauf sur ordonnance médicale —, de l'alcool ou d'autres substances intoxicantes\" confirms the prescription exception covers drugs only.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.02-b",
+      "provision": "810(3.02)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An instance of the subsection (3.02) power to add conditions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from ok, to match CC-810.01-4.1-e to -g. The chapeau is discretionary: \"The justice or summary conviction court may add any reasonable conditions\" (FR \"peut\"). The statement opens with a bare \"Require\", the form the block uses for duties, as in \"Specify how\" in CC-810-3.11-a. Reading A: it reads as mandatory. Reading B: the kind is power and the first condition points to subsection 810(3.02), so the discretion is recorded."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from wrong, to match CC-810.01-4.1-f and -g, which carry the same text. The third condition lists the demander's reasonable grounds: \"on the demand of a peace officer ... if that person has reasonable grounds to believe that the defendant has breached a condition of the recognizance\". Reading A: as a conjunctive condition of the court's power it would have to be met before the sampling term is imposed, though in the text it governs the later sample. Reading B: the list describes when the sampling term operates once imposed; a comment in CaLaw/Rules.lean says these gates \"cover operating the sample conditions\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\", \"recognizance\" and \"on the demand of a peace officer\" / \"agent de la paix\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2); CC-2-PO (\"peace officer\")."
+        }
+      },
+      "patterns": [
+        18,
+        48
+      ],
+      "bilingualPass": "agree: \"at the place and time and on the day specified\" / \"aux date, heure et lieu précisés\"; both versions attach the reasonable grounds to the person making the demand.",
+      "gapCalls": [
+        {
+          "what": "Bodily substances prescribed, and designations of demanders",
+          "where": "SOR/2014-304; s. 810.3(2)(a)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "A comment in CaLaw/Rules.lean says the sample gates \"cover operating the sample conditions\". The record still has the court as actor, kind power, and the statement \"Require ...\", so its conditions read as limits on imposing the condition."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.02-c",
+      "provision": "810(3.02)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "An instance of the subsection (3.02) power to add conditions."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from ok, to match CC-810.01-4.1-e to -g. The chapeau is discretionary: \"The justice or summary conviction court may add any reasonable conditions\" (FR \"peut\"). The statement opens with a bare \"Require\", the form the block uses for duties, as in \"Specify how\" in CC-810-3.11-a. Reading A: it reads as mandatory. Reading B: the kind is power and the first condition points to subsection 810(3.02), so the discretion is recorded."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from wrong, to match CC-810.01-4.1-f and -g, which carry the same text. The third condition lists service of the Form 51 notice: \"at regular intervals that are specified, in a notice in Form 51 served on the defendant, by a probation officer or a person designated under paragraph 810.3(2)(b)\". Reading A: as a conjunctive condition of the court's power it would have to be met before the sampling term is imposed, though in the text it governs the later sample. Reading B: the list describes when the sampling term operates once imposed; a comment in CaLaw/Rules.lean says these gates \"cover operating the sample conditions\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\" and \"a condition of the recognizance\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18,
+        48
+      ],
+      "bilingualPass": "agree: \"if a condition of the recognizance requires the defendant to abstain\" / \"si l'engagement est assorti d'une condition lui intimant de s'abstenir\".",
+      "gapCalls": [
+        {
+          "what": "Bodily substances prescribed, and designations of those who specify intervals",
+          "where": "SOR/2014-304; s. 810.3(2)(b)",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "Same point as CC-810-3.02-b on the comment in CaLaw/Rules.lean."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.1",
+      "provision": "810(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory wording: \"shall consider whether it is desirable\"; the French duty (\"doit ... ajouter\") attaches to adding the condition."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from ok, to match CC-810-1-b. The operative content is right (\"prohibited device, firearm part, ammunition\"). The last sentence, \"Firearm parts appear in both versions from September 1, 2024\", is amendment history. Reading A: a useful note on when the words came into force. Reading B: commentary that is not part of the enacted rule (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"Before making an order under subsection (3)\" / \"qui rend une ordonnance en vertu du paragraphe (3)\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\", \"recognizance\", \"possessing any firearm, cross-bow, prohibited weapon, restricted weapon, prohibited device, firearm part, ammunition, prohibited ammunition\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2); CC-2.1 (s. 2.1 carries the s. 84(1) firearms terms, and \"authorization\", \"licence\" and \"registration certificate\" used in relation to them, into the whole Act); CC-4-3 (s. 4(3): having \"anything in possession\" for the purposes of this Act)."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English has an express duty to consider (\"shall consider whether it is desirable\"); French states only the duty that follows a finding (\"doit, s'il en arrive à la conclusion qu'il est souhaitable ..., ajouter\"). Subsection (3.12), which in both versions requires reasons for not adding the condition, implies the question is addressed. The statement records the difference.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "\"explosive substance\" is defined in s. 2, but no encoded record was found."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.1-ADD-CONDITION",
+      "provision": "810(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory wording: \"shall add such a condition to the recognizance\" / \"doit ... ajouter comme condition à l'engagement\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated from contestable. The duty and the period are right, but \"Relevant definitions are recorded as external dependencies under sections 2 and 84\" describes the encoding (pattern 95). The next sentence, \"Section 84(1) defines terms for Part III\", is also incomplete: s. 2.1 gives the firearms terms \"the same meaning as in subsection 84(1)\" across the Act, which is why they apply to \"any firearm, cross-bow, prohibited weapon\" here."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"decides that it is so desirable\" in the interests of the safety of the defendant or any other person."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\", \"recognizance\" and \"prohibited from possessing any firearm, cross-bow, ...\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2); CC-2.1 (s. 2.1 carries the s. 84(1) firearms terms, and \"authorization\", \"licence\" and \"registration certificate\" used in relation to them, into the whole Act); CC-4-3 (s. 4(3): having \"anything in possession\" for the purposes of this Act)."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"if the justice or summary conviction court decides that it is so desirable ... shall add\" / \"doit, s'il en arrive à la conclusion qu'il est souhaitable ..., ajouter\"; \"for any period specified\" / \"pour la période indiquée dans celui-ci\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.11",
+      "provision": "810(3.11)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory wording: \"shall specify in the order the manner and method\" / \"l'ordonnance prévoit la façon\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The duty, its place in the order and both objects are carried; the French structure is described correctly."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"Where the justice or summary conviction court adds a condition described in subsection (3.1)\" / \"Le cas échéant\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\" and \"a recognizance order\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: the French merges the two paragraphs in one sentence with the same content.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.11-a",
+      "provision": "810(3.11)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory wording: \"shall specify in the order the manner and method by which\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The disposal verbs are carried, and the English-only \"or dealt with\" and the accused/défendeur difference are recorded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Chapeau trigger carried: the subsection (3.1) condition is added."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\", \"recognizance order\" and \"in the possession of the accused\" / \"en la possession du défendeur\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2); CC-4-3 (s. 4(3): having \"anything in possession\" for the purposes of this Act)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: English adds \"or dealt with\" and says \"the accused\"; French lists \"remettre, de détenir ou d'entreposer ... ou d'en disposer\" and says \"défendeur\". The person meant is the same.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "\"things referred to in that subsection\" takes in the s. 2.1 firearms terms only by reference; CC-2.1 would be a reasonable extra link."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.11-b",
+      "provision": "810(3.11)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory wording: \"shall specify in the order the manner and method by which ... shall be surrendered\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three kinds of document and their surrender are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Chapeau trigger carried: the subsection (3.1) condition is added."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\", \"recognizance order\" and \"the authorizations, licences and registration certificates\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2); CC-2.1 (s. 2.1 carries the s. 84(1) firearms terms, and \"authorization\", \"licence\" and \"registration certificate\" used in relation to them, into the whole Act)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"held by the person\" is settled by the French \"dont celui-ci est titulaire\", referring to the défendeur.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.12",
+      "provision": "810(3.12)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory wording: \"shall include in the record a statement of the reasons\" / \"est tenu de donner ses motifs\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Giving reasons and entering them in the record are both carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"does not add a condition described in subsection (3.1) to a recognizance order\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\" and \"a recognizance order\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"include in the record\" / \"consignés au dossier de l'instance\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.2",
+      "provision": "810(3.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Mandatory wording: \"shall consider whether it is desirable\" / \"doit considérer s'il est indiqué\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from ok. The operative content is right (\"that person’s intimate partner or child\"). The last sentence is \"The intimate-partner definition is external under section 2\". Reading A: a pointer to where the term is defined. Reading B: \"external\" describes the encoding, so it is commentary (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"Before making an order under subsection (3)\" / \"qui, en vertu du paragraphe (3), rend une ordonnance\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\", \"that person's intimate partner or child\" and \"conditions to the recognizance\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-INTIMATE-PARTNER (\"intimate partner\"); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: English places the duty \"Before making an order\", French on the adjudicator who \"rend une ordonnance\"; both require the same consideration in making the order.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.2-a",
+      "provision": "810(3.2)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The condition is one the court may add; the text has no \"shall add\" in subsection (3.2), so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Being at, or within a specified distance of, a specified place, and the persons regularly found there, are carried."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The condition says only that the location condition \"is considered under subsection 810(3.2)\". The chapeau asks \"whether it is desirable, in the interests of the safety of the informant, of the person on whose behalf the information was laid or of that person's intimate partner or child ..., to add\" it. Reading A: the cross-reference is enough, because the text states only a duty to consider. Reading B: the power to add depends on finding it desirable for safety, and that shared test is missing from the child rule (pattern 31); CC-810-3.1-ADD-CONDITION states its equivalent."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\", \"that person's intimate partner or child\" and \"specified in the recognizance\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-INTIMATE-PARTNER (\"intimate partner\"); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18,
+        31
+      ],
+      "bilingualPass": "agree: \"is regularly found\" / \"où se trouve régulièrement\"; \"within a distance specified\" / \"dans un certain rayon\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The typed gate tests only that the condition is being considered, not that it is desirable."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-3.2-b",
+      "provision": "810(3.2)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "The condition is one the court may add; the text has no \"shall add\" in subsection (3.2), so power fits."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Direct or indirect communication and the protected persons are carried; the English-only \"in whole or in part\" is recorded."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The condition says only that the contact condition \"is considered under subsection 810(3.2)\". The chapeau asks \"whether it is desirable, in the interests of the safety of the informant, of the person on whose behalf the information was laid or of that person's intimate partner or child ..., to add\" it. Reading A: the cross-reference is enough, because the text states only a duty to consider. Reading B: the power to add depends on finding it desirable for safety, and that shared test is missing from the child rule (pattern 31); CC-810-3.1-ADD-CONDITION states its equivalent."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"justice\", \"that person's intimate partner or child\" and \"recognizance\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-INTIMATE-PARTNER (\"intimate partner\"); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18,
+        31
+      ],
+      "bilingualPass": "diverge-shared-meaning: English adds \"in whole or in part\"; French bars communicating \"directement ou indirectement\". The unqualified French bar already covers partial communication.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The typed gate tests only that the condition is being considered, not that it is desirable."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-4",
+      "provision": "810(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may be in Form 23\" / \"peut être rédigé selon la formule 23\": permissive as to form."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor; \"the authority issuing the warrant\" is a neutral description."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated from ok. The rule is right (\"A warrant of committal to prison for failure or refusal to enter into the recognizance under subsection (3) may be in Form 23\"), but \"The form itself is outside the slice\" is a note about the encoding inside the operative statement (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"for failure or refusal to enter into the recognizance under subsection (3)\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The only number is the form number (Form 23), which is a reference, not an amount."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"committal to prison\" and \"enter into the recognizance\" in the defined sense, but the encoded record is not linked: CC-2-PRISON (\"prison\"); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"warrant of committal to prison\" / \"mandat de dépôt\"; \"failure or refusal\" / \"omission ou refus\".",
+      "gapCalls": [
+        {
+          "what": "Form 23",
+          "where": "Part XXVIII forms",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-4.1",
+      "provision": "810(4.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Discretionary wording: \"may, on application ..., vary\" / \"peut, sur demande ..., modifier\"."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"the justice or summary conviction court\" / \"La cour des poursuites sommaires ou le juge de paix\"."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Power, object and the two applicants are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"on application of the informant or the defendant\" / \"sur demande du dénonciateur ou du défendeur\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "No override, exception or application words directed at another provision; the empty list is right."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "The provision uses \"The justice\" and \"the conditions fixed in the recognizance\" in the defined sense, but the encoded record is not linked: CC-2-JUSTICE (\"justice\", s. 2); CC-2-RECOGNIZANCE (\"recognizance\", s. 2)."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"vary the conditions fixed\" / \"modifier les conditions fixées\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810-5",
+      "provision": "810(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"The provisions of this Part apply ... to proceedings under this section\" fixes when other provisions apply."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "No actor in the text; a neutral description."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Part XXVII, proceedings under s. 810 and the needed modifications are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"proceedings under this section\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision text of this rule states no number, sum or period, and the list is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the text; no formula is needed."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "The gate expressly applies other provisions, \"The provisions of this Part apply\" / \"La présente partie s'applique\", but has no edge. A subjectTo edge to \"this Part\" with targetEncoded false would record it (patterns 101 and 113; docs/rule-shape.md gives \"this Part\" as an example target)."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "CC-785-PROCEEDINGS fits: paragraph (b) covers proceedings where a justice is authorized to make an order. No other encoded term is needed."
+        }
+      },
+      "patterns": [
+        101,
+        113
+      ],
+      "bilingualPass": "agree: \"with such modifications as the circumstances require\" / \"compte tenu des adaptations de circonstance\".",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-1",
+      "provision": "810.01(1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... lay an information\" / « peut ... déposer une dénonciation » is a permission."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"A person who fears on reasonable grounds\" / « Quiconque a des motifs raisonnables de craindre »."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Consent, the act of laying an information and the recipient judge are all carried; the offences are named in the conditions and by reference."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "Both triggers are present: reasonable fear of a s. 423.1 or criminal organization offence, and the Attorney General’s consent."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Information, person, provincial court judge and the local Attorney General definition are all used. Criminal organization offence has no encoded definition record, so its absence is a gap, not a defect."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"fears on reasonable grounds\" / « a des motifs raisonnables de craindre »; \"with the Attorney General’s consent\" / « avec le consentement du procureur général »; \"a provincial court judge\" / « un juge d’une cour provinciale ».",
+      "gapCalls": [
+        {
+          "what": "The meaning of \"criminal organization offence\" (s. 2) is not encoded as a definition record; CC-467.1-CO covers only \"criminal organization\".",
+          "where": "Criminal Code s. 2 and s. 467.1(1)",
+          "limits": "conditions, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-2",
+      "provision": "810.01(2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may cause\" / « peut faire comparaître »: a power, unlike the \"shall\" in s. 810(2)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Follows the text, including that the appearance may be before a (not necessarily the same) provincial court judge."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"who receives an information under subsection (1)\" is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "Information and provincial court judge are the defined terms used, and both are linked."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"may cause the parties to appear\" / « peut faire comparaître les parties ». French says only « la dénonciation », which refers back to subsection (1).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-3",
+      "provision": "810.01(3)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the judge may order\" / « peut ... ordonner »."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Appearance, recognizance, keep the peace and good behaviour, and the 12 month ceiling are carried; it rightly omits sureties, which s. 810.01(3) does not mention. The added YCJA notes are accurate cross-references."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"satisfied by the evidence adduced that the informant has reasonable grounds for the fear\" is carried."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "\"for a period of not more than 12 months\" / « pour une période maximale de douze mois » is a numeric ceiling, but amounts is empty. It appears only in the statement."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used. The statement itself relies on that s. 2 definition."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        123
+      ],
+      "bilingualPass": "agree: \"for a period of not more than 12 months\" / « pour une période maximale de douze mois »; the evidentiary tests match.",
+      "gapCalls": [
+        {
+          "what": "Form 32 content of the recognizance.",
+          "where": "Criminal Code s. 2 and Form 32",
+          "limits": "statement"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The YCJA sentences were checked against the consolidated YCJA ss. 14(2) and 20(2) and are accurate. The last one (\"only names s. 810\") adds nothing operative to s. 810.01(3).",
+        "The conditions do not repeat \"before whom the parties appear\"; the statement carries it.",
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-3.1",
+      "provision": "810.01(3.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"the judge may order\" / « le juge peut lui ordonner »."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Prior conviction for an offence referred to in subsection (1) and the two year ceiling are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"also satisfied\" / « convaincu en outre » makes the subsection (3) finding cumulative with the prior conviction; both are listed."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "\"for a period of not more than two years\" / « pour une période maximale de deux ans » is a numeric ceiling, but amounts is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "\"However, if the provincial court judge is also satisfied\" / « Toutefois » displaces the subsection (3) ceiling. The edge sits on the right provision, points to 810.01(3), and targetEncoded true is right (CC-810.01-3)."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        123
+      ],
+      "bilingualPass": "diverge-shared-meaning: English \"was convicted previously\", French « a déjà été reconnu coupable ». The French could be read to reach a finding of guilt followed by a discharge, which s. 730(3) deems not to be a conviction (« réputé ne pas avoir été condamné »). The common and narrower meaning is a prior conviction, which the rule uses. The two year ceiling agrees (\"not more than two years\" / « maximale de deux ans »).",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-4",
+      "provision": "810.01(4)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may commit\" / « peut infliger »."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "The committal power and the 12 month ceiling are carried; the prison and YCJA notes are accurate cross-references."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The provision attaches one condition: \"if the defendant fails or refuses to enter into the recognizance\" / « qui omet ou refuse de contracter l’engagement ». Reading A: the second condition (YCJA s. 14(2)) is imported from another Act and belongs in a note. Reading B: it is a true external limit on when this committal route applies, so recording it is useful. CC-810.01-3 mentions the same YCJA limit without making it a condition."
+        },
+        "amounts": {
+          "verdict": "missing",
+          "reason": "\"for a term not exceeding twelve months\" / « maximale de douze mois » is a numeric ceiling, but amounts is empty."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"commit the defendant to prison\" uses the s. 2 term prison (CC-2-PRISON, cc-dangerous-offenders) and \"enter into the recognizance\" uses the s. 2 term recognizance (CC-2-RECOGNIZANCE (cc-summary-appeal-procedure)). Neither is linked, although the statement says s. 2 supplies the meaning of prison."
+        }
+      },
+      "patterns": [
+        18,
+        38,
+        66,
+        123
+      ],
+      "bilingualPass": "agree: \"may commit the defendant to prison for a term not exceeding twelve months\" / « peut infliger ... une peine de prison maximale de douze mois »; \"fails or refuses\" / « omet ou refuse ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The YCJA s. 14(2) sanction was checked against the consolidated YCJA and is accurate; the question is only where it is recorded.",
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-4.1",
+      "provision": "810.01(4.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may add\" / « peut assortir »."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Reasonableness, desirability for prevention, and the non-exhaustive list are carried."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "The text limits the power to \"reasonable conditions\" / « conditions raisonnables » as well as those considered desirable. The conditions field has only desirability, and paragraphs (a) to (g) rely on it (\"meets subsection 810.01(4.1)\"). Reading A: reasonableness is a separate legal limit and should be listed. Reading B: it describes the object of the power, and the statement already says \"any reasonable conditions\"."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used. The link to CC-810.01-8-AG is arguably surplus here: the Attorney General appears only in paragraph (b), which has its own rule with that link."
+        }
+      },
+      "patterns": [
+        18,
+        20,
+        35
+      ],
+      "bilingualPass": "agree: \"any reasonable conditions ... that the judge considers desirable for preventing the commission of an offence\" / « des conditions raisonnables qu’il estime souhaitables pour prévenir la perpétration d’une infraction »; \"including\" / « notamment ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one.",
+        "The typed condition (optionalCondition) does test reasonableness, so it is fuller than the prose condition."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-4.1-a",
+      "provision": "810.01(4.1)(a)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Listed condition under the chapeau \"may add\" / « peut assortir »: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Follows paragraph (a)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The paragraph has no trigger of its own; the chapeau test is carried by reference to subsection 810.01(4.1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used. The chapeau supplies both linked and missing terms: \"The provincial court judge may add any reasonable conditions to the recognizance\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"to participate in a treatment program\" / « de participer à un programme de traitement ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-4.1-b",
+      "provision": "810.01(4.1)(b)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Listed condition under the chapeau \"may add\" / « peut assortir »: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Device and Attorney General request are carried, with the subsection (8) meaning."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"if the Attorney General makes the request\" / « si le procureur général en fait la demande » and the chapeau test are both listed."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used. The chapeau supplies both linked and missing terms: \"The provincial court judge may add any reasonable conditions to the recognizance\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: \"electronic monitoring device\" / « dispositif de surveillance à distance » (remote monitoring device). The shared meaning is an electronic device that monitors remotely; no result in the rule turns on it. The request requirement agrees.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-4.1-c",
+      "provision": "810.01(4.1)(c)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Listed condition under the chapeau \"may add\" / « peut assortir »: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Area restriction and the judge’s written permission are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The written permission carve-out is part of the content of the term imposed, not a condition of the judge’s power; the statement carries it."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used. The chapeau supplies both linked and missing terms: \"The provincial court judge may add any reasonable conditions to the recognizance\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"unless written permission to leave that area is obtained from the judge\" / « sauf permission écrite qu’il pourrait lui accorder ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-4.1-d",
+      "provision": "810.01(4.1)(d)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Listed condition under the chapeau \"may add\" / « peut assortir »: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Return to and remain at the residence at specified times is carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The paragraph has no trigger of its own; the chapeau test is carried by reference to subsection 810.01(4.1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used. The chapeau supplies both linked and missing terms: \"The provincial court judge may add any reasonable conditions to the recognizance\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"at specified times\" / « aux moments précisés dans l’engagement ». French says where the times are specified; English implies it.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-4.1-e",
+      "provision": "810.01(4.1)(e)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Listed condition under the chapeau \"may add\" / « peut assortir »: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The chapeau is discretionary: \"The provincial court judge may add\" / « peut assortir ». The statement opens with a bare \"Require\", the same form the block uses for duties (for example \"Specify in the recognizance\" in CC-810.01-5.1), while paragraphs (a) to (d) say \"The judge may require\". Reading A: the statement reads as mandatory and should say \"may\". Reading B: the kind (power) supplies the modality. The substance is right, including that the prescription exception reaches only drugs."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The paragraph has no trigger of its own; the chapeau test is carried by reference to subsection 810.01(4.1)."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used. The chapeau supplies both linked and missing terms: \"The provincial court judge may add any reasonable conditions to the recognizance\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"except in accordance with a medical prescription\" / « sauf sur ordonnance médicale » attaches to drugs only in both versions.",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-4.1-f",
+      "provision": "810.01(4.1)(f)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Listed condition under the chapeau \"may add\" / « peut assortir »: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The chapeau is discretionary: \"The provincial court judge may add\" / « peut assortir ». The statement opens with a bare \"Require\", the same form the block uses for duties (for example \"Specify in the recognizance\" in CC-810.01-5.1), while paragraphs (a) to (d) say \"The judge may require\". Reading A: the statement reads as mandatory and should say \"may\". Reading B: the kind (power) supplies the modality. The demanders, the place, time and day, the analysis purpose and the regulatory gap are right."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "\"on the demand of ... , if that person has reasonable grounds to believe that the defendant has breached a condition\" limits a later demand, not the judge’s power to include the term. Reading A: listed as a conjunctive condition of the judge’s power, it would stop the judge adding the term until a breach is already suspected. Reading B: the list describes when the sampling term operates. The statement does not say which."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"peace officer\" / « agent de la paix » (CC-2-PO, cc-assaults) and \"recognizance\" / « engagement » (CC-2-RECOGNIZANCE (cc-summary-appeal-procedure)) are s. 2 terms used in paragraph (f) itself and are not linked."
+        }
+      },
+      "patterns": [
+        18,
+        48
+      ],
+      "bilingualPass": "agree: \"if that person has reasonable grounds to believe that the defendant has breached a condition\" / « si celui-ci a des motifs raisonnables de croire que le défendeur a enfreint une condition »; \"place and time and on the day\" / « date, heure et lieu ».",
+      "gapCalls": [
+        {
+          "what": "Prescribed substances, designations of demanders and interval setters, and the notice contents and spacing rules (s. 810.3(6)).",
+          "where": "Criminal Code s. 810.3 (encoded in cc-summary-recognizance-administration) and SOR/2014-304",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one.",
+        "The core Lean comment on this typed condition says it covers operating the sample condition, which supports Reading B on the conditions field."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-4.1-g",
+      "provision": "810.01(4.1)(g)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "Listed condition under the chapeau \"may add\" / « peut assortir »: a power."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The chapeau is discretionary: \"The provincial court judge may add\" / « peut assortir ». The statement opens with a bare \"Require\", the same form the block uses for duties (for example \"Specify in the recognizance\" in CC-810.01-5.1), while paragraphs (a) to (d) say \"The judge may require\". Reading A: the statement reads as mandatory and should say \"may\". Reading B: the kind (power) supplies the modality. The interval setters, Form 51 and service are right."
+        },
+        "conditions": {
+          "verdict": "contestable",
+          "reason": "\"in a notice in Form 51 served on the defendant, by a probation officer or a person designated\" describes a step taken after the judge has added the term. Reading A: listed as a conjunctive condition of the judge’s power, service would have to come before the term exists. Reading B: the list describes when the sampling term operates. The abstinence condition is correctly listed (\"if a condition of the recognizance requires the defendant to abstain\")."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"a condition of the recognizance\" / « l’engagement » in paragraph (g) uses the s. 2 term, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked."
+        }
+      },
+      "patterns": [
+        18,
+        48
+      ],
+      "bilingualPass": "agree: \"at regular intervals that are specified, in a notice in Form 51 served on the defendant\" / « à intervalles réguliers précisés, dans un avis rédigé selon la formule 51 qui est signifié au défendeur ».",
+      "gapCalls": [
+        {
+          "what": "Prescribed substances, designations of demanders and interval setters, and the notice contents and spacing rules (s. 810.3(6)).",
+          "where": "Criminal Code s. 810.3 (encoded in cc-summary-recognizance-administration) and SOR/2014-304",
+          "limits": "statement, conditions"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one.",
+        "The core Lean comment on this typed condition says it covers operating the sample condition, which supports Reading B on the conditions field."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-5",
+      "provision": "810.01(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall consider\" / « doit décider »: a duty."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "Adjudicated from ok, to match CC-810-1-b. The operative content is right (\"prohibited device, firearm part, ammunition\"). The last sentence, \"Firearm parts appear in both versions from September 1, 2024\", is amendment history. Reading A: a useful note on when the words came into force. Reading B: commentary that is not part of the enacted rule (pattern 95)."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The duty arises when a recognizance is being made under the section, which is what the text presupposes."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"firearm, cross-bow, prohibited weapon, restricted weapon, prohibited device, firearm part, ammunition, prohibited ammunition\" are the terms covered by CC-2.1 (cc-foundations-general), which gives the s. 84(1) firearms terms their meaning across the Act. It is not linked, nor is CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) (\"add that condition to the recognizance\"). CC-4-3 (possession, cc-foundations-general) is a further candidate for \"possessing\"."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "diverge-shared-meaning: \"shall consider whether it is desirable\" / « doit décider s’il est souhaitable ». English reaches the decision in its second sentence (\"If the judge decides that it is desirable\"), so both require the judge to address and settle the question. The rule records the difference. \"or all of those things\" / « ou l’un ou plusieurs de ces objets » also share a meaning.",
+      "gapCalls": [
+        {
+          "what": "The s. 84(1) firearms definitions and the s. 2 definition of \"explosive substance\" are not encoded; CC-2.1 only carries the cross-reference to s. 84(1).",
+          "where": "Criminal Code ss. 2, 84(1)",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The 1 September 2024 date matches the in-force date of subsection (5) in both XML files.",
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-5-ADD-CONDITION",
+      "provision": "810.01(5)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall add\" / « doit assortir »."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "wrong",
+          "reason": "Adjudicated from contestable, as for CC-810-3.1-ADD-CONDITION. The operative sentence is right (\"shall add that condition to the recognizance and specify the period during which the condition applies\"), but \"Relevant definitions are recorded as external dependencies under sections 2 and 84\" describes the encoding (pattern 95), and \"Section 84(1) defines terms for Part III\" leaves out s. 2.1."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"If the judge decides that it is desirable to do so\" / « dans l’affirmative », with the safety ground, is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"add that condition to the recognizance\" uses the s. 2 term, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The condition is a prohibition on possessing the listed firearms items, so CC-2.1 (cc-foundations-general), which gives the s. 84(1) firearms terms their meaning across the Act, should be linked as well."
+        }
+      },
+      "patterns": [
+        18,
+        95
+      ],
+      "bilingualPass": "agree: \"shall add that condition to the recognizance and specify the period\" / « doit assortir l’engagement d’une condition à cet effet et y préciser la période d’application ».",
+      "gapCalls": [
+        {
+          "what": "The s. 84(1) firearms definitions and the s. 2 definition of \"explosive substance\" are not encoded; CC-2.1 only carries the cross-reference to s. 84(1).",
+          "where": "Criminal Code ss. 2, 84(1)",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-5.1",
+      "provision": "810.01(5.1)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall specify\" / « l’engagement prévoit » (present indicative of obligation)."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both limbs (things possessed; authorizations, licences and registration certificates held) are carried, and the \"dealt with\" difference is recorded."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"If the provincial court judge adds a condition described in subsection (5)\" / « Le cas échéant »."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"authorizations, licences and registration certificates\" and the things referred to in subsection (5) are terms covered by CC-2.1 (cc-foundations-general), which gives the s. 84(1) firearms terms their meaning across the Act; it is not linked. CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is also missing (\"specify in the recognizance\"). CC-4-3 is a further candidate for \"in the defendant’s possession\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "diverge-shared-meaning: English lists \"surrendered, disposed of, detained, stored or dealt with\"; French lists « remettre, de détenir ou d’entreposer ... ou d’en disposer » and has no counterpart to \"dealt with\". The rule records the extra English limb. The rest agrees.",
+      "gapCalls": [
+        {
+          "what": "The s. 84(1) firearms definitions and the s. 2 definition of \"explosive substance\" are not encoded; CC-2.1 only carries the cross-reference to s. 84(1).",
+          "where": "Criminal Code ss. 2, 84(1)",
+          "limits": "statement, defLinks"
+        }
+      ],
+      "escalations": [],
+      "guidanceNotes": [
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-5.2",
+      "provision": "810.01(5.2)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"shall include\" / « est tenu de »."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"provincial court judge\" / « juge » (d’une cour provinciale) is the person the text empowers or obliges."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Reasons and their inclusion in the record are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"does not add a condition described in subsection (5) to a recognizance\" is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"shall include in the record a statement of the reasons\" / « est tenu de donner ses motifs, qui sont consignés au dossier de l’instance ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-6",
+      "provision": "810.01(6)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"may ... vary\" / « peut ... modifier »."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "\"A provincial court judge\" / « Tout juge de la cour provinciale »: any such judge, as recorded."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "All three applicants and the power to vary are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "The application requirement is carried; the eligible applicants are named in the statement."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "missing",
+          "reason": "\"recognizance\" / « engagement » is defined in s. 2 and used in the provision, but CC-2-RECOGNIZANCE (cc-summary-appeal-procedure) is not linked. The linked terms are used. The text is \"the conditions fixed in the recognizance\"."
+        }
+      },
+      "patterns": [
+        18
+      ],
+      "bilingualPass": "agree: \"on application of the informant, the Attorney General or the defendant\" / « sur demande du dénonciateur, du procureur général ou du défendeur »; \"A provincial court judge\" / « Tout juge de la cour provinciale ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-7",
+      "provision": "810.01(7)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"Subsections 810(4) and (5) apply\": the provision fixes the application of other rules, so applicationGate is right."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "The text names no actor. The plain-words actor is acceptable for a gate, since the bodies that would apply ss. 810(4) and (5) are the ones dealing with the recognizance."
+        },
+        "statement": {
+          "verdict": "contestable",
+          "reason": "The text says \"Subsections 810(4) and (5) apply\" / « Les paragraphes 810(4) et (5) s’appliquent »; it does not say \"only\". Reading A: \"Apply only\" adds a limit that is not enacted. It could mislead, because s. 810(5) itself brings in the provisions of Part XXVII. Reading B: \"only ... under this express incorporation\" just describes what this subsection names."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"recognizances made under this section\" is carried."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "missing",
+          "reason": "\"Subsections 810(4) and (5) apply\" / « Les paragraphes 810(4) et (5) s’appliquent » expressly gates two provisions encoded in this block (CC-810-4 and CC-810-5), but overrides is empty. It needs subjectTo edges to 810(4) and 810(5), both targetEncoded true."
+        },
+        "defLinks": {
+          "verdict": "wrong",
+          "reason": "The text applies to \"recognizances made under this section\" / « engagements contractés en vertu du présent article ». The only link, CC-785-PROCEEDINGS, is to a term the subsection does not use, and the defined term it does use (CC-2-RECOGNIZANCE (cc-summary-appeal-procedure)) is not linked."
+        }
+      },
+      "patterns": [
+        18,
+        20,
+        40,
+        101,
+        113
+      ],
+      "bilingualPass": "agree: \"apply, with any modifications that the circumstances require, to recognizances made under this section\" / « s’appliquent, avec les adaptations nécessaires, aux engagements contractés en vertu du présent article ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "The encoded CC-2-RECOGNIZANCE record carries the condition \"The term is used in ss. 825(a) and 828(3).\", which is narrower than the s. 2 definition. The s. 2 definition itself applies to the whole Act, so the link is still the right one.",
+        "The text names no actor; \"the authority administering the recognizance\" is the drafter’s plain-words choice."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    },
+    {
+      "rule": "CC-810.01-8-AG",
+      "provision": "810.01(8)",
+      "fields": {
+        "kind": {
+          "verdict": "ok",
+          "reason": "\"Attorney General means\" / « s’entend »."
+        },
+        "actor": {
+          "verdict": "ok",
+          "reason": "Definition rule: \"the Act\" is the convention."
+        },
+        "statement": {
+          "verdict": "ok",
+          "reason": "Both Attorneys General, the province where proceedings are taken, and the lawful deputies are carried."
+        },
+        "conditions": {
+          "verdict": "ok",
+          "reason": "\"With respect to proceedings under this section\" / « À l’égard des procédures visées au présent article »."
+        },
+        "amounts": {
+          "verdict": "ok",
+          "reason": "The provision states no number, rate or duration."
+        },
+        "formula": {
+          "verdict": "ok",
+          "reason": "No computation in the provision; null is right."
+        },
+        "overrides": {
+          "verdict": "ok",
+          "reason": "The text has no override, exception or deeming words aimed at another provision."
+        },
+        "defLinks": {
+          "verdict": "ok",
+          "reason": "\"proceedings\" / « procédures » is defined in s. 785 for Part XXVII and is linked; no other encoded term is needed."
+        }
+      },
+      "patterns": [],
+      "bilingualPass": "agree: \"either the Attorney General of Canada or the Attorney General of the province ... and includes the lawful deputy of any of them\" / « du procureur général du Canada ou du procureur général de la province ... ou du substitut légitime de l’un ou l’autre ».",
+      "gapCalls": [],
+      "escalations": [],
+      "guidanceNotes": [
+        "This local definition is used instead of the s. 2 definition (CC-2-AG) for s. 810.01 proceedings. The text has no override words, so no edge is required; the statement could say so."
+      ],
+      "notChecked": [
+        "case law",
+        "guidance divergence",
+        "provisions outside the closure",
+        "versions after the pinned date"
+      ]
+    }
+  ]
+}
